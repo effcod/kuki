@@ -9,7 +9,7 @@ Stav: **postavené, čeká na vyzkoušení zadavatelem** (2026-12-30). Zadání 
 | medvěd spí | hlasitě oddechuje, po 2,5 až 4 vteřinách se zavrtí |
 | medvěd se zavrtí | přestane oddechovat, zabručí a nad hlavou má „!“; za 0,8 vteřiny otevře oko |
 | oko je otevřené a kuřátko stojí | medvěd se po 1,5 až 2 vteřinách uklidní a spí dál |
-| oko je otevřené a kuřátko se pohne | po půl vteřině na zastavení (Juli po 0,3 vteřiny) medvěd vstane, zařve a vyrazí |
+| oko je otevřené a kuřátko se pohne | po půl vteřině na zastavení (v těžší hře po 0,3 vteřiny) medvěd vstane, zařve a vyrazí |
 | kuřátko do 7 m od medvěda skočí nebo letí | medvěd hned otevře oko |
 | medvěd vyrazí | kuřátko má 1,2 vteřiny náskok a hudba je napínavá |
 | kuřátko běží pryč rovnou | medvěd ho nedožene, je o něco pomalejší, i když je kuřátko unavené |

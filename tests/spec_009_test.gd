@@ -36,9 +36,9 @@ func _run_to(step: StringName) -> float:
 
 func _open_main(chick: StringName = &"red") -> Main:
 	Main.chosen = chick
+	Main.difficulty = GameFixture.difficulty_of(chick)
 	var main: Main = auto_free(MAIN.instantiate())
 	main.save_path = GameFixture.save_path()
-	main.saves_to_disk = true
 	main.opens_menu = false
 	add_child(main)
 	GameFixture.keep_assets()

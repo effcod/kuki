@@ -10,7 +10,6 @@ var _seen: Array[StringName] = []
 
 
 func before_test() -> void:
-	GameFixture.forget_save()
 	_open()
 
 
@@ -19,9 +18,8 @@ func after() -> void:
 
 
 func _open() -> void:
-	_game = Game.new(GameFixture.chick(), SaveFile.new(GameFixture.save_path()))
-	if _game.level is MeadowLevel:
-		GameFixture.go_to_second_map(_game)
+	_game = GameFixture.new_game()
+	GameFixture.go_to_second_map(_game)
 	_game.clock.day_seconds = 100000.0
 	_song = (_game.level as WebLevel).song
 	_seen.clear()
@@ -69,7 +67,6 @@ func _watch_lights(seconds: float, lights: Array[int]) -> void:
 
 func test_the_first_leaf_can_be_walked_on_from_any_side_of_the_shore() -> void:
 	for row: float in [-0.7, -0.4, 0.0, 0.3, 0.6]:
-		GameFixture.forget_save()
 		_open()
 		_game.chick.position = Vector2(9.2, row)
 		assert_bool(_walk_to(6)).override_failure_message("%s" % row).is_true()

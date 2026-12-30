@@ -10,7 +10,7 @@ const FACING := Vector2(-0.8, 0.6)
 const PARTS: Array[Vector2] = [Vector2(0.75, 0.5), Vector2(0.0, 0.7), Vector2(-0.7, 0.5)]
 const PRIORITY := 10
 const FEEDS_AT := 4.5
-## Odkud vrčí a kouše. Na některá kuřátka dál, viz ChickData.wolf_range.
+## Odkud vrčí a kouše. V těžší hře dál, viz DifficultyData.wolf_range.
 const GROWLS_AT := 3.4
 const BITES_AT := 1.8
 ## Než zuby klapnou, kuřátko kousek popojde. Kdo mezitím uletí ještě dál, unikl.
@@ -36,7 +36,7 @@ const ASKS_FOR_EACH := 2.0
 var character: Character
 var obstacles: Array[ObstacleData] = []
 var _chick: Character
-var _rules: ChickData
+var _rules: DifficultyData
 var _until_whine: float = 0.0
 var _until_growl: float = 0.0
 var _until_bite: float = 0.0
@@ -48,7 +48,7 @@ var _asking: float = 0.0
 
 func _init(chick: Character, at: Vector2) -> void:
 	_chick = chick
-	_rules = chick.data as ChickData
+	_rules = chick.rules
 	character = Character.new(load(WOLF) as CharacterData, at)
 	character.facing = FACING
 	obstacles = parts(at, FACING)

@@ -13,7 +13,7 @@ var _seen: Array[StringName] = []
 
 func before_test() -> void:
 	GameFixture.forget_save()
-	_watch(Game.new(GameFixture.chick(), SaveFile.new(GameFixture.save_path())))
+	_watch(GameFixture.open(GameFixture.chick()))
 
 
 func after() -> void:

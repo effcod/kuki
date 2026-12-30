@@ -18,7 +18,7 @@ var tugs: int = 0
 var misses: int = 0
 var _left: float = 0.0
 var _random: RandomNumberGenerator
-## Kolik vteřin je na klepnutí, viz ChickData.
+## Kolik vteřin je na klepnutí, viz DifficultyData.
 var _windows: Array[float]
 
 

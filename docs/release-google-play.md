@@ -34,7 +34,8 @@ Před veřejným vydáním ale zkontroluj, jestli se pravidla mezitím nezměnil
 ### 2. Hra (dělá AI)
 
 - [ ] Hotový a schválený level 3 a level 4.
-- [ ] Zapnout ukládání (`Main.SAVES_TO_DISK`, T19), přidat na úvodní obrazovku vymazání uloženého postupu (T24) a vyzkoušet pokračování u obou kuřátek.
+- [x] Zapnout ukládání (T29) a přidat na úvodní obrazovku vymazání uloženého postupu (H345). Na počítači je pokračování u obou kuřátek vyzkoušené.
+- [ ] Vyzkoušet pokračování i na telefonu: zavřít hru ze seznamu aplikací a pustit ji znovu.
 - [x] Přidat export pro Android jako APK k vyzkoušení mimo Google Play: cíl Android 16 (API 36), bez jediného oprávnění. Vychází na GitHubu (T22).
 - [ ] Přidat export ve formátu **AAB**, ten Google Play vyžaduje. Potřebuje Gradle a úplné šablony Godotu 4.8, v počítači chybí `android_source.zip`.
 - [ ] Vyzkoušet hru na telefonu ještě mimo Google Play: rychlost, ovládání prstem, velikost tlačítek, tlačítko zpět, zvuk.

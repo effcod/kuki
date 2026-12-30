@@ -13,10 +13,8 @@ const TREE := "scenery/mother_tree"
 const DARK := "scenery/mother_tree_dark"
 const TREE_WIDTH := 6.9
 const TREE_SINK := 0.04
-## Tma vzadu v dutině: posun, zvětšení proti stromu a kolik je jí pod zemí.
-const BACK := Vector2(0, -2.2)
-const BACK_WIDTH := 7.87
-const BACK_SINK := 0.23
+## Jak daleko za stromem je zadní stěna dutiny, před ní stojí máma.
+const BACK := Vector3(0, 0, -2.2)
 const LEAVES := 5
 ## Odkud je medvěd slyšet chrápat a jak hlasitě zblízka.
 const SNORES_TO := 14.0
@@ -39,6 +37,7 @@ var _feather: Sprite3D
 
 
 func _init(level: BearLevel) -> void:
+	super(level)
 	_level = level
 
 
@@ -51,7 +50,7 @@ func _ready() -> void:
 		_feather = Picture.stand(self, "scenery/feather", thorns + FEATHER_AT, FEATHER_WIDTH, 0.0)
 		_feather.modulate = FEATHER_COLOR
 		Picture.lift(_feather, FEATHER_UP)
-	_build_tree(places[&"tree"])
+	build_tree(self, places[&"tree"])
 	_tree = BlockedTreeView.new(_level.trunk, places)
 	add_child(_tree)
 	_hive = HiveView.new(_level)
@@ -67,6 +66,7 @@ func _ready() -> void:
 
 
 func refresh(darkness: float, delta: float) -> void:
+	super(darkness, delta)
 	var bear := _level.bear.character
 	_bear.visible = not _level.is_bear_gone()
 	_bear.refresh(bear, delta, Vector3(bear.position.x, 0, bear.position.y))
@@ -79,6 +79,7 @@ func refresh(darkness: float, delta: float) -> void:
 
 
 func react(event: WorldEvent) -> void:
+	super(event)
 	_tree.react(event)
 	_hive.react(event)
 	match event.kind:
@@ -94,7 +95,8 @@ func react(event: WorldEvent) -> void:
 
 func bubbles() -> Array[Bubble]:
 	var bear := Bubble.new(_level.bear.character.icon(), _bear.position + _bear.above_head())
-	return [bear, _hive.bubble()]
+	var those: Array[Bubble] = [bear, _hive.bubble()]
+	return those + super()
 
 
 ## Chrápe, jen dokud opravdu spí. Když přestane, je to znamení, že se něco děje.
@@ -165,11 +167,13 @@ func _rustle() -> void:
 		_throw_leaf(from, chick.position + side, 0.3, randf_range(0.6, 1.0))
 
 
-## Dutina je průhledná, tmu v ní dělá obrázek na zemi a druhý za stromem. Mezi ně se vejde máma.
-func _build_tree(at: Vector2) -> void:
-	Picture.shadow(self, TREE_WIDTH * 0.45, at + Vector2(0, -0.6))
-	Picture.stand(self, DARK, at + BACK, BACK_WIDTH, BACK_SINK)
-	var ground := Picture.stand(self, DARK, at, TREE_WIDTH, TREE_SINK)
-	ground.rotation.x = -PI / 2.0
-	ground.scale.y = Meadow.DEPTH_PER_HEIGHT
-	Picture.stand(self, TREE, at, TREE_WIDTH, TREE_SINK)
+## Dutina je průhledná, tmu v ní dělá dvakrát stejný obrázek: jednou je to její podlaha, podruhé
+## zadní stěna, která zakryje, co roste za stromem. Před ní se vejde máma.
+static func build_tree(parent: Node3D, at: Vector2) -> void:
+	Picture.shadow(parent, TREE_WIDTH * 0.45, at + Vector2(0, -0.6))
+	Picture.stand_inside(parent, DARK, at, TREE_WIDTH, TREE_SINK)
+	var back := Picture.stand_inside(parent, DARK, at, TREE_WIDTH, TREE_SINK)
+	var paint := back.material_override as ShaderMaterial
+	paint.set_shader_parameter("plane_at", back.position + BACK)
+	paint.set_shader_parameter("plane_faces", Picture.toward())
+	Picture.cast_from(Picture.stand(parent, TREE, at, TREE_WIDTH, TREE_SINK))

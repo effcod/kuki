@@ -21,11 +21,11 @@ func after_test() -> void:
 
 func _open(id: StringName) -> void:
 	Main.chosen = id
+	Main.difficulty = GameFixture.difficulty_of(id)
 	Main._paused.clear()
 	var scene: PackedScene = load("res://world/main.tscn")
 	_main = auto_free(scene.instantiate())
 	_main.save_path = GameFixture.save_path()
-	_main.saves_to_disk = true
 	_main.opens_with_hatching = false
 	add_child(_main)
 	GameFixture.keep_assets()

@@ -1,6 +1,7 @@
 class_name Level
 extends RefCounted
-## Jedna mapa a co se na ní děje. Sama umí to, co platí všude: žížalky a zarostlé přechody.
+## Jedna mapa a co se na ní děje. Sama umí to, co platí všude: žížalky, kameny k odvalení
+## a zarostlé přechody.
 ## Mapa s vlastními úkoly má třídu, která z téhle dědí, a zapíše se do Levels.
 
 ## V jednom záhonu jsou za den jedna nebo dvě žížalky.
@@ -9,6 +10,7 @@ const CUTS_NEEDED := 3
 const CUT_SECONDS := 0.6
 const CUT_REACH := 0.7
 const ACT_PRIORITY := 50
+const PUSH_SECONDS := 1.0
 const LEFT := &"left_map"
 
 var map: MapData
@@ -32,8 +34,9 @@ var is_wolf_here: bool = false
 var hints: Array[StringName] = []
 ## Kam kuřátko z tohohle místa vyskočí, když ne na leknín. INF znamená obyčejný skok.
 var hop_to: Vector2 = Vector2.INF
-## Události, po kterých hra uloží postup: milníky příběhu (H20, H22).
-var milestones: Array[StringName] = []
+## Události, po kterých hra uloží postup: milníky příběhu (H20, H22). Kameny jsou všude, zbytek
+## přidá level.
+var milestones: Array[StringName] = [&"rock_rolled", &"rock_empty", &"rainbow_worm_found"]
 ## Události, které kuřátku vezmou srdíčko, a jak daleko od svého místa ho v metrech odhodí.
 var hits: Dictionary[StringName, float] = {}
 ## Jestli kuřátko po ztrátě všech srdíček začíná level znovu až další ráno.
@@ -58,8 +61,14 @@ var allows_peep: bool:
 ## Kuřátko má někoho nebezpečného nablízku, i když se zrovna nic neděje.
 var is_by_danger: bool:
 	get = _is_by_danger
+## Kolik strčení kámen, do kterého kuřátko strká, potřebuje a kolik už jich dostal.
+## Nula znamená, že kuřátko u žádného takového není, nebo že má hrát bez téhle nápovědy.
+var pushes: Vector2i:
+	get = _pushes
 ## Kam si kuřátko a pak i druhé kuřátko skočí lehnout. Prázdné znamená, že spí, kde stojí.
 var beds: Array[Vector2] = []
+## Kameny, které jdou odvalit.
+var rocks: WormRocks
 var _chick: Character
 var _walkable: Walkable
 var _grass: Array[ObstacleData] = []
@@ -70,8 +79,11 @@ func _init(map_data: MapData, chick: Character) -> void:
 	map = map_data
 	_chick = chick
 	hearts = chick.hearts
+	rocks = WormRocks.new(map, chick)
+	# Kdo přišel o srdíčka a začíná level znovu, najde kameny tam, kam je odvalil.
+	rocks.restore(chick.deeds)
 	_walkable = Walkable.new(map)
-	song = FrogSong.new(map, chick.data as ChickData)
+	song = FrogSong.new(map, chick.rules)
 	_random.randomize()
 	for gate in map.gates:
 		if gate.is_overgrown:
@@ -96,7 +108,12 @@ func tick_animals(_delta: float) -> void:
 
 ## Co tady může kuřátko udělat, prázdné znamená nic zvláštního.
 func offer() -> StringName:
-	return &"cut" if _has_sickle() and _is_by_tall_grass() else &""
+	if _has_sickle() and _is_by_tall_grass():
+		return &"cut"
+	# Žížalku pod kamenem vyhrabe a sní stejně jako obyčejnou.
+	if rocks.worm_here() >= 0:
+		return &"dig"
+	return &"push" if rocks.rock_here() >= 0 else &""
 
 
 ## Hráč ťuknul, zatímco kuřátko něco dělá. Vrátí, jestli ťuknutí k činnosti patřilo.
@@ -106,19 +123,30 @@ func help() -> bool:
 
 ## Záměr, kterým kuřátko nabídnutou věc provede.
 func begin(what: StringName) -> Intent:
-	if what != &"cut":
-		return null
-	_chick.look_at(_grass[0].position)
-	return Intent.new(&"cut", ACT_PRIORITY, CUT_SECONDS)
+	match what:
+		&"cut":
+			_chick.look_at(_grass[0].position)
+			return Intent.new(&"cut", ACT_PRIORITY, CUT_SECONDS)
+		&"push" when rocks.rock_here() >= 0:
+			_chick.look_at(rocks.rocks[rocks.rock_here()].position)
+			return Intent.new(&"push", ACT_PRIORITY, PUSH_SECONDS)
+		&"dig" when rocks.worm_here() >= 0:
+			_chick.look_at(rocks.rocks[rocks.worm_here()].worm)
+	return null
 
 
 ## Kuřátko činnost dokončilo. Vrátí, co se tím stalo.
 func finish(what: StringName) -> Array[WorldEvent]:
-	if what != &"cut":
-		return []
-	cuts = mini(cuts + 1, CUTS_NEEDED)
-	var event := &"grass_opened" if is_open() else &"grass_cut"
-	return [WorldEvent.new(event, _chick.position, 0.0, _grass[0].position)]
+	match what:
+		&"cut":
+			cuts = mini(cuts + 1, CUTS_NEEDED)
+			var event := &"grass_opened" if is_open() else &"grass_cut"
+			return [WorldEvent.new(event, _chick.position, 0.0, _grass[0].position)]
+		&"push" when rocks.rock_here() >= 0:
+			return [_push_rock()]
+		&"dig" when rocks.worm_here() >= 0:
+			return [rocks.eat(rocks.worm_here())]
+	return []
 
 
 ## Překážky, které na mapě nejsou napořád.
@@ -209,6 +237,39 @@ func _allows_peep() -> bool:
 
 func _is_by_danger() -> bool:
 	return false
+
+
+func _pushes() -> Vector2i:
+	if not _chick.rules.shows_pushes:
+		return Vector2i.ZERO
+	var row := _pushes_here()
+	var doing := _chick.brain.current
+	var is_pushing := doing != null and doing.kind == &"push"
+	return row if is_pushing or row.y > 0 else Vector2i.ZERO
+
+
+## Kolik strčení zbývá u kamene, u kterého kuřátko stojí, i když do něj ještě nestrčilo.
+func _pushes_here() -> Vector2i:
+	var rock := rocks.rock_here()
+	return rocks.pushes(rock) if rock >= 0 else Vector2i.ZERO
+
+
+func _push_rock() -> WorldEvent:
+	var others := obstacles() + avoids
+	if friend_at.is_finite():
+		others.append(ObstacleData.create(&"chick", friend_at, _chick.data.radius))
+	var index := rocks.rock_here()
+	var before := rocks.tries[index]
+	var event := rocks.push(index, others, _lying_stick())
+	# Když kameni někdo stojí v cestě, strčení se nepočítá a energii nebere.
+	if rocks.tries[index] > before:
+		_chick.energy.spend(_chick.rules.push_energy)
+	return event
+
+
+## Kde leží dřívko, na které se kámen nesmí skutálet. INF znamená, že nikde.
+func _lying_stick() -> Vector2:
+	return Vector2.INF
 
 
 func _has_sickle() -> bool:

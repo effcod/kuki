@@ -60,9 +60,9 @@ Nová fotka zůstane v domečku viset i po načtení uložené hry.
 | dojdou všechna srdíčka | setmí se, zůstane pár pírek, bez krve; začíná se znovu na kraji lesa: medvěd spí a pírko je zase na trní; kdo už medvěda vyhnal, jen se vrátí na kraj |
 | vlk odběhne dřív, než spadne úl | přivolat ho jde hned znovu |
 | máma je volná | každému kuřátku pošle jeho srdíčko, hrané tak má čtvrté, a hra se uloží |
+| kuřátko odvalí kámen | jsou tu tři, v každé hře jinde a nikdy v cestě na útěku před medvědem ([031](specs/031-rainbow-worm.md)) |
 | hraje se za Maju | děj je stejný, jen si kuřátka vymění role; medvěd je o něco mírnější ([030](specs/030-difficulty.md)) |
 
 ## Co je zatím dočasné nebo chybí
 
 - Hlasy kuřátek jsou dočasné, nahrají se doma (T13).
-- Hra se zatím neukládá na disk (T19), po zavření začíná znovu.

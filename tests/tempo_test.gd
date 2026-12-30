@@ -112,7 +112,7 @@ func test_mouse_falls_and_frog_puffs_twice_as_fast() -> void:
 ## Ve skutečné scéně tělu nikdo tempo nenásobí podruhé, ani mu ho nezapomene dát.
 func test_every_body_in_the_game_gets_the_tempo_once() -> void:
 	var main: Main = auto_free((load("res://world/main.tscn") as PackedScene).instantiate())
-	main.save_path = GameFixture.save_path()
+	main.save_path = SaveFile.NOWHERE
 	main.opens_with_hatching = false
 	add_child(main)
 	main.set_process(false)

@@ -6,7 +6,7 @@ const DEN := Vector2(8, -5)
 
 func _start(id: StringName, map: StringName) -> void:
 	GameFixture.forget_save()
-	_game = Game.new(_data(id), SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(_data(id))
 	_game.clock.day_seconds = 100000.0
 	BearLevel.prepare(_game.chick)
 	_game.visit(map)

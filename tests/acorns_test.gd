@@ -19,8 +19,9 @@ func after_test() -> void:
 func _open(id: StringName) -> void:
 	GameFixture.forget_save()
 	Main.chosen = id
+	Main.difficulty = GameFixture.difficulty_of(id)
 	_main = auto_free((load("res://world/main.tscn") as PackedScene).instantiate())
-	_main.save_path = GameFixture.save_path()
+	_main.save_path = SaveFile.NOWHERE
 	_main.opens_with_hatching = false
 	_main.opens_menu = false
 	add_child(_main)

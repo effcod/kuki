@@ -25,6 +25,7 @@ Měří 48 × 28 m. Popis je v `content/maps/web_meadow/map.tres`.
 | uprostřed dole | dutý kmen ucpaný listím, pod ním jsou žížalky |
 | vpravo | jezero široké asi 8 m se třemi řadami leknínů, po písničce zůstane jedna |
 | úplně vpravo | druhý břeh, odtud se jde do levelu 3 |
+| v každé hře jinde | čtyři kameny k odvalení ([031](specs/031-rainbow-worm.md)) |
 
 ## Úkoly
 
@@ -32,13 +33,13 @@ Měří 48 × 28 m. Popis je v `content/maps/web_meadow/map.tres`.
 |---|---|---|
 | 1 | Myška v pavučině | Myška píská a má nad hlavou „!“. Kuřátko pavučinu třikrát sekne a myška je volná. Srp kuřátku zůstane, bude ho potřebovat v levelu 3 (H72). |
 | 2 | Schované hnízdo | Myška běží napřed a čeká, až ji kuřátko dožene. Kdo je na cestě před ní, na toho nečeká (H280). Ukáže mu hnízdo, travnatý domeček, a dá mu schovaný klíč, kterým v levelu 3 otevře vlkovu past. Potom si žije po svém: přechází kolem hnízda, čmuchá a v noci vedle něj spí (H313). |
-| 3 | Pavouk opravář | 20 až 60 vteřin po vysvobození se pavouk spustí shora, pavučinu opraví a jde vedle spát. Kdo ho pak vyruší: Maje ustoupí stranou, na Juli vyrazí a kousne ([030](specs/030-difficulty.md)). |
+| 3 | Pavouk opravář | 20 až 60 vteřin po vysvobození se pavouk spustí shora, pavučinu opraví a jde vedle spát. Kdo ho pak vyruší: v lehčí hře ustoupí stranou, v těžší vyrazí, kousne a kus cesty ho honí ([030](specs/030-difficulty.md)). |
 | 4 | Něco k snědku | Dutý kmen dole uprostřed je ucpaný listím. Když je myška volná, kuřátko ho vyhrabe a pod ním jsou žížalky (H111, H118). Myška nic nechce, chtěla jen pomoct. |
-| 5 | Žabí písnička | Žába zakváká melodii a rozsvítí lekníny. Kuřátko po nich přeskáče ve stejném pořadí: 3, 4 a 5 tónů. Potom zůstane jen jedna klikatá řada leknínů a kdo z ní spadne, doplave na bližší břeh (H301, H302). Juli se leknín, který do písničky nepatří, po špatném skoku potopí nadobro (H300). Dobrý letec jezero přeletí a jde rovnou dál. |
+| 5 | Žabí písnička | Žába zakváká melodii a rozsvítí lekníny. Kuřátko po nich přeskáče ve stejném pořadí: 3, 4 a 5 tónů. Potom zůstane jen jedna klikatá řada leknínů a kdo z ní spadne, doplave na bližší břeh (H301, H302). V těžší hře se leknín, který do písničky nepatří, po špatném skoku potopí nadobro (H300). Dobrý letec jezero přeletí a jde rovnou dál. |
 
 ## Srdíčka
 
-O srdíčka tu může přijít jen Juli, když ji kousne pavouk. Kdo přijde o všechna, začne level znovu u vchodu:
+O srdíčka tu jde přijít jen v těžší hře, když kuřátko kousne pavouk. Kdo přijde o všechna, začne level znovu u vchodu:
 myška je zase v pavučině a klíč má u sebe ([014](specs/014-hearts-and-wolf.md)).
 
 ## Jídlo a spánek

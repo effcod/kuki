@@ -39,6 +39,7 @@ Záchod a strach z dálky přijdou až ve verzi 2.0. Tabulka je původní předs
   nebo zábranu, duhové ji vykouzlí. Veverka je šťastná a hledá další oříšky.
 - **Veverka radí celou hru:** když si hráč neví rady, ukáže cestu nebo hodí oříšek tam, kde je něco zajímavého.
 - **Žížalky** kuřátko vyhrabe jen v kypré půdě. Na kamenech ani na cestě nejsou.
+  Výjimkou je duhová žížalka, ta bývá pod kamenem, který jde odvalit ([031](specs/031-rainbow-worm.md)).
 - **Voda:** kuřátko si ji musí najít.
 - **Začátek:** kuřátko je slabé, chodí pomalu, nelétá a skáče jen trochu. To vše se postupně zlepšuje.
 - **Konec:** šťastná veverka poradí cestu ven. Teprve potom kuřátko napadne vyšlapat si cestičku vysokou trávou.
@@ -65,7 +66,7 @@ Záchod a strach z dálky přijdou až ve verzi 2.0. Tabulka je původní předs
 
 ## Ukládání
 
-Hra se ukládá sama po spánku a při milnících příběhu, zhruba po 15 minutách herního postupu.
+Hra se ukládá sama: na začátku každého levelu, s každou důležitou věcí nebo krokem příběhu a po spánku.
 Když kuřátko zemře, musí hráč vynaložit úsilí, aby se dostal zpátky.
 
 ## Zvířata

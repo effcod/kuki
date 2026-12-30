@@ -180,6 +180,30 @@ func _old_saves() -> Array[Dictionary]:
 			% seventh
 		)
 	)
+	(
+		texts
+		. append(
+			(
+				(
+					'{"version":10,%s,"frog_verses":2,"deeds":["mouse_free"],"hearts":3,"most_hearts":3,'
+					+ '"chick_name":"Eva"}'
+				)
+				% seventh
+			)
+		)
+	)
+	(
+		texts
+		. append(
+			(
+				(
+					'{"version":11,%s,"frog_verses":2,"deeds":["mouse_free"],"hearts":3,"most_hearts":3,'
+					+ '"chick_name":"Eva","difficulty":"easy"}'
+				)
+				% seventh
+			)
+		)
+	)
 	var saves: Array[Dictionary] = []
 	for text in texts:
 		var content: Dictionary = JSON.parse_string(text)
@@ -199,7 +223,8 @@ func test_every_older_save_opens_with_three_hearts_and_knows_about_the_mouse() -
 			deeds.append(&"mouse_free")
 		assert_array(data.deeds).override_failure_message("verze %d" % version).is_equal(deeds)
 		assert_int(data.hearts).is_equal(3)
-		assert_str(data.chick_name).is_empty()
+		assert_str(data.chick_name).is_equal("" if version < 10 else "Eva")
+		assert_str(String(data.difficulty)).is_equal("" if version < 11 else "easy")
 		assert_int(data.most_hearts).is_equal(3)
 		SaveFile.new(GameFixture.save_path()).write(data)
 		var game := GameFixture.load_game()
@@ -217,7 +242,7 @@ func test_a_mouse_that_is_still_caught_is_not_free_in_an_older_save() -> void:
 
 func test_deeds_and_hearts_survive_saving() -> void:
 	var saved := SaveData.new()
-	assert_int(int(str(saved.to_dictionary()["version"]))).is_equal(10)
+	assert_int(int(str(saved.to_dictionary()["version"]))).is_equal(12)
 	saved.deeds = [&"mouse_free", &"wolf_fed"]
 	saved.hearts = 2
 	saved.most_hearts = 4

@@ -18,6 +18,10 @@ const PAD_RADIUS := 0.8
 ## Poloměry oválné louky.
 @export var half_size: Vector2 = Vector2(15, 11)
 @export var obstacles: Array[ObstacleData] = []
+## Kde všude může ležet kámen, který jde odvalit, a kolik jich tam v jedné hře leží.
+## Vybírá je WormRocks.copy_of(). Uložená hra zná jejich pořadí, nová místa proto patří na konec.
+@export var rocks: Array[RockData] = []
+@export var rocks_lying: int = 4
 @export var path: PackedVector2Array
 @export var path_half_width: float = 0.7
 ## Kruhy kypré půdy: x, y a poloměr.
@@ -45,6 +49,8 @@ const PAD_RADIUS := 0.8
 	&"daisy", &"clover", &"bluebell", &"fern", &"buttercup", &"daisy", &"poppy", &"leaves"
 ]
 @export var edge_flowers: Array[StringName] = [&"poppy", &"bluebell", &"daisy", &"buttercup"]
+## Co roste jednotlivě po celé louce mezi záhonky. Druhá a třetí rostlina i podél cesty.
+@export var strays: Array[StringName] = [&"daisy", &"daisy", &"buttercup", &"leaves"]
 ## Trsy nízkých rostlin a spadaného listí na přesných místech, kde by jinak bylo prázdno.
 @export var undergrowth: Dictionary[Vector2, StringName] = {}
 ## Přítmí pod stromy i ve dne: 0.0 nic, 1.0 nejtmavší. Na denní dobu a pravidla nemá vliv.
@@ -74,6 +80,11 @@ const PAD_RADIUS := 0.8
 @export var stump_radius: float = 0.55
 ## Konec cesty u vysoké trávy, kudy se jde dál.
 @export var exit: Vector2 = Vector2.INF
+
+
+## Složka mapy v content/maps/.
+func id() -> StringName:
+	return StringName(resource_path.get_base_dir().get_file())
 
 
 func has_home() -> bool:

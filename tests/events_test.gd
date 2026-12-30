@@ -77,7 +77,7 @@ func test_every_event_is_shown_played_or_noticed() -> void:
 func test_everything_that_stands_on_a_map_can_be_seen() -> void:
 	Main.chosen = &"red"
 	var main: Main = auto_free(MAIN.instantiate())
-	main.save_path = GameFixture.save_path()
+	main.save_path = SaveFile.NOWHERE
 	main.opens_with_hatching = false
 	add_child(main)
 	main.set_process(false)
@@ -125,6 +125,10 @@ func _pictures(main: Main) -> PackedVector3Array:
 				if node.is_visible_in_tree():
 					var width := (node.global_transform * node.get_aabb()).size.x
 					var foot := node.global_position
+					var paint := (node as GeometryInstance3D).material_override as ShaderMaterial
+					# Vnitřek ze dvou dílů stojí pod předním dílem, hloubku má ale na své rovině.
+					if paint and paint.get_shader_parameter("plane_faces") != null:
+						foot = paint.get_shader_parameter("plane_at")
 					if node is Sprite3D:
 						foot -= Picture.along() * (foot.y / Picture.along().y)
 					pictures.append(Vector3(foot.x, foot.z, width / 2.0))

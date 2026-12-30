@@ -34,6 +34,7 @@ func _open(id: StringName) -> void:
 	Main._paused.clear()
 	GameFixture.forget_save()
 	Main.chosen = id
+	Main.difficulty = GameFixture.difficulty_of(id)
 	_show_main()
 	var chick := _main.game.chick
 	BearLevel.prepare(chick)
@@ -53,7 +54,7 @@ func _open(id: StringName) -> void:
 func _show_main() -> void:
 	var scene: PackedScene = load("res://world/main.tscn")
 	_main = auto_free(scene.instantiate())
-	_main.save_path = GameFixture.save_path()
+	_main.save_path = SaveFile.NOWHERE
 	_main.opens_with_hatching = false
 	_main.opens_menu = false
 	add_child(_main)

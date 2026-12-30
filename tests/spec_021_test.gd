@@ -21,7 +21,7 @@ func after() -> void:
 func _enter_bear_forest(id: StringName, at: Vector2) -> void:
 	GameFixture.forget_save()
 	var data: CharacterData = load("res://content/chicks/%s/chick.tres" % id)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	_game.clock.day_seconds = 100000.0
 	BearLevel.prepare(_game.chick)
 	_game.visit(&"bear_forest")

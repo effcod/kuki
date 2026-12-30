@@ -25,7 +25,7 @@ func _start(id: StringName) -> void:
 
 func _load(id: StringName) -> void:
 	var data: CharacterData = load("res://content/chicks/%s/chick.tres" % id)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	_game.clock.day_seconds = 100000.0
 	_seen.clear()
 	_game.happened.connect(func(event: WorldEvent) -> void: _seen.append(event.kind))

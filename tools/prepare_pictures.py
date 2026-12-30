@@ -30,7 +30,6 @@ PICTURES = {
     "scenery/log": ("environment/zem1/zem1_13", "ležící kmen", 0),
     "scenery/rock": ("environment/zem2/zem2_08", "kámen", 0),
     "plants/fern": ("environment/zem1/zem1_12", "kapradí", 0),
-    "plants/clover": ("environment/zem2/zem2_06", "jetel", 0),
     "plants/mushrooms": ("environment/zem2/zem2_17", "houby", 0),
     "scenery/pebble": ("environment/zem2/zem2_10", "malý kámen", 0),
     "plants/leaves": ("environment/zem2/zem2_07", "listová růžice", 175),
@@ -40,6 +39,8 @@ PICTURES = {
     "plants/buttercup": ("environment/flowers/buttercup", "pryskyřník", 0),
     "animals/worm": ("characters/worm/frame_00", "žížalka vykukuje z hlíny", 0),
 }
+# Jetel má v prepared/ useknutý vršek, bere se proto z původního listu: vlevo, nahoře, vpravo a dole v bodech.
+CLOVER = (474, 560, 568, 638)
 # Kameny mají kolem tmavého obrysu ještě světlou linku z pozadí.
 STONES = ("scenery/rock", "scenery/pebble")
 # Obrys jednoho oříšku na obrázku hromádky, v bodech zdroje.
@@ -172,6 +173,12 @@ def trough() -> tuple[Image.Image, Image.Image]:
     return empty.crop(box), water.crop(box)
 
 
+def clover() -> Image.Image:
+    sheet = Image.open(SOURCE / "uploaded/zem2.jpeg").convert("RGBA").crop(CLOVER)
+    picture = biggest_part(without_light_edge(sheet, 232))
+    return with_soft_foot(in_meadow_green(picture.crop(picture.getbbox())))
+
+
 def acorn() -> Image.Image:
     pile = Image.open(SOURCE / "prepared/objects/acorn_pile.png").convert("RGBA")
     big = pile.resize((pile.width * 2, pile.height * 2), Image.LANCZOS)
@@ -201,6 +208,7 @@ def main() -> None:
         "scenery/bowl": (bowl, "prepared/environment/home/feeder.png", "prázdné korýtko pro veverku"),
         "scenery/bowl_water": (water, "prepared/environment/home/feeder.png", "voda do korýtka"),
         "scenery/acorn": (acorn(), "prepared/objects/acorn_pile.png", "jeden oříšek"),
+        "plants/clover": (clover(), "uploaded/zem2.jpeg", "jetel"),
     }
     with ProcessPoolExecutor() as workers:
         results |= dict(zip(PICTURES, workers.map(from_prepared, PICTURES)))

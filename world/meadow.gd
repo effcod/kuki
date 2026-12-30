@@ -8,6 +8,8 @@ const TUFTS: Array[String] = ["plants/tuft", "plants/tuft_wide"]
 const TREES_PER_METER := 5.0
 ## Co v záhoncích roste, ale nekvete.
 const GREENS: Array[StringName] = [&"fern", &"leaves"]
+## O kolik je širší trs trávy, který roste místo květiny.
+const TUFT_FOR_FLOWER := 1.5
 ## Kolem čeho roste nízká tráva.
 const RINGED: Array[StringName] = [
 	&"rock", &"tree", &"mailbox", &"lantern", &"bowl", &"stump", &"nest", &"thorns"
@@ -42,6 +44,21 @@ const UNDERGROWTH: Dictionary[StringName, Vector3] = {
 	&"mushrooms": Vector3(2, 0.7, 0.95),
 	&"leaf": Vector3(6, 0.26, 0.38),
 }
+## Nízké trsy podél cesty na metr, a jaký díl z nich kvete.
+const HEM_TUFTS := 5.0
+const HEM_FLOWERS := 0.14
+## Kolik jednotlivých rostlin se na metru čtverečním zkusí zasadit, některé se nevejdou.
+const STRAYS := 2.2
+## Kolem míst úkolů a věcí, na které hráč kouká, zůstává volno: poloměr v metrech. Volno je posunuté
+## k hráči, protože co roste před věcí, to ji zakrývá.
+const CLEAR := 1.4
+## Podle začátku jména místa, třeba burrow_1. Dírou v křoví je vidět i to, co roste za ním.
+const CLEAR_MORE: Dictionary[StringName, float] = {
+	&"web": 2.7, &"den": 2.0, &"leaves": 2.0, &"thicket": 3.0, &"burrow": 3.0, &"tree": 3.0
+}
+const CLEAR_IN_FRONT := 0.4
+## Kolik místa zůstane kolem kamene, který jde odvalit.
+const ROCK_ROOM := 0.6
 const GATE_TUFTS := 9
 ## Průchod do jiné mapy: jak daleko vede za okraj, kde začíná a jak široko je v něm posekáno.
 const WAY_LENGTH := 14.0
@@ -58,8 +75,12 @@ const HOUSE_LEGS := 2.3
 const PHOTO_CORNER := Vector2(910, 450)
 const HOUSE_SINK := 0.03
 const DRAW_GAP := 100.0
+## Pořadí pro tenké a průsvitné věci. Nakreslí se až po všech rostlinách, kterých je do 50 druhů.
+const AFTER_PLANTS := DRAW_GAP * 50.0
+## A kdo v pavučině visí, ten až po ní.
+const AFTER_WEB := AFTER_PLANTS + DRAW_GAP
 ## Kolik místa kolem vlčího pelíšku zůstane bez rostlin.
-const BED_HEM := 0.15
+const BED_HEM := 0.75
 ## O kolik metrů na zemi za domečkem je vidět místo, které je na obrázku o metr výš.
 const DEPTH_PER_HEIGHT := 1.394
 ## Kolik bodů cesty, záhonů a kruhů vody unese ground.gdshader. Pole v něm mají stejnou délku.
@@ -77,6 +98,10 @@ const TREE_FADES := 3.0
 
 ## Kde v domečku sedí máma s kuřátky pod křídly. INF znamená nikde.
 var sits_at: Vector2 = Vector2.INF
+## Motýlci a pyl. Čas jim dává hlavní scéna.
+var wildlife: Wildlife
+## Podle čeho se rostliny rozmístí. Testy zkoušejí i jiná rozmístění, než jaké má hra.
+var planting: int = 11
 
 var _map: MapData
 var _random := RandomNumberGenerator.new()
@@ -97,17 +122,25 @@ var _is_way_open: bool = false
 ## Kde má vlk pelíšek a kuřátka travnatý domeček, INF na mapě bez něj.
 var _bed: Vector2
 var _nest: Vector2
+## Kde stojí pavučina, INF na mapě bez ní.
+var _web: Vector2
+## Dub, pod který padají žaludy, INF na mapě bez něj.
+var _acorn_oak: Vector2
 var _is_soil_covered: bool = false
 var _tree: Sprite3D
+## Místa, kde nemá růst nic navíc: x, y a poloměr.
+var _clear := PackedVector3Array()
 ## Lucerny na mapě, svítí jen za šera a v noci.
 var _lanterns: Array[Lantern] = []
 
 
 func build(map: MapData) -> void:
-	_map = map
+	_map = WormRocks.map_without(map)
 	_bed = map.places.get(WolfBed.PLACE, Vector2.INF)
 	_nest = map.places.get(WebLevel.BED, Vector2.INF)
-	_random.seed = 11
+	_web = map.places.get(WebLevel.WEB, Vector2.INF)
+	_acorn_oak = MouseAcorns.oak_of(map)
+	_random.seed = planting
 	_build_ground()
 	_plant_patches()
 	_plant_around_things()
@@ -121,6 +154,11 @@ func build(map: MapData) -> void:
 	_plant_mown_ways()
 	_plant_undergrowth()
 	_plant_corners()
+	_find_clear_places()
+	_plant_path_hem()
+	_plant_strays()
+	_plant_feet()
+	_make_room_for_rocks(map)
 	var order := 0.0
 	for picture in _crowds:
 		var sink := 0.04 if picture.begins_with("scenery/") else 0.15
@@ -139,8 +177,13 @@ func build(map: MapData) -> void:
 	if _map.has_home():
 		_build_house()
 	for thing in _map.scenery:
-		Picture.lift(Picture.stand(self, thing.picture, thing.position, thing.width), thing.lift)
+		var standing := Picture.stand(self, thing.picture, thing.position, thing.width)
+		Picture.lift(standing, thing.lift)
+		if Picture.casts(thing.picture):
+			Picture.cast_from(standing)
 	Picture.shadows(self, _shadows)
+	wildlife = Wildlife.new(_map.half_size)
+	add_child(wildlife)
 
 
 ## Kde ve 3D stojí postava. Domeček je obrázek, jeho podlaha proto leží v rovině obrázku.
@@ -295,6 +338,7 @@ func _build_ground() -> void:
 	var waters := waters_of(_map)
 	material.set_shader_parameter("grass", Picture.texture("ground/grass"))
 	material.set_shader_parameter("earth", Picture.texture("ground/soil"))
+	material.set_shader_parameter("noises", Picture.texture("ground/noise"))
 	material.set_shader_parameter("half_size", _map.half_size)
 	material.set_shader_parameter("path_half_width", _map.path_half_width)
 	_show_soils()
@@ -479,6 +523,145 @@ func _plant_ring(center: Vector2, radius: float, count: int) -> void:
 			_plant(_any(TUFTS), place, _random.randf_range(0.6, 0.95))
 
 
+## Kde kámen náhodně leží nebo se může skutálet, tam nic neroste, jen kolem něj nízká tráva.
+func _make_room_for_rocks(map: MapData) -> void:
+	var taken := PackedVector3Array()
+	var lying: Array[RockData] = []
+	for thing in map.obstacles:
+		if WormRocks.is_scattered(map, thing):
+			var rock := thing as RockData
+			lying.append(rock)
+			taken.append(_circle(rock.position, rock.radius + ROCK_ROOM))
+			for place in rock.rolls_to:
+				taken.append(_circle(place, rock.radius))
+	if lying.is_empty():
+		return
+	for picture in _crowds:
+		var kept := PackedVector3Array()
+		for plant in _crowds[picture]:
+			if not _is_in(taken, Vector2(plant.x, plant.y - CLEAR_IN_FRONT)):
+				kept.append(plant)
+		_crowds[picture] = kept
+	for rock in lying:
+		_plant_ring(rock.position, rock.radius + 0.12, int(5 + rock.radius * 7.0))
+
+
+func _find_clear_places() -> void:
+	for place in _map.places:
+		var radius: float = CLEAR_MORE.get(StringName(place.get_slice("_", 0)), CLEAR)
+		_clear.append(_circle(_map.places[place], radius))
+	for place: Vector2 in [_map.bowl, _map.gift, _map.stone, _map.stump, _map.exit]:
+		if place.is_finite():
+			_clear.append(_circle(place, CLEAR))
+	for thing in _map.scenery:
+		_clear.append(_circle(thing.position, thing.width * 0.5 + 0.3))
+	for obstacle in _map.obstacles:
+		if obstacle.kind in RINGED:
+			_clear.append(_circle(obstacle.position, obstacle.radius + 0.6))
+		if obstacle is RockData:
+			for place: Vector2 in (obstacle as RockData).rolls_to:
+				_clear.append(_circle(place, obstacle.radius + 0.3))
+
+
+func _circle(center: Vector2, radius: float) -> Vector3:
+	return Vector3(center.x, center.y, radius)
+
+
+## Zakrývala by rostlina na tomhle místě něco důležitého?
+func _is_kept_clear(place: Vector2) -> bool:
+	return _is_in(_clear, place - Vector2(0, CLEAR_IN_FRONT))
+
+
+static func _is_in(circles: PackedVector3Array, place: Vector2) -> bool:
+	for circle in circles:
+		if place.distance_to(Vector2(circle.x, circle.y)) < circle.z:
+			return true
+	return false
+
+
+## Trsy a kvítky podél cesty, aby hlína nekončila ostrým okrajem.
+func _plant_path_hem() -> void:
+	var random := RandomNumberGenerator.new()
+	random.seed = 21
+	var path := _map.path
+	for i in path.size() - 1:
+		var way := path[i + 1] - path[i]
+		var out := way.normalized().orthogonal()
+		for _k in int(way.length() * HEM_TUFTS):
+			var side := 1.0 if random.randf() < 0.5 else -1.0
+			var far := _map.path_half_width + random.randf_range(0.02, 0.45)
+			var place := path[i] + way * random.randf() + out * side * far
+			if _map.ground_at(place) != MapData.GRASS or _map.is_on_home(place):
+				continue
+			if place.distance_to(_map.door) < 1.4 or _is_near_obstacle(place, 0.05):
+				continue
+			if _is_on_tracks(place):
+				continue
+			if random.randf() >= HEM_FLOWERS:
+				_plant(TUFTS[random.randi() % 2], place, random.randf_range(0.4, 0.75))
+			elif not _is_kept_clear(place):
+				_plant("plants/" + _map.strays[1 + random.randi() % 2], place, 0.42)
+
+
+## Jednotlivé kytky a trsy po celé louce, aby mezi záhonky nebylo prázdno.
+func _plant_strays() -> void:
+	var random := RandomNumberGenerator.new()
+	random.seed = 33
+	var kinds: Array[StringName] = [&"tuft", &"tuft", &"tuft_wide", &"tuft"]
+	kinds.append_array(_map.strays)
+	for _i in int(_map.half_size.x * _map.half_size.y * STRAYS):
+		var out := Vector2.from_angle(random.randf() * TAU) * sqrt(random.randf())
+		var place := out * _map.half_size
+		var kind := kinds[random.randi() % kinds.size()]
+		var width := random.randf_range(0.38, 0.62)
+		if not _is_free_grass(place, 0.25) or _is_kept_clear(place) or _is_by_soil(place, 0.45):
+			continue
+		_plant("plants/" + kind, place, width * (1.3 if kind.begins_with("tuft") else 1.0))
+
+
+## Trs před stopami na cestě by je zakryl.
+func _is_on_tracks(place: Vector2) -> bool:
+	for thing in _map.scenery:
+		var away := (place - thing.position).abs()
+		if thing.picture in Picture.LYING and away.x < thing.width * 0.6 and away.y < 0.9:
+			return true
+	return false
+
+
+func _is_by_soil(place: Vector2, gap: float) -> bool:
+	for soil in _map.soils:
+		if place.distance_to(Vector2(soil.x, soil.y)) < soil.z + gap:
+			return true
+	return false
+
+
+## Tráva přímo před patou stromů a kamenů zakryje rovně useknutý spodek obrázku.
+func _plant_feet() -> void:
+	var random := RandomNumberGenerator.new()
+	random.seed = 8
+	for obstacle in _map.obstacles:
+		var wide := 0.0
+		var front := obstacle.radius * 0.7
+		if obstacle.kind == &"tree":
+			wide = 2.3
+			front = 0.75
+		elif obstacle.kind == &"rock" and obstacle is not RockData:
+			wide = obstacle.radius * 1.05
+		elif obstacle.kind == &"lantern":
+			wide = LANTERN_WIDTH * 0.12
+		elif THINGS.has(obstacle.kind) and obstacle.kind != &"bowl":
+			var width: float = THINGS[obstacle.kind][1]
+			wide = width * (0.4 if obstacle.kind == &"bush" else 0.12)
+		if wide <= 0.0:
+			continue
+		var count := maxi(3, int(wide * 6.0))
+		for i in count:
+			var x := lerpf(-wide, wide, (i + random.randf_range(0.2, 0.8)) / count)
+			var place := obstacle.position + Vector2(x, front + random.randf_range(0.03, 0.14))
+			if _map.ground_at(place) == MapData.GRASS:
+				_plant(TUFTS[random.randi() % 2], place, random.randf_range(0.5, 0.85))
+
+
 func _is_free_grass(place: Vector2, gap: float) -> bool:
 	var is_by_ramp := place.distance_to(_map.door) < 1.6
 	var is_inside := (place / _map.half_size).length() < 0.97 and not is_by_ramp
@@ -621,13 +804,14 @@ func _place_things() -> void:
 			_shade(2.0, obstacle.position + Vector2(0, 0.4))
 			at = obstacle.position + Vector2(0, 0.75)
 			_tree = Picture.stand(self, "scenery/hollow_tree", at, 5.6, 0.05)
+			Picture.cast_from(_tree)
 		elif obstacle is RockData:
 			# Ten jde odvalit, kreslí ho RockView.
 			continue
 		elif obstacle.kind == &"rock":
 			var picture := "scenery/rock" if obstacle.radius > 0.6 else "scenery/pebble"
 			_shade(obstacle.radius * 1.3, obstacle.position + Vector2(0, 0.2))
-			Picture.stand(self, picture, at, obstacle.radius * 2.5, 0.08)
+			Picture.cast_from(Picture.stand(self, picture, at, obstacle.radius * 2.5, 0.08))
 		elif obstacle.kind == &"lantern":
 			_shade(LANTERN_WIDTH * 0.55, obstacle.position + Vector2(0, 0.1))
 			var lantern := Lantern.new()
@@ -638,7 +822,7 @@ func _place_things() -> void:
 			var thing: String = THINGS[obstacle.kind][0]
 			var width: float = THINGS[obstacle.kind][1]
 			_shade(minf(width * 0.55, 1.6), obstacle.position + Vector2(0, 0.1))
-			Picture.stand(self, thing, at, width, 0.05)
+			Picture.cast_from(Picture.stand(self, thing, at, width, 0.05))
 	for kind in wide:
 		_place_wide(kind, wide[kind])
 
@@ -649,7 +833,7 @@ func _place_wide(kind: StringName, places: Array) -> void:
 		middle += place / places.size()
 	var picture: String = WIDE_THINGS[kind][0]
 	var width: float = WIDE_THINGS[kind][1]
-	Picture.stand(self, picture, middle + Vector2(0, 0.4), width, 0.05)
+	Picture.cast_from(Picture.stand(self, picture, middle + Vector2(0, 0.4), width, 0.05))
 	_shade(width * 0.5, middle)
 
 
@@ -659,12 +843,18 @@ func _shade(radius: float, at: Vector2) -> void:
 
 func _plant(picture: String, at: Vector2, width: float) -> void:
 	var place := Vector3(at.x, at.y, width if _random.randf() < 0.5 else -width)
+	# Vysoká tráva je překážka, ta musí zůstat vidět všude.
+	var is_wall := picture == "plants/tall_grass"
 	# V pelíšku nic neroste. Až po náhodě, aby se kvůli němu neposunuly ostatní rostliny.
 	if at.distance_to(_bed) < WolfBed.RADIUS + BED_HEM or NestView.covers(_nest, at):
 		return
+	if not is_wall and (NestView.is_beside(_nest, at) or MouseAcorns.is_among(_acorn_oak, at)):
+		return
+	# Květy by se s tenkou pavučinou pletly, místo nich tam roste jen nízká tráva.
+	if WebStory.is_seen_through(_web, at) and _blooms(picture):
+		picture = TUFTS[0 if place.z > 0.0 else 1]
+		place.z *= TUFT_FOR_FLOWER
 	var crowds := _crowds
-	# Vysoká tráva je překážka, ta musí zůstat vidět všude.
-	var is_wall := picture == "plants/tall_grass"
 	var gate := null if is_wall else _way_hidden_by(picture, at, width)
 	if gate != null:
 		var is_tree := picture.begins_with("scenery/")
@@ -674,6 +864,12 @@ func _plant(picture: String, at: Vector2, width: float) -> void:
 	var places: PackedVector3Array = crowds.get(picture, PackedVector3Array())
 	places.append(place)
 	crowds[picture] = places
+
+
+## Rostlina s květy, ať roste v záhonku, na okraji, nebo v podrostu.
+func _blooms(picture: String) -> bool:
+	var plant := StringName(picture.trim_prefix("plants/"))
+	return plant not in GREENS and (plant in _map.flowers or plant in _map.edge_flowers)
 
 
 func _any(names: Array[String]) -> String:
@@ -704,7 +900,7 @@ func _build_house() -> void:
 		if obstacle.kind == &"house" and obstacle.radius < 1.2 and obstacle.position.y > back:
 			for _i in 2:
 				_shade(obstacle.radius * 1.7, obstacle.position)
-	Picture.stand(self, "scenery/coop", _map.home, HOUSE_WIDTH, HOUSE_SINK)
+	Picture.cast_from(Picture.stand(self, "scenery/coop", _map.home, HOUSE_WIDTH, HOUSE_SINK))
 	# Večer se v domečku rozsvítí, aby bylo jasné, kam jít spát.
 	_home_glow = Picture.dot(self, 6.8, Color(1.0, 0.72, 0.3, 0.75), true)
 	_home_glow.sorting_offset = 5.0

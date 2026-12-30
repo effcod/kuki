@@ -51,7 +51,7 @@ ovládání se nemění. Stisk založí záměr v `Level.begin()`.
 
 ## Levely
 
-`Level` umí, co platí všude: žížalky, zarostlé přechody a lekníny. Level s vlastními úkoly z něj dědí.
+`Level` umí, co platí všude: žížalky, kameny k odvalení, zarostlé přechody a lekníny. Level s vlastními úkoly z něj dědí.
 Jeho obraz stejně tak dědí ze `Story`.
 
 | Mapa | Logika | Obraz | Co v ní je |
@@ -93,7 +93,7 @@ Meze: přechod vede jen doleva nebo doprava a cesta má končit u něj. Zem unes
 Voda s `has_current` vrací kuřátko na břeh.
 
 Prohlédnout mapu jde hned: `godot --path . res://world/main.tscn -- --map=<jméno>`,
-na určitém místě s `--at=<místo>`, jména jsou v `places` mapy. Uložená hra se nezmění.
+na určitém místě s `--at=<místo>`, jména jsou v `places` mapy, a těžší s `--difficulty=hard`. Uložená hra se nezmění.
 
 Testy samy projdou všechny složky: přechod musí vést na bezpečné místo, zem se musí vejít do shaderu a každá překážka musí být vidět.
 Náhodnou chůzi po mapě a dosažitelnost míst přidej podle `walk_wolf_forest_test.gd` a `spec_011_test.gd`.
@@ -129,7 +129,7 @@ Věci a skutky se ukládají samy. Pole v `SaveData` potřebuje jen to, co se do
 
 | Co | Kde |
 |---|---|
-| vlastnosti, reakce a náročnost | `content/chicks/<jméno>/chick.tres` (`core/chick_data.gd`): všechno, čím je hra za jedno kuřátko lehčí než za druhé, je jen tady |
+| vlastnosti a reakce | `content/chicks/<jméno>/chick.tres` (`core/chick_data.gd`), náročnost v nich není |
 | model a barvy | `assets/chicks/<jméno>_model.glb`, `_model.png`, `_model_blink.png` |
 | vajíčko a fotografie s ním | `assets/chicks/egg_<jméno>.png`, `assets/scenery/photo_<jméno>.png`, vyrábějí je `make_egg.py` a `make_house.py` |
 | úvodní obrazovka | `Choose.PLACES`, `NAMES` (původní jména), `COLORS` a klávesy v `Choose._input()`, ty počítají se dvěma |
@@ -137,20 +137,40 @@ Věci a skutky se ukládají samy. Pole v `SaveData` potřebuje jen to, co se do
 | druhé kuřátko | `Friend.CHICKS`; hra počítá s jedním nevybraným, u tří by musela vybrat |
 | pírka při zranění | `Feathers.COLORS` |
 
+### Náročnost
+
+Hráč ji vybírá na začátku hry a uloží se s ní. Jsou dvě, `DifficultyData.EASY` a `HARD`, a jejich čísla jsou
+v `content/difficulties/<jméno>/difficulty.tres` (`core/difficulty_data.gd`). Kód v `core/` se na ně ptá kuřátka:
+
+```gdscript
+chick.energy.spend(chick.rules.push_energy)
+```
+
+- `Game` ji nastaví (`Character.rules`), než otevře první mapu, takže platí už v `_init()` levelu. Během hry se nemění.
+- Nové pravidlo je nové pole v `DifficultyData` s hodnotou pro lehčí hru a jeho těžší číslo v `hard/difficulty.tres`.
+  Na jméno náročnosti (`rules.id`) se kód neptá, jen úvodní obrazovka ho používá jako ikonu.
+- Podle `chick.data.id` se náročnost poznat nedá. Platí jen pro hráčovo kuřátko, `rules` ostatních postav nic neznamenají.
+
 ## Ukládání
 
-**Ukládání na disk je vypnuté** přepínačem `Main.SAVES_TO_DISK` (T19), každé spuštění začíná znovu.
-Rozehraná hra každého kuřátka jen čeká v paměti (`Main._paused`), dokud se aplikace nezavře. Dál platí pro zapnuté ukládání:
-
-- Ukládá se po líhnutí, po spánku v domečku nebo v hnízdě, po ztrátě všech srdíček v levelu 2 a 3, po závěru a po milníku příběhu.
-  Milníky jsou události v `Level.milestones`: otevření pasti, mámino pírko na trní, přivítání s mámou, pírko ze schránky a konec příběhu po něm. Předání píšťalky ukládá `Game` na každé mapě.
-- Jméno od hráče drží `Main` v paměti pro obě kuřátka. Hra ho dostane při otevření (`Character.nickname`)
-  a uloží ho s ostatním postupem, úvodní obrazovka si ho pak ze souboru přečte.
+- Ukládá se po líhnutí, při každém příchodu do levelu přechodem, po spánku v domečku nebo v hnízdě, po ztrátě všech srdíček,
+  po závěru a po milníku příběhu. Milníky jsou události v `Level.milestones`, nový tam stačí připsat (H343, H382, H385, H386).
+  Kameny a duhové žížalky v nich jsou na každé mapě, level přidává svoje přes `append_array()`.
+  Předání píšťalky ukládá `Game` na každé mapě. Místo ani denní doba se neukládají, po načtení je ráno a kuřátko stojí u vchodu.
+- Co se stihlo mezi uloženími, zůstane jen v paměti (`Main._paused`), dokud se aplikace nezavře.
 - Každé kuřátko má svůj soubor (`Main.SAVES`). Obsah popisuje `core/save_data.gd`, čte a zapisuje `core/save_file.gd`.
-- Zapisuje se nejdřív do `.new`, přerušený zápis tak starší hru nezničí.
+- Jména od hráče jsou v `names.json` (`core/names_file.gd`), zapisují se hned a vymazání postupu přežijí. Hra si jméno
+  uloží taky, do verze 10 bylo jen tam.
+- Zapisuje se do `.new`, přečte se to zpátky a teprve celé to naráz nahradí starší soubor. Ta předchozí hra zůstává jako `.old`
+  a použije se, když poslední nejde přečíst.
 - Hru, kterou nejde přečíst (poškozenou nebo z novější verze), první další uložení nepřepíše. Odloží ji vedle jako `.bak`,
-  další jako `.bak2`, `.bak3`… Hra zálohy sama nenačítá ani nemaže.
+  další jako `.bak2`, `.bak3`… Tyhle zálohy hra sama nenačítá ani nemaže.
+- Hru, kterou hráč na úvodní obrazovce smazal, odloží jako `.erased` a nechává jen tu poslední (H372). Vrátit ji jde při vypnuté hře:
+  přejmenovat `save.json.erased` na `save.json`, u Maji `save_rainbow.json.erased` na `save_rainbow.json`.
+- Spuštění na zkoušku (`Main.TRIALS`: `--map`, `--at`, `--finale`, `--difficulty`, `--new-game`, `--smoke-test`) na disk nesahá vůbec.
+  Kdo hru při práci spouští bez nich, ať jí dá vlastní `XDG_DATA_HOME`.
 - Soubor má číslo verze. Při změně obsahu zvyš `SaveData.VERSION`, nauč `from_dictionary()` číst i starší a přidej starší soubor do testů.
+- Testy píšou do vlastní složky (`Main.folder`), po sobě uklízejí přes `GameFixture.forget_everything()`.
 
 ## Katalog
 
@@ -204,29 +224,38 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
   Fotografii s vajíčkem věší přes tu namalovanou `Meadow.hang_photo()`, ráno zmizí.
 - **Stará fotografie:** kdo na ní svítí, ví `core/old_photo.gd` podle skutků, stín a světlo kreslí `world/old_photo_view.gd`
   a `photo_light.gdshader` podle masky `scenery/photo_lights.png`. V závěru ji rozsvěcují události `face_lit_*`.
+  Máma stojí na fotografii za kuřátky, vyskakuje proto z vlastního celého obrázku `scenery/photo_mother.png` a kuřátka před ní
+  drží maska `scenery/photo_in_front.png`. Mámu i její bříško na zdi skládá `make_house.py`, masky dělá `make_finale.py`:
+  kdo změní jedno, pustí i druhé.
 - **Veverčiny pochůzky:** co má na práci (pití, dřívko, pařez, ukázat cestu), vybírá `core/squirrel_errands.gd`.
   Cestu dolů a zpět řídí `core/squirrel_trip.gd`. Dokud je pryč, oříšky nepadají. Přerušenou cestu ráno zopakuje.
 - **Dřívko a pařez** mají stav v `core/stick.gd` a `core/stump.gd`, vzhled v `world/story_props.gd`. Do zobáčku se vejde jen jedna věc.
 - **Spadlé oříšky** jsou jen obraz, i když do nich jde kopnout: `world/acorns.gd`. Úkol v `core/acorn_quest.gd` o nich neví.
 - **Kameny s duhovou žížalkou:** `core/worm_rocks.gd` počítá strčení, vybere, kam se kámen skutálí (`RockData.rolls_to` z mapy),
-  a jednou rozhodne, jestli pod ním žížalka je. Pravděpodobnost je v `chick.tres`, výsledek ve skutcích. Obraz je `world/rock_view.gd`.
-  Řadu zbývajících strčení nad hlavou dává `MeadowLevel.pushes()`.
+  a jednou rozhodne, jestli pod ním žížalka je. Pravděpodobnost určuje náročnost, výsledek ve skutcích. Obraz je `world/rock_view.gd`.
+  Řadu zbývajících strčení nad hlavou dává `Level.pushes`. Na louce leží kameny pořád stejně (jsou v `obstacles`), jinde je vybere
+  `WormRocks.copy_of()` z míst v `MapData.rocks` podle čísla hry `SaveData.rocks_seed`. Každý level má proto vlastní kopii mapy.
+  Kámen se ve skutcích jmenuje podle pořadí v tom seznamu, nové místo proto přidej **na konec**. Že nic nezavře a dá se odvalit
+  ze všech stran, zkouší `scattered_rocks_test.gd`. Na nové mapě bez `rocks` žádné kameny nejsou.
 - **Travnatý domeček:** kam si kdo lehne, říká `Level.beds`, `Game` tam kuřátko pošle skokem. Obraz jsou dva obrázky,
-  jeden za kuřátkem a jeden před ním (`world/nest_view.gd`).
+  jeden za kuřátkem a jeden před ním (`world/nest_view.gd`). Oba musí stát na stejném místě, jinak se ze strany rozejdou.
+  Vnitřek proto staví `Picture.stand_inside()`: na obrazovce lícuje s předním dílem, ale hloubku má jako zem (`inside.gdshader`, T28).
+  Stejně je udělaný vlčí pelíšek a dutina máminého stromu.
 - **Myška a pavouk:** ke hnízdu vede `core/mouse_guide.gd`, kuřátka cestou obchází přes `core/sidestep.gd`.
-  Po předání klíče žije podle `core/mouse_life.gd` (místa jsou v mapě, trasa `mouse`, na prvním spí). Pavučinu opravuje `core/spider_repair.gd`.
-  Pavouka v pelíšku, který ustupuje nebo kouše, řídí `core/spider_den.gd`.
+  Po předání klíče žije podle `core/mouse_life.gd` (místa jsou v mapě, trasa `mouse`, na prvním spí). Žaludy, které sbírá,
+  má `core/mouse_acorns.gd` a kreslí je `world/fallen_acorns.gd`. Kde pod dubem kvůli nim nic neroste, ví `MouseAcorns.is_among()`. Na rozdíl od oříšků na louce o nich logika ví. Pavučinu opravuje `core/spider_repair.gd`.
+  Pavouka v pelíšku, který polehává, ustupuje, nebo kouše a honí, řídí `core/spider_den.gd`.
   Listí v dutém kmeni je `core/leaf_pile.gd`.
 - **Lekníny a písničku** řídí `core/frog_song.gd` podle `pads` a `songs` z mapy,
   po písničce zůstanou jen lekníny z `crossing`. Kdo během ní spadne, toho proud donese na nejbližší
   hotový (`nearest_solid()`). Skok u leknínů míří na střed
   nejbližšího ve směru pohledu, let z rozběhu má přednost jen tehdy, když by kuřátko doletělo na sucho.
-  Na první leknín sloky jde některým kuřátkem i dojít. Rozezpívanou nápovědu žába vždy dozpívá, utne ji jen spánek a přechod na jinou mapu.
+  Na první leknín sloky jde v lehčí hře i dojít. Rozezpívanou nápovědu žába vždy dozpívá, utne ji jen spánek a přechod na jinou mapu.
 - **Vlk v pasti** je `core/trapped_wolf.gd`, ukazuje ho `world/trapped_wolf_view.gd`. Po otevření pasti ho nahradí
   volný vlk `core/free_wolf.gd` (obraz `world/free_wolf_view.gd`): dá kuřátku píšťalku a na zapískání přiběhne na kterékoli mapě.
   Pelíšek na louce je `core/wolf_bed.gd`.
 - **Medvěd** je `core/bear.gd`, jeho čísla jsou v `content/animals/bear/animal.tres` (`core/bear_data.gd`), čas na zastavení a rychlost
-  honičky v `chick.tres`.
+  honičky určuje náročnost.
   Kdo mu stojí v cestě, říká `Level.avoids`, komu se vyhýbá druhé kuřátko a vlk, `Level.dangers`.
 - **Vlk proti medvědovi:** přetahovanou řídí `core/bear_hold.gd`. Úl a včely, které medvěda vyženou, jsou `core/hive.gd`.
 - **Kláda a máma:** kláda je `core/fallen_log.gd`. Když je medvěd pryč, vlk k ní doběhne (`core/log_haul.gd`) a přivítání
@@ -247,21 +276,34 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
 - **Pořadí kreslení** rostlin a obrázků stojí na předběžném kreslení hloubky. Godot ho na telefonech sám vypíná, proto je
   v `project.godot` prázdné `driver/depth_prepass/disable_for_vendors` (T26). Chybu z telefonu napodobí na počítači hodnota
   `driver/depth_prepass/enable=false`.
+  Tenké a průsvitné věci do hloubky nepíšou, kreslí se proto až po rostlinách (`Meadow.AFTER_PLANTS`), třeba pavučina.
+- **Výhled skrz pavučinu:** kde by za ní byly vidět květy, sází `Meadow` nízkou trávu (`WebStory.is_seen_through()`).
 - **Mapu** kreslí `world/meadow.gd` podle jejích dat, všechny čtyři. Průchody mezi mapami jsou posekané i za okrajem,
   zarostlé až po posekání. Přítmí lesa určuje `MapData.gloom`, po záchraně mámy se rozjasní (`Story.sunny()`).
+- **Vzhled země** (voda, odstíny trávy, stíny mraků, okraj cesty) počítá `world/ground.gdshader`, nepravidelnost bere z obrázku `ground/noise.png`.
+- **Vržené stíny:** věci a stromy `Picture.cast_from()` a `Picture.casts()`, 3D postavy samy v `world/model_body.gd`, jen když stojí na zemi.
+  Je to tentýž obrázek nebo model položený na zem, světla Godotu hra nepoužívá.
+- **Vítr a rozhrnutá tráva** jsou ve `world/plants.gdshader`. Kde je kuřátko, říká společná hodnota `walker` (`Picture.part_grass()`).
+- **Kytky a trsy navíc** (`_plant_path_hem`, `_plant_strays`, `_plant_feet` v `meadow.gd`) nerostou kolem míst z `places` a věcí,
+  které hráč hledá. Kolik volna které místo má, je v `Meadow.CLEAR_MORE`, kolem travnatého domečku v `NestView.HEM`. Druhy kytek určuje `strays` v `map.tres`.
+- **Malí motýlci a pyl** jsou ve `world/wildlife.gd`, čas jim dává hlavní scéna.
+- **Ostré obrázky** rostlin a věcí připravuje `tools/sharpen_pictures.py` z předloh v `tools/pictures/sharp/`.
 - **Podrost** (`undergrowth` v `map.tres`): nízké trsy na holých místech, jen na pohled. Chodí se přes ně.
 - **Tráva v rozích:** před předním okrajem mapy se sází tak daleko, kam kamera dohlédne (`FollowCamera.reaches()`).
 - **Domeček** je obrázek s vnitřkem. Mapa říká, kde je rampa a podlaha, tam stěny neplatí. Do správné výšky
   kuřátko posune `Meadow.stand_at()`.
 - **Denní dobu** dělá jedna barevná vrstva nad loukou (`world/daylight.gd`), obrázky samy barvu nemění.
-- **3D postavy** jsou kuřátka, veverka, vlk, medvěd a máma. Model a kostru vyrábějí skripty v `tools/`, pózy a pohyby počítá tělo ve `world/`.
-  Obě kuřátka mají stejné tělo a kostru, pohyby jsou proto společné. Myška, pavouk a žába jsou malované.
+- **3D postavy** jsou kuřátka, veverka, vlk, medvěd, máma, myška a pavouk. Model a kostru vyrábějí skripty v `tools/`, pózy a pohyby počítá tělo ve `world/`.
+  Obě kuřátka mají stejné tělo a kostru, pohyby jsou proto společné. Myšku a pavouka skládá z oblých dílů `tools/small_animals/plan.py`, předlohu nemají.
+  Osm nohou pavouka ohýbá `world/spider_leg.gd`. Malovaná je už jen žába.
 - **Zvuky a hudbu** spouští `world/sounds.gd`. Zazní jen to, co kuřátko může slyšet. Smyčky a náladu hudby určuje příběh levelu
   (`Story.loops()`, `Story.mood()`), napínavá hraje jen při honičce s medvědem. Přivítání a závěr mají vlastní. Kameru posune `Story.glance()`.
 - **Velké soubory první mapy** čte `world/ahead.gd` ve vedlejších vláknech, dokud hráč vybírá kuřátko, a drží je v paměti
   celou hru. Když louka dostane další velký obrázek nebo model, patří do `Ahead.FILES`.
-- **Úvodní obrazovka** (`world/choose.gd`) nastaví zvolené kuřátko (`Main.chosen`). Nadpis a motýlek jsou `ui/title.gd` a `ui/butterfly.gd`,
-  políčko na jméno je `ui/name_field.gd`.
+- **Úvodní obrazovka** (`world/choose.gd`) nastaví zvolené kuřátko (`Main.chosen`) a náročnost nové hry
+  (`Main.difficulty`). Obě otázky, na náročnost i na začátek znovu, ukazuje `ui/choice_panel.gd`. Nadpis a motýlek jsou `ui/title.gd` a `ui/butterfly.gd`,
+  políčko na jméno je `ui/name_field.gd`. Stojí na celé louce prvního levelu (`Meadow`), posunuté o `Choose.SPOT`. Jména a tlačítka se drží
+  nohou kuřátka (`_feet_of()`), protože na telefonu a na tabletu je jinak velké.
 - **Jmenovku zvířete** ukáže `Main._show_name()` u každého viditelného těla (`Body`), jehož postava má v datech jméno.
   Koho už kuřátko zná, je ve skutcích (`met_<zvíře>`). Volné místo hledá `ui/name_tag.gd`, písmo je v `ui/lettering.gd`.
 - **Obrázky, modely a vlastní zvuky** vyrobí znovu `tools/build_assets.sh`, pořadí skriptů je v něm.

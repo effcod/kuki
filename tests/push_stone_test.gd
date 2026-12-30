@@ -15,7 +15,7 @@ func after() -> void:
 func _open(id: StringName) -> void:
 	GameFixture.forget_save()
 	var data: ChickData = load("res://content/chicks/%s/chick.tres" % id)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	_game.clock.day_seconds = 100000.0
 	_game.chick.position = _game.map.stone + Vector2(0, 1.1)
 
@@ -36,22 +36,22 @@ func test_one_push_costs_juli_twice_as_much() -> void:
 
 func test_only_maja_sees_how_many_pushes_are_left() -> void:
 	_open(MAJA)
-	assert_vector(_game.meadow.pushes()).is_equal(Vector2i.ZERO)
+	assert_vector(_game.meadow.pushes).is_equal(Vector2i.ZERO)
 	_game.act()
 	GameFixture.run(_game, 0.3)
-	assert_vector(_game.meadow.pushes()).is_equal(Vector2i(8, 0))
+	assert_vector(_game.meadow.pushes).is_equal(Vector2i(8, 0))
 	GameFixture.run(_game, MeadowLevel.PUSH_SECONDS + 0.7)
-	assert_vector(_game.meadow.pushes()).is_equal(Vector2i(8, 1))
+	assert_vector(_game.meadow.pushes).is_equal(Vector2i(8, 1))
 	_game.chick.position = _game.map.stone + Vector2(0, 3)
-	assert_vector(_game.meadow.pushes()).is_equal(Vector2i.ZERO)
+	assert_vector(_game.meadow.pushes).is_equal(Vector2i.ZERO)
 	_game.chick.position = _game.map.stone + Vector2(0, 1.1)
 	for _i in 7:
 		_push()
 	assert_bool(_game.meadow.stone_quest.solved).is_true()
-	assert_vector(_game.meadow.pushes()).is_equal(Vector2i.ZERO)
+	assert_vector(_game.meadow.pushes).is_equal(Vector2i.ZERO)
 	_open(JULI)
 	_push()
-	assert_vector(_game.meadow.pushes()).is_equal(Vector2i.ZERO)
+	assert_vector(_game.meadow.pushes).is_equal(Vector2i.ZERO)
 
 
 ## Dojde ke kameni z domečku, odvalí ho, nají se, donese dřívko a večer je doma.
@@ -89,6 +89,7 @@ func test_exhausted_juli_goes_on_the_next_day() -> void:
 func test_the_row_is_drawn_over_the_head_of_maja_only() -> void:
 	for id: StringName in [MAJA, JULI]:
 		Main.chosen = id
+		Main.difficulty = GameFixture.difficulty_of(id)
 		var main: Main = (load("res://world/main.tscn") as PackedScene).instantiate()
 		main.opens_with_hatching = false
 		main.opens_menu = false

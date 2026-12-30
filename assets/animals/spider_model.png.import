@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcha8rr74boht"
-path="res://.godot/imported/mouse.png-d0a72de470fd8c8f0021ca344fb3fc38.ctex"
+uid="uid://bgqi7204t47a"
+path="res://.godot/imported/spider_model.png-9b0d06f0b7c9485031236dd7e00a49ca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animals/mouse.png"
-dest_files=["res://.godot/imported/mouse.png-d0a72de470fd8c8f0021ca344fb3fc38.ctex"]
+source_file="res://assets/animals/spider_model.png"
+dest_files=["res://.godot/imported/spider_model.png-9b0d06f0b7c9485031236dd7e00a49ca.ctex"]
 
 [params]
 

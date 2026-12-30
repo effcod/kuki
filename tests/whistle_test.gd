@@ -10,7 +10,7 @@ func before_test() -> void:
 	GameFixture.forget_save()
 	var scene: PackedScene = load("res://world/main.tscn")
 	_main = auto_free(scene.instantiate())
-	_main.save_path = GameFixture.save_path()
+	_main.save_path = SaveFile.NOWHERE
 	_main.opens_with_hatching = false
 	add_child(_main)
 	GameFixture.keep_assets()

@@ -132,7 +132,8 @@ func test_chick_takes_the_green_feather_from_the_mailbox() -> void:
 		assert_bool(letter.is_waiting()).is_true()
 		assert_vector(letter.at).is_equal_approx(MAILBOX, Vector2.ONE * 0.5)
 		assert_bool(GameFixture.walk_to(_game, letter.at + Vector2(0, 0.9), 0.4)).is_true()
-		assert_str(String(_game.context())).is_equal("feather_green")
+		# Tlačítko otevírá schránku, co je v ní, ještě neprozradí (H330).
+		assert_str(String(_game.context())).is_equal("mailbox")
 		_game.act()
 		GameFixture.run(_game, 1.5)
 		assert_bool(_game.chick.things.has(&"feather_green")).is_true()
@@ -148,7 +149,7 @@ func test_chick_takes_the_green_feather_from_the_mailbox() -> void:
 
 func _check_empty_mailbox() -> void:
 	assert_bool(_game.meadow.letter.is_waiting()).is_false()
-	assert_str(String(_game.context())).is_not_equal("feather_green")
+	assert_array([&"mailbox", &"feather_green"]).not_contains([_game.context()])
 
 
 func test_mailbox_is_empty_before_the_finale() -> void:

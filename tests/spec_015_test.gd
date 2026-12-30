@@ -23,7 +23,7 @@ func after() -> void:
 func _open(chick: String) -> void:
 	GameFixture.forget_save()
 	var data: CharacterData = load("res://content/chicks/%s/chick.tres" % chick)
-	_watch(Game.new(data, SaveFile.new(GameFixture.save_path())))
+	_watch(GameFixture.open(data))
 	GameFixture.go_to_second_map(_game)
 
 

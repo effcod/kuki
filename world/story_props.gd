@@ -30,6 +30,8 @@ func build(map: MapData) -> void:
 	var at := map.stump + Vector2(0, 0.4)
 	_closed = Picture.stand(self, "scenery/stump", at, STUMP_WIDTH, 0.05)
 	_opened = Picture.stand(self, "scenery/stump_open", at, STUMP_WIDTH, 0.05)
+	Picture.cast_from(_closed)
+	Picture.cast_from(_opened)
 	_lid = Picture.stand(self, "scenery/stump_lid", map.stump + LID_ASIDE, 0.86, 0.1)
 	_sickle = Sprite3D.new()
 	_sickle.texture = load("res://assets/ui/sickle.svg")

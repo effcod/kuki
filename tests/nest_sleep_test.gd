@@ -23,7 +23,7 @@ func after() -> void:
 func _start(id: StringName, with_friend: bool) -> void:
 	GameFixture.forget_save()
 	var data: CharacterData = load("res://content/chicks/%s/chick.tres" % id)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	_game.clock.day_seconds = 100000.0
 	_game.chick.deeds.assign([&"mouse_free", &"branch_cut"])
 	if with_friend:

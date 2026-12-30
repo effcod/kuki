@@ -16,7 +16,7 @@ Než začneš pracovat, přečti si:
 - Nové rozhodnutí zapiš hned, ve stejném kroku, ve kterém padlo.
 - Se zadavatelem mluv česky, srozumitelně a bez technických detailů, o které si neřekl.
 - Otázky dávej po malých sadách a ke každé navrhni odpověď.
-- Každá změna má vlastní větev. Commituj a slučuj až po výslovném schválení zadavatelem.
+- S větvemi a commity pracuj podle potřeby, ale ne přímo v `master`. Do `master` se slučuje jen přes squash merge a dělá to vždy jen orchestrátor (hlavní relace), nikdy subagent.
 - Po dokončení změny spusť kontroly a potom hru, aby ji zadavatel mohl vyzkoušet.
 - Pokusy patří do `temp/`. Do hry se z něj nic nekopíruje, zjištěná fakta zapiš do rozhodnutí.
 - Než do hry přidáš cizí soubor nebo nástroj, ověř licenci. Musí dovolit vydání na Google Play.

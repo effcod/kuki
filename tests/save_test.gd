@@ -1,26 +1,8 @@
 extends GdUnitTestSuite
-## Ukládání: co přežije uložení a načtení, co se stane s poškozenou hrou a meze načtených hodnot.
+## Ukládání: co přežije uložení a načtení a co se stane s poškozenou hrou. Meze načtených hodnot
+## hlídá save_bounds_test.gd.
 
 const MAIN: PackedScene = preload("res://world/main.tscn")
-
-
-## Počítá chyby, které Godot vypíše.
-class ErrorCounter:
-	extends Logger
-	var count: int = 0
-
-	func _log_error(
-		_function: String,
-		_file: String,
-		_line: int,
-		_code: String,
-		_rationale: String,
-		_editor_notify: bool,
-		error_type: int,
-		_backtraces: Array[ScriptBacktrace]
-	) -> void:
-		if error_type != ErrorType.ERROR_TYPE_WARNING:
-			count += 1
 
 
 func before_test() -> void:
@@ -55,19 +37,10 @@ func _put(content: PackedByteArray) -> void:
 	file.close()
 
 
-## Dnešní uložená hra s jednou změněnou hodnotou, přečtená jako ze souboru.
-func _with(key: String, value: Variant) -> SaveData:
-	var source := SaveData.new().to_dictionary()
-	source[key] = value
-	var content: Dictionary = JSON.parse_string(JSON.stringify(source))
-	return SaveData.from_dictionary(content)
-
-
 func _open_main(arguments: PackedStringArray) -> Main:
 	var main: Main = auto_free(MAIN.instantiate())
 	main.arguments = arguments
 	main.save_path = GameFixture.save_path()
-	main.saves_to_disk = true
 	main.opens_menu = false
 	add_child(main)
 	main.set_process(false)
@@ -84,6 +57,9 @@ func _full_save() -> SaveData:
 	saved.jump_skill = 0.5
 	saved.flight_skill = 0.25
 	saved.energy = 0.75
+	saved.has_eaten = true
+	saved.nights_outside = 2
+	saved.is_rainbow = true
 	saved.stone_tries = 8
 	saved.has_stick = true
 	saved.stick_given = true
@@ -102,6 +78,8 @@ func _full_save() -> SaveData:
 	saved.hearts = 2
 	saved.most_hearts = 4
 	saved.chick_name = "Žofie"
+	saved.difficulty = &"easy"
+	saved.rocks_seed = 123456789
 	return saved
 
 
@@ -167,6 +145,21 @@ func test_training_and_the_spider_at_home_survive_loading() -> void:
 	assert_float(again.chick.leap.flight_skill).is_equal(1.0)
 
 
+## Hra uložená dřív, než se jídlo a duhová žížalka ukládaly.
+func test_save_without_the_food_still_loads() -> void:
+	var source := _full_save().to_dictionary()
+	for key: String in ["has_eaten", "nights_outside", "is_rainbow"]:
+		assert_bool(source.erase(key)).is_true()
+	_put(JSON.stringify(source).to_utf8_buffer())
+	var game := GameFixture.load_game()
+	assert_bool(game.is_new).is_false()
+	assert_int(game.clock.day).is_equal(5)
+	assert_float(game.chick.energy.value).is_equal(0.75)
+	assert_bool(game.has_eaten).is_false()
+	assert_int(game.nights_outside).is_equal(0)
+	assert_bool(game.chick.energy.is_rainbow).is_false()
+
+
 ## Prázdný, useknutý, binární, jinak tvarovaný a z novější hry.
 func _unreadable() -> Array[PackedByteArray]:
 	var whole := JSON.stringify(SaveData.new().to_dictionary())
@@ -201,7 +194,8 @@ func test_unreadable_save_is_put_aside_before_a_new_game_replaces_it() -> void:
 		assert_array(FileAccess.get_file_as_bytes(backup)).is_equal(content)
 		assert_bool(GameFixture.load_game().is_new).is_false()
 		game._save()
-		assert_int(_files().size()).is_equal(2)
+		# Hra, ta před ní a odložená nečitelná.
+		assert_int(_files().size()).is_equal(3)
 
 
 func test_second_unreadable_save_does_not_replace_the_first_backup() -> void:
@@ -212,6 +206,68 @@ func test_second_unreadable_save_does_not_replace_the_first_backup() -> void:
 	assert_str(FileAccess.get_file_as_string(path + ".bak")).is_equal("first")
 	assert_str(FileAccess.get_file_as_string(path + ".bak2")).is_equal("second")
 	assert_str(FileAccess.get_file_as_string(path + ".bak3")).is_equal("third")
+
+
+## Telefon může aplikaci zabít kdykoli. Když poslední hru nejde přečíst, použije se ta před ní.
+func test_damaged_save_falls_back_to_the_one_before() -> void:
+	var path := GameFixture.save_path()
+	for content in _unreadable():
+		_clean()
+		var file := SaveFile.new(path)
+		for day: int in [5, 6]:
+			var saved := _full_save()
+			saved.day = day
+			assert_bool(file.write(saved)).is_true()
+		assert_int(file.read().day).is_equal(6)
+		_put(content)
+		assert_int(file.read().day).is_equal(5)
+		assert_bool(file.is_unreadable()).is_false()
+		# Další uložení poškozenou odloží a tu před ní nezahodí.
+		GameFixture.load_game()._save()
+		assert_int(file.read().day).is_equal(5)
+		assert_array(FileAccess.get_file_as_bytes(path + ".bak")).is_equal(content)
+
+
+func test_missing_last_save_falls_back_to_the_one_before() -> void:
+	var file := SaveFile.new(GameFixture.save_path())
+	file.write(_full_save())
+	file.write(_full_save())
+	DirAccess.remove_absolute(GameFixture.save_path())
+	assert_int(file.read().day).is_equal(5)
+
+
+func test_only_a_save_that_cannot_be_read_at_all_is_lost() -> void:
+	var file := SaveFile.new(GameFixture.save_path())
+	assert_bool(file.is_unreadable()).is_false()
+	_put("nesmysl".to_utf8_buffer())
+	assert_bool(file.is_unreadable()).is_true()
+	assert_bool(SaveFile.new(SaveFile.NOWHERE).is_unreadable()).is_false()
+
+
+## Smazaná hra leží vedle, aby ji dospělý mohl vrátit, sama ale už neožije.
+func test_erased_save_is_set_aside_and_never_comes_back_by_itself() -> void:
+	var file := SaveFile.new(GameFixture.save_path())
+	for is_last_broken: bool in [false, true]:
+		for _i in 3:
+			file.write(_full_save())
+		if is_last_broken:
+			_put("useknuté".to_utf8_buffer())
+		assert_bool(file.erase()).is_true()
+		assert_array(_files()).is_equal([file._erased().get_file()])
+		assert_object(file.read()).is_null()
+		assert_bool(file.is_unreadable()).is_false()
+		# Další mazání, kdy už není co, odloženou hru nechá být.
+		assert_bool(file.erase()).is_true()
+		assert_int(SaveFile.new(file._erased()).read().day).is_equal(_full_save().day)
+	# Vrátit ji jde pouhým přejmenováním.
+	DirAccess.rename_absolute(file._erased(), GameFixture.save_path())
+	assert_int(file.read().day).is_equal(_full_save().day)
+
+
+func test_save_that_cannot_be_read_is_erased_too() -> void:
+	_put("useknuté".to_utf8_buffer())
+	assert_bool(SaveFile.new(GameFixture.save_path()).erase()).is_true()
+	assert_array(_files()).is_empty()
 
 
 ## Zápis vedle nejde, protože na jeho místě je složka. Starší hra to musí přežít.
@@ -225,47 +281,28 @@ func test_failed_writing_leaves_the_older_save_alone() -> void:
 	assert_int(file.read().day).is_equal(5)
 
 
-func test_new_game_argument_deletes_the_old_save() -> void:
+## Zkušební spuštění hráčovu hru nečte, nepřepíše ani nesmaže. Samotné --at je také zkouška.
+func test_trial_runs_never_read_or_write_the_disk() -> void:
 	SaveFile.new(GameFixture.save_path()).write(_full_save())
 	assert_int(_open_main([]).game.clock.day).is_equal(5)
 	Main._paused.clear()
-	assert_bool(_open_main(["--new-game"]).game.is_new).is_true()
-	assert_array(_files()).is_empty()
-
-
-func test_smoke_test_never_reads_or_writes_the_disk() -> void:
-	SaveFile.new(GameFixture.save_path()).write(_full_save())
 	var before := FileAccess.get_file_as_string(GameFixture.save_path())
-	var main := _open_main(["--smoke-test"])
-	assert_bool(main.saves_to_disk).is_false()
-	assert_object(main.game.hatching).is_not_null()
-	main.game._save()
-	assert_str(FileAccess.get_file_as_string(GameFixture.save_path())).is_equal(before)
-
-
-func test_nonsense_numbers_in_a_save_are_put_right() -> void:
-	var most: Dictionary[String, int] = {
-		"day": 100000,
-		"water_cups": 3,
-		"stone_tries": 8,
-		"meadow_cuts": 3,
-		"web_cuts": 3,
-		"frog_verses": 100000,
-	}
-	var errors := ErrorCounter.new()
-	OS.add_logger(errors)
-	for key in most:
-		var least := 1 if key == "day" else 0
-		for value: float in [-1000.0, -1e300]:
-			assert_int(int(str(_with(key, value).get(key)))).is_equal(least)
-		for value: float in [1e9, 1e300, 99999999999999999999.0]:
-			(
-				assert_int(int(str(_with(key, value).get(key))))
-				. override_failure_message("%s: %s" % [key, value])
-				. is_equal(most[key])
-			)
-	OS.remove_logger(errors)
-	assert_int(errors.count).is_equal(0)
+	var trials: Array[PackedStringArray] = [
+		["--smoke-test"],
+		["--new-game"],
+		["--map=web_meadow", "--at=frog"],
+		["--at=gift"],
+		["--finale"],
+		["--difficulty=hard"],
+	]
+	for arguments in trials:
+		assert_bool(Main.is_trial(arguments)).is_true()
+		var game := _open_main(arguments).game
+		assert_bool(game.is_new).override_failure_message(str(arguments)).is_true()
+		game._save()
+		assert_str(FileAccess.get_file_as_string(GameFixture.save_path())).is_equal(before)
+		assert_int(_files().size()).is_equal(1)
+	assert_bool(Main.is_trial([])).is_false()
 
 
 func test_too_many_frog_verses_mean_a_finished_song() -> void:
@@ -275,99 +312,3 @@ func test_too_many_frog_verses_mean_a_finished_song() -> void:
 	var song := GameFixture.load_game().level.song
 	assert_bool(song.is_over()).is_true()
 	assert_int(song.verses).is_equal(3)
-
-
-## Dřívko v rybníce, za okrajem mapy a na louce, kde ho kuřátko opravdu odložilo.
-func test_stick_that_cannot_be_reached_is_back_under_the_stone() -> void:
-	var map := GameFixture.new_game().map
-	var pond: ObstacleData
-	for obstacle in map.obstacles:
-		if obstacle.kind == MapData.WATER and (pond == null or obstacle.radius > pond.radius):
-			pond = obstacle
-	var shore := Walkable.new(map).nearest_free(pond.position, 0.4, [])
-	var places: Dictionary[Vector2, Vector2] = {
-		pond.position: map.stone, Vector2(500, 0): map.stone, shore: shore
-	}
-	for place in places:
-		var saved := SaveData.new()
-		saved.water_cups = WaterQuest.NEEDED
-		saved.stone_tries = StoneQuest.NEEDED
-		saved.stick = place
-		SaveFile.new(GameFixture.save_path()).write(saved)
-		var game := GameFixture.load_game()
-		assert_vector(game.meadow.stick.position).is_equal(places[place])
-		assert_bool(GameFixture.walk_to(game, places[place])).is_true()
-		assert_str(String(game.context())).is_equal("stick")
-
-
-func test_things_and_deeds_are_texts_without_repeating() -> void:
-	for key: String in ["things", "deeds"]:
-		var data := _with(key, [1, null, {}, "key", [], true, "key", "new_thing"])
-		# Neznámé jméno zůstane, může být z novější úpravy hry.
-		assert_array(data.get(key)).is_equal([&"key", &"new_thing"])
-
-
-func test_map_is_only_a_folder_with_a_map() -> void:
-	for map in ResourceLoader.list_directory("res://content/maps"):
-		var id := map.trim_suffix("/")
-		assert_str(String(_with("map", id).map)).is_equal(id)
-	for nonsense: Variant in ["../maps/web_meadow", "web_meadow/../wolf_forest", "moon", "", 7]:
-		assert_str(String(_with("map", nonsense).map)).is_equal("meadow")
-
-
-func test_unknown_icon_is_left_out_without_an_error_every_frame() -> void:
-	var canvas: Control = auto_free(Control.new())
-	var frames: Array[int] = [0]
-	canvas.draw.connect(
-		func() -> void:
-			frames[0] += 1
-			Icons.draw(canvas, &"banana", Vector2.ZERO, 20.0)
-			Icons.draw(canvas, &"key", Vector2.ZERO, 20.0)
-	)
-	add_child(canvas)
-	await await_idle_frame()
-	var errors := ErrorCounter.new()
-	OS.add_logger(errors)
-	for _i in 5:
-		canvas.queue_redraw()
-		await await_idle_frame()
-	OS.remove_logger(errors)
-	assert_int(frames[0]).is_greater(3)
-	assert_int(errors.count).is_equal(0)
-
-
-## Pírko je milník: kdo hru hned po něm vypne, má ho a stojí na kraji medvědího lesa.
-func test_found_feather_is_saved_at_once() -> void:
-	for id: String in ["red", "rainbow"]:
-		GameFixture.forget_save()
-		var data: CharacterData = load("res://content/chicks/%s/chick.tres" % id)
-		var game := Game.new(data, SaveFile.new(GameFixture.save_path()))
-		BearLevel.prepare(game.chick)
-		game.visit(&"bear_forest")
-		game.chick.hearts.value = 2
-		game.chick.position = game.map.places[&"feather"] + Vector2(0, 1.6)
-		GameFixture.run(game, 0.2)
-		var again := Game.new(data, SaveFile.new(GameFixture.save_path()))
-		assert_object(again.level).is_instanceof(BearLevel)
-		assert_vector(again.chick.position).is_equal(again.map.door)
-		assert_array(again.chick.things).contains([&"feather"])
-		assert_int(again.chick.hearts.value).is_equal(2)
-		GameFixture.run(again, 0.5)
-		assert_int(again.chick.things.count(&"feather")).is_equal(1)
-
-
-## Zkušená píšťalka po načtení nepulzuje, nic jiného se ale mimo domeček neuloží (H23).
-func test_first_whistle_is_remembered_and_nothing_else_is_saved() -> void:
-	var game := GameFixture.new_game()
-	game.chick.deeds = [&"mouse_free", &"branch_cut", &"trap_open", FreeWolf.FREE]
-	game.chick.things = [&"whistle"]
-	game._save()
-	game.chick.remember(&"feather_found")
-	game.chick.energy.value = 0.3
-	game.whistle()
-	var saved := SaveFile.new(GameFixture.save_path()).read()
-	assert_array(saved.deeds).contains([FreeWolf.CALLED]).not_contains([&"feather_found"])
-	assert_float(saved.energy).is_greater(0.9)
-	game.whistle()
-	assert_int(game._saved.deeds.count(FreeWolf.CALLED)).is_equal(1)
-	assert_array(GameFixture.load_game().chick.deeds).contains([FreeWolf.CALLED])

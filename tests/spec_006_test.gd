@@ -54,7 +54,7 @@ func test_three_cuts_open_the_way_to_the_second_map() -> void:
 
 func test_screen_goes_dark_for_a_moment_on_the_way() -> void:
 	var main: Main = auto_free((load("res://world/main.tscn") as PackedScene).instantiate())
-	main.save_path = GameFixture.save_path()
+	main.save_path = SaveFile.NOWHERE
 	main.opens_with_hatching = false
 	add_child(main)
 	GameFixture.keep_assets()
@@ -119,7 +119,8 @@ func test_night_on_the_second_map_is_a_night_outside_and_is_not_saved() -> void:
 	GameFixture.run(_game, Game.SLEEP_SECONDS + 0.3)
 	assert_int(_game.clock.day).is_equal(2)
 	assert_float(_game.chick.energy.value).is_equal_approx(Energy.AFTER_NIGHT_OUTSIDE, 0.05)
-	assert_object(SaveFile.new(GameFixture.save_path()).read()).is_null()
+	# Uložený je jen příchod do levelu, noc venku nic neukládá.
+	assert_int(SaveFile.new(GameFixture.save_path()).read().day).is_equal(1)
 
 
 func test_worms_do_not_grow_back_when_the_chick_only_walks_away() -> void:

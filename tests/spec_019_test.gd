@@ -20,7 +20,7 @@ func after() -> void:
 func _stand_before_dark_forest(id: StringName, deeds: Array[StringName]) -> void:
 	GameFixture.forget_save()
 	var data: CharacterData = load("res://content/chicks/%s/chick.tres" % id)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	_game.clock.day_seconds = 100000.0
 	_seen.clear()
 	_game.happened.connect(func(event: WorldEvent) -> void: _seen.append(event.kind))
@@ -254,7 +254,8 @@ func test_night_in_the_forest_is_outside_and_the_bear_does_nothing() -> void:
 		assert_vector(_bear().position).is_equal(Vector2(0, -1.3))
 		assert_str(_bear().action()).is_equal("sleep")
 		assert_array(_seen).not_contains([&"heart_lost"])
-		assert_object(SaveFile.new(GameFixture.save_path()).read()).is_null()
+		# Uložený je jen příchod do lesa, noc venku nic neukládá.
+		assert_int(SaveFile.new(GameFixture.save_path()).read().day).is_equal(1)
 
 
 func test_whistle_calls_the_wolf_within_five_seconds_here_too() -> void:
@@ -284,7 +285,7 @@ func test_whistle_calls_the_wolf_within_five_seconds_here_too() -> void:
 func test_preview_gives_the_whistle_and_the_friend() -> void:
 	for id in CHICKS:
 		var data: CharacterData = load("res://content/chicks/%s/chick.tres" % id)
-		_game = Game.new(data, SaveFile.new(SaveFile.NOWHERE))
+		_game = GameFixture.open(data, SaveFile.NOWHERE)
 		BearLevel.prepare(_game.chick)
 		_game.visit(&"bear_forest")
 		assert_array(_game.chick.things).is_equal([&"whistle"])

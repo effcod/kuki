@@ -16,7 +16,7 @@ var _seen: Array[StringName] = []
 func before_test() -> void:
 	var juli: ChickData = load("res://content/chicks/red/chick.tres")
 	GameFixture.forget_save()
-	_game = Game.new(juli, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(juli)
 	_game.clock.day_seconds = 1000000.0
 	BearLevel.prepare(_game.chick)
 	_game.chick.remember(BearLevel.FEATHER)

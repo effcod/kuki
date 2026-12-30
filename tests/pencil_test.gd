@@ -1,14 +1,13 @@
 extends GdUnitTestSuite
 ## Tužka u jména kuřátka: klepnutí na ni vždycky otevře přejmenování a nikdy nespustí hru (H256).
 
-const SCREENS: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1600, 720)]
+const SCREENS: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1600, 720), Vector2i(1280, 960)]
 const LONG := "Příšerňoučká"
 const CHICKS: Array[StringName] = [&"red", &"rainbow"]
 
 
 func after_test() -> void:
-	Main._nicknames.clear()
-	Main.chosen = &"red"
+	GameFixture.forget_everything()
 
 
 ## Bez zadané velikosti je v okně testu, kam chodí i události myši.
@@ -102,25 +101,30 @@ func test_clicking_the_pencil_with_a_mouse_opens_the_field() -> void:
 
 ## Klepnutí na kuřátko dál vybírá: na hlavu, na bříško, na křídla i na nohy.
 func test_touching_the_chick_still_chooses_it() -> void:
-	var choose := _open(SCREENS[0])
-	for text: String in ["", "Q", LONG]:
-		for chick in CHICKS:
-			Main.rename(chick, text)
-			for focused in CHICKS:
-				var middle := choose.center_of(chick)
-				for gap: Vector2 in [
-					Vector2(0, -120),
-					Vector2.ZERO,
-					Vector2(-90, 20),
-					Vector2(90, 20),
-					Vector2(0, 115)
-				]:
-					choose._focused = focused
-					_touch(choose, middle + gap)
-					assert_str(String(choose.chosen)).is_equal(String(chick))
-					assert_bool(choose._field.visible).is_false()
-					choose.chosen = &""
-					choose._joy_left = 0.0
+	for size in SCREENS:
+		var choose := _open(size)
+		for text: String in ["", "Q", LONG]:
+			for chick in CHICKS:
+				Main.rename(chick, text)
+				# Rozehraná hra se otevře hned, bez otázky na náročnost.
+				choose._games[chick] = &"easy"
+				for focused in CHICKS:
+					var middle := choose.center_of(chick)
+					# Kuřátko je na každé obrazovce jinak velké, měří se od středu k nohám.
+					var tall := choose._feet_of(chick).y - middle.y
+					for gap: Vector2 in [
+						Vector2(0, -1.15),
+						Vector2.ZERO,
+						Vector2(-0.85, 0.2),
+						Vector2(0.85, 0.2),
+						Vector2(0, 1.1)
+					]:
+						choose._focused = focused
+						_touch(choose, middle + gap * tall)
+						assert_str(String(choose.chosen)).is_equal(String(chick))
+						assert_bool(choose._field.visible).is_false()
+						choose.chosen = &""
+						choose._joy_left = 0.0
 
 
 ## Přepsané tepání by šlo jinam než klepání: obojí musí vycházet z jednoho výpočtu.

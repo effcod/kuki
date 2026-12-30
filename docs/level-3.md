@@ -33,12 +33,14 @@ Měří asi 40 × 26 m, je tedy o něco menší než level 2, protože se po ní
  │                                              po vlkovi) │
  │     HLÍNA                                                │
  │     (žížalky)      TŮŇ                                   │
- │                    (ryby)                 kameny   smrky │
+ │                    (ryby)                          smrky │
  └──────────────────────────────────────────────────────────┘
 ```
 
 Vlk je uprostřed, od příchodu je vidět i slyšet dřív, než může kousnout. Kolem něj je dost místa, dá se bezpečně
-obejít. Na Juli ale zavrčí i na cestě ([030](specs/030-difficulty.md)). Keř, tůň i hlína leží na bližší straně, takže se k nim kolem vlka nemusí.
+obejít. V těžší hře ale zavrčí i na cestě ([030](specs/030-difficulty.md)). Keř, tůň i hlína leží na bližší straně, takže se k nim kolem vlka nemusí.
+
+Čtyři kameny k odvalení leží v každé hře jinde ([031](specs/031-rainbow-worm.md)).
 
 ## Úkoly
 

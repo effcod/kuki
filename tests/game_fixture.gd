@@ -7,8 +7,18 @@ const TICK := 1.0 / 30.0
 ## Strana čtverce, pro který hledání cesty počítá jen s překážkami v okolí.
 const BLOCK := 2.0
 
+## Kameny leží v testech pořád stejně. Jiná rozložení zkouší scattered_rocks_test.gd.
+const ROCKS_SEED := 1
+
 ## Obrázky, modely a zvuky, které už nějaká sada načetla. Každý test by je jinak četl znovu.
 static var _assets: Array[Resource] = []
+
+
+## Úvodní obrazovka v testech nikdy nečte ani nepřepisuje hráčovy soubory.
+static func _static_init() -> void:
+	Game.rocks_dice = func() -> int: return ROCKS_SEED
+	Main.folder = "user://test_%d" % OS.get_process_id()
+	DirAccess.make_dir_absolute(Main.folder)
 
 
 ## Každý proces má svůj soubor, aby sady testů mohly běžet zároveň.
@@ -22,12 +32,38 @@ static func new_game() -> Game:
 
 
 static func load_game() -> Game:
-	return Game.new(chick(), SaveFile.new(save_path()))
+	return open(chick())
+
+
+## Hra za dané kuřátko. Testy zkouší za Juli těžší a za Maju lehčí hru, aby prošly obě.
+## Že na kuřátku nezáleží, hlídá difficulty_test.gd.
+static func open(data: CharacterData, path: String = save_path()) -> Game:
+	return Game.new(data, SaveFile.new(path), difficulty_of(data.id))
+
+
+static func difficulty_of(id: StringName) -> StringName:
+	return DifficultyData.HARD if id == &"red" else DifficultyData.EASY
+
+
+static func rules_of(id: StringName) -> DifficultyData:
+	return DifficultyData.open(difficulty_of(id))
 
 
 static func forget_save() -> void:
-	if FileAccess.file_exists(save_path()):
-		DirAccess.remove_absolute(save_path())
+	var file := SaveFile.new(save_path())
+	file.erase()
+	DirAccess.remove_absolute(file._erased())
+
+
+## Zapomene všechno, co si hra pamatuje mezi spuštěními i mezi obrazovkami.
+static func forget_everything() -> void:
+	forget_save()
+	Main._paused.clear()
+	Main._nicknames.clear()
+	Main.chosen = &"red"
+	Main.difficulty = DifficultyData.EASY
+	for file in DirAccess.get_files_at(Main.folder):
+		DirAccess.remove_absolute(Main.folder.path_join(file))
 
 
 ## Podrží v paměti, co z assets/ používá právě otevřená scéna. Další se pak otevře hned.
@@ -47,7 +83,6 @@ static func nest(game: Game) -> Vector2:
 	return Vector2(circle.x, circle.y)
 
 
-## Lehčí kuřátko. Jeho čísla jsou výchozí, těžší hru má Juli, viz spec_030_test.gd.
 static func chick() -> CharacterData:
 	return load("res://content/chicks/rainbow/chick.tres")
 

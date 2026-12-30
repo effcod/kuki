@@ -1,15 +1,15 @@
 # Kuki
 
 Hra o kuřátku, které hledá svou rodinu. Má čtyři levely, od líhnutí z vajíčka po shledání s mámou.
-Za Maju je hra lehčí, za Juli těžší.
+Pro každé kuřátko si vybereš, jestli má být hra lehčí, nebo těžší.
 
 ## Chci si zahrát
 
-Hra je ke stažení na stránce [Releases](https://github.com/effcod/kuki/releases), zatím jako zkušební verze 0.1.1.
+Hra je ke stažení na stránce [Releases](https://github.com/effcod/kuki/releases), zatím jako zkušební verze 0.1.2.
 
 **Telefon nebo tablet s Androidem** (7 nebo novější):
 
-1. V telefonu na té stránce klepni na soubor `kuki-0.1.1-android.apk` a stáhni ho.
+1. V telefonu na té stránce klepni na soubor `kuki-0.1.2-android.apk` a stáhni ho.
 2. Otevři ho. Telefon se poprvé zeptá, jestli smí prohlížeč instalovat aplikace. Povol to a vrať se zpátky.
 3. Klepni na Instalovat. Když se ozve Play Protect, že aplikaci nezná, zvol, že ji chceš přesto nainstalovat.
 
@@ -19,18 +19,23 @@ Hra nechce žádná oprávnění a nepřipojuje se k internetu.
 
 **Počítač s Linuxem** (64bitový, s glibc 2.34 nebo novější, třeba Ubuntu 22.04, a grafikou s OpenGL 3.3):
 
-1. Stáhni `kuki-0.1.1-linux-x86_64.tar.gz` a rozbal ho.
+1. Stáhni `kuki-0.1.2-linux-x86_64.tar.gz` a rozbal ho.
 2. Ve složce, která vznikne, spusť `kuki.x86_64`. Nic dalšího se neinstaluje.
 
 Potom si vyber kuřátko: ťukni na něj, nebo ho zvol šipkami (či A a D) a potvrď mezerníkem, Enterem nebo E.
 
-Hra se zatím neukládá. Když ji zavřeš, začne příště znovu líhnutím z vajíčka.
+Kuřátko, za které ještě nehraješ, se zeptá, jak těžká hra to má být: nízký kopeček je lehčí, vysoká hora těžší.
+
+Hra se ukládá sama, každému kuřátku zvlášť: na začátku každého levelu, s každou důležitou věcí a po spánku doma.
+Kdo má rozehranou hru, má pod jménem tlačítko hrát. Vajíčko se šipkou vedle něj začne po potvrzení úplně znovu.
 
 ## Ovládání
 
 | Co | Dotyk nebo myš | Klávesnice |
 |---|---|---|
 | výběr kuřátka | ťukni na kuřátko | šipky nebo A a D, potom mezerník, Enter nebo E |
+| jak těžká hra bude | ťukni na kopeček, nebo na horu | šipky nebo A a D, potom mezerník, Enter nebo E; Esc se vrátí |
+| začít znovu od vajíčka | malé tlačítko s vajíčkem pod jménem, potom Ano | šipka dolů nebo S, potom mezerník a totéž u otázky |
 | přejmenování kuřátka | ťukni na jméno s tužkou, napiš nové a potvrď fajfkou | klikni na jméno, Enter potvrdí, Esc nechá staré |
 | praskání vajíčka v úvodu, záběr při chytání ryby | ťukni kamkoli | mezerník, E nebo Enter |
 | přeskočení úvodu a závěru | dvojitá šipka vpravo nahoře | jen myší |
@@ -72,7 +77,8 @@ godot --path .
 ```
 
 Rovnou do levelu 2 se dostaneš s `godot --path . res://world/main.tscn -- --map=web_meadow`,
-do levelu 3 s `--map=wolf_forest` a do levelu 4 s `--map=bear_forest`.
+do levelu 3 s `--map=wolf_forest` a do levelu 4 s `--map=bear_forest`. Těžší hru přidá `--difficulty=hard`.
+Tvoje uložená hra se tím nezmění.
 
 ### Kontroly
 

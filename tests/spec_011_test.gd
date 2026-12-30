@@ -19,7 +19,7 @@ func after() -> void:
 
 func _open(chick: String) -> void:
 	var data: CharacterData = load("res://content/chicks/%s/chick.tres" % chick)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	GameFixture.go_to_second_map(_game)
 	_game.clock.day_seconds = 100000.0
 	_seen.clear()
@@ -103,7 +103,8 @@ func test_night_in_the_forest_is_a_night_outside_and_the_game_goes_on() -> void:
 	assert_int(_game.clock.day).is_equal(2)
 	assert_str(_map_name()).is_equal("wolf_forest")
 	assert_float(_game.chick.position.distance_to(place)).is_less(0.1)
-	assert_object(SaveFile.new(GameFixture.save_path()).read()).is_null()
+	# Uložený je jen příchod do levelu, noc venku nic neukládá.
+	assert_int(SaveFile.new(GameFixture.save_path()).read().day).is_equal(1)
 
 
 func test_pond_can_be_left_after_a_fall() -> void:

@@ -31,7 +31,7 @@ func _open(id: StringName, with_friend: bool = false) -> void:
 
 func _load(id: StringName) -> void:
 	var data: ChickData = load("res://content/chicks/%s/chick.tres" % id)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	_game.clock.day_seconds = 100000.0
 	_song = _game.level.song
 

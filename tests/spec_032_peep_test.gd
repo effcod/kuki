@@ -17,7 +17,7 @@ func after_test() -> void:
 func _start(chick: StringName, map: StringName = &"meadow") -> void:
 	GameFixture.forget_save()
 	var data: CharacterData = load(Main.CHICK % chick)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	if map != &"meadow":
 		_game.visit(map)
 	_heard.clear()
@@ -27,8 +27,9 @@ func _start(chick: StringName, map: StringName = &"meadow") -> void:
 func _open_main(chick: StringName) -> Main:
 	GameFixture.forget_save()
 	Main.chosen = chick
+	Main.difficulty = GameFixture.difficulty_of(chick)
 	var main: Main = auto_free((load("res://world/main.tscn") as PackedScene).instantiate())
-	main.save_path = GameFixture.save_path()
+	main.save_path = SaveFile.NOWHERE
 	main.opens_with_hatching = false
 	main.opens_menu = false
 	add_child(main)

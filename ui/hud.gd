@@ -14,6 +14,11 @@ const HEART_SIZE := 21.0
 ## Když energie přibude, její ikona na chvíli povyroste a ukazatel zesvětlá.
 const JOY_SECONDS := 0.7
 const JOY_GROWS := 0.35
+## Kolik energie musí naráz ubýt, aby to ukazatel zvýraznil. Nejméně tolik stojí strčení do kamene,
+## víc než druhé číslo ubere jen noc. Ztracený kousek chvíli svítí a pak se rozplyne.
+const LOST := Vector2(0.035, 0.15)
+const LOST_SECONDS := 0.9
+const LOST_COLOR := Color("fff3dc")
 const GIFT_SIZE := 74.0
 const GIFT_FLIES_FROM := 0.5
 ## Kdy po příletu dotluče.
@@ -64,6 +69,9 @@ var friend_gift: float = 0.0
 var _shown_energy: float = 1.0
 var _last_energy: float = 1.0
 var _joy_left: float = 0.0
+## Kam sahal ukazatel, než energie naráz ubyla, a jak dlouho je to ještě vidět.
+var _lost_from: float = 0.0
+var _lost_left: float = 0.0
 var _time: float = 0.0
 ## Kolikáté v řadě pírko je, -1 není. Kde zmizelo a jak dlouho se tam ještě bude blýskat.
 var _given_at: int = -1
@@ -75,6 +83,12 @@ func _process(delta: float) -> void:
 	_time += delta
 	_shown_energy = move_toward(_shown_energy, energy, delta * 0.6)
 	_joy_left = JOY_SECONDS if energy > _last_energy + 0.001 else maxf(0.0, _joy_left - delta)
+	_lost_left = maxf(0.0, _lost_left - delta)
+	var lost := _last_energy - energy
+	# Hned po načtení hry se ukazatel teprve chytá.
+	if _time > 1.0 and lost >= LOST.x and lost <= LOST.y:
+		_lost_from = _last_energy
+		_lost_left = LOST_SECONDS
 	_last_energy = energy
 	_watch_given(delta)
 	queue_redraw()
@@ -217,6 +231,10 @@ func _draw_energy() -> void:
 	if is_rainbow:
 		_rainbow(BAR.grow(7.0 + RAINBOW_WIDTH))
 	_frame(BAR, Color("5b3a20"))
+	if _lost_left > 0.0:
+		var fades := smoothstep(0.0, LOST_SECONDS / 2.0, _lost_left)
+		var before := Rect2(BAR.position, Vector2(BAR.size.x * _lost_from, BAR.size.y))
+		_box(before, Color(LOST_COLOR, fades))
 	var width := maxf(BAR.size.y, BAR.size.x * _shown_energy)
 	if _shown_energy > 0.02:
 		var color := Color("e2553c").lerp(Color("f2b632"), smoothstep(0.1, 0.4, _shown_energy))

@@ -29,6 +29,9 @@ const DEFEAT_DARKENS := 0.45
 const REMEMBERS_PRESS := 1.2
 const JUMP := &"jump"
 
+## Kde v nové hře leží kameny. Testy si nastaví vlastní, aby se jim mapa neměnila pod rukama.
+static var rocks_dice: Callable = randi
+
 var map: MapData:
 	get:
 		return level.map
@@ -82,15 +85,22 @@ var _pressed: StringName = &""
 var _pressed_left: float = 0.0
 
 
-func _init(chick_data: CharacterData, file: SaveFile) -> void:
+## Náročnost platí pro novou hru, uložená pokračuje se svou.
+func _init(
+	chick_data: CharacterData, file: SaveFile, difficulty: StringName = DifficultyData.EASY
+) -> void:
 	_save_file = file
-	chick = Character.new(chick_data, Vector2.ZERO)
-	chick.hunger.reminds_below = (chick_data as ChickData).hungry_below
-	friend = Friend.new(chick)
-	wolf = FreeWolf.new(chick, friend.chick)
 	var found := file.read()
 	is_new = found == null
 	_saved = found if found else SaveData.new()
+	if is_new:
+		_saved.rocks_seed = rocks_dice.call()
+	_saved.difficulty = difficulty if is_new else (chick_data as ChickData).difficulty_in(_saved)
+	chick = Character.new(chick_data, Vector2.ZERO)
+	chick.rules = DifficultyData.open(_saved.difficulty)
+	chick.hunger.reminds_below = chick.rules.hungry_below
+	friend = Friend.new(chick)
+	wolf = FreeWolf.new(chick, friend.chick)
 	_enter(Levels.FIRST)
 	meadow = level as MeadowLevel
 	_load()
@@ -431,13 +441,15 @@ func _tick_led(delta: float) -> void:
 		friend.resume()
 
 
-## Kdo dojde na konec mapy, objeví se na sousední. Ze vzduchu ani ve spánku se nepřechází.
+## Kdo dojde na konec mapy, objeví se na sousední a hra se uloží. Ze vzduchu ani ve spánku se
+## nepřechází.
 func _pass_gate() -> void:
 	var gate := level.gate_here()
 	if gate == null or chick.leap.is_airborne():
 		return
 	_enter(gate.leads_to)
 	_appear_at(gate.arrives_at)
+	_save()
 	travelled.emit()
 
 
@@ -470,7 +482,8 @@ func _tick_defeat(delta: float) -> void:
 		_come_back()
 
 
-## Kuřátko má zase všechna srdíčka a začíná level od začátku u jeho vchodu.
+## Kuřátko má zase všechna srdíčka a začíná level od začátku u jeho vchodu. Hra se uloží, aby ten,
+## kdo ji teď vypne, pokračoval stejně jako ten, kdo hraje dál.
 func _come_back() -> void:
 	chick.brain.stop()
 	chick.leap.land()
@@ -480,7 +493,7 @@ func _come_back() -> void:
 	var is_morning := level.restarts_in_the_morning
 	if level.forget():
 		# Uložená hra o novém začátku ještě neví, proto se z ní nic nečte.
-		_levels[id] = Levels.open(id, chick)
+		_levels[id] = Levels.open(id, chick, _saved.rocks_seed)
 		_levels[id].start_day()
 	_enter(id)
 	if is_morning:
@@ -492,8 +505,7 @@ func _come_back() -> void:
 	_appear_at(map.door)
 	chick.facing = Vector2.DOWN
 	travelled.emit()
-	if is_morning:
-		_save()
+	_save()
 
 
 func _appear_at(place: Vector2) -> void:
@@ -522,7 +534,7 @@ func visit(id: StringName, place: StringName = &"") -> void:
 
 func _enter(id: StringName) -> void:
 	if not _levels.has(id):
-		_levels[id] = Levels.open(id, chick)
+		_levels[id] = Levels.open(id, chick, _saved.rocks_seed)
 		_levels[id].read(_saved)
 		_levels[id].start_day()
 	if level:
@@ -600,7 +612,8 @@ func _walk(delta: float, wanted: Vector2) -> void:
 		is_running = is_running and not chick.is_sneaking()
 		chick.leap.running = chick.leap.running + delta if is_running else 0.0
 	if chick.walking:
-		chick.energy.spend(chick.data.energy_per_walking_second * wanted.length() * delta)
+		var cost := chick.data.energy_per_walking_second * chick.rules.walking_cost
+		chick.energy.spend(cost * wanted.length() * delta)
 
 
 ## Kam se kuřátko dostane z vody. Dokud písnička trvá, na druhý břeh ho proud nepustí.
@@ -626,9 +639,10 @@ func _finish_dig() -> void:
 	chick.energy.spend(chick.data.energy_per_dig)
 	# Mapa může mít k hrabání něco vlastního, třeba listí v dutém kmeni.
 	var raked := level.finish(&"dig")
+	# Snědená duhová žížalka se s ohlášením hned ukládá, hra o jídle proto musí vědět dřív.
+	has_eaten = has_eaten or chick.energy.is_rainbow
 	for event in raked:
 		_announce(event)
-	has_eaten = has_eaten or chick.energy.is_rainbow
 	if not raked.is_empty():
 		return
 	var spot := _dig_spot()
@@ -724,6 +738,9 @@ func _save_first_whistle() -> void:
 func _save() -> void:
 	_saved.day = clock.day
 	_saved.energy = chick.energy.value
+	_saved.has_eaten = has_eaten
+	_saved.nights_outside = nights_outside
+	_saved.is_rainbow = chick.energy.is_rainbow
 	_saved.map = _levels.find_key(level)
 	_saved.things = chick.things.duplicate()
 	_saved.deeds = chick.deeds.duplicate()
@@ -745,6 +762,9 @@ func _write() -> void:
 func _load() -> void:
 	clock.day = _saved.day
 	chick.energy.value = _saved.energy
+	has_eaten = _saved.has_eaten
+	nights_outside = _saved.nights_outside
+	chick.energy.is_rainbow = _saved.is_rainbow
 	chick.things = _saved.things.duplicate()
 	chick.deeds = _saved.deeds.duplicate()
 	if chick.deeds.has(BearLevel.MOTHER):

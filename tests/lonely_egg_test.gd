@@ -30,7 +30,7 @@ func test_egg_that_cracked_by_itself_means_a_hungry_morning() -> void:
 		for taps: int in [0, 2, 3]:
 			GameFixture.forget_save()
 			var data: CharacterData = load(Main.CHICK % chick)
-			_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+			_game = GameFixture.open(data)
 			_game.hatch()
 			_hatch(taps)
 			var expected := Energy.FULL if taps == 3 else 0.3
@@ -102,7 +102,6 @@ func test_leaving_to_menu_does_not_change_the_morning() -> void:
 func _open_main() -> Main:
 	var main: Main = auto_free((load("res://world/main.tscn") as PackedScene).instantiate())
 	main.save_path = GameFixture.save_path()
-	main.saves_to_disk = true
 	main.opens_menu = false
 	add_child(main)
 	main.set_process(false)

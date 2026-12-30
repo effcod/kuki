@@ -223,6 +223,44 @@ func test_who_lights_up_leaps_out_of_the_photo() -> void:
 		assert_vector(_photo_light("away")).is_equal(Vector3.ZERO)
 
 
+## Máma na fotografii stojí za kuřátky. Vyskočí celá i s bříškem a nohama a kuřátka zůstanou
+## před ní, nic z ní nesmí být vyříznuté (H331).
+func test_mother_leaps_out_whole_from_behind_the_chicks() -> void:
+	_begin()
+	_play_to(34.3)
+	var photo := (_main._story as MeadowStory)._old_photo
+	var figure := photo._figures[OldPhotoView.MOTHER]
+	assert_bool(figure.visible).is_true()
+	var paint: ShaderMaterial = figure.material_override
+	assert_bool(paint.get_shader_parameter("has_whole")).is_true()
+	# Obraz ví, o kolik se máma posunula, jinak by kuřátka před ní zakrývala jiné místo.
+	var leap: Transform3D = paint.get_shader_parameter("leap")
+	assert_bool((photo._rest * leap).is_equal_approx(figure.transform)).is_true()
+	var whole: Texture2D = paint.get_shader_parameter("whole")
+	var chicks: Texture2D = paint.get_shader_parameter("in_front")
+	var mother := _pixels(whole)
+	var in_front := _pixels(chicks)
+	var masks := _pixels(Picture.texture(OldPhotoView.LIGHTS))
+	assert_vector(mother.get_size()).is_equal(masks.get_size())
+	# Bříško za bílým a za žlutým kuřátkem a noha za žlutým.
+	for hidden: Vector2i in [Vector2i(132, 165), Vector2i(150, 175), Vector2i(154, 203)]:
+		assert_float(mother.get_pixelv(hidden).a).is_greater(0.9)
+		assert_float(in_front.get_pixelv(hidden).r).is_greater(0.9)
+		assert_float(masks.get_pixelv(hidden).b).is_less(0.45)
+	# Dolní kraj bříška a noha vedle kuřátek jsou vidět pořád.
+	for seen: Vector2i in [Vector2i(190, 190), Vector2i(180, 204)]:
+		assert_float(mother.get_pixelv(seen).a).is_greater(0.9)
+		assert_float(in_front.get_pixelv(seen).r).is_less(0.1)
+		assert_float(masks.get_pixelv(seen).b).is_greater(0.9)
+
+
+func _pixels(texture: Texture2D) -> Image:
+	var image := texture.get_image()
+	if image.is_compressed():
+		image.decompress()
+	return image
+
+
 ## Kdo se od vysvobození druhého kuřátka domů nevrátil, vidí ho rozsvítit se až v závěru.
 func test_friend_that_nobody_saw_yet_steps_out_of_the_shadow() -> void:
 	for id in CHICKS:
@@ -300,9 +338,14 @@ func test_mailbox_calls_until_the_feather_is_taken() -> void:
 	assert_bool(_home()._mother.is_visible_in_tree()).is_true()
 	_main.game.chick.position = _main.game.meadow.letter.at + Vector2(0, 0.9)
 	_step()
+	_main._show_ui()
+	assert_str(String(_main._controls.action_icon)).is_equal("mailbox")
 	_main.game.act()
 	for _i in 45:
 		_step()
+	_main._show_ui()
+	assert_str(String(_main._controls.action_icon)).is_empty()
+	assert_array(_main._hud.things).contains([&"feather_green"])
 	assert_array(_home().bubbles()).is_empty()
 	assert_bool(_home()._feather.visible).is_false()
 	assert_str(String(_main.game.chick.icon())).is_equal("photo_father")

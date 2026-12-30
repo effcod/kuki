@@ -21,7 +21,7 @@ var _walkable: Walkable
 func before() -> void:
 	GameFixture.forget_save()
 	var juli: ChickData = load("res://content/chicks/red/chick.tres")
-	_game = Game.new(juli, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(juli)
 	_game.clock.day_seconds = 1000000.0
 	BearLevel.prepare(_game.chick)
 	_game.chick.remember(&"feather_found")

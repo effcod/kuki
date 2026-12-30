@@ -15,6 +15,8 @@ var energy := Energy.new()
 var hunger := Hunger.new()
 var leap := Leap.new()
 var hearts := Hearts.new()
+## Jak těžká hra je. Platí jen pro kuřátko hráče, nastavuje Game. Ptá se na to všechno v core/.
+var rules := DifficultyData.new()
 ## Jak rychle postavě běží čas. Lektvar nebo únava ho změní jen jí, ne celému světu.
 var tempo: float = 1.0
 ## Jak rychle teď po zemi doběhne podle únavy a stmívání. Nastavuje Game.

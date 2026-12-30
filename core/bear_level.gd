@@ -5,6 +5,8 @@ extends Level
 
 ## Skutek a událost: kuřátko má mámino pírko.
 const FEATHER := &"feather_found"
+## Skutek: medvěda vyhnaly včely, i když máma ještě venku není. Zapisuje se jen do uložené hry.
+const BEAR_GONE := &"bear_gone"
 const FEATHER_REACH := 1.8
 ## Jak rychle kuřátko uhne medvědovi, který si jde lehnout na jeho místo.
 const PUSH_SPEED := 4.0
@@ -44,7 +46,7 @@ func _init(map_data: MapData, chick: Character) -> void:
 	hits = {&"clawed": bear.data.throws}
 	restarts_in_the_morning = false
 	reunion = Reunion.new(chick, trunk, map)
-	milestones = [FEATHER, Reunion.DONE]
+	milestones.append_array([FEATHER, &"bear_left", Reunion.DONE])
 
 
 ## Pro prohlížení mapy: kuřátko má za sebou všechno, bez čeho by se sem nedostalo.
@@ -122,7 +124,7 @@ func offer() -> StringName:
 
 
 func begin(what: StringName) -> Intent:
-	if what != &"push":
+	if what != &"push" or not trunk.is_by(_chick):
 		return super(what)
 	_news.append(WorldEvent.new(&"log_heaved", _chick.position))
 	return trunk.push(_chick, ACT_PRIORITY)
@@ -130,7 +132,7 @@ func begin(what: StringName) -> Intent:
 
 ## Kláda se jen zakývala.
 func finish(what: StringName) -> Array[WorldEvent]:
-	if what != &"push":
+	if what != &"push" or not trunk.is_by(_chick):
 		return super(what)
 	_chick.remember(FallenLog.TRIED)
 	return [WorldEvent.new(&"log_stuck", _chick.position, Friend.LOST, map.places[&"log"])]
@@ -174,10 +176,17 @@ func is_bear_gone() -> bool:
 	return bear.is_gone()
 
 
+func write(data: SaveData) -> void:
+	super(data)
+	if is_bear_gone() and not data.deeds.has(BEAR_GONE):
+		data.deeds.append(BEAR_GONE)
+
+
 func read(data: SaveData) -> void:
 	super(data)
 	if is_mother_free():
 		trunk.remove()
+	if is_mother_free() or data.deeds.has(BEAR_GONE):
 		hive.drop()
 		bear.leave()
 

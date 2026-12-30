@@ -51,11 +51,10 @@ var _news: Array[WorldEvent] = []
 
 func _init(map_data: MapData, chick: Character) -> void:
 	super(map_data, chick)
-	var rules := chick.data as ChickData
-	fishing = Fishing.new(_random, rules.fish_windows)
+	fishing = Fishing.new(_random, chick.rules.fish_windows)
 	wolf = TrappedWolf.new(chick, map.places[&"wolf"])
-	hits = {&"bitten": BITE_THROWS * rules.wolf_range}
-	milestones = [&"trap_opened"]
+	hits = {&"bitten": BITE_THROWS * chick.rules.wolf_range}
+	milestones.append_array([&"rod_made", &"fish_caught", &"fish_thrown", &"trap_opened"])
 	for gate in map.gates:
 		for tree in gate.trees:
 			_gate_trees.append(ObstacleData.create(&"dark_spruce", tree, GateData.CLOSED_RADIUS))
@@ -146,6 +145,8 @@ func finish(what: StringName) -> Array[WorldEvent]:
 			events.append(_feed_wolf())
 		&"open":
 			events.append(_open_trap())
+		_:
+			return super(what)
 	return events
 
 

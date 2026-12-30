@@ -1,7 +1,7 @@
 class_name FrogSong
 extends RefCounted
 ## Žabí písnička: žába zakváká tóny a rozsvítí lekníny. Kuřátko po nich skáče ve stejném pořadí,
-## na první může některé i dojít, viz ChickData. Co žába začne zpívat, dozpívá,
+## na první jde v lehčí hře i dojít, viz DifficultyData. Co žába začne zpívat, dozpívá,
 ## ať kuřátko mezitím dělá cokoli.
 ## Lekníny z dozpívaných slok zůstanou nad vodou, po poslední sloce už jen jedna cesta z nich.
 
@@ -30,7 +30,7 @@ var verses: int = 0
 var lit: int = -1
 
 var _map: MapData
-var _rules: ChickData
+var _rules: DifficultyData
 var _steps: int = 0
 var _mistakes: int = 0
 ## Hodiny zpěvu: záporné odpočítávají pauzu, od nuly běží tóny.
@@ -45,7 +45,7 @@ var _since_step: float = INF
 var _lost := PackedInt32Array()
 
 
-func _init(map: MapData, rules: ChickData) -> void:
+func _init(map: MapData, rules: DifficultyData) -> void:
 	_map = map
 	_rules = rules
 

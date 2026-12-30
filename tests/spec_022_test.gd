@@ -22,7 +22,7 @@ func after() -> void:
 func _enter_bear_forest(id: StringName, at: Vector2, deeds: Array[StringName] = []) -> void:
 	GameFixture.forget_save()
 	var data: CharacterData = load("res://content/chicks/%s/chick.tres" % id)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	_game.clock.day_seconds = 100000.0
 	BearLevel.prepare(_game.chick)
 	for deed: StringName in deeds + [BearLevel.FEATHER]:
@@ -202,16 +202,22 @@ func test_bees_do_nothing_to_anyone_but_the_bear() -> void:
 		assert_bool(_game.wolf.is_shown()).is_true()
 
 
-func test_loaded_game_has_the_bear_only_until_the_mother_is_free() -> void:
+func test_loaded_game_has_the_bear_only_until_the_bees_chase_him_away() -> void:
 	for id in CHICKS:
 		_enter_bear_forest(id, HIVE)
-		_chase_the_bear_away()
+		_hold_the_bear()
 		_game._save()
 		_load_again(id)
 		assert_bool(_level.is_bear_gone()).is_false()
 		assert_bool(_bear.is_lying()).is_true()
 		assert_vector(_bear.character.position).is_equal(DEN)
 		assert_bool(_level.hive.is_there()).is_true()
+		assert_bool(_level.trunk.is_there()).is_true()
+		_game._appear_at(HIVE)
+		_chase_the_bear_away()
+		_load_again(id)
+		_check_no_bear()
+		assert_bool(_level.hive.is_there()).is_false()
 		assert_bool(_level.trunk.is_there()).is_true()
 		_game.chick.remember(&"mother_free")
 		_game._save()
@@ -225,6 +231,6 @@ func test_loaded_game_has_the_bear_only_until_the_mother_is_free() -> void:
 
 func _load_again(id: StringName) -> void:
 	var data: CharacterData = load("res://content/chicks/%s/chick.tres" % id)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	_game.clock.day_seconds = 100000.0
 	_come(BY_LOG)

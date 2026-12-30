@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Namaluje opakovatelné textury země: hustou nízkou trávu a kyprou hlínu.
+"""Namaluje opakovatelné textury země: hustou nízkou trávu, kyprou hlínu a hladký šum pro skvrny, mraky a vodu.
 
 Použití: .venv/bin/python tools/make_ground.py
 Obrázek je kreslený tak, jak ho vidí šikmá kamera. Na zem ho natáhne world/ground.gdshader.
@@ -92,7 +92,20 @@ def soil() -> Image.Image:
     return canvas.resize((SIZE, SIZE), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.5))
 
 
+def noise() -> Image.Image:
+    """Náhodné hodnoty na mřížce 64 × 64 s hladkými přechody. Shader je čte místo toho, aby je počítal."""
+    cells, size = 64, 512
+    grid = np.random.default_rng(4).random((cells, cells))
+    at = (np.arange(size) + 0.5) * cells / size - 0.5
+    cell = np.floor(at).astype(int)
+    share = at - cell
+    share = share * share * (3 - 2 * share)
+    rows = grid[cell % cells] * (1 - share)[:, None] + grid[(cell + 1) % cells] * share[:, None]
+    smooth = rows[:, cell % cells] * (1 - share) + rows[:, (cell + 1) % cells] * share
+    return Image.fromarray((smooth * 255).round().astype("uint8"))
+
+
 OUT.mkdir(parents=True, exist_ok=True)
-for name, paint in (("grass", grass), ("soil", soil)):
+for name, paint in (("grass", grass), ("soil", soil), ("noise", noise)):
     paint().save(OUT / f"{name}.png")
 print("Hotovo.")

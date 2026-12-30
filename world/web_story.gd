@@ -4,6 +4,11 @@ extends Story
 
 const WEB_WIDTH := 3.4
 const WEB_UP := 0.35
+## O kolik blíž ke kameře pavučina stojí, než je její místo na mapě.
+const WEB_FRONT := 0.4
+## Ovál na zemi, který je skrz pavučinu vidět, když k ní kuřátko z kterékoli strany přichází:
+## střed měřený od pavučiny a poloviční šířka a hloubka. Ověřuje ho web_view_test.gd.
+const SEEN_THROUGH := Rect2(0, -4.1, 3.2, 5.4)
 ## Hromádky listí: místo vůči středu a šířka. Jedna ucpává ústí kmene, druhá leží před ním.
 const LEAVES: Array[Vector3] = [Vector3(0.25, -0.6, 1.6), Vector3(-0.05, 0.3, 2.0)]
 ## Jak velké jsou hromádky, když z nich skoro nic nezbývá.
@@ -14,6 +19,7 @@ var _level: WebLevel
 var _mouse := MouseBody.new()
 var _spider := SpiderBody.new()
 var _frog := FrogBody.new()
+var _acorns := FallenAcorns.new()
 var _pads: LilyPads
 var _whole: Sprite3D
 var _torn: Sprite3D
@@ -23,20 +29,25 @@ var _heaps: Array[Sprite3D] = []
 
 
 func _init(level: WebLevel) -> void:
+	super(level)
 	_level = level
 
 
 func _ready() -> void:
-	var web := _level.map.places[&"web"] + Vector2(0, 0.4)
+	var web := _level.map.places[WebLevel.WEB] + Vector2(0, WEB_FRONT)
 	_whole = Picture.stand(self, "scenery/web", web, WEB_WIDTH, 0.05)
 	_torn = Picture.stand(self, "scenery/web_torn", web, WEB_WIDTH, 0.05)
 	Picture.lift(_whole, WEB_UP)
 	Picture.lift(_torn, WEB_UP)
+	# Vlákna do hloubky nepíšou, rostliny za nimi by je proto přemalovaly.
+	_whole.sorting_offset = Meadow.AFTER_PLANTS
+	_torn.sorting_offset = Meadow.AFTER_PLANTS
 	# Při opravě se obě pavučiny prolínají, celá proto musí umět být poloprůhledná.
 	_whole.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 	add_child(_nest)
 	_nest.build(_level.map.places[&"bed"])
 	_build_leaves()
+	add_child(_acorns)
 	add_child(_mouse)
 	add_child(_spider)
 	_pads = LilyPads.new(_level.song, _level.map.pads)
@@ -44,7 +55,8 @@ func _ready() -> void:
 	add_child(_frog)
 
 
-func refresh(_darkness: float, delta: float) -> void:
+func refresh(darkness: float, delta: float) -> void:
+	super(darkness, delta)
 	var repair := _level.repair
 	var mended := repair.mended() if _level.is_mouse_free() else 1.0
 	_whole.modulate.a = mended
@@ -54,6 +66,7 @@ func refresh(_darkness: float, delta: float) -> void:
 	_leaves.visible = not _level.leaves.is_gone
 	var heap := lerpf(FEW_LEAVES, 1.0, _level.leaves.left())
 	_leaves.scale = _leaves.scale.lerp(Vector3.ONE * heap, minf(1.0, delta * 9.0))
+	_acorns.refresh(_level.life.acorns.places)
 	_mouse.is_caught = not _level.is_mouse_free()
 	_show(_mouse, _level.mouse, delta)
 	_spider.visible = _level.is_mouse_free() and not repair.phase.is_empty()
@@ -65,6 +78,7 @@ func refresh(_darkness: float, delta: float) -> void:
 
 
 func react(event: WorldEvent) -> void:
+	super(event)
 	if event.kind == &"web_cut":
 		var swing := func(t: float) -> void: _whole.rotation.z = sin(t * 30.0) * (1.0 - t) * 0.12
 		create_tween().tween_method(swing, 0.0, 1.0, 0.6)
@@ -96,11 +110,17 @@ func bubbles() -> Array[Bubble]:
 	var frog := _level.song.frog.icon()
 	var mouse := _level.mouse.icon() if frog.is_empty() else &""
 	var spider := _level.spider.icon() if _spider.visible else &""
-	return [
+	var animals: Array[Bubble] = [
 		Bubble.new(frog, _frog.position + _frog.above_head()),
 		Bubble.new(mouse, _mouse.position + _mouse.above_head()),
 		Bubble.new(spider, _spider.position + _spider.above_head()),
 	]
+	return animals + super()
+
+
+## Byla by rostlina na místě place vidět skrz pavučinu, nebo by ji zepředu zakrývala?
+static func is_seen_through(web: Vector2, place: Vector2) -> bool:
+	return ((place - web - SEEN_THROUGH.position) / SEEN_THROUGH.size).length() < 1.0
 
 
 func _build_leaves() -> void:

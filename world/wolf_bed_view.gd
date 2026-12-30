@@ -12,8 +12,5 @@ const SHADE := 1.7
 func build(at: Vector2) -> void:
 	var corner := at + Vector2(0, CORNER)
 	Picture.shadow(self, SHADE, at + Vector2(0, 0.2))
-	# Sláma je promítnutá na zem. Na obrazovce vypadá stejně, ale vlka nikdy nezakryje.
-	var straw := Picture.stand(self, "scenery/wolf_bed", corner, WIDTH, SINK)
-	straw.rotation.x = -PI / 2.0
-	straw.scale.y = Meadow.DEPTH_PER_HEIGHT
+	Picture.stand_inside(self, "scenery/wolf_bed", corner, WIDTH, SINK)
 	Picture.stand(self, "scenery/wolf_bed_front", corner, WIDTH, SINK)

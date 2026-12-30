@@ -7,7 +7,7 @@ extends "res://tests/reunion_suite.gd"
 func test_reunion_follows_the_fall_of_the_hive() -> void:
 	for id in CHICKS:
 		GameFixture.forget_save()
-		_game = Game.new(_data(id), SaveFile.new(GameFixture.save_path()))
+		_game = GameFixture.open(_data(id))
 		_game.clock.day_seconds = 100000.0
 		BearLevel.prepare(_game.chick)
 		_come()
@@ -176,7 +176,7 @@ func test_loaded_game_after_the_reunion_has_no_second_one() -> void:
 		assert_str(String(_level.offer())).is_empty()
 
 
-## Hra uložená před přivítáním začíná znovu od spícího medvěda, máma pořád čeká ve stromě.
+## Hra uložená před přivítáním pokračuje bez medvěda (H344), máma pořád čeká ve stromě.
 func test_loaded_game_before_the_end_of_the_reunion_keeps_the_mother_in_the_tree() -> void:
 	for id in CHICKS:
 		_open(id, BY_LOG)
@@ -184,7 +184,7 @@ func test_loaded_game_before_the_end_of_the_reunion_keeps_the_mother_in_the_tree
 		_wait_for(&"hug")
 		_load_again(id)
 		assert_bool(_level.trunk.is_there()).is_true()
-		assert_bool(_level.is_bear_gone()).is_false()
+		assert_bool(_level.is_bear_gone()).is_true()
 		assert_int(_game.chick.hearts.most).is_equal(3)
 		assert_bool(_reunion.is_on()).is_false()
 

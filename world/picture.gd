@@ -5,6 +5,12 @@ extends RefCounted
 ## Obrázky jsou zakloněné, aby se na ně šikmá kamera dívala skoro kolmo.
 const TILT := -0.75
 const LIFT := 0.03
+## Co leží na zemi nebo na hladině. Vítr s tím nehýbe a stín to nevrhá.
+const LYING: Array[String] = ["scenery/leaf", "scenery/bear_prints", "plants/lily"]
+const TREES_SHADOW := 0.30
+const THINGS_SHADOW := 0.34
+## Vržené stíny se kreslí před vším ostatním, co na louce stojí.
+const SHADOW_ORDER := -5000.0
 
 
 ## Jedna věc, se kterou se hýbe. width je šířka v metrech, sink podíl výšky pod zemí.
@@ -23,6 +29,22 @@ static func stand(
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
 	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	parent.add_child(sprite)
+	return sprite
+
+
+## Vnitřek domečku nebo pelíšku. Stojí tam, kde jeho přední díl, takže spolu lícují z každé strany,
+## ale toho, kdo je uvnitř nebo vedle, nezakryje, viz inside.gdshader. Hloubku má jako zem.
+static func stand_inside(
+	parent: Node3D, picture: String, at: Vector2, width: float, sink: float = 0.06
+) -> Sprite3D:
+	var sprite := stand(parent, picture, at, width, sink)
+	var paint := ShaderMaterial.new()
+	paint.shader = load("res://world/inside.gdshader")
+	paint.set_shader_parameter("picture", sprite.texture)
+	paint.set_shader_parameter("plane_at", Vector3(0, LIFT, 0))
+	sprite.material_override = paint
+	# Přední díl se kreslí až po něm, i když jsou oba na stejném místě.
+	sprite.sorting_offset = -0.1
 	return sprite
 
 
@@ -52,6 +74,8 @@ static func crowd(
 	mesh.size = Vector2(1.0, ratio)
 	mesh.center_offset = Vector3(0, ratio * (0.5 - sink), 0)
 	mesh.material = _paint(image)
+	if picture not in LYING:
+		mesh.material = _grow(image, casts(picture))
 	# Kreslí se odzadu dopředu, jinak by měkké okraje překryly věci za nimi.
 	var ordered := Array(places)
 	ordered.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.y < b.y)
@@ -67,7 +91,69 @@ static func crowd(
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = multi
 	parent.add_child(node)
+	if casts(picture):
+		_cast_crowd(node, image)
 	return node
+
+
+## Vrhá tahle věc stín? Rostliny ne, je jich moc a jsou nízké.
+static func casts(picture: String) -> bool:
+	return picture.begins_with("scenery/") and picture not in LYING
+
+
+## Kudy jde kuřátko: tráva se před ním rozhrne.
+static func part_grass(at: Vector3) -> void:
+	RenderingServer.global_shader_parameter_set(&"walker", at)
+
+
+## Rostlina nebo strom, se kterým hýbe vítr.
+static func _grow(image: Texture2D, is_tree: bool) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = load("res://world/plants.gdshader")
+	material.set_shader_parameter("picture", image)
+	material.set_shader_parameter("wind", 0.012 if is_tree else 0.07)
+	material.set_shader_parameter("yields", 0.0 if is_tree else 1.0)
+	material.set_shader_parameter("soft_base", 0.035 if is_tree else 0.16)
+	return material
+
+
+## Stín stojící věci, vržený na zem směrem od slunce. Zmizí i hýbe se s ní.
+static func cast_from(sprite: Sprite3D) -> void:
+	var size := sprite.texture.get_size() * sprite.pixel_size
+	cast(sprite, sprite.texture, size, size.y / 2.0 + sprite.offset.y * sprite.pixel_size)
+
+
+## Totéž pro obrázek, který není Sprite3D: size je v metrech a middle výška jeho středu nad patou.
+static func cast(parent: Node3D, image: Texture2D, size: Vector2, middle: float) -> void:
+	var mesh := QuadMesh.new()
+	mesh.size = size
+	mesh.center_offset = Vector3(0, middle, 0)
+	mesh.material = _cast_paint(image, THINGS_SHADOW)
+	var node := MeshInstance3D.new()
+	node.mesh = mesh
+	node.sorting_offset = SHADOW_ORDER
+	# Stín leží jinde než obrázek, bez rezervy by zmizel s ním u kraje obrazovky.
+	node.extra_cull_margin = size.y
+	parent.add_child(node)
+
+
+## Stíny všech stromů najednou: tytéž obrázky na týchž místech, jen jinak nakreslené.
+static func _cast_crowd(trees: MultiMeshInstance3D, image: Texture2D) -> void:
+	var node := MultiMeshInstance3D.new()
+	node.multimesh = trees.multimesh
+	node.material_override = _cast_paint(image, TREES_SHADOW)
+	node.sorting_offset = SHADOW_ORDER
+	node.extra_cull_margin = 8.0
+	trees.get_parent().add_child(node)
+
+
+static func _cast_paint(image: Texture2D, strength: float) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = load("res://world/cast.gdshader")
+	material.set_shader_parameter("picture", image)
+	material.set_shader_parameter("strength", strength)
+	material.render_priority = -1
+	return material
 
 
 ## Měkký stín na zemi. Drží věci na louce, aby nevypadaly přilepené.
@@ -79,8 +165,8 @@ static func shadow(parent: Node3D, radius: float, at: Vector2 = Vector2.ZERO) ->
 static func shadows(parent: Node3D, places: PackedVector3Array) -> void:
 	var fade := GradientTexture2D.new()
 	fade.gradient = Gradient.new()
-	fade.gradient.set_color(0, Color(0.06, 0.14, 0.02, 0.5))
-	fade.gradient.set_color(1, Color(0.06, 0.14, 0.02, 0.0))
+	fade.gradient.set_color(0, Color(0.05, 0.13, 0.08, 0.42))
+	fade.gradient.set_color(1, Color(0.05, 0.13, 0.08, 0.0))
 	fade.fill = GradientTexture2D.FILL_RADIAL
 	fade.fill_from = Vector2(0.5, 0.5)
 	fade.fill_to = Vector2(1.0, 0.5)

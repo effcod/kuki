@@ -18,11 +18,12 @@ func after_test() -> void:
 func _open(chick: StringName, map: StringName = &"meadow") -> void:
 	GameFixture.forget_save()
 	Main.chosen = chick
+	Main.difficulty = GameFixture.difficulty_of(chick)
 	var screen: SubViewport = auto_free(SubViewport.new())
 	screen.size = SCREEN
 	add_child(screen)
 	_main = auto_free((load("res://world/main.tscn") as PackedScene).instantiate())
-	_main.save_path = GameFixture.save_path()
+	_main.save_path = SaveFile.NOWHERE
 	_main.opens_with_hatching = false
 	_main.opens_menu = false
 	screen.add_child(_main)

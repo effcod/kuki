@@ -22,18 +22,19 @@ func after_test() -> void:
 func _start(chick: StringName) -> void:
 	GameFixture.forget_save()
 	var data: CharacterData = load(Main.CHICK % chick)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	_heard.clear()
 	_game.happened.connect(func(event: WorldEvent) -> void: _heard.append(event.kind))
 
 
 func _open_main(chick: StringName, map: StringName) -> Main:
 	Main.chosen = chick
+	Main.difficulty = GameFixture.difficulty_of(chick)
 	var screen: SubViewport = auto_free(SubViewport.new())
 	screen.size = SCREEN
 	add_child(screen)
 	var main: Main = auto_free((load("res://world/main.tscn") as PackedScene).instantiate())
-	main.save_path = GameFixture.save_path()
+	main.save_path = SaveFile.NOWHERE
 	main.opens_with_hatching = false
 	main.opens_menu = false
 	screen.add_child(main)
@@ -221,5 +222,5 @@ func test_undergrowth_livens_up_the_bear_forest() -> void:
 		for id in map.places:
 			if id.begins_with("burrow"):
 				assert_float(place.distance_to(map.places[id])).is_greater(2.0)
-	# Do překážek nic nepřibylo, honička je stejná.
-	assert_int(map.obstacles.size()).is_equal(107)
+	# Do překážek podrost nepřibyl, honička je stejná. Tři z nich jsou kameny k odvalení.
+	assert_int(map.obstacles.size()).is_equal(103)

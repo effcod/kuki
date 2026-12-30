@@ -28,6 +28,7 @@ func _init(trunk: FallenLog, places: Dictionary[StringName, Vector2]) -> void:
 	add_child(_log)
 	Picture.shadow(_log, LOG_WIDTH * 0.5, at + Vector2(0, 0.1))
 	_picture = Picture.stand(_log, "scenery/fallen_log", at + LOG_AT, LOG_WIDTH, LOG_SINK)
+	Picture.cast_from(_picture)
 	var tree := places[&"tree"] + EYES_AT
 	_eyes.position = Vector3(tree.x, EYES_UP, tree.y)
 	_eyes.scale.y = 0.0

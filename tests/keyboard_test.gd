@@ -21,7 +21,7 @@ func after() -> void:
 func _open_main() -> Main:
 	var scene: PackedScene = load("res://world/main.tscn")
 	var main: Main = auto_free(scene.instantiate())
-	main.save_path = GameFixture.save_path()
+	main.save_path = SaveFile.NOWHERE
 	main.opens_with_hatching = false
 	main.opens_menu = false
 	add_child(main)
@@ -75,6 +75,7 @@ func test_every_key_does_its_own_thing() -> void:
 		KEY_SPACE: &"jump",
 		KEY_E: &"dig",
 		KEY_ENTER: &"dig",
+		KEY_KP_ENTER: &"dig",
 		KEY_H: &"enjoy",
 		KEY_Q: &"enjoy",
 	}

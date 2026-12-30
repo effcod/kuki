@@ -29,9 +29,10 @@ func after() -> void:
 func _open_trap(id: StringName, side: Vector2) -> void:
 	GameFixture.forget_save()
 	Main.chosen = id
+	Main.difficulty = GameFixture.difficulty_of(id)
 	var scene: PackedScene = load("res://world/main.tscn")
 	_main = auto_free(scene.instantiate())
-	_main.save_path = GameFixture.save_path()
+	_main.save_path = SaveFile.NOWHERE
 	_main.opens_with_hatching = false
 	add_child(_main)
 	GameFixture.keep_assets()

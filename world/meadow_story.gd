@@ -17,24 +17,20 @@ var _bed := WolfBedView.new()
 ## Máma, nová fotka a schránka po závěru hry.
 var _family := FamilyHome.new()
 var _old_photo := OldPhotoView.new()
-var _rocks: RockView
 var _butterfly := MeadowButterfly.new()
 var _acorns: Acorns
-## Naposledy ukázaná řada strčení. Po odvalení mizí celá vybarvená.
-var _pushes: Vector2i
 
 
 func _init(level: MeadowLevel) -> void:
+	super(level)
 	_level = level
 	_map = level.map
-	_rocks = RockView.new(level.rocks)
 	_acorns = Acorns.new(level)
 
 
 func _ready() -> void:
 	add_child(squirrel)
 	add_child(props)
-	add_child(_rocks)
 	add_child(_acorns)
 	props.build(_map)
 	_bowl_water = Picture.stand(
@@ -43,7 +39,7 @@ func _ready() -> void:
 	_bowl_water.position += Vector3(0, 0.02, 0.02)
 	_stone = _pivot(Vector3(_level.stone.position.x, 0, _level.stone.position.y))
 	Picture.shadow(_stone, 0.85, Vector2(0, 0.2))
-	Picture.stand(_stone, "scenery/rock", Vector2(0, 0.42), STONE_WIDTH, 0.08)
+	Picture.cast_from(Picture.stand(_stone, "scenery/rock", Vector2(0, 0.42), STONE_WIDTH, 0.08))
 	_build_sparkle()
 	add_child(_bed)
 	_bed.build(_level.bed.at)
@@ -56,6 +52,7 @@ func _ready() -> void:
 
 
 func refresh(darkness: float, delta: float) -> void:
+	super(darkness, delta)
 	squirrel.carried = _level.quest.carried() if _level.water.solved else 0.0
 	squirrel.down = _level.errands.trip.down()
 	_bed.visible = _level.bed.is_ready
@@ -70,7 +67,6 @@ func refresh(darkness: float, delta: float) -> void:
 	_bowl_water.visible = share > 0.0
 	var stone := Vector3(_level.stone.position.x, 0, _level.stone.position.y)
 	_stone.position = _stone.position.lerp(stone, minf(1.0, delta * 5.0))
-	_rocks.refresh(delta)
 	_acorns.refresh(chick.who)
 	_sparkle.visible = _level.stump.sickle_taken and _level.quest.solved and not _level.is_open()
 	_sparkle.rotation.y += delta * 2.0
@@ -80,15 +76,13 @@ func refresh(darkness: float, delta: float) -> void:
 
 func react(event: WorldEvent) -> void:
 	_family.react(event)
-	_rocks.react(event)
+	super(event)
 	match event.kind:
 		&"squirrel_answered":
 			squirrel.glance(Vector2(chick.position.x, chick.position.z))
 		&"stone_shaken":
 			if event.position == _level.stone.position:
 				RockView.swing(_stone, _level.stone_quest.progress())
-		&"stone_rolled", &"rock_rolled":
-			_pushes.y = _pushes.x
 		&"acorn_stored":
 			props.catch_acorn()
 		&"board_placed":
@@ -109,22 +103,7 @@ func react(event: WorldEvent) -> void:
 func bubbles() -> Array[Bubble]:
 	var over_squirrel := squirrel.position + squirrel.above_head()
 	var shown: Array[Bubble] = [Bubble.new(_level.squirrel.icon(), over_squirrel)]
-	var row := _push_row()
-	# Dokud se nestrkalo, řada v seznamu není. Pak už zůstane, aby měla kde zmizet.
-	if row.total > 0:
-		shown.append(row)
-	return shown + _family.bubbles()
-
-
-## Řada strčení nad kuřátkem, každé hotové se vybarví. Těžší hra ji neukazuje.
-func _push_row() -> Bubble:
-	var pushes := _level.pushes()
-	if pushes.x > 0:
-		_pushes = pushes
-	var row := Bubble.new(&"push" if pushes.x > 0 else &"", chick.position + chick.above_head())
-	row.total = _pushes.x
-	row.done = _pushes.y
-	return row
+	return shown + super() + _family.bubbles()
 
 
 ## Kde leží dřívko. INF znamená, že ho někdo nese nebo už je z něj prkénko.

@@ -17,7 +17,7 @@ func after() -> void:
 func _open_main() -> Main:
 	var scene: PackedScene = load("res://world/main.tscn")
 	var main: Main = auto_free(scene.instantiate())
-	main.save_path = GameFixture.save_path()
+	main.save_path = SaveFile.NOWHERE
 	main.opens_with_hatching = false
 	add_child(main)
 	GameFixture.keep_assets()
@@ -120,6 +120,7 @@ func test_escape_leaves_to_menu_and_day_goes_on_after_return() -> void:
 func test_hearts_are_shown_from_the_first_map_where_they_can_be_lost() -> void:
 	for id: StringName in [&"rainbow", &"red"]:
 		Main.chosen = id
+		Main.difficulty = GameFixture.difficulty_of(id)
 		GameFixture.forget_save()
 		_main = _open_main()
 		Main.chosen = &"red"

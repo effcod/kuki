@@ -19,6 +19,7 @@ Nahrazuje přistrkování pařezu pod dutinu ze zadání [001](001-proof-of-conc
 | kuřátko má srp | veverka jednou za den ukáže na konec cesty k vysoké trávě, tam se to třpytí |
 | kuřátko za chůze vejde do spadlého oříšku | oříšek se odkutálí kousek dál a zůstane ležet, jinak se nic nestane (H317, H318) |
 | den skončí uprostřed veverčiny cesty | ráno je na stromě a cestu si zopakuje, nic se neztratí |
+| korýtko je plné nebo se kámen s dřívkem odvalil | hra se hned uloží (H385) |
 | hráč má uloženou starší hru | pokračuje; kdo už měl srp, ten mu zůstane |
 
 ## Co tu ještě není

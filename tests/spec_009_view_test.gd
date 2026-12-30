@@ -20,7 +20,7 @@ func after_test() -> void:
 
 func _open_main() -> Main:
 	var main: Main = auto_free(MAIN.instantiate())
-	main.save_path = GameFixture.save_path()
+	main.save_path = SaveFile.NOWHERE
 	main.opens_menu = false
 	add_child(main)
 	GameFixture.keep_assets()
@@ -186,7 +186,7 @@ func test_lonely_chick_has_a_sad_bubble() -> void:
 		screen.size = size
 		add_child(screen)
 		var main: Main = auto_free(MAIN.instantiate())
-		main.save_path = GameFixture.save_path()
+		main.save_path = SaveFile.NOWHERE
 		main.opens_menu = false
 		screen.add_child(main)
 		main.set_process(false)

@@ -4,14 +4,11 @@ extends GdUnitTestSuite
 const MAIN: PackedScene = preload("res://world/main.tscn")
 const LONG := "Příšerňoučká"
 ## Obrazovka 16:9 a dlouhý telefon 20:9.
-const SCREENS: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1600, 720)]
+const SCREENS: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1600, 720), Vector2i(1280, 960)]
 
 
 func after_test() -> void:
-	Main._paused.clear()
-	Main._nicknames.clear()
-	Main.chosen = &"red"
-	GameFixture.forget_save()
+	GameFixture.forget_everything()
 
 
 ## Testy běží v malém čtvercovém okně, místa na obrazovce by v něm nebyla jako ve hře.
@@ -32,9 +29,9 @@ func _open_choose(size: Vector2i = SCREENS[0]) -> Choose:
 
 func _open_main(chick: StringName, saves: bool = false, map: String = "") -> Main:
 	Main.chosen = chick
+	Main.difficulty = GameFixture.difficulty_of(chick)
 	var main: Main = auto_free(MAIN.instantiate())
-	main.save_path = GameFixture.save_path()
-	main.saves_to_disk = saves
+	main.save_path = Main.saved_at(chick) if saves else SaveFile.NOWHERE
 	main.arguments = ["--map=" + map] if map else []
 	main.opens_with_hatching = false
 	main.opens_menu = false
@@ -103,6 +100,7 @@ func test_escape_and_the_back_button_leave_the_old_name() -> void:
 	assert_str(choose.name_of(&"rainbow")).is_equal("Maja")
 	assert_bool(choose.is_closed).is_false()
 	# Teprve další Esc zavře hru.
+	choose._shown_for = Choose.STAYS_OPEN_FOR
 	_press(choose, KEY_ESCAPE)
 	assert_bool(choose.is_closed).is_true()
 
@@ -115,7 +113,7 @@ func test_touch_confirms_or_cancels_and_never_chooses() -> void:
 		field.no_center(): "Juli", field.yes_center(): "Eva", choose.center_of(&"rainbow"): "Eva"
 	}
 	for at in taps:
-		Main._nicknames.clear()
+		GameFixture.forget_everything()
 		_tap(choose, choose.name_area(&"red").get_center())
 		_write(choose, "Eva")
 		# Klepnutí do políčka psaní neukončí.
@@ -165,15 +163,35 @@ func test_name_goes_with_the_game_and_its_save() -> void:
 	var main := _open_main(&"red", true)
 	assert_str(main.game.chick.nickname).is_equal("Eva")
 	main.game._save()
-	assert_str(SaveFile.new(GameFixture.save_path()).read().chick_name).is_equal("Eva")
-	# Po novém spuštění hry ho úvodní obrazovka zná z uložené hry.
+	assert_str(SaveFile.new(Main.saved_at(&"red")).read().chick_name).is_equal("Eva")
+	# Po novém spuštění hry ho úvodní obrazovka zná, i kdyby bylo jen v uložené hře.
 	Main._nicknames.clear()
-	assert_str(Main.nickname(&"red", GameFixture.save_path())).is_equal("Eva")
+	assert_str(Main.nickname(&"red")).is_equal("Eva")
+	DirAccess.remove_absolute(Main._on_disk(Main.NAMES_FILE))
+	Main._nicknames.clear()
+	assert_str(Main.nickname(&"red")).is_equal("Eva")
 	Main._nicknames.clear()
 	assert_str(_open_main(&"red", true).game.chick.nickname).is_equal("Eva")
 	# Původní jméno přebije to uložené.
 	Main.rename(&"red", "")
 	assert_str(_open_main(&"red", true).game.chick.nickname).is_empty()
+
+
+## Jméno se uloží hned, i když se za kuřátko ještě nehrálo, a druhému se nic nestane.
+func test_name_is_remembered_without_any_game() -> void:
+	Main.rename(&"red", "Eva")
+	Main._nicknames.clear()
+	Main.rename(&"rainbow", "Žofie")
+	Main._nicknames.clear()
+	assert_str(Main.nickname(&"red")).is_equal("Eva")
+	assert_str(Main.nickname(&"rainbow")).is_equal("Žofie")
+	for nonsense: String in ["", "[1]", '{"red": 5, "rainbow": "Eliška z dlouhé louky"}']:
+		var file := FileAccess.open(Main._on_disk(Main.NAMES_FILE), FileAccess.WRITE)
+		file.store_string(nonsense)
+		file.close()
+		Main._nicknames.clear()
+		assert_str(Main.nickname(&"red")).is_empty()
+		assert_int(Main.nickname(&"rainbow").length()).is_less_equal(12)
 
 
 func test_paused_game_gets_the_new_name() -> void:

@@ -22,13 +22,13 @@ Stav: **zadáno zadavatelem** (2026-12-29, H54, H76, H91; 2026-12-30, H134, H135
 | vrací se po hotových leknínech ke sloce, na kterou ještě nedoskočí | skok míří na hotový leknín, i když vedle něj leží špatný |
 | chybuje v jedné sloce dvakrát | další správný leknín svítí, dokud na něj kuřátko neskočí |
 | chvíli nic nedělá | žába zazpívá zbytek sloky znovu |
-| skočí za Juli na leknín, který do žádné sloky nepatří | leknín se potopí a do konce levelu už se nevynoří; po načtení hry nebo když level začne znovu, je zpátky |
+| skočí v těžší hře na leknín, který do žádné sloky nepatří | leknín se potopí a do konce levelu už se nevynoří; po načtení hry nebo když level začne znovu, je zpátky |
 | zvládne poslední sloku | nad vodou zůstane jen jedna řada, v každém sloupci jeden leknín; tam i zpět se po ní musí skákat, ostatní se potopí; platí to i po načtení |
 | po dozpívané písničce spadne do vody | doplave na bližší břeh, i když vyšlo z toho druhého |
 | jde po leknínech pěšky | nespadne z nich, spadnout jde jen skokem; na jiný leknín sloky než první se pěšky nedostane |
 | má natrénovaný let a rozběhne se | jezero přeletí jako dřív a písnička je hotová, na cestu zpět mu zůstane stejná řada |
 | hráč uloží a spustí hru znovu | hotové sloky zůstanou |
-| hraje se za Juli | na první leknín musí skočit a žába napovídá méně, viz [030](030-difficulty.md) |
+| hraje se těžší hra | na první leknín musí skočit a žába napovídá méně, viz [030](030-difficulty.md) |
 
 ## Co tu ještě není
 

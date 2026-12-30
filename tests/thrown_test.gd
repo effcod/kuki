@@ -38,9 +38,10 @@ func after() -> void:
 
 func _open(id: StringName, map: StringName) -> void:
 	Main.chosen = id
+	Main.difficulty = GameFixture.difficulty_of(id)
 	var scene: PackedScene = load("res://world/main.tscn")
 	_main = auto_free(scene.instantiate())
-	_main.save_path = GameFixture.save_path()
+	_main.save_path = SaveFile.NOWHERE
 	_main.opens_with_hatching = false
 	add_child(_main)
 	GameFixture.keep_assets()
@@ -209,7 +210,7 @@ func test_chick_bitten_by_the_wolf_is_seen() -> void:
 	for id in CHICKS:
 		_open(id, &"wolf_forest")
 		var wolf := _main.game.map.places[&"wolf"]
-		var reach := TrappedWolf.REACHES * (_main.game.chick.data as ChickData).wolf_range
+		var reach := TrappedWolf.REACHES * _main.game.chick.rules.wolf_range
 		var tried := 0
 		for from in _places(wolf, reach, 0.25):
 			tried += 1

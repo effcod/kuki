@@ -1,6 +1,7 @@
 class_name Story
 extends Node3D
-## Obraz úkolů jedné mapy: zvířata a věci, které se během hry mění. Mapa bez úkolů si vystačí s ním.
+## Obraz úkolů jedné mapy: zvířata a věci, které se během hry mění. Mapa bez úkolů si vystačí s ním,
+## sám ukazuje jen kameny k odvalení.
 ## Mapa s vlastními úkoly má třídu, která z téhle dědí, a zapíše se do open().
 
 const SHAKE_SECONDS := 0.9
@@ -11,6 +12,12 @@ var chick: ChickBody
 var friend: ChickBody
 ## Kde na mapě rostou květiny.
 var flowers := PackedVector2Array()
+var _rocks: RockView
+
+
+func _init(level: Level) -> void:
+	_rocks = RockView.new(level)
+	add_child(_rocks)
 
 
 static func open(level: Level) -> Story:
@@ -22,11 +29,11 @@ static func open(level: Level) -> Story:
 		return ForestStory.new(level as ForestLevel)
 	if level is BearLevel:
 		return BearStory.new(level as BearLevel)
-	return Story.new()
+	return Story.new(level)
 
 
-func refresh(_darkness: float, _delta: float) -> void:
-	pass
+func refresh(_darkness: float, delta: float) -> void:
+	_rocks.refresh(delta)
 
 
 ## Lístek přeletí obloukem z místa na místo a zmizí.
@@ -58,13 +65,14 @@ func _drop_leaves(top: Vector3, spread: float, count: int, tint: Color = Color.W
 		_throw_leaf(from, to, 0.5, randf_range(0.7, 1.2)).modulate = tint
 
 
-func react(_event: WorldEvent) -> void:
-	pass
+func react(event: WorldEvent) -> void:
+	_rocks.react(event)
 
 
 ## Bubliny nad zvířaty, každé má v seznamu pořád stejné místo. Kdo nic nechce, má prázdnou ikonu.
+## Tady je jen řada strčení nad kuřátkem.
 func bubbles() -> Array[Bubble]:
-	return []
+	return _rocks.bubbles(chick.position + chick.above_head())
 
 
 ## Smyčky ze Sounds.LOOPS, které mají znít, a jak silně, od 0.0 do 1.0.

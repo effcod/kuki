@@ -11,7 +11,7 @@ func after() -> void:
 
 func _open(chick: String) -> Game:
 	var data: CharacterData = load("res://content/chicks/%s/chick.tres" % chick)
-	return Game.new(data, SaveFile.new(GameFixture.save_path()))
+	return GameFixture.open(data)
 
 
 func _free_mouse(game: Game) -> void:

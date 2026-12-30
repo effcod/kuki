@@ -100,8 +100,8 @@ Pamatuje si poslední dobrou a poslední špatnou věc. Víc dítě stejně nepo
 **Realisticky:** nemusíme počítat, co zvířata dělají na mapě, kde kuřátko není. Stačí je při příchodu postavit tam,
 kam podle hodiny patří. Vypadá to stejně a telefon to unese.
 
-Dražší je pohyb. Kostru a animace mají kuřátka, veverka, vlk, medvěd a máma. Myška, žába a pavouk jsou jeden obrázek.
-Proto začít veverkou. Myška potřebuje nejdřív umět běhat.
+Dražší je pohyb. Kostru a animace mají kuřátka, veverka, vlk, medvěd, máma, myška a pavouk. Žába je jeden obrázek.
+Proto začít veverkou.
 
 **N17 Zvířata mezi sebou** (náročné): myška si půjčí oříšek a veverka ji honí, žába vyleká pavouka, všichni se bojí vlka,
 dokud jim kuřátko neukáže, že je hodný. Stačí 4 až 6 připravených scének, které se občas samy stanou.
@@ -255,6 +255,13 @@ Co se má stát:
 - **(AI)** Myška je v tu chvíli vždycky volná: pavouk přijde až po jejím vysvobození.
 - **(AI)** Místo tlačítek skoku a činnosti je jedno velké tlačítko s pípnutím. Pavouk u zamotaného kuřátka nestojí.
 - **(AI)** Postup a věci zůstanou. Druhé kuřátko, pokud už s námi chodí, stojí opodál a pípá také.
+
+Co je připravené a co chybí:
+
+- Pavouk už umí pohyb motání (`wrap` ve `world/spider_body.gd`): čtyřma předníma nohama točí vlákno. Spustí se záměrem `wrap`, příběh ho zatím nepoužívá.
+- Myška umí přiběhnout, čenichat a radovat se. Chybí jí pohyb, kterým vlákna překouše.
+- Chybí obraz zámotku, ze kterého kouká jen hlavička, smutné ležící kuřátko a vlákno mezi pavoukem a kuřátkem.
+- Chybí příběh v `core/`: zamotání místo nového začátku levelu, počítání pípnutí, příchod myšky a jedno srdíčko.
 
 ## K N60: hra na schovávanou
 

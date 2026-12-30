@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Domeček zblízka: ostřejší obrázek, hnízdo bez malých vajíček a rodinná fotografie (H55, H89, H90).
+"""Domeček zblízka: ostřejší obrázek, hnízdo bez malých vajíček a rodinná fotografie (H55, H89, H90, H331).
 
 Použití: .venv/bin/python tools/make_house.py ../kuratka
 Předlohy: home_big.png je home.jpeg zvětšený nástrojem Real-ESRGAN, family_photo.png je fotografie
-z home.jpeg upravená nástrojem FLUX.2 klein.
+z home.jpeg upravená nástrojem FLUX.2 klein. mother_clean.png je táž slepice celá, i s bříškem a nohama.
 """
 import json
 import sys
@@ -30,8 +30,31 @@ EGGS = (
 # Plocha fotografie bez rámu: na family_photo.png a na home_big.png (od levého horního rohu doprava).
 PAINTING = ((124, 118), (902, 118), (902, 648), (124, 648))
 ON_WALL = ((936, 586), (1174, 634), (1169, 816), (934, 761))
-# Šesté kuřátko, které na fotografii přebývá: jeho obrys.
-SIXTH = (664, 490, 786, 648)
+# Obrys šestého kuřátka, které na fotografii přebývá, i s dolním okrajem slepice vpravo od něj.
+SIXTH = ((656, 660), (656, 560), (661, 528), (672, 510), (690, 501), (694, 488), (730, 488), (740, 506), (800, 498),
+         (830, 498), (830, 600), (796, 660))
+# Prázdný kousek pozadí vpravo od něj: odkud a kam.
+BESIDE = (836, 866)
+# Kuřátka, která na fotografii sedí před slepicí: bílé a žluté.
+IN_FRONT = ((470, 652), (470, 530), (474, 510), (484, 494), (495, 487), (493, 480), (500, 474), (507, 465), (512, 472),
+            (520, 474), (526, 483), (540, 490), (553, 502), (560, 520), (563, 535), (571, 520), (585, 509), (601, 504),
+            (601, 496), (612, 493), (628, 494), (627, 506), (643, 518), (652, 535), (655, 560), (653, 578), (670, 592),
+            (681, 600), (678, 622), (668, 652))
+# Slepice, jak je na fotografii vidět nad kuřátky.
+MOTHER_TOP = ((526, 490), (526, 475), (530, 441), (541, 404), (555, 377), (549, 348), (547, 325), (555, 291), (574, 266),
+              (573, 244), (579, 234), (589, 235), (605, 215), (618, 219), (622, 228), (634, 228), (644, 236), (651, 246),
+              (650, 257), (661, 274), (672, 298), (677, 326), (686, 351), (702, 371), (722, 378), (738, 378), (760, 367),
+              (772, 343), (781, 325), (794, 317), (816, 304), (832, 304), (837, 327), (847, 333), (849, 357), (854, 373),
+              (850, 400), (848, 419), (836, 444), (817, 469), (811, 490))
+# Od jaké výšky je slepice z mother_clean.png a kde na něm leží bod fotografie: měřítko a posun.
+MOTHER_FROM = (468, 486)
+MOTHER_FIT = (2.061, -914.7, 2.067, -400.2)
+# Nohy na mother_clean.png: kde pod bříškem začínají. Posunou se nahoru, aby stála na dolním okraji rámu.
+LEGS = ((380, 432, 803), (528, 582, 813))
+LEGS_UP = 36
+# Levá noha patří celá za žluté kuřátko, jinak jí při skoku za ním vykoukne jen prst.
+BETWEEN_LEGS = 460
+LEFT_LEG_AWAY = 28
 FLOOR = 648
 # Kde sedí hrdina, než se vylíhne: střed vajíčka a jeho šířka.
 HEROES = {"red": (206, 136), "rainbow": (325, 134)}
@@ -56,26 +79,37 @@ def empty_nest(house: Image.Image) -> Image.Image:
     return house
 
 
-def five_chicks() -> Image.Image:
-    """Smaže šesté kuřátko: nahoře za ním pokračuje bříško slepice, dole pozadí."""
+def whole_mother(photo: Image.Image) -> Image.Image:
+    """Celá slepice na místě, kde na fotografii je. Co zakrývají kuřátka, doplní předloha 3D modelu mámy."""
+    clean = Image.open(SOURCE / "uploaded/mother_clean.png").convert("RGBA")
+    body = np.array(clean)
+    for left, right, top in LEGS:
+        body[top:, left:right, 3] = 0
+    body[max(top for _, _, top in LEGS) + 6:, :, 3] = 0
+    legs = np.where((np.arange(clean.height) < LEGS[0][2])[:, None, None] | (body[..., 3:] > 0), 0, np.array(clean))
+    legs[:, :BETWEEN_LEGS] = np.roll(legs[:, :BETWEEN_LEGS], -LEFT_LEG_AWAY, axis=1)
+    legs = np.roll(legs, -LEGS_UP, axis=0).astype("uint8")
+    clean = Image.alpha_composite(Image.fromarray(legs), Image.fromarray(body))
+    wide, left, high, top = MOTHER_FIT
+    lower = clean.transform(photo.size, Image.AFFINE, (wide, 0, left, 0, high, top), Image.BICUBIC)
+    upper = photo.convert("RGBA")
+    upper.putalpha(mask_of(photo.size, MOTHER_TOP, 0.8))
+    start, end = MOTHER_FROM
+    down = np.clip((np.arange(photo.height) - start) / (end - start), 0, 1)[:, None] * np.ones(photo.width) * 255
+    return Image.composite(lower, upper, Image.fromarray(down.astype("uint8")))
+
+
+def five_chicks(mother: Image.Image) -> Image.Image:
+    """Smaže šesté kuřátko: za ním je zbytek slepice a pozadí."""
     photo = Image.open(SOURCE / "uploaded/family_photo.png").convert("RGB")
-    left, top, right, bottom = SIXTH
-    layer = photo.copy()
-    draw = ImageDraw.Draw(layer)
-    draw.rectangle((left - 12, top - 4, right, bottom - 1), fill=photo.getpixel((820, 600)))
-    # Bříško dole tmavne stejně jako na zbytku slepice.
-    belly = [(640, 440), (800, 440), (800, 530), (774, 562), (740, 592), (700, 614), (650, 626)]
-    shape = Image.new("L", photo.size, 0)
-    ImageDraw.Draw(shape).polygon(belly, fill=255)
-    down = np.clip((np.arange(photo.height) - 440) / 180, 0, 1)[:, None, None]
-    cream = np.array([251, 230, 194]) * (1 - down) + np.array([222, 178, 130]) * down
-    shade = Image.fromarray(np.broadcast_to(cream, (photo.height, photo.width, 3)).astype("uint8"))
-    layer.paste(shade, mask=shape)
-    draw.line(belly[2:], fill=INK, width=4, joint="curve")
-    # Páté kuřátko zůstane před ním, obrys jeho křídla se drží o kousek dál než okraj toho šestého.
-    fifth = [(664, 480), (664, 584), (684, 596), (680, 616), (668, 634), (668, 652), (560, 652), (560, 480)]
-    hide = mask_of(photo.size, ((655, 486), (783, 486), (783, FLOOR + 20), (655, FLOOR + 20)), 5)
-    hide.paste(0, mask=mask_of(photo.size, tuple(fifth), 0.8))
+    # Pozadí za ním je v každé výšce takové jako kousek vpravo.
+    left, right = BESIDE
+    rows = np.array(photo)[:, left:right].mean(1, keepdims=True)
+    layer = Image.fromarray(np.broadcast_to(rows, (photo.height, photo.width, 3)).astype("uint8"))
+    layer.paste(mother, mask=mother)
+    hide = mask_of(photo.size, SIXTH, 2)
+    # Páté kuřátko zůstane před slepicí.
+    hide.paste(0, mask=mask_of(photo.size, IN_FRONT, 0.8))
     hide.paste(0, (0, FLOOR, photo.width, photo.height))
     return Image.composite(layer, photo, hide)
 
@@ -121,17 +155,21 @@ def with_egg(photo: Image.Image, hero: str) -> Image.Image:
     return behind
 
 
-def hang(photo: Image.Image, house: Image.Image) -> Image.Image:
-    """Natočí fotografii na šikmou stěnu a nechá na ni padat světlo z domečku."""
+def on_wall(photo: Image.Image, size: tuple) -> Image.Image:
+    """Natočí obrázek z fotografie na šikmou stěnu a nechá na něj padat světlo z domečku."""
     rows, wanted = [], []
     for (x, y), (u, v) in zip(ON_WALL, PAINTING):
         rows += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]
         wanted += [u, v]
     warp = np.linalg.solve(np.array(rows, float), np.array(wanted, float))
     small = photo.filter(ImageFilter.GaussianBlur(1.0))
-    turned = small.transform(house.size, Image.PERSPECTIVE, tuple(warp), Image.BICUBIC)
-    warm = Image.fromarray((np.array(turned) * np.array([1.0, 0.985, 0.95])).astype("uint8"))
-    return Image.composite(warm, house, mask_of(house.size, ON_WALL, 0.7))
+    turned = small.transform(size, Image.PERSPECTIVE, tuple(warp), Image.BICUBIC)
+    light = [1.0, 0.985, 0.95, 1.0][:len(turned.getbands())]
+    return Image.fromarray((np.array(turned) * np.array(light)).astype("uint8"), turned.mode)
+
+
+def hang(photo: Image.Image, house: Image.Image) -> Image.Image:
+    return Image.composite(on_wall(photo, house.size), house, mask_of(house.size, ON_WALL, 0.7))
 
 
 def main() -> None:
@@ -142,6 +180,7 @@ def main() -> None:
     cut = Image.open(SOURCE / "prepared/environment/home/coop.png").convert("RGBA")
     sys.argv = [sys.argv[0], str(SOURCE)]
     import prepare_pictures as pictures
+    from make_finale import with_halo
 
     cut = pictures.without_window_to_sky(pictures.biggest_part(cut))
     cut = cut.crop(cut.getbbox())
@@ -152,7 +191,8 @@ def main() -> None:
     frame = (*CORNER, CORNER[0] + outline.width, CORNER[1] + outline.height)
     xs, ys = [x for x, _ in ON_WALL], [y for _, y in ON_WALL]
     photo_box = (min(xs) - 4, min(ys) - 4, max(xs) + 4, max(ys) + 4)
-    photo = five_chicks()
+    mother = whole_mother(Image.open(SOURCE / "uploaded/family_photo.png").convert("RGB"))
+    photo = five_chicks(mother)
     coop = hang(photo, house).crop(frame).convert("RGBA")
     # Čistě bílé je na předloze jen pozadí, i to uzavřené v korouhvičce a mezi stonky.
     alpha[np.array(painted.crop(frame)).min(-1) > 252] = 0
@@ -162,6 +202,12 @@ def main() -> None:
     for hero in HEROES:
         evening = hang(with_egg(photo, hero), house).crop(photo_box)
         results[f"scenery/photo_{hero}"] = (evening, "fotografie večer, kdy je hrdina ještě ve vajíčku")
+    # V závěru z fotografie vyskočí celá. Průhlednost drží i záři kolem ní, stejně jako photo_lights.
+    whole = on_wall(mother.convert("RGBa"), house.size).convert("RGBA").crop(photo_box)
+    alpha = with_halo(whole.getchannel("A"))
+    whole = pictures.spread_edge_color(whole)
+    whole.putalpha(alpha)
+    results["scenery/photo_mother"] = (whole, "máma ze staré rodinné fotografie, celá i s bříškem a nohama")
     print("fotografie na domečku:", photo_box[0] - CORNER[0], photo_box[1] - CORNER[1], coop.size)
 
     catalog_file = ASSETS / "catalog.json"
@@ -169,9 +215,9 @@ def main() -> None:
     for name, (picture, description) in results.items():
         picture.save(ASSETS / f"{name}.png")
         catalog[f"{name}.png"] = {
-            "description": description, "origin": "obrázek zadavatele, kuratka/uploaded/home.jpeg",
+            "description": description, "origin": "obrázky zadavatele, kuratka/uploaded/home.jpeg a mother_clean.png",
             "tool": "Real-ESRGAN (BSD-3), FLUX.2 klein (Apache 2.0), tools/make_house.py",
-            "license": "vlastní", "date": "2026-12-29", "size": list(picture.size),
+            "license": "vlastní", "date": "2026-12-30", "size": list(picture.size),
         }
     catalog_file.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
 

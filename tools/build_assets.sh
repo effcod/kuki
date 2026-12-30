@@ -4,10 +4,10 @@
 set -eu
 SOURCE="$(realpath "${1:-../kuratka}")"
 cd "$(dirname "$0")/.."
-# prepare_pictures musí být první, další skripty z jeho obrázků vycházejí.
+# prepare_pictures musí být první, další skripty z jeho obrázků vycházejí. sharpen_pictures poslední.
 for name in prepare_pictures make_rainbow_worm make_house make_web_props make_nest \
 	make_forest_props make_story_props make_wolf_props make_bear_props \
-	make_ground make_hollow make_plants make_egg make_icons make_title make_chirps; do
+	make_ground make_hollow make_plants make_egg make_icons make_title make_chirps sharpen_pictures; do
 	echo "$name"
 	.venv/bin/python "tools/$name.py" "$SOURCE"
 done
@@ -21,5 +21,7 @@ for name in bear wolf; do
 	echo "build_four_legs_model $name"
 	tools/build_four_legs_model.sh "$SOURCE" "$name"
 done
+echo "build_small_animals"
+tools/build_small_animals.sh
 echo "build_mother_model"
 tools/build_mother_model.sh

@@ -266,6 +266,8 @@ func _accompany(delta: float) -> void:
 		_until_search = SEARCH_EVERY
 		_aside = _place_near(chick.position, BESIDE, _player.walking)
 		var is_better := _aside.is_finite() and not _would_be_in_way(_aside)
+		if _blocks_rock(chick.position) and _aside.is_finite():
+			is_better = not _blocks_rock(_aside)
 		if not _player.walking and not is_better:
 			_aside = Vector2.INF
 			_until_search = GIVES_UP_FOR
@@ -276,7 +278,9 @@ func _accompany(delta: float) -> void:
 
 
 func _follow(delta: float) -> void:
-	if not _is_following and _gap() <= STARTS and _is_steady:
+	# Kameni uhne o kus dál, než odkud jinak vychází. Hned by se vracelo a pobíhalo sem a tam.
+	var starts := HURRIES if _level.rocks.rock_here() >= 0 else STARTS
+	if not _is_following and _gap() <= starts and _is_steady:
 		return
 	var target := Vector2.INF
 	var left := 0.0
@@ -335,7 +339,7 @@ func _is_in_way() -> bool:
 
 
 func _would_be_in_way(place: Vector2) -> bool:
-	if _hides_target(place):
+	if _hides_target(place) or _blocks_rock(place):
 		return true
 	var away := place - _player.position
 	var ahead := away.normalized().dot(_player.facing)
@@ -354,6 +358,11 @@ func _hides_target(place: Vector2) -> bool:
 		return true
 	var away := place - target
 	return absf(away.x) < HIDES.x and away.y > -CRUMB and away.y < HIDES.y
+
+
+## Stojí tam, kam se má skutálet kámen, u kterého je hráč. Dokud by neuhnulo, neodvalil by se.
+func _blocks_rock(place: Vector2) -> bool:
+	return _level.rocks.would_hit(place, chick.data.radius)
 
 
 ## Volné místo kousek od hráče, kam se odněkud dá dojít rovně. Nejlepší je po jeho boku,
@@ -377,7 +386,7 @@ func _place_near(from: Vector2, distances: Array[float], is_passing: bool) -> Ve
 			else:
 				cost = 0.3 * cost + distance + 3.0 * maxf(0.0, 1.0 - absf(side.x) * distance)
 				cost += 4.0 * maxf(0.0, side.dot(_player.facing) - 0.3)
-			if _hides_target(place):
+			if _hides_target(place) or _blocks_rock(place):
 				cost += 9.0
 			costs[place] = cost
 			places.append(place)

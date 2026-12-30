@@ -14,7 +14,7 @@ func after_test() -> void:
 func _open_main(arguments: PackedStringArray) -> Main:
 	var main: Main = auto_free(MAIN.instantiate())
 	main.arguments = arguments
-	main.save_path = GameFixture.save_path()
+	main.save_path = SaveFile.NOWHERE
 	main.opens_menu = false
 	add_child(main)
 	main.set_process(false)

@@ -1,7 +1,7 @@
 class_name BearData
 extends CharacterData
 ## Čísla, která určují, jak těžké je projít kolem medvěda. Hodnoty jsou v content/animals/bear/.
-## Kolik času je na zastavení a jak rychle medvěd běží, záleží na kuřátku, viz ChickData.
+## Kolik času je na zastavení a jak rychle medvěd běží, záleží na náročnosti, viz DifficultyData.
 ## Vzdálenosti jsou v metrech od středu medvěda, časy ve vteřinách, dvojice je nejméně a nejvíc.
 
 ## Odkud se kuřátko plíží a jakou část rychlosti přitom má.

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgjmhxog13eki"
-path="res://.godot/imported/mouse_asleep.png-60912f816a11433b2b6a8517695abb72.ctex"
+uid="uid://d4fdxdm0tun8e"
+path="res://.godot/imported/photo_mother.png-28a6cbe07265deea49c544ea2a2fb967.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animals/mouse_asleep.png"
-dest_files=["res://.godot/imported/mouse_asleep.png-60912f816a11433b2b6a8517695abb72.ctex"]
+source_file="res://assets/scenery/photo_mother.png"
+dest_files=["res://.godot/imported/photo_mother.png-28a6cbe07265deea49c544ea2a2fb967.ctex"]
 
 [params]
 

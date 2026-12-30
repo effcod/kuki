@@ -71,6 +71,38 @@ func test_screen_comes_once_after_the_photo_and_the_game_is_saved_first() -> voi
 		assert_object(_main._end).is_null()
 
 
+## Hra zabitá hned po pírku: po načtení se nejdřív rozední, potom kuřátko fotografii ukáže znovu
+## a teprve po ní přijde obrazovka. Ani teď víc než jednou.
+func test_game_closed_right_after_the_feather_ends_in_peace() -> void:
+	for id in CHICKS:
+		_finish(id)
+		_main.game.chick.position = _main.game.meadow.letter.at + Vector2(0, 0.9)
+		_run(STEP)
+		_main.game.act()
+		_run(1.0)
+		_main.free()
+		Main._paused.clear()
+		_open(id)
+		assert_array(_main.game.chick.things).contains([Letter.FEATHER])
+		_run(Letter.LOOKS_ROUND - 0.2)
+		assert_float(_main._travel_shade).is_equal(0.0)
+		assert_object(_main._end).is_null()
+		assert_str(String(_main.game.chick.icon())).is_not_equal("photo_father")
+		_run(0.5)
+		assert_str(String(_main.game.chick.icon())).is_equal("photo_father")
+		_run(4.0)
+		assert_object(_main._end).is_null()
+		_run(1.5)
+		assert_object(_main._end).is_not_null()
+		assert_int(_main.game.chick.things.count(Letter.FEATHER)).is_equal(1)
+		_main.free()
+		Main._paused.clear()
+		_open(id)
+		_run(10.0)
+		assert_object(_main._end).is_null()
+		_main.free()
+
+
 ## Dokud je obrazovka vidět, hra stojí. Potom se hraje dál od stejné chvíle.
 func test_game_waits_and_goes_on_where_it_was() -> void:
 	_take_feather(&"rainbow")

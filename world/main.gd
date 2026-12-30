@@ -7,12 +7,24 @@ const PET_TAP_DISTANCE := 90.0
 const LONGEST_FRAME := 0.1
 const TRAVEL_SECONDS := 0.7
 const SMOKE_SECONDS := 5.0
-## Rovnou na zvolenou mapu, třeba --map=web_meadow. Hráčovu uloženou hru to nemění.
+## Rovnou na zvolenou mapu, třeba --map=web_meadow.
 const MAP_ARGUMENT := "--map="
 ## K mapě i místo, kde kuřátko začne, třeba --at=frog. Jména míst jsou v popisu mapy.
 const PLACE_ARGUMENT := "--at="
-## Rovnou závěrečná animace. Hráčovu uloženou hru to nemění.
+## Rovnou závěrečná animace.
 const FINALE_ARGUMENT := "--finale"
+## Jak těžká hra se spustí, třeba --difficulty=hard. Bez něj lehčí.
+const DIFFICULTY_ARGUMENT := "--difficulty="
+## Spuštění jen na zkoušku, většinou od AI. S kterýmkoli z těchhle argumentů hra hráčovo uložené
+## vůbec nečte a nic na disk nezapíše, ani když se z ní vyjde na úvodní obrazovku.
+const TRIALS: Array[String] = [
+	MAP_ARGUMENT,
+	PLACE_ARGUMENT,
+	FINALE_ARGUMENT,
+	DIFFICULTY_ARGUMENT,
+	"--new-game",
+	"--smoke-test",
+]
 ## Jak rychle se kamera v úvodu přesouvá mezi záběry.
 const FILM_SPEED := 1.3
 const STORY_SPEED := 1.8
@@ -30,24 +42,25 @@ const CHICK_WIDTH := 90.0
 const EARTH := Color("7a5233")
 
 const CHICK := "res://content/chicks/%s/chick.tres"
-## Dokud se hra ladí, nic se neukládá a každé spuštění začíná znovu (T19). Před vydáním zapnout.
-const SAVES_TO_DISK := false
 ## Každé kuřátko má svou uloženou hru, výběr druhého tak nic nepřepíše.
-const SAVES: Dictionary[StringName, String] = {
-	&"red": "user://save.json", &"rainbow": "user://save_rainbow.json"
-}
+const SAVES: Dictionary[StringName, String] = {&"red": "save.json", &"rainbow": "save_rainbow.json"}
+const NAMES_FILE := "names.json"
 
 ## Za koho se hraje. Nastavuje úvodní obrazovka.
 static var chosen: StringName = &"red"
-## Rozehrané hry kuřátek, ke kterým se hráč z úvodní obrazovky vrátí. Na disk se neukládají.
+## Jak těžká bude hra, která začíná od začátku. Uložená i rozehraná má svou. Nastavuje úvodní
+## obrazovka.
+static var difficulty: StringName = DifficultyData.EASY
+## Kam se hra a jména ukládají. Testy mají vlastní složku, aby nepřepsaly hráčovy.
+static var folder: String = "user://"
+## Rozehrané hry kuřátek, ke kterým se hráč z úvodní obrazovky vrátí. Drží se, dokud se hra
+## nezavře, na disku je jen to, co se stihlo uložit.
 static var _paused: Dictionary[StringName, Game] = {}
-## Jména, která kuřátkům dal hráč, prázdné je původní. Drží se, dokud se hra nezavře.
+## Jména, která kuřátkům dal hráč, prázdné je původní.
 static var _nicknames: Dictionary[StringName, String] = {}
 
-## Testy si nastaví vlastní soubor, aby nepřepsaly hráčovu hru.
-var save_path: String = SAVES[chosen]
-## Testy si ukládání zapnou, aby zůstalo vyzkoušené, i když je při ladění vypnuté.
-var saves_to_disk: bool = SAVES_TO_DISK
+## Kam se tahle hra ukládá.
+var save_path: String = saved_at(chosen)
 ## S čím se hra spustila. Testy si nastaví vlastní.
 var arguments: PackedStringArray = OS.get_cmdline_user_args()
 var game: Game
@@ -84,40 +97,84 @@ var _smoke_seconds: float = 0.0
 @onready var _name_tag: NameTag = $Ui/NameTag
 
 
-## Jméno od hráče, prázdné znamená původní. Poprvé ho přečte z uložené hry, pokud nějaká je.
-static func nickname(chick: StringName, path: String = saved_at(chick)) -> String:
+## Jméno od hráče, prázdné znamená původní. Do verze 10 bylo jen v uložené hře kuřátka.
+static func nickname(chick: StringName) -> String:
 	if not _nicknames.has(chick):
-		var saved := SaveFile.new(path).read()
+		var saved := SaveFile.new(saved_at(chick)).read()
 		_nicknames[chick] = saved.chick_name if saved else ""
+		_nicknames.merge(_names_file().read(), true)
 	return _nicknames[chick]
 
 
-## Přejmenuje kuřátko. Na disk se jméno dostane, až se jeho hra uloží.
+## Přejmenuje kuřátko a hned to uloží.
 static func rename(chick: StringName, text: String) -> void:
+	# Soubor je pro všechna kuřátka společný, jméno druhého se nesmí ztratit.
+	for other in SAVES:
+		nickname(other)
 	_nicknames[chick] = Character.tidy_name(text)
+	if not _names_file().write(_nicknames):
+		push_error("Jméno se nepodařilo uložit.")
 
 
-## Soubor s uloženou hrou kuřátka, při vypnutém ukládání žádný.
+## Náročnost rozehrané nebo uložené hry kuřátka, prázdná znamená, že žádnou nemá.
+static func difficulty_of(chick: StringName) -> StringName:
+	if _paused.has(chick):
+		return _paused[chick].chick.rules.id
+	var saved := SaveFile.new(saved_at(chick)).read()
+	return (load(CHICK % chick) as ChickData).difficulty_in(saved) if saved else &""
+
+
+## Kuřátko má uloženou hru, kterou nejde přečíst. Nová ji nepřepíše, jen odloží vedle.
+static func is_lost(chick: StringName) -> bool:
+	return not _paused.has(chick) and SaveFile.new(saved_at(chick)).is_unreadable()
+
+
+## Vymaže postup kuřátka, hra začne zase líhnutím. Jméno mu zůstane a druhého se to netýká.
+static func start_over(chick: StringName) -> void:
+	rename(chick, nickname(chick))
+	_paused.erase(chick)
+	if not SaveFile.new(saved_at(chick)).erase():
+		push_error("Uloženou hru se nepodařilo smazat.")
+
+
+## Soubor s uloženou hrou kuřátka.
 static func saved_at(chick: StringName) -> String:
-	return SAVES[chick] if SAVES_TO_DISK else SaveFile.NOWHERE
+	return _on_disk(SAVES[chick])
+
+
+static func _names_file() -> NamesFile:
+	return NamesFile.new(_on_disk(NAMES_FILE))
+
+
+static func _on_disk(file: String) -> String:
+	return SaveFile.NOWHERE if is_trial(OS.get_cmdline_user_args()) else folder.path_join(file)
+
+
+## Spustila se hra jen na zkoušku?
+static func is_trial(started_with: PackedStringArray) -> bool:
+	for argument in started_with:
+		for trial in TRIALS:
+			if argument.begins_with(trial):
+				return true
+	return false
 
 
 func _ready() -> void:
+	if is_trial(arguments):
+		save_path = SaveFile.NOWHERE
 	if arguments.has("--smoke-test"):
-		# Do složky hráče nepíše a líhnutí zkouší pokaždé.
-		saves_to_disk = false
 		_smoke_seconds = SMOKE_SECONDS
 	var preview := ""
 	var place := ""
 	for argument in arguments:
 		if argument.begins_with(MAP_ARGUMENT):
 			preview = argument.trim_prefix(MAP_ARGUMENT)
-			save_path = "user://map_preview.json"
 		elif argument.begins_with(PLACE_ARGUMENT):
 			place = argument.trim_prefix(PLACE_ARGUMENT)
-	if arguments.has(FINALE_ARGUMENT):
+		elif argument.begins_with(DIFFICULTY_ARGUMENT):
+			difficulty = StringName(argument.trim_prefix(DIFFICULTY_ARGUMENT))
+	if arguments.has(FINALE_ARGUMENT) or (preview.is_empty() and not place.is_empty()):
 		preview = Levels.FIRST
-		save_path = "user://map_preview.json"
 	if not preview.is_empty() and not Levels.exists(preview):
 		printerr("Mapu „%s“ hra nemá. Jména map jsou složky v content/maps/." % preview)
 		set_process(false)
@@ -127,7 +184,8 @@ func _ready() -> void:
 	game = _paused.get(chosen)
 	_paused.erase(chosen)
 	if game == null:
-		game = _start_game(arguments.has("--new-game") or not preview.is_empty())
+		var data: CharacterData = load(CHICK % chosen)
+		game = Game.new(data, SaveFile.new(save_path), difficulty)
 		if not preview.is_empty():
 			if preview == "bear_forest":
 				BearLevel.prepare(game.chick)
@@ -197,13 +255,6 @@ func _moving(delta: float) -> float:
 
 func _is_story() -> bool:
 	return game.hatching != null or game.finale != null
-
-
-func _start_game(from_beginning: bool) -> Game:
-	var path := save_path if saves_to_disk else SaveFile.NOWHERE
-	if from_beginning and FileAccess.file_exists(path):
-		DirAccess.remove_absolute(path)
-	return Game.new(load(CHICK % chosen) as CharacterData, SaveFile.new(path))
 
 
 ## Postaví obraz mapy a ten předchozí uvolní z paměti.
@@ -298,7 +349,10 @@ func _show_world(delta: float) -> void:
 	)
 	# Zblízka by plné světlo lucerny kuřátko přesvítilo.
 	var lamp := darkness * HATCHING_LAMP if _is_story() else darkness
+	Picture.part_grass(_chick.global_position)
 	_meadow.refresh(game.level.grass_left(), lamp, game.level.is_soil_covered)
+	var gloom := game.map.gloom * (1.0 - _story.sunny())
+	_meadow.wildlife.refresh(moving, game.chick.position, maxf(darkness, gloom))
 	_meadow.show_behind_tree(game.chick.position, moving)
 	_story.refresh(darkness, moving)
 	_company.may_play = _end == null and _chick.pastime.doing.is_empty() and game.is_carefree()

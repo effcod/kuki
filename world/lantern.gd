@@ -5,8 +5,8 @@ extends Node3D
 const PICTURE := "scenery/lantern"
 const DARK := "scenery/lantern_dark"
 const SINK := 0.05
-## Kde má lucerna na obrázku plamen, v bodech, a jak široká je záře kolem něj v metrech.
-const FLAME := Vector2(122, 71)
+## Kde má lucerna plamen, jako díl šířky a výšky obrázku, a jak široká je záře v metrech.
+const FLAME := Vector2(0.824, 0.425)
 const GLOW_WIDTH := 2.6
 const GLOW := Color(1.0, 0.42, 0.06, 0.55)
 ## Noční vrstva přebarví rozsvícené sklo do modra, teplé ho drží jen sytý plamen přes něj.
@@ -25,15 +25,14 @@ var _flame: MeshInstance3D
 
 
 func build(at: Vector2, width: float) -> void:
-	Picture.stand(self, DARK, at, width, SINK)
+	Picture.cast_from(Picture.stand(self, DARK, at, width, SINK))
 	_lit = Picture.stand(self, PICTURE, at, width, SINK)
 	# Rozsvícený obrázek se prolíná přes zhasnutý, musí proto umět být poloprůhledný.
 	_lit.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 	_lit.position += Picture.toward() * 0.02
 	_lit.sorting_offset = 1.0
 	var pixels := _lit.texture.get_size()
-	var from_foot := Vector2(FLAME.x - pixels.x / 2.0, pixels.y * (1.0 - SINK) - FLAME.y)
-	from_foot *= width / pixels.x
+	var from_foot := Vector2(FLAME.x - 0.5, 1.0 - SINK - FLAME.y) * pixels * width / pixels.x
 	var flame := _lit.position + Picture.along() * from_foot.y + Vector3(from_foot.x, 0, 0)
 	_flame = _light(FLAME_WIDTH, FLAME_COLOR, flame + Picture.toward() * 0.02)
 	_flame.sorting_offset = 2.0

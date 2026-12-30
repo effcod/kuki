@@ -26,7 +26,7 @@ func after() -> void:
 
 func _load(id: StringName = &"red") -> void:
 	var data: CharacterData = load("res://content/chicks/%s/chick.tres" % id)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	_heard.clear()
 	_game.happened.connect(_hear)
 

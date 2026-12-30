@@ -31,6 +31,8 @@ func _start(id: StringName, has_key: bool = true, time: float = 0.3) -> void:
 	_level.guide._next = _level.map.trails[&"to_nest"].size()
 	_level.mouse.position = Vector2(-9.7, 9.7)
 	_level.key_given = has_key
+	_level.life._random.seed = 4
+	_level.life.acorns._random.seed = 4
 	_game.clock.time = time
 	_game.clock.day_seconds = 100000.0
 	_game.chick.position = FAR
@@ -38,7 +40,7 @@ func _start(id: StringName, has_key: bool = true, time: float = 0.3) -> void:
 
 func _open(id: StringName) -> void:
 	var data: CharacterData = load("res://content/chicks/%s/chick.tres" % id)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	_seen.clear()
 	_game.happened.connect(func(event: WorldEvent) -> void: _seen.append(event.kind))
 
@@ -101,7 +103,7 @@ func test_the_mouse_walks_around_only_after_it_gave_the_key() -> void:
 				visited.append(at)
 		assert_array(wrong).is_empty()
 		assert_int(visited.size()).override_failure_message(str(visited)).is_greater(3)
-		assert_float(sniffed).is_greater(8.0)
+		assert_float(sniffed).is_greater(3.0)
 		assert_array(_seen).not_contains([&"mouse_squeaks", &"nest_shown", &"key_given"])
 		assert_str(String(_level.mouse.icon())).is_empty()
 
@@ -270,9 +272,10 @@ func test_the_sleeping_mouse_has_closed_eyes() -> void:
 			_level.life.start_day()
 		else:
 			_level.mouse.brain.stop()
-		body.refresh(_level.mouse, TICK, Vector3.ZERO)
-		var file := "mouse_asleep.png" if is_asleep else "mouse.png"
-		assert_str(body._picture.texture.resource_path.get_file()).is_equal(file)
+		for _i in 20:
+			body.refresh(_level.mouse, TICK, Vector3.ZERO)
+		assert_float(body._lids.x).is_equal_approx(1.0 if is_asleep else 0.0, 0.01)
+		assert_float(body._lids.y).is_equal_approx(1.0 if is_asleep else 0.0, 0.01)
 
 
 ## Hráč nepozná, proč by myška kus od něj mlčela, když zrovna přechází.

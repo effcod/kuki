@@ -1,19 +1,22 @@
 class_name WormRocks
 extends RefCounted
-## Kameny, pod kterými může být duhová žížalka. Co je s nimi hotové, zůstane ve skutcích kuřátka.
+## Kameny, pod kterými může být duhová žížalka. Na louce leží pořád stejně, v dalších levelech je
+## každá nová hra rozloží jinak. Co je s nimi hotové, zůstane ve skutcích kuřátka.
 ## Kolikrát kuřátko do kamene strčilo, vydrží jen do příštího načtení hry.
 
-## Skutky: kolikátý kámen a na které ze svých míst se odvalil, kolikátá žížalka je snědená
-## a pod kolikátým kamenem žádná nebyla.
-const ROLLED := "rock_%d_rolled_%d"
-const EATEN := "rock_%d_eaten"
-const EMPTY := "rock_%d_empty"
+## Skutky: který kámen a na které ze svých míst se odvalil, která žížalka je snědená
+## a pod kterým kamenem žádná nebyla. Jak se který jmenuje, viz _name_of().
+const ROLLED := "rock_%s_rolled_%d"
+const EATEN := "rock_%s_eaten"
+const EMPTY := "rock_%s_empty"
 const REACH := 0.3
 const WORM_REACH := 1.25
 ## Mezi kuřátkem, dřívkem a místem, kam se kámen skutálí, zůstane aspoň tohle.
 const GAP := 0.1
 ## Tolik smí valící se kámen přes kuřátko přesáhnout. Víc by vypadalo, že ho přejel.
 const GRAZES := 0.3
+## Tolik místa zůstane mezi dvěma kameny, ať se odvalí kamkoli. Projde jím kuřátko i vlk.
+const ROOM := 1.05
 
 var rocks: Array[RockData] = []
 ## Kde právě jsou. Pořadí je stejné jako v rocks.
@@ -25,36 +28,69 @@ var _map: MapData
 var _chick: Character
 var _needed: int
 var _chance: float
-var _walkable: Walkable
+## Jak se kameny jmenují ve skutcích.
+var _names: Array[String] = []
 
 
-## Mapa musí být vlastní kopie levelu, viz copy_of(). Kameny z ní zmizí a jsou v places.
+## Mapa musí být vlastní kopie levelu, viz copy_of(). Odvalené kameny se v ní posunou.
 func _init(map: MapData, chick: Character) -> void:
 	_map = map
 	_chick = chick
-	_needed = (chick.data as ChickData).rock_pushes
-	_chance = (chick.data as ChickData).rock_worm_chance
-	_walkable = Walkable.new(map, false)
+	_needed = chick.rules.rock_pushes
+	_chance = chick.rules.rock_worm_chance
 	for obstacle in map.obstacles:
 		if obstacle is RockData:
+			_names.append(_name_of(obstacle as RockData))
 			rocks.append(obstacle as RockData)
 			places.append(obstacle)
 			tries.append(0)
 
 
 ## Mapa se načítá jednou pro všechny hry. Než se v ní něco posune, musí mít level svou.
-static func copy_of(map: MapData) -> MapData:
+## Podle čísla hry seed_number na ní leží kameny, se stejným číslem vždycky stejně.
+static func copy_of(map: MapData, seed_number: int) -> MapData:
 	var copy: MapData = map.duplicate()
 	copy.obstacles = map.obstacles.duplicate()
+	for rock in _scattered(map, seed_number):
+		copy.obstacles.append(rock)
 	copy.set_path_cache(map.resource_path)
 	return copy
 
 
-## Vrátí kameny tam, kam se podle skutků odvalily. Při načítání je kuřátko ještě nemá.
+## Je to kámen, který v každé hře leží jinde?
+static func is_scattered(map: MapData, thing: ObstacleData) -> bool:
+	return thing is RockData and map.rocks.has(thing as RockData)
+
+
+## Mapa bez těchhle kamenů. Rostliny se podle ní sázejí ve všech hrách stejně.
+static func map_without(map: MapData) -> MapData:
+	if map.rocks.is_empty():
+		return map
+	var bare: MapData = map.duplicate()
+	bare.obstacles = map.obstacles.filter(
+		func(thing: ObstacleData) -> bool: return not is_scattered(map, thing)
+	)
+	return bare
+
+
+## Náhodně vybraná místa z mapy, na kterých si kameny navzájem nepřekážejí.
+static func _scattered(map: MapData, seed_number: int) -> Array[RockData]:
+	var random := RandomNumberGenerator.new()
+	random.seed = seed_number + map.resource_path.hash()
+	var free := map.rocks.duplicate()
+	var lying: Array[RockData] = []
+	while lying.size() < map.rocks_lying and not free.is_empty():
+		var rock: RockData = free.pop_at(random.randi_range(0, free.size() - 1))
+		if lying.all(func(other: RockData) -> bool: return rock.leaves_room_for(other, ROOM)):
+			lying.append(rock)
+	return lying
+
+
+## Vrátí kameny tam, kam se podle skutků odvalily.
 func restore(deeds: Array[StringName]) -> void:
 	for i in rocks.size():
 		for way in rocks[i].rolls_to.size():
-			if deeds.has(StringName(ROLLED % [i, way])):
+			if deeds.has(StringName(ROLLED % [_names[i], way])):
 				_place(i, rocks[i].rolls_to[way])
 
 
@@ -64,8 +100,8 @@ func is_rolled(index: int) -> bool:
 
 func is_worm_out(index: int) -> bool:
 	var deeds := _chick.deeds
-	var is_empty := deeds.has(StringName(EMPTY % index))
-	return is_rolled(index) and not is_empty and not deeds.has(StringName(EATEN % index))
+	var is_empty := deeds.has(StringName(EMPTY % _names[index]))
+	return is_rolled(index) and not is_empty and not deeds.has(StringName(EATEN % _names[index]))
 
 
 ## Neodvalený kámen, do kterého kuřátko z místa, kde stojí, dosáhne. -1 je žádný.
@@ -78,6 +114,18 @@ func rock_here() -> int:
 			best = i
 			nearest = gap
 	return best
+
+
+## Kámen, u kterého kuřátko stojí, by se tudy mohl skutálet na něčí hlavu.
+func would_hit(place: Vector2, radius: float) -> bool:
+	var index := rock_here()
+	if index < 0:
+		return false
+	var limit := rocks[index].radius + radius
+	for to in rocks[index].rolls_to:
+		if place.distance_to(to) < limit + GAP:
+			return true
+	return false
 
 
 ## Žížalka, na kterou odtud kuřátko dosáhne. -1 je žádná.
@@ -103,19 +151,25 @@ func push(index: int, others: Array[ObstacleData], stick: Vector2) -> WorldEvent
 		# Když je všude plno, zkusí to kuřátko za chvíli znovu.
 		tries[index] = mini(tries[index], _needed - 1)
 		return WorldEvent.new(&"stone_shaken", rock.position)
-	_chick.remember(StringName(ROLLED % [index, way]))
+	_chick.remember(StringName(ROLLED % [_names[index], way]))
 	_place(index, rock.rolls_to[way])
 	var chance: float = luck.call()
 	if chance < _chance:
 		return WorldEvent.new(&"rock_rolled", _chick.position, 0.0, rock.position)
-	_chick.remember(StringName(EMPTY % index))
+	_chick.remember(StringName(EMPTY % _names[index]))
 	return WorldEvent.new(&"rock_empty", _chick.position, 0.0, rock.position)
 
 
 func eat(index: int) -> WorldEvent:
-	_chick.remember(StringName(EATEN % index))
+	_chick.remember(StringName(EATEN % _names[index]))
 	_chick.energy.eat_rainbow()
 	return WorldEvent.new(&"rainbow_worm_found", _chick.position, 0.0, rocks[index].worm)
+
+
+## Na louce je to pořadí na mapě, jinde jméno mapy a pořadí mezi všemi místy, kde kámen být může.
+func _name_of(rock: RockData) -> String:
+	var at := _map.rocks.find(rock)
+	return str(rocks.size()) if at < 0 else "%s_%d" % [_map.id(), at]
 
 
 func _place(index: int, at: Vector2) -> void:

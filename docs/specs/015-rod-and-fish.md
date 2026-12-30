@@ -22,8 +22,9 @@ Stav: **postavené, čeká na vyzkoušení zadavatelem** (2026-12-30). Zadání 
 | zmeškal dva záběry | na klepnutí je víc času: 1,3 vteřiny, po čtyřech 1,8 vteřiny |
 | hráč jen mačká pořád dokola | rybu taky chytí, většinou do čtvrt minuty |
 | hráč při chytání odejde | chytání skončí, prut zůstane |
+| hráč hru vypne po chycení ryby nebo po nakrmení vlka | obojí po načtení platí, hra se uložila hned (H386) |
 | kuřátko s rybou je do 4,5 m od vlka | tlačítko nabídne rybu; kuřátko ji hodí a vlk ji sní |
 | vlk rybu sní | uklidní se, už nikdy nevrčí ani nekouše a nad hlavou má klíč |
 | vlk už jedl a kuřátko nemá klíč | vlk má nad hlavou střídavě klíč a myšku |
 
-Čas na klepnutí a bublina s myškou platí pro Maju. Jak to má Juli, je v [030](030-difficulty.md).
+Čas na klepnutí a bublina s myškou platí pro lehčí hru. Těžší je v [030](030-difficulty.md).

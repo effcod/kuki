@@ -23,7 +23,7 @@ func after() -> void:
 func _open(id: StringName, map: StringName = &"meadow") -> void:
 	GameFixture.forget_save()
 	var data: ChickData = load("res://content/chicks/%s/chick.tres" % id)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	_game.clock.day_seconds = 100000.0
 	if map != &"meadow":
 		_game.visit(map)
@@ -58,8 +58,9 @@ func test_hearts_have_the_color_of_the_chick() -> void:
 	var icons: Dictionary[StringName, String] = {JULI: "heart", MAJA: "heart_rainbow"}
 	for id in CHICKS:
 		Main.chosen = id
+		Main.difficulty = GameFixture.difficulty_of(id)
 		var main: Main = auto_free(scene.instantiate())
-		main.save_path = GameFixture.save_path()
+		main.save_path = SaveFile.NOWHERE
 		main.opens_with_hatching = false
 		add_child(main)
 		main.set_process(false)

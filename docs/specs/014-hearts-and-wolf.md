@@ -4,7 +4,7 @@ Stav: **postavené, čeká na vyzkoušení zadavatelem** (2026-12-30). Zadání 
 
 | Když | Pak |
 |---|---|
-| kuřátko poprvé přijde tam, kde jde o srdíčka přijít: Maja do levelu 3, Juli do levelu 2 | nahoře vedle energie se ukážou 3 srdíčka a od té chvíle tam zůstanou |
+| kuřátko poprvé přijde tam, kde jde o srdíčka přijít: v lehčí hře do levelu 3, v těžší do levelu 2 | nahoře vedle energie se ukážou 3 srdíčka a od té chvíle tam zůstanou |
 | vlk je v pasti a hladový | leží, každých 6 vteřin zakňučí a nad hlavou má rybu; slyšet je 12 m daleko |
 | kuřátko bez ryby přijde do 3,4 m | vlk zavrčí a cení zuby, kuřátko se lekne |
 | kuřátko bez ryby přijde do 1,8 m | vlk kousne: ubude 1 srdíčko a kuřátko odletí nejméně 2 m od vlka na volné místo |
@@ -18,10 +18,11 @@ Stav: **postavené, čeká na vyzkoušení zadavatelem** (2026-12-30). Zadání 
 | stalo se to v levelu 4 | pírko je zase na trní, úl i medvěd jako na začátku; píšťalka a všechno z levelů 1 až 3 zůstane |
 | srp už se zlomil a kuřátko ho znovu potřebuje | má ho zase u sebe |
 | level už má za sebou: v levelu 2 a 3 otevřel past, ve 4 vyhnal medvěda | nic se nemaže, jen stojí u vchodu |
-| začíná znovu level 2 nebo 3 | je další ráno, kuřátko je odpočaté a hra se uloží; v levelu 4 běží den dál |
+| začíná znovu level 2 nebo 3 | je další ráno a kuřátko je odpočaté; v levelu 4 běží den dál |
+| začíná znovu kterýkoli level | hra se uloží, kdo ji hned vypne, pokračuje stejně (H388) |
 | hra se načte | srdíček je tolik, kolik jich bylo při uložení; starší hra jich má 3 |
 
-Vzdálenosti platí pro Maju. Na Juli vlk vrčí a kouše z větší dálky a zavrčí i na cestě, viz [030](030-difficulty.md).
+Vzdálenosti platí pro lehčí hru. V těžší vlk vrčí a kouše z větší dálky a zavrčí i na cestě, viz [030](030-difficulty.md).
 
 Kousnutí je kreslené: klapnutí zubů, pár pírek a jedna malá červená kapka, nic víc.
 

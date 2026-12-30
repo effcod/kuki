@@ -1,7 +1,7 @@
 class_name Bear
 extends RefCounted
 ## Medvěd, který hlídá les. Spí, občas se zavrtí a otevře oko, a kdo se u toho hýbe, toho honí.
-## Z honičky se vrací na své místo a zase usne. Jak je přísný, určuje BearData a ChickData.
+## Z honičky se vrací na své místo a zase usne. Jak je přísný, určuje BearData a DifficultyData.
 
 const BEAR := "res://content/animals/bear/animal.tres"
 const PRIORITY := 10
@@ -39,7 +39,7 @@ var data: BearData
 ## returning, held, když ho drží vlk, stung, když utíká před včelami, nebo gone, když je pryč.
 var phase: StringName = &"sleeping"
 var _chick: Character
-var _rules: ChickData
+var _rules: DifficultyData
 var _map: MapData
 var _den: Vector2
 var _walk: PathWalk
@@ -66,7 +66,7 @@ var _news: Array[WorldEvent] = []
 
 func _init(chick: Character, map: MapData) -> void:
 	_chick = chick
-	_rules = chick.data as ChickData
+	_rules = chick.rules
 	_map = map
 	_den = map.places[&"bear"]
 	data = load(BEAR) as BearData

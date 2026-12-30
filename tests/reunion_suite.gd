@@ -27,7 +27,7 @@ func _data(id: StringName) -> CharacterData:
 ## Včely medvěda vyhnaly a kuřátko stojí na místě at. Vlk je s ním, nebo doma.
 func _open(id: StringName, at: Vector2, has_wolf: bool = true) -> void:
 	GameFixture.forget_save()
-	_game = Game.new(_data(id), SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(_data(id))
 	_game.clock.day_seconds = 100000.0
 	BearLevel.prepare(_game.chick)
 	_game.chick.remember(BearLevel.FEATHER)
@@ -84,7 +84,7 @@ func _finish(press: Callable = Callable()) -> void:
 
 
 func _load_again(id: StringName) -> void:
-	_game = Game.new(_data(id), SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(_data(id))
 	_game.clock.day_seconds = 100000.0
 	_come()
 

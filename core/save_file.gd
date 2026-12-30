@@ -1,6 +1,7 @@
 class_name SaveFile
 extends RefCounted
-## Čtení a zápis uložené hry na disk.
+## Čtení a zápis uložené hry na disk. Aplikaci na telefonu může systém kdykoli zabít, proto vedle
+## hry leží i ta předchozí (.old). Použije se, když poslední nejde přečíst.
 
 ## Místo cesty k souboru: hra se nečte ani nezapisuje.
 const NOWHERE := ""
@@ -12,34 +13,85 @@ func _init(path: String = "user://save.json") -> void:
 	_path = path
 
 
-## Zapisuje nejdřív vedle, aby přerušený zápis nezničil starší uloženou hru.
+## Poslední hra zůstane celá na svém místě, dokud ji naráz nenahradí nová.
 func write(data: SaveData) -> bool:
 	if _path == NOWHERE:
 		return true
-	var draft := _path + ".new"
+	return write_text(_path, JSON.stringify(data.to_dictionary()), _keep_last)
+
+
+## Poslední uložená hra. Když je poškozená, tak ta před ní, a null, když není žádná.
+func read() -> SaveData:
+	if _path == NOWHERE:
+		return null
+	var last := _read(_path)
+	return last if last else _read(_older())
+
+
+## Něco tu uložené je, ale přečíst to nejde.
+func is_unreadable() -> bool:
+	return FileAccess.file_exists(_path) and read() == null
+
+
+## Hra zmizí i s tou předchozí. Poslední čitelnou odloží vedle (.erased), aby ji dospělý mohl
+## vrátit, hra sama už ji nikdy neotevře. Předchozí musí zmizet první, jinak by po přerušení ožila.
+func erase() -> bool:
+	if _path == NOWHERE:
+		return true
+	var is_last_good := _read(_path) != null
+	if not is_last_good and _read(_older()):
+		if DirAccess.rename_absolute(_older(), _erased()) != OK:
+			return false
+	for path: String in [_path + ".new", _older()]:
+		if FileAccess.file_exists(path) and DirAccess.remove_absolute(path) != OK:
+			return false
+	if is_last_good:
+		return DirAccess.rename_absolute(_path, _erased()) == OK
+	return not FileAccess.file_exists(_path) or DirAccess.remove_absolute(_path) == OK
+
+
+## Zapíše text nejdřív vedle a přečte ho zpátky, plný disk se jinak nepozná. Teprve celý ho naráz
+## vymění za starší soubor. before se zavolá těsně před tím a může výměnu zastavit.
+static func write_text(path: String, text: String, before: Callable = Callable()) -> bool:
+	var draft := path + ".new"
 	var file := FileAccess.open(draft, FileAccess.WRITE)
 	if file == null:
 		return false
-	var written := file.store_string(JSON.stringify(data.to_dictionary()))
+	file.store_string(text)
 	file.close()
-	return written and _keep_unreadable() and DirAccess.rename_absolute(draft, _path) == OK
+	if FileAccess.get_file_as_string(draft) != text:
+		return false
+	if before.is_valid() and not before.call():
+		return false
+	return DirAccess.rename_absolute(draft, path) == OK
 
 
-func read() -> SaveData:
-	if not FileAccess.file_exists(_path):
+func _older() -> String:
+	return _path + ".old"
+
+
+func _erased() -> String:
+	return _path + ".erased"
+
+
+func _read(path: String) -> SaveData:
+	if not FileAccess.file_exists(path):
 		return null
 	var json := JSON.new()
-	if json.parse(FileAccess.get_file_as_string(_path)) != OK or not json.data is Dictionary:
+	if json.parse(FileAccess.get_file_as_string(path)) != OK or not json.data is Dictionary:
 		return null
 	var content: Dictionary = json.data
 	return SaveData.from_dictionary(content)
 
 
-## Hru, kterou nejde přečíst (poškozenou nebo z novější verze), odloží vedle místo přepsání.
-## Každá má vlastní jméno, aby další špatná nepřepsala jedinou dobrou kopii.
-func _keep_unreadable() -> bool:
-	if not FileAccess.file_exists(_path) or read():
+## Než poslední hru nahradí nová, zkopíruje ji vedle. Tu, kterou nejde přečíst (poškozenou nebo
+## z novější verze), tam přesune. Každá taková má vlastní jméno, aby další špatná nepřepsala
+## jedinou dobrou kopii.
+func _keep_last() -> bool:
+	if not FileAccess.file_exists(_path):
 		return true
+	if _read(_path):
+		return DirAccess.copy_absolute(_path, _older()) == OK
 	var backup := _path + ".bak"
 	var number := 1
 	while FileAccess.file_exists(backup):

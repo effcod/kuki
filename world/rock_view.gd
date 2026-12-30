@@ -1,21 +1,26 @@
 class_name RockView
 extends Node3D
 ## Kameny, které jdou odvalit, a co po nich zůstane: důlek a někdy i duhová žížalka.
+## A řada nad kuřátkem, kolik strčení zbývá.
 
 const WORM_WIDTH := 0.95
 const ROLL_SPEED := 5.0
 ## Důlek proti kameni.
 const HOLLOW := Vector2(2.3, 2.4)
 
+var _level: Level
 var _rocks: WormRocks
 var _stones: Array[Node3D] = []
 var _worms: Array[Sprite3D] = []
 var _hollows: Array[MeshInstance3D] = []
 var _time: float = 0.0
+## Naposledy ukázaná řada strčení. Po odvalení mizí celá vybarvená.
+var _pushes: Vector2i
 
 
-func _init(rocks: WormRocks) -> void:
-	_rocks = rocks
+func _init(level: Level) -> void:
+	_level = level
+	_rocks = level.rocks
 
 
 func _ready() -> void:
@@ -27,7 +32,8 @@ func _ready() -> void:
 		add_child(stone)
 		Picture.shadow(stone, rock.radius * 1.3, Vector2(0, 0.2))
 		var picture := "scenery/rock" if rock.radius > 0.6 else "scenery/pebble"
-		Picture.stand(stone, picture, Vector2(0, rock.radius * 0.7), rock.radius * 2.5, 0.08)
+		var width := rock.radius * 2.5
+		Picture.cast_from(Picture.stand(stone, picture, Vector2(0, rock.radius * 0.7), width, 0.08))
 		_stones.append(stone)
 		_worms.append(Picture.stand(self, "animals/rainbow_worm", rock.worm, WORM_WIDTH, 0.1))
 		_worms[i].visible = _rocks.is_worm_out(i)
@@ -53,6 +59,8 @@ func react(event: WorldEvent) -> void:
 			var index := _index_at(event.position)
 			if index >= 0:
 				swing(_stones[index], float(_rocks.pushes(index).y) / _rocks.pushes(index).x)
+		&"stone_rolled", &"rock_rolled":
+			_pushes.y = _pushes.x
 		&"rainbow_worm_found":
 			for i in _worms.size():
 				if _rocks.rocks[i].worm == event.target:
@@ -61,6 +69,20 @@ func react(event: WorldEvent) -> void:
 						0.5
 					)
 					tween.tween_callback(_worms[i].hide)
+
+
+## Řada strčení na místě at, každé hotové se vybarví. Těžší hra ji neukazuje.
+func bubbles(at: Vector3) -> Array[Bubble]:
+	var pushes := _level.pushes
+	if pushes.x > 0:
+		_pushes = pushes
+	# Dokud se nestrkalo, řada v seznamu není. Pak už zůstane, aby měla kde zmizet.
+	if _pushes.x == 0:
+		return []
+	var row := Bubble.new(&"push" if pushes.x > 0 else &"", at)
+	row.total = _pushes.x
+	row.done = _pushes.y
+	return [row]
 
 
 func _index_at(place: Vector2) -> int:

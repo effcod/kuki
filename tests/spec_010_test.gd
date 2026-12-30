@@ -10,7 +10,6 @@ var _seen: Array[StringName] = []
 
 
 func before_test() -> void:
-	GameFixture.forget_save()
 	_open("red")
 
 
@@ -18,9 +17,15 @@ func after() -> void:
 	GameFixture.forget_save()
 
 
+## Nová hra v levelu 2.
 func _open(chick: String) -> void:
+	GameFixture.forget_save()
+	_load(chick)
+
+
+func _load(chick: String) -> void:
 	var data: CharacterData = load("res://content/chicks/%s/chick.tres" % chick)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	if _game.level is MeadowLevel:
 		GameFixture.go_to_second_map(_game)
 	_game.clock.day_seconds = 100000.0
@@ -72,7 +77,6 @@ func test_frog_repeats_the_song_after_a_while() -> void:
 
 func test_both_chicks_cross_by_the_song_even_untrained_and_tired() -> void:
 	for chick in CHICKS:
-		GameFixture.forget_save()
 		_open(chick)
 		_game.chick.energy.value = 0.3
 		_game.chick.position = SHORE
@@ -152,7 +156,7 @@ func test_finished_verses_are_saved_and_older_saves_start_from_the_beginning() -
 	_game.chick.position = _game.map.places[&"bed"]
 	_game.act()
 	GameFixture.run(_game, Game.SLEEP_SECONDS + 0.3)
-	_open("red")
+	_load("red")
 	assert_int(_song.verses).is_equal(2)
 	var older := SaveData.new().to_dictionary()
 	older.erase("frog_verses")
@@ -214,7 +218,6 @@ func test_jump_while_running_to_the_first_leaf_never_misses_it() -> void:
 	for chick in CHICKS:
 		for row: float in [-0.5, 0.0, 0.5]:
 			for ticks in range(3, 27, 3):
-				GameFixture.forget_save()
 				_open(chick)
 				_game.chick.position = Vector2(9.0, row)
 				GameFixture.run(_game, ticks * GameFixture.TICK, Vector2.RIGHT)

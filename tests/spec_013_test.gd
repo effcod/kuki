@@ -21,7 +21,7 @@ func after() -> void:
 
 func _open(chick: String, path: String = GameFixture.save_path()) -> void:
 	var data: CharacterData = load("res://content/chicks/%s/chick.tres" % chick)
-	_game = Game.new(data, SaveFile.new(path))
+	_game = GameFixture.open(data, path)
 	_friend = _game.friend.chick
 	_game.clock.day_seconds = 100000.0
 	_seen.clear()

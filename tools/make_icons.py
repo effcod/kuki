@@ -145,6 +145,13 @@ def framed(picture: str) -> str:
             + shine("M14 12 H60", 3, 0.5))
 
 
+# Stejná schránka jako u domečku: vlevo čelo se štěrbinou, vpravo zvednutý červený praporek.
+mailbox = (shape("M52 74 H70 V114 H52 Z", "soil")
+           + shape("M34 24 H82 C98 24 108 36 108 52 V80 H34 Z", "wood")
+           + stroke("M66 40 H100 M66 66 H102", 3, 0.4)
+           + shape("M10 80 V50 C10 34 20 24 34 24 S58 34 58 50 V80 Z", "tan")
+           + stroke("M22 50 H46", 7) + shine("M20 38 C23 33 28 31 33 31", 4, 0.6)
+           + shape("M80 58 V6 H108 V24 H89 V58 Z", "red", thin(4)) + oval(84.5, 59, 6, 6, "url(#stone)", thin(4)))
 joy = (shape("M58 28 C44 24 40 12 46 5 C54 6 58 10 61 16 C64 9 71 6 78 9 C80 20 72 27 62 28 Z", "gold")
        + shape("M12 68 A48 46 0 0 1 108 68 C108 102 86 114 60 114 S12 102 12 68Z", "gold")
        + stroke("M27 67 q9 -17 18 0 M75 67 q9 -17 18 0", 6)
@@ -245,6 +252,28 @@ tune = "".join(
     f'<path d="M44 88 V28 L94 16 V76" fill="none" stroke="{color}" stroke-width="{width}" stroke-linejoin="round" stroke-linecap="round"/>'
     + oval(33, 90, 15 + more, 12 + more, color, "") + oval(83, 78, 15 + more, 12 + more, color, "")
     for color, width, more in ((INK, 24, 6), ("#ffe58a", 13, 0)))
+# Náročnost: nízký kopeček a vysoká skalnatá hora, na obojím je vlajka, kam se dá dojít.
+def flag(x: float, y: float) -> str:
+    return (f'<path d="M{x} {y} V{y - 34}" fill="none" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>'
+            + shape(f"M{x} {y - 34} L{x + 26} {y - 25} L{x} {y - 15} Z", "red", thin(4)))
+
+
+easy = (flag(60, 66) + shape("M6 102 C22 70 42 62 60 62 S98 70 114 102 Q60 112 6 102 Z", "leaf")
+        + shine("M28 86 C36 76 46 72 56 71", 5, 0.6))
+hard = (flag(62, 40) + shape("M4 106 L30 66 L40 74 L62 36 L82 68 L90 60 L116 106 Q60 114 4 106 Z", "stone")
+        + shape("M62 36 L77 60 L68 57 L61 66 L53 58 L46 63 Z", "cream", thin(4))
+        + stroke("M36 104 L46 88 M76 100 L68 86 M94 98 L88 86", 4))
+# Znovu od začátku: vajíčko, ze kterého se kuřátko líhne, a kolem něj šipka zpátky.
+again = (f'<path d="M34 24 A44 44 0 1 0 86 24" fill="none" stroke="{INK}" stroke-width="19" stroke-linecap="round"/>'
+         '<path d="M34 24 A44 44 0 1 0 86 24" fill="none" stroke="#ff9d3c" stroke-width="10" stroke-linecap="round"/>'
+         + shape("M12 34 L44 4 L50 38 Z", "autumn")
+         + shape("M60 30 C76 30 85 52 85 66 C85 82 74 90 60 90 S35 82 35 66 C35 52 44 30 60 30 Z", "cream")
+         + "".join(oval(x, y, 4, 4, "#e9a86a", "") for x, y in ((52, 54), (70, 62), (56, 76))) + shine("M44 60 q2 -14 10 -20", 4, 0.8))
+# Smazat hru: koš a v něm to, co kuřátko našlo.
+erase = (f'<g transform="translate(6 -6) rotate(-18 40 40) scale(.58)">{feather}</g>'
+         + shape("M82 6 L89 20 L105 22 L93 33 L96 49 L82 41 L68 49 L71 33 L59 22 L75 20 Z", "gold")
+         + shape("M20 48 H100 L92 108 C92 114 28 114 28 108 Z", "steel") + shape("M12 40 H108 V54 H12 Z", "stone")
+         + stroke("M42 68 L45 98 M60 68 V98 M78 68 L75 98", 6))
 ICONS = {
     "push": pebble + shine("M36 66 q8 -12 22 -13", 6, 0.6)
     + shape("M8 22 H52 V8 L84 31 L52 54 V40 H8 Z", "gold"),
@@ -301,8 +330,9 @@ ICONS = {
     "heart_empty": f'<path d="{HEART}" fill="none" stroke="#fff1d2" stroke-width="13" stroke-linejoin="round"/>'
     f'<path d="{HEART}" fill="{INK}" fill-opacity=".45" {LINE}/>',
     "joy": joy, "fish": fish, "rod": rod, "bite": bite, "mouse": mouse, "whistle": whistle, "feather": feather,
-    "feather_green": feather_green, "photo": framed(mother), "photo_father": framed(father), "hive": hive, "leaf": leaf,
+    "feather_green": feather_green, "mailbox": mailbox, "photo": framed(mother), "photo_father": framed(father), "hive": hive, "leaf": leaf,
     "wolf": wolf, "bear": bear, "pencil": pencil, "peep": peep, "tune": tune,
+    "easy": easy, "hard": hard, "again": again, "erase": erase,
     "yes": shape("M12 62 L30 44 L50 64 L90 20 L108 38 L50 100 Z", "leaf") + shine("M30 54 L50 74 L88 32", 5, 0.5),
     "no": shape("M20 38 L38 20 L60 42 L82 20 L100 38 L78 60 L100 82 L82 100 L60 78 L38 100 L20 82 L42 60 Z", "red")
     + shine("M30 38 L38 30 M82 30 L90 38", 5, 0.6),
@@ -321,9 +351,10 @@ NAMES = {
     "thirsty": "žízeň", "sad": "smutek, smutný smajlík se slzou", "skip": "přeskočit úvod", "play": "hrát dál", "leave": "odejít na úvodní obrazovku", "alert": "pozor, něco se děje", "eye": "medvěd má otevřené oko", "worm": "žížalka", "rainbow_worm": "duhová žížalka",
     "heart_empty": "ztracené srdíčko", "joy": "radost, usměvavé kuřátko", "fish": "ryba", "rod": "prut",
     "bite": "splávek se potápí, teď klepnout", "mouse": "myška", "whistle": "píšťalka", "feather": "béžové pírko od mámy",
-    "feather_green": "zelené pírko z ocasu kohouta", "photo": "fotografie s mámou", "photo_father": "fotografie s tátou",
+    "feather_green": "zelené pírko z ocasu kohouta", "mailbox": "otevřít schránku", "photo": "fotografie s mámou", "photo_father": "fotografie s tátou",
     "hive": "úl s včelou", "leaf": "listí", "wolf": "vlk", "bear": "medvěd",
     "peep": "zapípat", "tune": "nota nad tím, kdo pípl", "pencil": "přejmenovat", "yes": "potvrdit jméno", "no": "nechat staré jméno",
+    "easy": "lehčí hra, nízký kopeček", "hard": "těžší hra, vysoká hora", "again": "začít znovu od vajíčka", "erase": "smazat uloženou hru, koš s nalezenými věcmi",
     "nothing": "nic tu není", "button": "podklad tlačítka", "bubble": "bublina nad hlavou",
 }
 

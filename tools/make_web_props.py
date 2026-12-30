@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vyrobí věci do levelu 2: vysokou trávu, hnízdo v trávě, pavučinu, myšku, pavouka a žábu.
+"""Vyrobí věci do levelu 2: vysokou trávu, hnízdo v trávě, pavučinu a žábu.
 
 Použití: .venv/bin/python tools/make_web_props.py [složka s obrázky, obvykle ../kuratka]
 """
@@ -8,25 +8,13 @@ import math
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from scipy import ndimage
 
 from prepare_pictures import (ASSETS, SOURCE, TOOL, biggest_part, in_meadow_green, spread_edge_color,
-                              with_soft_foot, without_light_edge, without_light_leftovers)
+                              with_soft_foot, without_light_leftovers)
 
 SCALE = 4
-MOUSE = "uploaded/myska_pavouk.png"
-SPIDER = "uploaded/pavouk.png"
 FROG = "uploaded/zaba.png"
 GRASS = "prepared/environment/grass_tiles/trava2_03.png"
-# Oči pavouka na vyříznutém obrázku. Jen tam bílá patří, jinde je to pozadí mezi nohama a chlupy.
-SPIDER_EYES = (355, 70, 490, 105)
-# Oči myšky na hotovém obrázku a čáry, které je zavřou. Za druhým okem vede obrys hlavy.
-MOUSE_EYES = [(155, 65, 181, 91), (206, 57, 219, 77)]
-MOUSE_LIDS = [
-    [(157, 76), (162, 81), (168, 83), (174, 82), (179, 77)],
-    [(207, 67), (210, 70), (214, 71), (217, 70)],
-    [(206, 57), (212, 60), (216, 65), (218, 71), (220, 77)],
-]
 
 
 def animal(source: str, right: int, width: int) -> Image.Image:
@@ -40,43 +28,7 @@ def animal(source: str, right: int, width: int) -> Image.Image:
     cut.putalpha(alpha.filter(ImageFilter.GaussianBlur(0.8)))
     cut = biggest_part(cut)
     cut = cut.crop(cut.getbbox())
-    if source == SPIDER:
-        cut = without_light_edge(without_white_gaps(cut))
     return cut.resize((width, round(cut.height * width / cut.width)), Image.LANCZOS)
-
-
-def without_white_gaps(spider: Image.Image) -> Image.Image:
-    pixels = np.array(spider)
-    white = pixels[..., :3].min(-1) > 200
-    left, top, right, bottom = SPIDER_EYES
-    white[top:bottom, left:right] = False
-    pixels[white, 3] = 0
-    return Image.fromarray(pixels)
-
-
-def asleep(mouse: Image.Image) -> Image.Image:
-    """Myška se zavřenýma očima: oči zarostou srstí z okolí a místo nich jsou čárky víček."""
-    hole = Image.new("L", mouse.size, 0)
-    for eye in MOUSE_EYES:
-        ImageDraw.Draw(hole).ellipse(eye, fill=255)
-    pixels = np.array(mouse).astype(float)
-    hidden = (np.array(hole) > 0) & (pixels[..., 3] > 200)
-    # Obrys hlavy kolem druhého oka do srsti neprosákne, z tmavých bodů se nebere.
-    known = (pixels[..., 3] > 200) & ~hidden & (pixels[..., :3].mean(-1) > 110)
-    colors, weights = pixels[..., :3] * known[..., None], known.astype(float)
-    for reach in (2, 5, 12):
-        total = ndimage.gaussian_filter(weights, reach)
-        near = np.stack([ndimage.gaussian_filter(colors[..., i], reach) for i in range(3)], -1)
-        fill = hidden & (total > 0.02)
-        pixels[fill, :3] = near[fill] / total[fill][:, None]
-        hidden &= ~fill
-    closed = Image.fromarray(pixels.astype("uint8"))
-    lids = Image.new("RGBA", (mouse.width * SCALE, mouse.height * SCALE), (34, 18, 14, 0))
-    for lid in MOUSE_LIDS:
-        ImageDraw.Draw(lids).line([(x * SCALE, y * SCALE) for x, y in lid], fill=(34, 18, 14, 255),
-                                  width=round(2.2 * SCALE), joint="curve")
-    closed.alpha_composite(lids.resize(mouse.size, Image.LANCZOS))
-    return closed
 
 
 def tall_grass() -> Image.Image:
@@ -133,14 +85,10 @@ def web(torn: bool = False) -> Image.Image:
 
 def main() -> None:
     flux = "FLUX.2 klein 4B, výřez tools/make_web_props.py"
-    mouse = animal(MOUSE, 480, 230)
     pictures = {
         "plants/tall_grass": (tall_grass(), "vysoká tráva, neprůchozí trs", f"obrázek zadavatele, kuratka/{GRASS}", TOOL, "vlastní"),
         "scenery/web": (web(), "pavučina", "vyrobeno pro hru", "tools/make_web_props.py", "vlastní"),
         "scenery/web_torn": (web(torn=True), "pavučina roztržená srpem", "vyrobeno pro hru", "tools/make_web_props.py", "vlastní"),
-        "animals/mouse": (mouse, "myška", f"vyrobeno pro hru, kuratka/{MOUSE}", flux, "vlastní"),
-        "animals/mouse_asleep": (asleep(mouse), "spící myška", f"vyrobeno pro hru, kuratka/{MOUSE}", flux, "vlastní"),
-        "animals/spider": (animal(SPIDER, 1024, 480), "ospalý pavouk", f"vyrobeno pro hru, kuratka/{SPIDER}", flux, "vlastní"),
         "animals/frog": (animal(FROG, 1024, 300), "zpívající žába", f"vyrobeno pro hru, kuratka/{FROG}", flux, "vlastní"),
     }
     catalog_file = ASSETS / "catalog.json"

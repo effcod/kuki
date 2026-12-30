@@ -1,13 +1,22 @@
-# 030 Náročnost podle kuřátka
+# 030 Náročnost
 
-Stav: **zadáno zadavatelem** (2026-12-30, H220 až H223, H244, H245, H265, H288 a H300), **postavené, čeká na vyzkoušení zadavatelem**. Čísla navrhla AI.
+Stav: **zadáno zadavatelem** (2026-12-30, H220 až H223, H244, H245, H265, H288, H300 a H340), **postavené, čeká na vyzkoušení zadavatelem**. Čísla navrhla AI.
 
-Náročnost určuje kuřátko, za které se hraje. V menu se nenastavuje a druhé kuřátko ji nemění.
-Maja je lehčí (7 až 10 let), Juli těžší (9 až 12 let). S oběma jde hra dohrát.
+Náročnost si hráč vybírá na začátku hry, pro kterékoli kuřátko (H340). Uloží se s hrou a druhé kuřátko ji nemění.
+Lehčí je pro 7 až 10 let, těžší pro 9 až 12 let. Obě jdou dohrát. Dřív byla lehčí hra Maja a těžší Juli,
+starší rozhodnutí proto mluví o nich.
 
-| Co | Maja | Juli |
+| Když | Pak |
+|---|---|
+| hráč vybere kuřátko, které nemá rozehranou hru | hra se zeptá, jak má být těžká: nízký kopeček je lehčí, vysoká hora těžší |
+| kuřátko má rozehranou hru | pokračuje hned a se svou náročností, její obrázek je pod jménem |
+| hráč by chtěl jinou náročnost | začne znovu od vajíčka, viz [012](012-title-screen.md) |
+| uložená hra je z doby, kdy se náročnost nevybírala | Juli pokračuje v těžší a Maja v lehčí |
+
+Čísla jsou v `content/difficulties/`. Na kuřátku záleží jen barva srdíček v horní liště: Juli je má červená, Maja duhová.
+
+| Co | Lehčí | Těžší |
 |---|---|---|
-| srdíčka v horní liště | duhová | červená |
 | srdíčka jsou vidět | od levelu 3 | od levelu 2, může o ně přijít u pavouka |
 | první leknín sloky | dojde na něj | musí na něj skočit |
 | žába prozradí leknín | úplně první hned, další po 2 chybách v jedné sloce | žádný hned, až po 4 chybách v jedné sloce |
@@ -15,6 +24,7 @@ Maja je lehčí (7 až 10 let), Juli těžší (9 až 12 let). S oběma jde hra 
 | připomínka hladu | pod 50, 30 a 10 % energie | pod 30 a 10 % |
 | únava z chůze | 0,7 % energie za vteřinu | 0,84 %, o pětinu víc |
 | jedno strčení do kamene | 4 % energie | 8 % |
+| odvalit celý kámen, ve všech levelech | 20 % energie (pět strčení) | 48 % (šest strčení) |
 | duhová žížalka pod odvaleným kamenem | v 75 % | v 50 % |
 | kolik strčení zbývá | řada nad hlavou | neukáže se |
 | vlk v pasti zavrčí | do 3,4 m | do 4,8 m, slyší ho tedy i na cestě |
@@ -24,25 +34,26 @@ Maja je lehčí (7 až 10 let), Juli těžší (9 až 12 let). S oběma jde hra 
 | čas na zastavení, když má medvěd otevřené oko | 0,5 s | 0,3 s |
 | rychlost medvěda proti kuřátku | 80 % | 90 %, rovný útěk vyjde i unavené |
 | pavouk v pelíšku, kuřátko je do 2,6 m | vstane a odejde kousek stranou | bez varování vyrazí a kousne |
-| kuřátko od pavouka odejde | vrátí se do pelíšku a spí | nechá ji být, vrátí se do pelíšku a spí |
+| kuřátko od pavouka odejde | vrátí se do pelíšku a spí | kus cesty ji honí, pak se vrátí do pelíšku a spí |
 | kuřátko u pavouka zůstane nebo jde blíž | stojí stranou a dívá se na něj | kousne znovu |
 
-## Pavouk
+## Pavouk v těžší hře
 
 | Když | Pak |
 |---|---|
-| pavouk vyrazí na Juli | běží 5,5 m/s, rychleji než ona; do vody, překážky ani druhého kuřátka nevleze |
-| pavouk Juli kousne | ubude 1 srdíčko; odletí na volné sucho 3,4 m od pelíšku a zapláče |
-| Juli po kousnutí zůstane do 3,7 m od pelíšku | jakmile zase stojí na nohou, má 1,2 vteřiny, pak pavouk kousne znovu |
-| Juli uteče dál než 3,7 m od pelíšku | pavouk už nekousne; stihne to ze všech stran i unavená a za šera |
-| Juli přijde o všechna srdíčka | začne level 2 od začátku, viz [014](014-hearts-and-wolf.md) |
+| pavouk vyrazí na kuřátko | běží 5,5 m/s, rychleji než ono; do vody, překážky ani druhého kuřátka nevleze |
+| pavouk kuřátko kousne | ubude 1 srdíčko; kuřátko odletí na volné sucho 3,4 m od pelíšku a zapláče |
+| kuřátko po kousnutí zůstane do 3,7 m od pelíšku | jakmile zase stojí na nohou, má 1,2 vteřiny, pak pavouk kousne znovu |
+| kuřátko po kousnutí utíká dál než 3,7 m od pelíšku | pavouk ho honí 85 % jeho rychlosti, nejvýš 3,5 vteřiny a 6 m od pelíšku; kdo běží pryč, tomu nekousne, i unavený a za šera (H402, H403) |
+| kuřátko se při honičce zastaví | pavouk ho kousne ještě jednou a jde domů |
+| kuřátko přijde o všechna srdíčka | začne level 2 od začátku, viz [014](014-hearts-and-wolf.md) |
 | pavouk ustupuje | nevleze do vody, překážky ani do kuřátek a nikoho nezavře; když nemá kam, zůstane stát |
 | pavouk opravuje pavučinu | neuhýbá a nekouše |
 | kuřátko u pavouka usne | nekousne ho a jde spát taky; ráno mu dá 3 vteřiny na odchod |
-| pavouk v pelíšku spí | krčí se a oddechuje, bublinu nemá žádnou |
+| pavouk je v pelíšku a nikdo ho neruší | střídavě spí se zavřenýma očima a válí se opřený, s nohama za hlavou; bublinu nemá žádnou (H402) |
 | k pavoukovi přijde druhé kuřátko | spí dál |
 
-Kdo jde kolem pelíšku dál než 2,6 m, toho si pavouk nevšimne. Nic, co hráč udělat musí, blíž než 3,7 m není.
+Kdo jde kolem pelíšku dál než 2,6 m, toho si pavouk nevšimne. Nic, co hráč udělat musí, blíž než 3,7 m není. Dál se pavouk dostane jen za tím, koho už kousl.
 
 ## Pohlazení
 

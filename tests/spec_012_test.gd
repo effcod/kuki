@@ -83,6 +83,8 @@ func test_chick_can_be_chosen_through_the_butterfly() -> void:
 	var choose: Choose = auto_free((load("res://world/choose.tscn") as PackedScene).instantiate())
 	choose.opens_game = false
 	add_child(choose)
+	# Rozehraná hra se otevře hned, bez otázky na náročnost.
+	choose._games[&"rainbow"] = &"easy"
 	await await_idle_frame()
 	var butterfly := choose.find_children("*", "Butterfly", true, false)[0] as Butterfly
 	butterfly.set_process(false)

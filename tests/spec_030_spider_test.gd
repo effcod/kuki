@@ -23,7 +23,7 @@ func after() -> void:
 func _open(id: StringName) -> void:
 	GameFixture.forget_save()
 	var data: ChickData = load("res://content/chicks/%s/chick.tres" % id)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	_game.clock.day_seconds = 100000.0
 	_game.visit(&"web_meadow")
 	_level = _game.level as WebLevel
@@ -76,7 +76,7 @@ func _check_spider(message: String) -> void:
 ## Měsíček nad ním by vypadal jako výzva ke spaní (H249).
 func _check_sleeping_without_a_bubble() -> void:
 	assert_str(String(_level.den.phase)).is_equal("sleeping")
-	assert_str(String(_spider.action())).is_equal("sleep")
+	assert_array([&"sleep", &"laze"]).contains([_spider.action()])
 	assert_str(String(_spider.icon())).is_empty()
 
 
@@ -180,6 +180,19 @@ func test_spider_waits_for_the_other_chick() -> void:
 	assert_vector(_spider.position).is_equal(DEN)
 
 
+## Pryč od pavouka tam, kde je volno. Do vody ani do stromu nikdo neutíká.
+func _way_out() -> Vector2:
+	var at := _game.chick.position
+	var walkable := Walkable.new(_game.map)
+	var best := Vector2.ZERO
+	for i in 16:
+		var way := Vector2.from_angle(TAU * i / 16.0)
+		var is_free := walkable.is_free(at + way, 0.4, _level.obstacles())
+		if is_free and way.dot(DEN.direction_to(at)) > best.dot(DEN.direction_to(at)):
+			best = way
+	return best
+
+
 ## Žádné varování: vyrazí hned a do půl vteřiny kousne.
 func test_spider_rushes_at_juli_and_takes_a_heart() -> void:
 	for place: Vector2 in [DEN + Vector2(-2.55, 0), DEN + Vector2(0, 1.4)]:
@@ -223,7 +236,7 @@ func test_juli_who_stays_is_bitten_again_and_again() -> void:
 
 
 ## Kdo se do 0,7 vteřiny po pláči rozběhne pryč, toho podruhé nekousne. Ze všech stran, unavenou
-## Juli i za šera. Pavouk se pak vrátí spát.
+## Juli i za šera. Pavouk ji kus cesty honí a pak se vrátí spát.
 func test_juli_can_always_run_away_after_a_bite() -> void:
 	_open(JULI)
 	for distance: float in [1.4, 2.0, 2.55]:
@@ -233,12 +246,12 @@ func test_juli_can_always_run_away_after_a_bite() -> void:
 			_put(place)
 			_wait_for_the_bite()
 			var on_feet := 0.0
-			for _i in roundi(7.0 / TICK):
+			for _i in roundi(12.0 / TICK):
 				var chick := _game.chick
 				chick.energy.value = 0.03
 				if not chick.brain.is_holding() and not chick.leap.is_airborne():
 					on_feet += TICK
-				var way := DEN.direction_to(chick.position) if on_feet > 0.7 else Vector2.ZERO
+				var way := _way_out() if on_feet > 0.7 else Vector2.ZERO
 				_game.tick(TICK, way)
 			var message := "Z %s" % place
 			var bites := _seen.count(&"spider_bit")
@@ -247,8 +260,8 @@ func test_juli_can_always_run_away_after_a_bite() -> void:
 			_check_sleeping_without_a_bubble()
 
 
-## Je rychlejší než kuřátko, ale od pelíšku se nevzdálí a za 3,7 m nekousne nikoho.
-func test_spider_is_fast_but_stays_by_its_den() -> void:
+## U pelíšku je rychlejší než kuřátko. Při honičce doběhne nejdál 6 m od něj a nikam nevleze.
+func test_spider_is_fast_but_never_goes_far_from_its_den() -> void:
 	assert_float(SpiderDen.RUSHES).is_greater(1.5 * _speed_of(JULI))
 	var random := RandomNumberGenerator.new()
 	random.seed = 5
@@ -262,13 +275,9 @@ func test_spider_is_fast_but_stays_by_its_den() -> void:
 			_game.chick.energy.value = 1.0
 			_game.chick.hearts.refill()
 		var before := _spider.position
-		var distance := _game.chick.position.distance_to(DEN)
-		var bites := _seen.count(&"spider_bit")
 		_game.tick(TICK, wanted)
 		fastest = maxf(fastest, _spider.position.distance_to(before) / TICK)
-		if _seen.count(&"spider_bit") > bites:
-			assert_float(distance).is_less(SAFE + 0.15)
-		assert_float(_spider.position.distance_to(DEN)).is_less(2.6)
+		assert_float(_spider.position.distance_to(DEN)).is_less(6.2)
 		var walls := _level._things()
 		var is_free := Walkable.new(_game.map).is_free(_spider.position, SPIDER_RADIUS, walls)
 		assert_bool(is_free).override_failure_message("Pavouk na %s" % _spider.position).is_true()

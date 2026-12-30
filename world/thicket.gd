@@ -22,6 +22,7 @@ func _init(at: Vector2, width: float) -> void:
 	mesh = quad
 	position = Vector3(at.x, Picture.LIFT, at.y)
 	rotation.x = Picture.TILT
+	Picture.cast(self, image, quad.size, quad.center_offset.y)
 
 
 ## Vršek křoví uprostřed.

@@ -35,12 +35,19 @@ FIGURES = (
      (46, 179), (46.5, 172), (46.5, 166), (48, 164.5), (51, 164), (50.5, 158), (51.5, 152), (54, 147), (57, 143)),
     ((150, 66.5), (154, 68.5), (155, 72), (159, 72.5), (162, 76), (164, 80), (163.5, 83.5), (167, 90), (170, 99),
      (171.5, 109), (174, 118), (179, 126), (185, 129.5), (190, 130.5), (197, 128.5), (201, 121), (204, 115.5),
-     (208, 113.5), (215, 110.5), (220, 111.5), (221.5, 120), (224.5, 122.5), (225, 131), (226.5, 137), (225, 146),
-     (224, 152), (220, 160), (214, 167), (211, 178), (206, 188), (198, 197.5), (185, 205.5), (171, 208.5), (169, 199),
+     (208, 113.5), (215, 110.5), (220, 111.5), (221.5, 120), (224.5, 122.5), (225, 131), (226.5, 137), (226, 146),
+     (225.2, 152.5), (221.2, 161), (215.8, 166.8), (215, 174.5), (210.3, 183.5), (204.5, 190.8), (196.7, 196.5), (190, 200),
+     (184, 199.5), (183.5, 209), (188.5, 211.5), (188.5, 214.5), (183.5, 214), (182, 220.5), (178, 219.5), (177, 216),
+     (172, 218.5), (170, 216), (169.5, 212), (170, 206.5), (176.5, 207), (176.5, 199), (169, 198),
      (163, 194), (162, 178), (157, 166), (150, 161), (141, 165), (135, 173), (134, 163), (130, 154), (124, 149),
-     (125.5, 138), (129, 126), (133.5, 118), (132, 108), (131.5, 100), (134, 89), (140, 81.5), (140, 74), (142, 71),
+     (125.5, 138), (129, 126), (132, 117.5), (130.5, 108), (130, 100), (132.8, 88.5), (139, 80.5), (140, 74), (142, 71),
      (145, 72)),
 )
+# Bílé a žluté kuřátko, za kterými máma stojí. Stejný obrys jako IN_FRONT v make_house.py, jen na výřezu.
+IN_FRONT = ((106, 219), (107, 163.5), (108, 157), (111, 152.5), (114.5, 151), (114, 148.5), (116, 147), (118.5, 144.5),
+            (120, 147), (122, 148.5), (124, 151.5), (128, 155), (132, 160), (134, 166.5), (135, 171.5), (137.5, 167),
+            (142, 164.5), (146.5, 164), (147, 161), (150, 161), (155, 162.5), (154.5, 166.5), (159.5, 171.5), (162, 178),
+            (163, 186.5), (162, 192.5), (167, 198.5), (170.5, 202), (169.5, 209), (166, 219))
 # Přední zábradlí domečku s rohovým sloupkem na coop.png. V závěru je před mámou, která sedí za ním.
 RAIL_AT = (480, 896)
 RAIL_SIZE = (546, 296)
@@ -69,12 +76,15 @@ def shape(points: tuple, blur: float, size: tuple = WALL_PHOTO) -> Image.Image:
     return large.resize(size, Image.LANCZOS).filter(ImageFilter.GaussianBlur(blur))
 
 
+def with_halo(area: Image.Image) -> Image.Image:
+    """Kolem plochy postavy je slabší okraj, její záře. Kde co začíná, ví photo_light.gdshader."""
+    halo = area.filter(ImageFilter.GaussianBlur(5)).point(lambda value: int(value * 0.44))
+    return ImageChops.lighter(area, halo)
+
+
 def lights() -> Image.Image:
     """Barvy říkají, kde kdo je, slabší okraj kolem je záře. Průhlednost je plocha fotografie."""
-    channels = []
-    for points in FIGURES:
-        halo = shape(points, 5).point(lambda value: int(value * 0.44))
-        channels.append(ImageChops.lighter(shape(points, 0.8), halo))
+    channels = [with_halo(shape(points, 0.8)) for points in FIGURES]
     return Image.merge("RGBA", (*channels, shape(PAINTING, 0.8)))
 
 
@@ -104,6 +114,9 @@ def main() -> None:
     pictures["scenery/photo_lights.png"] = (
         lights(), "světlo na starou fotografii: kde je Juli (červená), Maja (zelená) a máma (modrá)",
         "vyrobeno pro hru", "tools/make_finale.py",
+    )
+    pictures["scenery/photo_in_front.png"] = (
+        shape(IN_FRONT, 0.6), "kde na staré fotografii sedí kuřátka před mámou", "vyrobeno pro hru", "tools/make_finale.py",
     )
     pictures["scenery/coop_rail.png"] = (
         rail(), "přední zábradlí domečku, v závěru za ním máma spí", "výřez z scenery/coop.png", "tools/make_finale.py",

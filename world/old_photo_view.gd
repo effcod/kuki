@@ -5,6 +5,10 @@ extends Node3D
 ## Večer při líhnutí ji celou zakrývá fotografie s vajíčkem, kterou věší HatchingView.
 
 const LIGHTS := "scenery/photo_lights"
+## Máma je na fotografii napůl za kuřátky. Vyskočí proto celá z vlastního obrázku a zpoza nich.
+const MOTHER := 2
+const WHOLE_MOTHER := "scenery/photo_mother"
+const IN_FRONT := "scenery/photo_in_front"
 ## Jak hluboký stín je. Kdo je v něm, toho je pořád poznat.
 const SHADE := 0.55
 ## Kdo je na které masce: červená je Juli, zelená Maja, modrá máma.
@@ -18,7 +22,7 @@ const FADES := Vector2(5.0, 8.0)
 const LEAPS := Vector2(0.45, 2.15)
 const HOPS := 2.0
 ## Kde na fotografii v bodech kdo stojí a o kolik při skoku povyroste a poskočí, v pořadí masek.
-const FEET: Array[Vector2] = [Vector2(29, 186), Vector2(63, 194), Vector2(182, 206)]
+const FEET: Array[Vector2] = [Vector2(29, 186), Vector2(63, 194), Vector2(178, 218)]
 const GROWS: Array[float] = [0.3, 0.3, 0.14]
 const HIGH: Array[float] = [22.0, 22.0, 16.0]
 const SWINGS := 0.13
@@ -46,6 +50,10 @@ func build(photo: OldPhoto, hero: StringName, home: Vector2) -> void:
 		var figure := _hang(home, cut)
 		figure.sorting_offset += 0.1 * (i + 1)
 		_figures.append(figure)
+	var mother: ShaderMaterial = _figures[MOTHER].material_override
+	mother.set_shader_parameter("has_whole", true)
+	mother.set_shader_parameter("whole", Picture.texture(WHOLE_MOTHER))
+	mother.set_shader_parameter("in_front", Picture.texture(IN_FRONT))
 	_rest = _figures[0].transform
 
 
@@ -62,6 +70,7 @@ func _hang(home: Vector2, cut: Vector3) -> Sprite3D:
 	paint.set_shader_parameter("on_house", Vector4(corner.x, corner.y, share.x, share.y))
 	paint.set_shader_parameter("shade", SHADE)
 	paint.set_shader_parameter("cut", cut)
+	paint.set_shader_parameter("photo_size", sprite.texture.get_size() * sprite.pixel_size)
 	sprite.material_override = paint
 	return sprite
 
@@ -112,5 +121,7 @@ func _leap(index: int, since: float) -> float:
 	var place := Vector3(feet.x, feet.y, 0) * figure.pixel_size
 	var size := Basis.from_scale(Vector3.ONE * (1.0 + GROWS[index] * strength))
 	var leap := Transform3D(Basis(Vector3.BACK, turn) * size, place + Vector3.UP * up)
-	figure.transform = _rest * leap * Transform3D(Basis.IDENTITY, -place)
+	leap *= Transform3D(Basis.IDENTITY, -place)
+	figure.transform = _rest * leap
+	(figure.material_override as ShaderMaterial).set_shader_parameter("leap", leap)
 	return smoothstep(0.0, 0.1, strength)

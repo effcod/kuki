@@ -200,7 +200,7 @@ func _finger_up(at: Vector2) -> void:
 func _key_down(key: Key) -> void:
 	if key == KEY_SPACE:
 		_press_jump()
-	elif key in [KEY_E, KEY_ENTER]:
+	elif key in [KEY_E, KEY_ENTER, KEY_KP_ENTER]:
 		_press_action()
 	elif key in [KEY_H, KEY_Q]:
 		_press_pet()

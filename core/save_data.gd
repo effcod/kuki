@@ -2,9 +2,10 @@ class_name SaveData
 extends RefCounted
 ## Obsah uložené hry. Při změně obsahu zvyš VERSION a nauč from_dictionary() číst i starší.
 
-const VERSION := 10
+const VERSION := 12
 ## Strop pro počty, které samy žádný cíl nemají.
 const MOST := 100000
+const MOST_SEED := 0xffffffff
 
 var day: int = 1
 var quest_solved: bool = false
@@ -12,6 +13,11 @@ var water_cups: int = 0
 var jump_skill: float = 0.0
 var flight_skill: float = 0.0
 var energy: float = 1.0
+## Jestli kuřátko ten den už jedlo, kolikátou noc po sobě spalo venku a jestli na něj do rána
+## působí duhová žížalka. Hra, která to ještě neukládala, má nic, nulu a ne.
+var has_eaten: bool = false
+var nights_outside: int = 0
+var is_rainbow: bool = false
 var stone_tries: int = 0
 ## Dřívko: jestli ho kuřátko drží, jestli ho dalo veverce a kde leží (INF = pod kamenem).
 var has_stick: bool = false
@@ -37,6 +43,10 @@ var hearts: int = Hearts.START
 var most_hearts: int = Hearts.START
 ## Jméno od hráče, prázdné znamená původní.
 var chick_name: String = ""
+## Jak těžká hra je. Prázdné znamená hru do verze 10, viz ChickData.old_difficulty.
+var difficulty: StringName = &""
+## Podle čeho v levelech 2 až 4 leží kameny. Každá nová hra dostane jiné, viz WormRocks.copy_of().
+var rocks_seed: int = 0
 
 
 func to_dictionary() -> Dictionary:
@@ -49,6 +59,9 @@ func to_dictionary() -> Dictionary:
 		"jump_skill": jump_skill,
 		"flight_skill": flight_skill,
 		"energy": energy,
+		"has_eaten": has_eaten,
+		"nights_outside": nights_outside,
+		"is_rainbow": is_rainbow,
 		"stone_tries": stone_tries,
 		"has_stick": has_stick,
 		"stick_given": stick_given,
@@ -68,6 +81,8 @@ func to_dictionary() -> Dictionary:
 		"hearts": hearts,
 		"most_hearts": most_hearts,
 		"chick_name": chick_name,
+		"difficulty": difficulty,
+		"rocks_seed": rocks_seed,
 	}
 
 
@@ -90,6 +105,9 @@ static func from_dictionary(source: Dictionary) -> SaveData:
 	data.flight_skill = clampf(_number(source, "flight_skill", 0.0), 0.0, 1.0)
 	# Verze 2 neznala kámen a ráno měla vždycky plnou energii.
 	data.energy = clampf(_number(source, "energy", Energy.FULL), 0.0, Energy.FULL)
+	data.has_eaten = _flag(source, "has_eaten", false)
+	data.nights_outside = _count(source, "nights_outside", MOST)
+	data.is_rainbow = _flag(source, "is_rainbow", false)
 	data.stone_tries = _count(source, "stone_tries", StoneQuest.NEEDED)
 	# Do verze 3 byl srp pod kamenem. Komu se ho podařilo odvalit, ten srp má.
 	var had_sickle: bool = version < 4 and data.stone_tries >= StoneQuest.NEEDED
@@ -126,6 +144,13 @@ static func from_dictionary(source: Dictionary) -> SaveData:
 	var saved_name: Variant = source.get("chick_name")
 	if saved_name is String:
 		data.chick_name = Character.tidy_name(str(saved_name))
+	# Do verze 10 náročnost určovalo kuřátko.
+	var saved_difficulty := StringName(str(source.get("difficulty")))
+	if DifficultyData.ALL.has(saved_difficulty):
+		data.difficulty = saved_difficulty
+	# Do verze 11 kameny v dalších levelech odvalit nešly. Dokud se starší hra znovu neuloží,
+	# musí jí při každém načtení vyjít stejné číslo.
+	data.rocks_seed = _count(source, "rocks_seed", MOST_SEED, hash(source))
 	return data
 
 

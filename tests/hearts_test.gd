@@ -225,7 +225,12 @@ func test_map_can_start_again_the_same_day() -> void:
 	assert_float(_game.chick.energy.value).is_equal_approx(0.6, 0.01)
 	assert_int(_game.chick.hearts.value).is_equal(3)
 	assert_int(_travels).is_equal(1)
-	assert_object(SaveFile.new(GameFixture.save_path()).read()).is_null()
+	# Kdo hru hned vypne, pokračuje stejně, jen má zase ráno (H388).
+	var again := GameFixture.load_game()
+	assert_vector(again.chick.position).is_equal(again.map.door)
+	assert_int(again.clock.day).is_equal(1)
+	assert_float(again.chick.energy.value).is_equal_approx(0.6, 0.01)
+	assert_int(again.chick.hearts.value).is_equal(3)
 
 
 func test_defeated_chick_obeys_nobody_and_nobody_bites_it_again() -> void:

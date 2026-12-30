@@ -5,12 +5,16 @@ extends Body
 ## Trochu zakloněná ke kameře, aby jí bylo shora vidět do obličeje.
 const TILT := -0.42
 const TURN_SPEED := 12.0
+const ON_GROUND := 0.05
 
 var _tilted := Node3D.new()
 var _model: Node3D
 var _skeleton: Skeleton3D
 var _material := ShaderMaterial.new()
 var _shadow := Node3D.new()
+var _meshes: Array[MeshInstance3D] = []
+## Stín vržený na louku, další průchod téhož modelu.
+var _cast := ShaderMaterial.new()
 var _yaw: float = 0.0
 ## Obrázky s jiným výrazem podle činnosti a ten, který je zrovna vidět.
 var _faces: Dictionary[StringName, Texture2D] = {}
@@ -31,10 +35,25 @@ func _load_model(picture: String, size: float) -> void:
 	_material.shader = load("res://world/chick.gdshader")
 	_material.set_shader_parameter("open_eyes", _face)
 	_material.set_shader_parameter("closed_eyes", Picture.texture(picture + "_blink"))
+	_cast.shader = load("res://world/cast_body.gdshader")
+	_cast.render_priority = -1
 	for mesh: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
 		mesh.material_override = _material
+		_meshes.append(mesh)
 	_skeleton = _model.find_children("*", "Skeleton3D", true, false)[0]
 	add_child(_shadow)
+
+
+## Stín padá jen na louku. V domečku, na větvi a ve vodě pro něj rovná zem není.
+func refresh(character: Character, delta: float, place: Vector3) -> void:
+	super(character, delta, place)
+	_material.next_pass = _cast if _shadow.visible and absf(place.y) < ON_GROUND else null
+
+
+## O kolik později, než kde stojí, se kreslí. Kdo je v pavučině, musí být vidět před ní.
+func _draw_after(offset: float) -> void:
+	for mesh in _meshes:
+		mesh.sorting_offset = offset
 
 
 ## Při těchto činnostech má jiný výraz. Dokud obrázek není hotový, tváří se jako vždycky.

@@ -100,6 +100,17 @@
       1024
     ]
   },
+  "ground/noise.png": {
+    "description": "hladký šum: odstíny trávy, stíny mraků a voda",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_ground.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      512,
+      512
+    ]
+  },
   "icon.svg": {
     "description": "Ikona hry: hlava červeného kuřátka na zeleném pozadí (dočasná)",
     "origin": "vlastní",
@@ -136,100 +147,100 @@
   "plants/bluebell.png": {
     "description": "zvonek",
     "origin": "obrázek zadavatele, kuratka/prepared/environment/flowers/bluebell.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      148,
-      148
+      296,
+      296
     ]
   },
   "plants/buttercup.png": {
     "description": "pryskyřník",
     "origin": "obrázek zadavatele, kuratka/prepared/environment/flowers/buttercup.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      191,
-      199
+      382,
+      398
     ]
   },
   "plants/clover.png": {
     "description": "jetel",
-    "origin": "obrázek zadavatele, kuratka/prepared/environment/zem2/zem2_06.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "origin": "obrázek zadavatele, kuratka/uploaded/zem2.jpeg",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      80,
-      53
+      243,
+      201
     ]
   },
   "plants/daisy.png": {
     "description": "kopretiny",
     "origin": "obrázek zadavatele, kuratka/prepared/environment/flowers/daisy.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      176,
-      142
+      352,
+      284
     ]
   },
   "plants/fern.png": {
     "description": "kapradí",
     "origin": "obrázek zadavatele, kuratka/prepared/environment/zem1/zem1_12.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      107,
-      81
+      214,
+      162
     ]
   },
   "plants/leaves.png": {
     "description": "listová růžice",
     "origin": "obrázek zadavatele, kuratka/prepared/environment/zem2/zem2_07.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      76,
-      51
+      228,
+      153
     ]
   },
   "plants/mushrooms.png": {
     "description": "houby",
     "origin": "obrázek zadavatele, kuratka/prepared/environment/zem2/zem2_17.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      121,
-      71
+      363,
+      213
     ]
   },
   "plants/poppy.png": {
     "description": "vlčí mák",
     "origin": "obrázek zadavatele, kuratka/prepared/environment/flowers/poppy.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      178,
-      192
+      356,
+      384
     ]
   },
   "scenery/acorn.png": {
     "description": "jeden oříšek",
     "origin": "obrázek zadavatele, kuratka/prepared/objects/acorn_pile.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      77,
-      69
+      154,
+      138
     ]
   },
   "scenery/birch.png": {
@@ -267,10 +278,10 @@
   },
   "scenery/coop.png": {
     "description": "domeček kuřátek s fotografií celé rodiny",
-    "origin": "obrázek zadavatele, kuratka/uploaded/home.jpeg",
+    "origin": "obrázky zadavatele, kuratka/uploaded/home.jpeg a mother_clean.png",
     "tool": "Real-ESRGAN (BSD-3), FLUX.2 klein (Apache 2.0), tools/make_house.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
       1492,
       1258
@@ -279,23 +290,23 @@
   "scenery/hollow_tree.png": {
     "description": "strom s dutinou, bydlí v něm veverka",
     "origin": "obrázek zadavatele, kuratka/prepared/objects/hollow_tree.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      392,
-      482
+      980,
+      1205
     ]
   },
   "scenery/lantern.png": {
     "description": "lucerna na větvi",
     "origin": "obrázek zadavatele, kuratka/prepared/environment/home/lantern_post.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      148,
-      167
+      370,
+      418
     ]
   },
   "scenery/log.png": {
@@ -312,12 +323,12 @@
   "scenery/mailbox.png": {
     "description": "poštovní schránka",
     "origin": "obrázek zadavatele, kuratka/prepared/environment/home/mailbox.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      90,
-      171
+      270,
+      513
     ]
   },
   "scenery/oak.png": {
@@ -334,23 +345,23 @@
   "scenery/pebble.png": {
     "description": "malý kámen",
     "origin": "obrázek zadavatele, kuratka/prepared/environment/zem2/zem2_10.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      73,
-      50
+      292,
+      200
     ]
   },
   "scenery/rock.png": {
     "description": "kámen",
     "origin": "obrázek zadavatele, kuratka/prepared/environment/zem2/zem2_08.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      116,
-      76
+      464,
+      304
     ]
   },
   "scenery/spruce.png": {
@@ -367,12 +378,12 @@
   "scenery/stump.png": {
     "description": "pařez, veverčina tajná skrýš",
     "origin": "obrázek zadavatele, kuratka/prepared/environment/zem1/zem1_01.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      165,
-      107
+      495,
+      321
     ]
   },
   "scenery/willow.png": {
@@ -886,12 +897,12 @@
   "scenery/stick.png": {
     "description": "dřívko, které kuřátko nosí veverce",
     "origin": "vyrobeno pro hru",
-    "tool": "tools/make_story_props.py",
+    "tool": "tools/make_story_props.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      221,
-      98
+      442,
+      196
     ]
   },
   "scenery/board.png": {
@@ -908,23 +919,23 @@
   "scenery/stump_open.png": {
     "description": "otevřený pařez, uvnitř byl srp",
     "origin": "úprava obrázku scenery/stump.png",
-    "tool": "tools/make_story_props.py",
+    "tool": "tools/make_story_props.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      165,
-      107
+      495,
+      321
     ]
   },
   "scenery/stump_lid.png": {
     "description": "víko pařezu",
     "origin": "úprava obrázku scenery/stump.png",
-    "tool": "tools/make_story_props.py",
+    "tool": "tools/make_story_props.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      86,
-      50
+      258,
+      150
     ]
   },
   "sounds/meadow/knock.wav": {
@@ -968,28 +979,6 @@
     "size": [
       320,
       320
-    ]
-  },
-  "animals/mouse.png": {
-    "description": "myška",
-    "origin": "vyrobeno pro hru, kuratka/uploaded/myska_pavouk.png",
-    "tool": "FLUX.2 klein 4B, výřez tools/make_web_props.py",
-    "license": "vlastní",
-    "date": "2026-12-29",
-    "size": [
-      230,
-      241
-    ]
-  },
-  "animals/spider.png": {
-    "description": "ospalý pavouk",
-    "origin": "vyrobeno pro hru, kuratka/uploaded/pavouk.png",
-    "tool": "FLUX.2 klein 4B, výřez tools/make_web_props.py",
-    "license": "vlastní",
-    "date": "2026-12-29",
-    "size": [
-      480,
-      229
     ]
   },
   "ui/cut.svg": {
@@ -1246,10 +1235,10 @@
   },
   "scenery/photo_red.png": {
     "description": "fotografie večer, kdy je hrdina ještě ve vajíčku",
-    "origin": "obrázek zadavatele, kuratka/uploaded/home.jpeg",
+    "origin": "obrázky zadavatele, kuratka/uploaded/home.jpeg a mother_clean.png",
     "tool": "Real-ESRGAN (BSD-3), FLUX.2 klein (Apache 2.0), tools/make_house.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
       248,
       238
@@ -1257,10 +1246,10 @@
   },
   "scenery/photo_rainbow.png": {
     "description": "fotografie večer, kdy je hrdina ještě ve vajíčku",
-    "origin": "obrázek zadavatele, kuratka/uploaded/home.jpeg",
+    "origin": "obrázky zadavatele, kuratka/uploaded/home.jpeg a mother_clean.png",
     "tool": "Real-ESRGAN (BSD-3), FLUX.2 klein (Apache 2.0), tools/make_house.py",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
       248,
       238
@@ -2449,12 +2438,12 @@
   "scenery/lantern_dark.png": {
     "description": "zhasnutá lucerna na větvi",
     "origin": "úprava obrázku scenery/lantern.png",
-    "tool": "tools/make_story_props.py",
+    "tool": "tools/sharpen_pictures.py",
     "license": "vlastní",
     "date": "2026-12-30",
     "size": [
-      148,
-      167
+      370,
+      418
     ]
   },
   "ui/peep.svg": {
@@ -2479,15 +2468,160 @@
       192
     ]
   },
-  "animals/mouse_asleep.png": {
-    "description": "spící myška",
-    "origin": "vyrobeno pro hru, kuratka/uploaded/myska_pavouk.png",
-    "tool": "FLUX.2 klein 4B, výřez tools/make_web_props.py",
+  "animals/mouse_model.glb": {
+    "description": "3D myška s červeným šátkem a kostrou, 7 tisíc trojúhelníků",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
     "license": "vlastní",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "size": [
-      230,
-      241
+      0.75,
+      0.9,
+      1.63
+    ]
+  },
+  "animals/mouse_model.png": {
+    "description": "barvy 3D myšky",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/mouse_model_blink.png": {
+    "description": "barvy 3D myšky se zavřenýma očima",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/spider_model.glb": {
+    "description": "3D pavouk s noční čepičkou a kostrou, 9 tisíc trojúhelníků",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      2.07,
+      1.25,
+      1.65
+    ]
+  },
+  "animals/spider_model.png": {
+    "description": "barvy 3D pavouka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/spider_model_blink.png": {
+    "description": "barvy 3D pavouka se zavřenýma očima",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/spider_model_angry.png": {
+    "description": "barvy 3D pavouka, zamračený",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "scenery/photo_mother.png": {
+    "description": "máma ze staré rodinné fotografie, celá i s bříškem a nohama",
+    "origin": "obrázky zadavatele, kuratka/uploaded/home.jpeg a mother_clean.png",
+    "tool": "Real-ESRGAN (BSD-3), FLUX.2 klein (Apache 2.0), tools/make_house.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      248,
+      238
+    ]
+  },
+  "scenery/photo_in_front.png": {
+    "description": "kde na staré fotografii sedí kuřátka před mámou",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_finale.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      248,
+      238
+    ]
+  },
+  "ui/mailbox.svg": {
+    "description": "ikona: otevřít schránku",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/easy.svg": {
+    "description": "ikona: lehčí hra, nízký kopeček",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/hard.svg": {
+    "description": "ikona: těžší hra, vysoká hora",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/again.svg": {
+    "description": "ikona: začít znovu od vajíčka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/erase.svg": {
+    "description": "ikona: smazat uloženou hru, koš s nalezenými věcmi",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
     ]
   }
 }

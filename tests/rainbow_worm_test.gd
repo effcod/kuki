@@ -4,7 +4,7 @@ extends GdUnitTestSuite
 const JULI := &"red"
 const MAJA := &"rainbow"
 const CHICKS: Array[StringName] = [JULI, MAJA]
-const PUSHES: Dictionary[StringName, int] = {MAJA: 5, JULI: 8}
+const PUSHES: Dictionary[StringName, int] = {MAJA: 5, JULI: 6}
 const COSTS: Dictionary[StringName, float] = {MAJA: 0.04, JULI: 0.08}
 const CHANCES: Dictionary[StringName, float] = {MAJA: 0.75, JULI: 0.5}
 const SIDES := 24
@@ -31,7 +31,7 @@ func _open(id: StringName) -> void:
 
 func _load(id: StringName) -> void:
 	var data: ChickData = load("res://content/chicks/%s/chick.tres" % id)
-	_game = Game.new(data, SaveFile.new(GameFixture.save_path()))
+	_game = GameFixture.open(data)
 	_game.clock.day_seconds = 100000.0
 	_rocks().luck = _fall
 	_seen.clear()
@@ -88,7 +88,7 @@ func _eat(index: int) -> void:
 	GameFixture.run(_game, Game.DIG_SECONDS + 1.5)
 
 
-func test_every_rock_rolls_away_after_five_or_eight_pushes() -> void:
+func test_every_rock_rolls_away_after_five_or_six_pushes() -> void:
 	for id in CHICKS:
 		for index in 4:
 			_open(id)
@@ -97,7 +97,7 @@ func test_every_rock_rolls_away_after_five_or_eight_pushes() -> void:
 				assert_bool(_rocks().is_rolled(index)).is_false()
 				if i > 0:
 					var row := Vector2i(5, i) if id == MAJA else Vector2i.ZERO
-					assert_vector(_game.meadow.pushes()).is_equal(row)
+					assert_vector(_game.meadow.pushes).is_equal(row)
 				_push()
 			assert_bool(_rocks().is_rolled(index)).is_true()
 			assert_bool(_rocks().is_worm_out(index)).is_true()

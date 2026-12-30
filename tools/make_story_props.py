@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Vyrobí věci k veverčinu úkolu: dřívko, prkénko, otevřený pařez, jeho víko a zvuk klepání.
-Patří sem i zhasnutá lucerna na louku.
 
 Použití: .venv/bin/python tools/make_story_props.py
 """
@@ -17,8 +16,8 @@ INK = (62, 34, 20, 255)
 # Řezná plocha na obrázku pařezu: střed a poloosy v bodech.
 TOP, TOP_RADII = (83.0, 22.5), (38.0, 17.0)
 RATE = 44100
-# Skla na obrázku lucerny: vlevo, nahoře, vpravo a dole v bodech.
-LANTERN_GLASS = (107, 56, 138, 85)
+# Šířka obrázku pařezu, na které platí TOP. Ve hře je ostřejší, viz tools/sharpen_pictures.py.
+STUMP_WIDTH = 165
 
 
 def canvas(width: int, height: int) -> Image.Image:
@@ -92,7 +91,8 @@ def ellipse_mask(size: tuple, center: tuple, radii: tuple, blur: float) -> Image
 def stump_and_lid() -> tuple[Image.Image, Image.Image]:
     """Z obrázku zavřeného pařezu vyřízne víko a pod ním namaluje dutinu."""
     closed = Image.open(ASSETS / "scenery/stump.png").convert("RGBA")
-    big = closed.resize((closed.width * SCALE, closed.height * SCALE), Image.LANCZOS)
+    height = round(closed.height * STUMP_WIDTH / closed.width)
+    big = closed.resize((STUMP_WIDTH * SCALE, height * SCALE), Image.LANCZOS)
     (x, y), (a, b) = TOP, TOP_RADII
     opened = big.copy()
     opened.paste(INK, mask=ellipse_mask(big.size, TOP, (a - 1, b - 1), 1.5))
@@ -113,24 +113,6 @@ def stump_and_lid() -> tuple[Image.Image, Image.Image]:
     return finish(opened), finish(lid)
 
 
-def dark_lantern() -> Image.Image:
-    """Zhasnutá lucerna: skla na obrázku lucerny svítí, tady jsou šedomodrá."""
-    pixels = np.array(Image.open(ASSETS / "scenery/lantern.png").convert("RGBA")).astype(float)
-    red, green, blue = pixels[..., 0], pixels[..., 1], pixels[..., 2]
-    left, top, right, bottom = LANTERN_GLASS
-    glass = np.clip(((red + green) / 2 - 120) / 60, 0, 1)
-    area = np.zeros(glass.shape)
-    area[top:bottom, left:right] = 1
-    glass = (glass * area)[..., None]
-    bright = np.clip((0.3 * red + 0.45 * green + 0.25 * blue - 120) / 120, 0, 1)[..., None]
-    unlit = np.array([72.0, 88.0, 98.0]) + bright * np.array([62.0, 66.0, 64.0])
-    # Rámečky kolem skel osvětluje plamen, bez něj jsou hnědé jako stříška.
-    warm = (np.clip((red - blue - 60) / 60, 0, 1) * area)[..., None]
-    pixels[..., :3] = pixels[..., :3] * (1 - 0.35 * warm)
-    pixels[..., :3] = pixels[..., :3] * (1 - glass) + unlit * glass
-    return Image.fromarray(pixels.clip(0, 255).astype("uint8"))
-
-
 def knock() -> np.ndarray:
     """Dvakrát zaťukat na duté dřevo."""
     t = np.arange(int(RATE * 0.2)) / RATE
@@ -147,15 +129,13 @@ def main() -> None:
         "scenery/board": (board(), "prkénko před dutinou, zastaví oříšky", "vyrobeno pro hru"),
         "scenery/stump_open": (opened, "otevřený pařez, uvnitř byl srp", "úprava obrázku scenery/stump.png"),
         "scenery/stump_lid": (lid, "víko pařezu", "úprava obrázku scenery/stump.png"),
-        "scenery/lantern_dark": (dark_lantern(), "zhasnutá lucerna na větvi", "úprava obrázku scenery/lantern.png"),
     }
     catalog_file = ASSETS / "catalog.json"
     catalog = json.loads(catalog_file.read_text())
     entry = {"tool": "tools/make_story_props.py", "license": "vlastní", "date": "2026-12-29"}
-    newer = {"scenery/lantern_dark": {"date": "2026-12-30"}}
     for name, (picture, description, origin) in pictures.items():
         picture.save(ASSETS / f"{name}.png")
-        catalog[f"{name}.png"] = {"description": description, "origin": origin, **entry, **newer.get(name, {}),
+        catalog[f"{name}.png"] = {"description": description, "origin": origin, **entry,
                                   "size": list(picture.size)}
     sound = knock()
     with wave.open(str(ASSETS / "sounds/meadow/knock.wav"), "wb") as file:

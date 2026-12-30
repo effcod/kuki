@@ -3,7 +3,6 @@ extends Level
 ## Louka u domečku: veverka, voda, oříšky, kámen s dřívkem a pařez se srpem.
 
 const SQUIRREL := "res://content/animals/squirrel/animal.tres"
-const PUSH_SECONDS := 1.0
 const DRINK_SECONDS := 0.7
 const POUR_SECONDS := 0.8
 const TAKE_SECONDS := 0.5
@@ -18,7 +17,7 @@ const SECONDS: Dictionary[StringName, float] = {
 	&"sickle": TAKE_SECONDS,
 	&"give": GIVE_SECONDS,
 	&"knock": KNOCK_SECONDS,
-	Letter.FEATHER: TAKE_SECONDS,
+	Letter.MAILBOX: TAKE_SECONDS,
 }
 ## O kolik se kámen odchýlí od směru strčení, když by tam překážel. Zkouší se po řadě.
 const ROLL_TURNS: Array[float] = [0.0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2]
@@ -37,15 +36,13 @@ var letter: Letter
 ## Stará fotografie na zdi domečku.
 var photo: OldPhoto
 var stone := ObstacleData.new()
-var rocks: WormRocks
 ## Veverka na zemi. Projít skrz ni nejde.
 var _squirrel_place := ObstacleData.new()
 var _stone_walkable: Walkable
 
 
 func _init(map_data: MapData, chick: Character) -> void:
-	super(WormRocks.copy_of(map_data), chick)
-	rocks = WormRocks.new(map, chick)
+	super(map_data, chick)
 	_stone_walkable = Walkable.new(map, false)
 	squirrel = Character.new(load(SQUIRREL) as CharacterData, map.tree + Vector2(0, 0.95))
 	_squirrel_place.radius = squirrel.data.radius
@@ -58,7 +55,8 @@ func _init(map_data: MapData, chick: Character) -> void:
 	mother = MotherHome.new(map, chick)
 	letter = Letter.new(map, chick)
 	photo = OldPhoto.new(map, chick)
-	milestones = [Letter.FOUND, Letter.ENDED]
+	milestones.append_array([&"thirst_gone", &"stone_rolled", &"board_placed", &"sickle_found"])
+	milestones.append_array([Letter.FOUND, Letter.ENDED])
 	stone.kind = &"stone"
 	stone.radius = map.stone_radius
 	stone.position = map.stone
@@ -72,7 +70,7 @@ func start_day() -> void:
 
 func tick(delta: float, day_time: float) -> Array[WorldEvent]:
 	var events := errands.tick(delta, _chick.position, day_time) + mother.tick(day_time)
-	return events + letter.tick() + photo.tick(delta)
+	return events + letter.tick(delta) + photo.tick(delta)
 
 
 func tick_animals(delta: float) -> void:
@@ -90,38 +88,35 @@ func offer() -> StringName:
 	var with_stick := _offer_stick()
 	if not with_stick.is_empty():
 		return with_stick
-	# Žížalku vyhrabe a sní stejně jako obyčejnou. Jedna je hned vedle pařezu, má proto přednost.
+	# Jedna žížalka pod kamenem je hned vedle pařezu, má proto přednost.
 	var at_stump := &"dig" if rocks.worm_here() >= 0 else stump.offer(_chick.position, radius)
 	if not at_stump.is_empty():
 		return at_stump
-	if _is_by_quest_stone() or rocks.rock_here() >= 0:
+	if _is_by_quest_stone():
 		return &"push"
 	if letter.can_take():
-		return Letter.FEATHER
+		return Letter.MAILBOX
 	return super()
 
 
 func begin(what: StringName) -> Intent:
-	if what == &"dig" and rocks.worm_here() >= 0:
-		_chick.look_at(rocks.rocks[rocks.worm_here()].worm)
-	if not SECONDS.has(what):
+	if not SECONDS.has(what) or (what == &"push" and not _is_by_quest_stone()):
 		return super(what)
 	match what:
 		&"pour":
 			_chick.look_at(map.bowl)
 		&"push":
-			var is_quest := _is_by_quest_stone()
-			_chick.look_at(stone.position if is_quest else rocks.rocks[rocks.rock_here()].position)
+			_chick.look_at(stone.position)
 		&"stick":
 			_chick.look_at(stick.position)
 		&"sickle", &"knock":
 			_chick.look_at(map.stump)
 		&"give":
 			_chick.look_at(map.gift)
-		Letter.FEATHER:
+		Letter.MAILBOX:
 			_chick.look_at(letter.at)
-	# Dřívko, srp i pírko bere kuřátko stejným pohybem.
-	var kind := &"take" if what in [&"stick", &"sickle", Letter.FEATHER] else what
+	# Dřívko, srp i pírko ze schránky bere kuřátko stejným pohybem.
+	var kind := &"take" if what in [&"stick", &"sickle", Letter.MAILBOX] else what
 	return Intent.new(kind, ACT_PRIORITY, SECONDS[what])
 
 
@@ -134,8 +129,8 @@ func finish(what: StringName) -> Array[WorldEvent]:
 			event = WorldEvent.new(&"water_taken", _chick.position)
 		&"pour":
 			event = _finish_pour()
-		&"push":
-			event = _finish_push() if _is_by_quest_stone() else _push_rock()
+		&"push" when _is_by_quest_stone():
+			event = _finish_push()
 		&"take":
 			event = _finish_take()
 		&"give":
@@ -144,8 +139,6 @@ func finish(what: StringName) -> Array[WorldEvent]:
 			event = WorldEvent.new(&"stick_given", map.gift, SquirrelErrands.HEARD_TO)
 		&"knock":
 			event = WorldEvent.new(&"stump_knocked", _chick.position, 0.0, map.stump)
-		&"dig" when rocks.worm_here() >= 0:
-			event = rocks.eat(rocks.worm_here())
 		_:
 			return super(what)
 	return [event]
@@ -165,19 +158,8 @@ func chick_carries() -> StringName:
 	return _chick.carrying
 
 
-## Kolik strčení kámen, do kterého kuřátko strká, potřebuje a kolik už jich dostal.
-## Nula znamená, že kuřátko u žádného takového není, nebo že má hrát bez téhle nápovědy.
-func pushes() -> Vector2i:
-	if not (_chick.data as ChickData).shows_pushes:
-		return Vector2i.ZERO
-	var row := Vector2i.ZERO
-	if _is_by_quest_stone():
-		row = Vector2i(StoneQuest.NEEDED, stone_quest.tries)
-	elif rocks.rock_here() >= 0:
-		row = rocks.pushes(rocks.rock_here())
-	var doing := _chick.brain.current
-	var is_pushing := doing != null and doing.kind == &"push"
-	return row if is_pushing or row.y > 0 else Vector2i.ZERO
+func _pushes_here() -> Vector2i:
+	return Vector2i(StoneQuest.NEEDED, stone_quest.tries) if _is_by_quest_stone() else super()
 
 
 ## Veverka jen ze stromu a máma, když je doma a vzhůru.
@@ -213,6 +195,7 @@ func write(data: SaveData) -> void:
 
 
 func read(data: SaveData) -> void:
+	# Tahle mapa se otevírá dřív, než má kuřátko svoje skutky.
 	rocks.restore(data.deeds)
 	photo.restore(data.deeds)
 	quest.solved = data.quest_solved
@@ -252,19 +235,14 @@ func _is_by_quest_stone() -> bool:
 	return stone_quest.can_push(_chick.position, _chick.data.radius, stone)
 
 
-func _push_rock() -> WorldEvent:
-	_chick.energy.spend((_chick.data as ChickData).push_energy)
-	var others := obstacles() + avoids
-	if friend_at.is_finite():
-		others.append(ObstacleData.create(&"chick", friend_at, _chick.data.radius))
+func _lying_stick() -> Vector2:
 	var is_carried := &"stick" in [_chick.carrying, squirrel.carrying]
-	var lying := Vector2.INF if is_carried or stick.is_given else stick.position
-	return rocks.push(rocks.rock_here(), others, lying)
+	return Vector2.INF if is_carried or stick.is_given else stick.position
 
 
 ## Kámen se pokaždé víc zakýve. Napoprvé to nejde, nakonec se odvalí a pod ním je dřívko.
 func _finish_push() -> WorldEvent:
-	_chick.energy.spend((_chick.data as ChickData).push_energy)
+	_chick.energy.spend(_chick.rules.push_energy)
 	stone_quest.push()
 	if not stone_quest.solved:
 		return WorldEvent.new(&"stone_shaken", stone.position)

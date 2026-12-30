@@ -23,6 +23,7 @@ var _open_trap: Sprite3D
 
 
 func _init(level: ForestLevel) -> void:
+	super(level)
 	_level = level
 
 
@@ -33,6 +34,8 @@ func _ready() -> void:
 	var front := bush + Vector2(0, ForestLevel.BUSH_RADIUS * 0.7)
 	_bush = Picture.stand(self, "scenery/bush", front, BUSH_WIDTH, 0.05)
 	_cut_bush = Picture.stand(self, "scenery/bush_cut", front, BUSH_WIDTH, 0.05)
+	Picture.cast_from(_bush)
+	Picture.cast_from(_cut_bush)
 	var branch := _level.map.places[&"branch"]
 	_branch = Picture.stand(self, "scenery/stick", branch, BRANCH_WIDTH, 0.1)
 	add_child(_fishing)
@@ -42,7 +45,8 @@ func _ready() -> void:
 	_open_trap = Picture.stand(self, "scenery/trap_open", _wolf.trap_at, OPEN_TRAP_WIDTH)
 
 
-func refresh(_darkness: float, delta: float) -> void:
+func refresh(darkness: float, delta: float) -> void:
+	super(darkness, delta)
 	_bush.visible = not _level.is_bush_cut()
 	_cut_bush.visible = _level.is_bush_cut()
 	_branch.visible = _level.is_branch_lying()
@@ -52,6 +56,7 @@ func refresh(_darkness: float, delta: float) -> void:
 
 
 func react(event: WorldEvent) -> void:
+	super(event)
 	match event.kind:
 		&"thicket_rustled", &"friend_came_out":
 			_shake(_thicket)
@@ -68,7 +73,8 @@ func react(event: WorldEvent) -> void:
 
 
 func bubbles() -> Array[Bubble]:
-	return [_wolf.bubble(), _fishing.bubble()]
+	var those: Array[Bubble] = [_wolf.bubble(), _fishing.bubble()]
+	return those + super()
 
 
 func _build_thicket() -> void:

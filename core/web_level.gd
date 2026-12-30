@@ -6,6 +6,7 @@ extends Level
 const MOUSE := "res://content/animals/mouse/animal.tres"
 const SPIDER := "res://content/animals/spider/animal.tres"
 const FROG := "res://content/animals/frog/animal.tres"
+const WEB := &"web"
 const WEB_CUTS := 3
 const WEB_REACH := 2.2
 ## Pavučina drží na třech kruzích vedle sebe.
@@ -63,7 +64,7 @@ var _sidestep: Sidestep
 
 func _init(map_data: MapData, chick: Character) -> void:
 	super(map_data, chick)
-	_web = map.places[&"web"]
+	_web = map.places[WEB]
 	_nest = map.places[&"nest"]
 	_bed = map.places[BED]
 	for wall in NEST_WALLS:
@@ -76,12 +77,13 @@ func _init(map_data: MapData, chick: Character) -> void:
 	mouse.wish = &"alert"
 	_sidestep = Sidestep.new(map, mouse.data.radius)
 	guide = MouseGuide.new(mouse, map.trails[&"to_nest"], _sidestep)
-	life = MouseLife.new(mouse, map.trails[&"mouse"], _sidestep)
+	life = MouseLife.new(mouse, map, _sidestep)
 	spider = Character.new(load(SPIDER) as CharacterData, _web)
 	repair = SpiderRepair.new(spider, _web + Vector2(0, 0.5), map.places[&"den"])
 	den = SpiderDen.new(spider, _chick, map, SPIDER_RADIUS)
-	if (_chick.data as ChickData).is_spider_strict:
+	if _chick.rules.is_spider_strict:
 		hits = {&"spider_bit": SpiderDen.THROWS}
+	milestones.append_array([&"key_given", &"song_done"])
 	song.frog = Character.new(load(FROG) as CharacterData, map.places[&"frog"])
 	leaves = LeafPile.new(map.places[&"leaves"])
 	leaves.is_gone = _chick.deeds.has(&"leaves_cleared")
@@ -105,6 +107,7 @@ func tick(delta: float, day_time: float) -> Array[WorldEvent]:
 		_squeak(delta, events, HEARD_TO if _came_near else CALLS_TO)
 		return events
 	events.append_array(leaves.tick(delta))
+	life.acorns.tick(delta, _chick, obstacles())
 	_look_around_mouse()
 	if key_given and not mouse.brain.is_holding():
 		life.tick(delta * mouse.tempo, day_time, _chick.position)
@@ -117,6 +120,8 @@ func tick(delta: float, day_time: float) -> Array[WorldEvent]:
 		events.append_array(repair.tick(delta, _is_in(_web_wall), _is_in([den.obstacle])))
 	else:
 		events.append_array(den.tick(delta, _around_spider()))
+		if not hits.is_empty():
+			hits[&"spider_bit"] = den.throws()
 	if not key_given and not mouse.brain.is_holding():
 		_lead(delta, events)
 	return events
