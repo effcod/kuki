@@ -199,16 +199,18 @@ func test_before_the_first_verse_the_current_brings_the_chick_back() -> void:
 		assert_float(_swim().x).is_less(12.0)
 
 
-## Z nálezu: kdo spadl uprostřed cesty, začínal zase od břehu. Teď vyleze na nejbližší hotový leknín.
+## Z nálezu: kdo spadl uprostřed cesty, začínal od břehu. Teď vyleze na nejbližší hotový leknín.
 func test_during_the_song_the_chick_swims_to_the_nearest_finished_leaf() -> void:
+	# Hotové sloky, kde spadne, kam doplave.
+	var falls: Array[Vector3i] = [
+		Vector3i(1, 9, 8),
+		Vector3i(1, 3, 8),
+		Vector3i(1, 4, 8),
+		Vector3i(2, 15, 9),
+		Vector3i(2, 11, 4),
+	]
 	for id in CHICKS:
-		for fall: Vector3i in [
-			Vector3i(1, 9, 8),
-			Vector3i(1, 3, 8),
-			Vector3i(1, 4, 8),
-			Vector3i(2, 15, 9),
-			Vector3i(2, 11, 4)
-		]:
+		for fall: Vector3i in falls:
 			_open(id)
 			_game._appear_at(WEST)
 			_song.verses = fall.x
