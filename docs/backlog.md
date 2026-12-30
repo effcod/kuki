@@ -29,6 +29,7 @@ Celý postup a seznam úkolů je v [release-google-play.md](release-google-play.
 | Projít licence | Rozhodnout, jestli grafika, zvuky a příběh zůstanou pod GPL jako kód (T18), nebo dostanou přísnější licenci. Změna platí jen pro nové verze, už zveřejněné zůstanou pod GPL. |
 | Uvést cizí autory ve hře | Hra pro Linux má texty licencí a [autory](../CREDITS.md) v balíčku vedle sebe. V APK jsou uvnitř, hráč se k nim ale nedostane, zatím na ně odkazuje jen popis vydání. Závěrečné titulky autory jmenují, licence v nich nejsou. Zbývá obrazovka s autory a licencemi přímo ve hře. |
 | Odchod z hry při načítání mapy | Kdo na Androidu přepne do jiné aplikace zrovna ve chvíli, kdy se staví mapa, a hned se vrátí, uvidí černou obrazovku. Spraví ji další odchod a návrat, hra běží dál. Zjištěno jen v emulátoru, kde stavba mapy trvá přes 10 s, na telefonu ověřit. |
+| Plynulost na telefonu | Oprava trávy (T26) kreslí rostliny dvakrát. Na telefonu zkusit louku a jezero, hlavně na starším. Kdyby se hra cukala, změřit, a teprve potom zjednodušovat. |
 | Zkouška na telefonu s dítětem | Všechno se zatím ladí na notebooku s klávesnicí. Ovládání prstem a velikost tlačítek jinak posoudit nejde. |
 
 ## Další verze

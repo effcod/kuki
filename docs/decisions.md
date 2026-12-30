@@ -10,7 +10,7 @@ Stavy: **Rozhodnuto** (řekl zadavatel) · **Návrh** (navrhla AI, čeká na pot
 | 1. Otázky | hotovo, zbývají otevřené body a návrhy ke kontrole níž |
 | 2. Pokusy na zahození v `temp/` | hotovo, 3D postavy jsou z TripoSG (T5, T15) |
 | 3. Proof of concept úrovně 1 na čisté architektuře | hotovo |
-| 4. Verze 1 (levely 1 až 4, H105 a H106) | všechny čtyři levely jsou ve hře celé i se závěrem, levely 3 a 4 čekají na vyzkoušení ([level-3.md](level-3.md), [level-4.md](level-4.md)). Ukládání na disk je vypnuté (T19, T24). Na GitHubu vychází zkušební vydání pro Linux a Android (T22), na telefonu hru zatím nikdo nezkoušel |
+| 4. Verze 1 (levely 1 až 4, H105 a H106) | všechny čtyři levely jsou ve hře celé i se závěrem, levely 3 a 4 čekají na vyzkoušení ([level-3.md](level-3.md), [level-4.md](level-4.md)). Ukládání na disk je vypnuté (T19, T24). Na GitHubu vychází zkušební vydání pro Linux a Android (T22), první dojmy z telefonu opravuje 0.1.1 (T26) |
 
 ## Hra
 
@@ -312,6 +312,8 @@ Stavy: **Rozhodnuto** (řekl zadavatel) · **Návrh** (navrhla AI, čeká na pot
 | H321 | Návrh | Myška po předání klíče odpoví na píp, i když zrovna přechází. Dřív za chůze mlčela a vypadalo to, že píp nefunguje. Když spí nebo když kuřátko zrovna vede k domečku, mlčí dál. Upřesňuje H295. (rozhodla AI, čeká na kontrolu) |
 | H322 | Návrh | Vlk po otevření pasti kuřátku uhne: když ho zakrývá nebo stojí těsně u něj, hned poběží vedle něj, tam se raduje a předá píšťalku. Vybírá stranu, ze které nepřibíhá druhé kuřátko, a když může, proběhne za hraným kuřátkem, ne před ním. Uhne znovu, když si za něj kuřátko při radosti stoupne. Z místa nad vlkem zakrývá kuřátko ještě asi třetinu vteřiny, než odběhne. (rozhodla AI, čeká na kontrolu) |
 | H323 | Návrh | Že hráč píšťalku už zkusil, se hned připíše k naposledy uložené hře, tlačítko proto po načtení znovu nepulzuje. Nic dalšího se tím neuloží, H23 platí dál. Doplňuje H151. (rozhodla AI, čeká na kontrolu) |
+| H324 | Rozhodnuto | Na těžké obtížnosti (Juli) je těžké dostat se po pádu uprostřed leknínů zase doprostřed, protože kuřátko doplave na začátek. (zadavatel 30. 12. 2026) Má to být snazší. |
+| H325 | Návrh | Jak na H324: během písničky proud nese kuřátko na nejbližší hotový leknín, na břeh jen když je blíž nebo ještě žádný hotový není. Kdo je od další sloky daleko, tomu skok míří na hotové lekníny a špatný ho nepotopí. Platí i pro Maju, jinak by to měla těžší než Juli. Sloky, nápovědy i mizení leknínů (H300) zůstávají a po dozpívané písničce platí dál bližší břeh (H302). Upřesňuje H62. (rozhodla AI, čeká na kontrolu) |
 
 ## Spolupráce
 
@@ -361,6 +363,7 @@ Stavy: **Rozhodnuto** (řekl zadavatel) · **Návrh** (navrhla AI, čeká na pot
 | T23 | Návrh | Vydání na GitHubu je označené jako zkušební, dokud hru nikdo neprojde na telefonu. APK má obě architektury telefonů, i 32bitovou kvůli starším v rodině (T7), stojí to asi 25 MB. (rozhodla AI, čeká na kontrolu) |
 | T24 | Rozhodnuto | Ani ve vydání 0.1.0 se hra neukládá (T19 platí dál) a popis vydání to říká. Až se ukládání zapne, musí jít na úvodní obrazovce vymazat uložený postup zvoleného kuřátka. (zadavatel 30. 12. 2026) |
 | T25 | Rozhodnuto | Hra pro Android se podepisuje vlastním klíčem. Je mimo repo a v tajných údajích projektu na GitHubu. Bez něj nepůjde vydat aktualizace, kterou telefon přijme přes starší verzi. (zadavatel 30. 12. 2026) |
+| T26 | Návrh | Předběžné kreslení hloubky je zapnuté i na telefonech: v `project.godot` je `driver/depth_prepass/disable_for_vendors=""` a hlídá to `tools/check_project.py`. Bez něj tráva a kytky překryjí domeček, stromy i zvířata. Telefon kreslí průhledné věci dvakrát; jestli ho to zpomalí, ukáže až zkouška na něm. (rozhodla AI, čeká na kontrolu na telefonu) |
 
 ## Ověřená fakta
 
@@ -412,3 +415,5 @@ Stavy: **Rozhodnuto** (řekl zadavatel) · **Návrh** (navrhla AI, čeká na pot
 | 2026-12-30 | Bezplatný limit FLUX.2 klein na Hugging Face byl vyčerpaný hned při prvním pokusu. Předlohy vlka, medvěda a mámy proto vznikly výřezem a skládáním z obrázků zadavatele a zvětšením přes Real-ESRGAN. |
 | 2026-12-30 | Freesound a OpenGameArt v `robots.txt` zakazují automatické agenty a BigSoundBank strojové stahování. Zvuky pro levely 3 a 4 proto stojí na nahrávkách CC0 z Wikimedia Commons a archive.org, na balíčku Kenney a na vlastních skriptech. |
 | 2026-12-30 | V úsporném režimu (procesor na 600 MHz) trvá výpočet jednoho 3D tvaru asi hodinu, v běžném 20 až 25 minut. |
+| 2026-12-30 | První zkouška na telefonu (nejspíš Pixel 10): tráva a kytky překrývaly domeček, strom u veverky, kameny, schránku i myšku v pavučině. Godot 4.8 totiž ve výchozím nastavení vypíná předběžné kreslení hloubky pro karty PowerVR, Mali, Adreno a Apple. Když se na počítači vypne stejně, vypadá hra jako na telefonu, na všech čtyřech mapách, při líhnutí i v závěru. S prázdným seznamem je obraz na počítači do bodu stejný jako dřív (29 snímků). Na skutečném telefonu oprava zatím ověřená není. |
+| 2026-12-30 | Co dalšího má Godot 4.8 pro mobily jinak: stíny a světlo počítá hruběji, to se nás netýká, hra nic osvětleného ani vržené stíny nemá. 51 větších obrázků je na telefonu v jiném úsporném formátu (ETC2 místo S3TC), drobné rozdíly v barvách jsou možné. |

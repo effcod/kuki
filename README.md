@@ -5,19 +5,21 @@ Za Maju je hra lehčí, za Juli těžší.
 
 ## Chci si zahrát
 
-Hra je ke stažení na stránce [Releases](https://github.com/effcod/kuki/releases), zatím jako zkušební verze 0.1.0.
+Hra je ke stažení na stránce [Releases](https://github.com/effcod/kuki/releases), zatím jako zkušební verze 0.1.1.
 
 **Telefon nebo tablet s Androidem** (7 nebo novější):
 
-1. V telefonu na té stránce klepni na soubor `kuki-0.1.0-android.apk` a stáhni ho.
+1. V telefonu na té stránce klepni na soubor `kuki-0.1.1-android.apk` a stáhni ho.
 2. Otevři ho. Telefon se poprvé zeptá, jestli smí prohlížeč instalovat aplikace. Povol to a vrať se zpátky.
 3. Klepni na Instalovat. Když se ozve Play Protect, že aplikaci nezná, zvol, že ji chceš přesto nainstalovat.
 
-Hra nechce žádná oprávnění a nepřipojuje se k internetu. Na skutečném telefonu ji zatím nikdo nevyzkoušel.
+Máš už starší verzi? Novou nainstaluj přes ni, nic nemaž.
+
+Hra nechce žádná oprávnění a nepřipojuje se k internetu.
 
 **Počítač s Linuxem** (64bitový, s glibc 2.34 nebo novější, třeba Ubuntu 22.04, a grafikou s OpenGL 3.3):
 
-1. Stáhni `kuki-0.1.0-linux-x86_64.tar.gz` a rozbal ho.
+1. Stáhni `kuki-0.1.1-linux-x86_64.tar.gz` a rozbal ho.
 2. Ve složce, která vznikne, spusť `kuki.x86_64`. Nic dalšího se neinstaluje.
 
 Potom si vyber kuřátko: ťukni na něj, nebo ho zvol šipkami (či A a D) a potvrď mezerníkem, Enterem nebo E.

@@ -105,6 +105,16 @@ func holds(point: Vector2) -> bool:
 	return false
 
 
+## Kam proud donese toho, kdo spadl: na nejbližší pevný leknín, nebo na břeh, když je blíž.
+## Kdo má kus cesty hotový, nezačíná tak pokaždé od břehu.
+func nearest_solid(from: Vector2, shore: Vector2) -> Vector2:
+	var best := shore
+	for i in _map.pads.size():
+		if is_solid(i) and _distance(i, from) < best.distance_to(from):
+			best = _place(i)
+	return best
+
+
 ## Dá se na tohle místo šlápnout? Kromě pevných leknínů i na první leknín sloky.
 func can_step(point: Vector2) -> bool:
 	return holds(point) or is_start(point)
@@ -135,6 +145,8 @@ func hop_target(from: Vector2, direction: Vector2) -> Vector2:
 	var right := next_pad()
 	if right >= 0 and _looks_at(right, from, origin, direction):
 		return _place(right)
+	# Kdo se ke sloce teprve vrací, tomu špatný leknín cestu po hotových nezkazí.
+	var is_returning := right >= 0 and _distance(right, origin) > LONGEST_HOP
 	var best := -1
 	var best_score := -INF
 	for i in _map.pads.size():
@@ -143,6 +155,8 @@ func hop_target(from: Vector2, direction: Vector2) -> Vector2:
 		if i == under or is_gone(i) or gap.length() > LONGEST_HOP or aim < CLOSEST_AIM:
 			continue
 		var score := aim - 0.1 * gap.length()
+		if is_returning and is_solid(i):
+			score += 1.0
 		if score > best_score:
 			best_score = score
 			best = i

@@ -569,10 +569,10 @@ func _walk(delta: float, wanted: Vector2) -> void:
 		chick.leap.running = 0.0
 		return
 	if is_drifting:
-		if level.song.is_over() and not _swims_to.is_finite():
-			_swims_to = level.nearest_shore(chick.position)
-		var shore := _swims_to if _swims_to.is_finite() else _dry_place
-		wanted = chick.position.direction_to(shore)
+		var out := _swims_to if _swims_to.is_finite() else _way_out()
+		if level.song.is_over():
+			_swims_to = out
+		wanted = chick.position.direction_to(out)
 	elif not chick.leap.is_airborne():
 		wanted = level.song.steer(chick.position, wanted)
 	chick.facing = wanted.normalized()
@@ -601,6 +601,13 @@ func _walk(delta: float, wanted: Vector2) -> void:
 		chick.leap.running = chick.leap.running + delta if is_running else 0.0
 	if chick.walking:
 		chick.energy.spend(chick.data.energy_per_walking_second * wanted.length() * delta)
+
+
+## Kam se kuřátko dostane z vody. Dokud písnička trvá, na druhý břeh ho proud nepustí.
+func _way_out() -> Vector2:
+	if map.has_current and not level.song.is_over():
+		return level.song.nearest_solid(chick.position, _dry_place)
+	return level.nearest_shore(chick.position)
 
 
 ## Krok po zemi nebo po leknínech. Z leknínu se nedá spadnout chůzí, jen skokem.
@@ -654,8 +661,7 @@ func _fall_asleep(at_home: bool) -> void:
 	_hop = Vector2.INF
 	_home_walk.stop()
 	if is_in_water():
-		var goes_back := map.has_current and not level.song.is_over()
-		chick.position = _dry_place if goes_back else level.nearest_shore(chick.position)
+		chick.position = _way_out()
 		_swims_to = Vector2.INF
 	level.song.hush()
 	level.before_sleep()

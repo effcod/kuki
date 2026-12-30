@@ -139,5 +139,13 @@ if len(set(re.findall(r"^exclude_filter=.*$", text, re.M))) != 1:
 for name in re.findall(r'^(keystore/\w+)="?[^"\n]', text, re.M):
     report(presets, f"{name} do repa nepatří")
 
+# Bez téhle řádky Godot na telefonech (PowerVR, Mali, Adreno, Apple) vynechá první kreslení hloubky
+# a tráva překryje domeček, stromy i zvířata. Na počítači není nic vidět (T26).
+project = (ROOT / "project.godot").read_text()
+if not re.search(r'^driver/depth_prepass/disable_for_vendors=""$', project, re.M):
+    problems.append('project.godot: v [rendering] chybí driver/depth_prepass/disable_for_vendors="", na telefonu by tráva překryla všechno')
+if re.search(r"^driver/depth_prepass/enable\S*=false$", project, re.M):
+    problems.append("project.godot: driver/depth_prepass/enable nesmí být vypnuté, tráva by překryla všechno")
+
 print("\n".join(problems) or "Hranice, katalog i obsah v pořádku.")
 sys.exit(bool(problems))

@@ -218,7 +218,8 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
   Pavouka v pelíšku, který ustupuje nebo kouše, řídí `core/spider_den.gd`.
   Listí v dutém kmeni je `core/leaf_pile.gd`.
 - **Lekníny a písničku** řídí `core/frog_song.gd` podle `pads` a `songs` z mapy,
-  po písničce zůstanou jen lekníny z `crossing`. Skok u leknínů míří na střed
+  po písničce zůstanou jen lekníny z `crossing`. Kdo během ní spadne, toho proud donese na nejbližší
+  hotový (`nearest_solid()`). Skok u leknínů míří na střed
   nejbližšího ve směru pohledu, let z rozběhu má přednost jen tehdy, když by kuřátko doletělo na sucho.
   Na první leknín sloky jde některým kuřátkem i dojít. Rozezpívanou nápovědu žába vždy dozpívá, utne ji jen spánek a přechod na jinou mapu.
 - **Vlk v pasti** je `core/trapped_wolf.gd`, ukazuje ho `world/trapped_wolf_view.gd`. Po otevření pasti ho nahradí
@@ -243,6 +244,9 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
 ### Obraz a zvuk
 
 - **Svět je 3D se šikmou kamerou**, na louce stojí 3D modely i ploché obrázky čelem ke kameře (`world/picture.gd`).
+- **Pořadí kreslení** rostlin a obrázků stojí na předběžném kreslení hloubky. Godot ho na telefonech sám vypíná, proto je
+  v `project.godot` prázdné `driver/depth_prepass/disable_for_vendors` (T26). Chybu z telefonu napodobí na počítači hodnota
+  `driver/depth_prepass/enable=false`.
 - **Mapu** kreslí `world/meadow.gd` podle jejích dat, všechny čtyři. Průchody mezi mapami jsou posekané i za okrajem,
   zarostlé až po posekání. Přítmí lesa určuje `MapData.gloom`, po záchraně mámy se rozjasní (`Story.sunny()`).
 - **Podrost** (`undergrowth` v `map.tres`): nízké trsy na holých místech, jen na pohled. Chodí se přes ně.

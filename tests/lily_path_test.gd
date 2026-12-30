@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Které lekníny se potopí nadobro a kam kuřátko doplave (H300 až H302), pro obě kuřátka.
+## Které lekníny se potopí nadobro a kam kuřátko doplave (H300 až H302, H325), pro obě kuřátka.
 
 const TICK := GameFixture.TICK
 const JULI := &"red"
@@ -190,12 +190,79 @@ func test_after_the_song_the_chick_swims_to_the_nearer_shore() -> void:
 				)
 
 
-func test_during_the_song_the_current_still_brings_the_chick_back() -> void:
+## Dokud není hotová žádná sloka, proud vrací na břeh, odkud kuřátko vyšlo.
+func test_before_the_first_verse_the_current_brings_the_chick_back() -> void:
 	for id in CHICKS:
 		_open(id)
 		_game._appear_at(WEST)
 		_game.chick.position = Vector2(18.2, -3.0)
 		assert_float(_swim().x).is_less(12.0)
+
+
+## Z nálezu: kdo spadl uprostřed cesty, začínal zase od břehu. Teď vyleze na nejbližší hotový leknín.
+func test_during_the_song_the_chick_swims_to_the_nearest_finished_leaf() -> void:
+	for id in CHICKS:
+		for fall: Vector3i in [
+			Vector3i(1, 9, 8),
+			Vector3i(1, 3, 8),
+			Vector3i(1, 4, 8),
+			Vector3i(2, 15, 9),
+			Vector3i(2, 11, 4)
+		]:
+			_open(id)
+			_game._appear_at(WEST)
+			_song.verses = fall.x
+			_game.chick.position = _place(fall.y)
+			assert_bool(_game.is_in_water()).is_true()
+			for _i in 200:
+				_game.tick(TICK)
+				if not _game.is_in_water():
+					break
+			var message := "%s po pádu u leknínu %d" % [id, fall.y]
+			var gap := _game.chick.position.distance_to(_place(fall.z))
+			assert_float(gap).override_failure_message(message).is_less(MapData.PAD_RADIUS + 0.01)
+			assert_bool(_song.is_over()).is_false()
+			# Odtud rovnou skáče dál na začátek sloky.
+			_hop_to(_place(_song.next_pad()))
+			assert_int(_song._steps).override_failure_message(message).is_equal(1)
+
+
+## Kdo skočí do vody hned u břehu, vyleze na břeh, i když má uprostřed hotové lekníny.
+func test_near_the_shore_the_chick_swims_ashore() -> void:
+	for id in CHICKS:
+		_open(id)
+		_game._appear_at(Vector2(9.5, -6.0))
+		_song.verses = 2
+		_game.chick.position = Vector2(11.0, -6.0)
+		assert_float(_swim().x).is_less(10.5)
+
+
+## Usne ve vodě uprostřed písničky: ráno je na hotovém leknínu, ne na začátku ani na druhém břehu.
+func test_night_in_the_water_during_the_song_ends_on_a_finished_leaf() -> void:
+	for id in CHICKS:
+		_open(id)
+		_game._appear_at(WEST)
+		_song.verses = 2
+		_game.chick.position = _place(11)
+		_game.tick(TICK)
+		_game._fall_asleep(false)
+		assert_bool(_game.is_in_water()).is_false()
+		assert_vector(_game.chick.position).is_equal(_place(4))
+
+
+## Zpátky doprostřed vedou hotové lekníny. Kdo míří trochu vedle, neskočí na špatný.
+func test_way_back_to_the_verse_aims_at_finished_leaves() -> void:
+	for id in CHICKS:
+		_open(id)
+		_song.verses = 2
+		for step: Vector2i in [Vector2i(6, 1), Vector2i(1, 8), Vector2i(8, 9)]:
+			var way := _place(step.x).direction_to(_place(step.y))
+			for degrees in range(-35, 36, 5):
+				var aim := _song.hop_target(_place(step.x), way.rotated(deg_to_rad(degrees)))
+				var message := "%s z %d vedle o %d°" % [id, step.x, degrees]
+				assert_bool(_song.holds(aim)).override_failure_message(message).is_true()
+		# Až na sloku dosáhne, platí hádanka jako dřív: vedle je vedle.
+		assert_vector(_song.hop_target(_place(4), Vector2.RIGHT)).is_equal(_place(5))
 
 
 ## Usne ve vodě: ráno je na bližším břehu.
