@@ -1,0 +1,404 @@
+[gd_resource type="Resource" script_class="ChickData" format=3]
+
+[ext_resource type="Script" path="res://core/chick_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/reaction_data.gd" id="2"]
+
+[sub_resource type="Resource" id="r0"]
+script = ExtResource("2")
+event = &"acorn_fell"
+intent = &"point"
+priority = 10
+seconds = 1.6
+hold_seconds = 0.4
+icon = &"alert"
+
+[sub_resource type="Resource" id="r1"]
+script = ExtResource("2")
+event = &"place_shown"
+intent = &"point"
+priority = 15
+seconds = 2.5
+hold_seconds = 0.4
+icon = &"alert"
+
+[sub_resource type="Resource" id="r2"]
+script = ExtResource("2")
+event = &"worm_found"
+intent = &"eat"
+priority = 40
+seconds = 1.2
+hold_seconds = 0.8
+icon = &"worm"
+
+[sub_resource type="Resource" id="r3"]
+script = ExtResource("2")
+event = &"nothing_found"
+intent = &"refuse"
+priority = 40
+seconds = 1.1
+hold_seconds = 0.6
+icon = &"nothing"
+
+[sub_resource type="Resource" id="r4"]
+script = ExtResource("2")
+event = &"petted"
+intent = &"enjoy"
+priority = 30
+seconds = 1.6
+hold_seconds = 0.6
+icon = &"pet"
+
+[sub_resource type="Resource" id="r5"]
+script = ExtResource("2")
+event = &"thirst_gone"
+intent = &"enjoy"
+priority = 30
+seconds = 1.6
+hold_seconds = 0.6
+icon = &"joy"
+
+[sub_resource type="Resource" id="r6"]
+script = ExtResource("2")
+event = &"splashed"
+intent = &"refuse"
+priority = 40
+seconds = 1.1
+hold_seconds = 0.5
+icon = &"water"
+
+[sub_resource type="Resource" id="r7"]
+script = ExtResource("2")
+event = &"stone_shaken"
+intent = &"refuse"
+priority = 40
+seconds = 0.8
+hold_seconds = 0.4
+
+[sub_resource type="Resource" id="r8"]
+script = ExtResource("2")
+event = &"sickle_found"
+intent = &"enjoy"
+priority = 45
+seconds = 3.0
+hold_seconds = 1.5
+icon = &"sickle"
+
+[sub_resource type="Resource" id="r9"]
+script = ExtResource("2")
+event = &"stone_rolled"
+intent = &"enjoy"
+priority = 45
+seconds = 2.0
+hold_seconds = 1.0
+icon = &"stick"
+
+[sub_resource type="Resource" id="r10"]
+script = ExtResource("2")
+event = &"stump_knocked"
+intent = &"point"
+priority = 35
+seconds = 1.8
+hold_seconds = 0.4
+icon = &"alert"
+
+[sub_resource type="Resource" id="r11"]
+script = ExtResource("2")
+event = &"stump_opened"
+intent = &"point"
+priority = 36
+seconds = 2.5
+hold_seconds = 0.4
+icon = &"alert"
+
+[sub_resource type="Resource" id="r12"]
+script = ExtResource("2")
+event = &"board_placed"
+intent = &"enjoy"
+priority = 30
+seconds = 1.6
+hold_seconds = 0.6
+icon = &"joy"
+
+[sub_resource type="Resource" id="r13"]
+script = ExtResource("2")
+event = &"mouse_squeaks"
+intent = &"point"
+priority = 12
+seconds = 1.6
+hold_seconds = 0.4
+icon = &"alert"
+
+[sub_resource type="Resource" id="r14"]
+script = ExtResource("2")
+event = &"mouse_freed"
+intent = &"enjoy"
+priority = 45
+seconds = 2.4
+hold_seconds = 1.0
+icon = &"joy"
+
+[sub_resource type="Resource" id="r15"]
+script = ExtResource("2")
+event = &"nest_shown"
+intent = &"point"
+priority = 36
+seconds = 2.2
+hold_seconds = 0.4
+icon = &"sleep"
+
+[sub_resource type="Resource" id="r16"]
+script = ExtResource("2")
+event = &"key_given"
+intent = &"enjoy"
+priority = 46
+seconds = 3.0
+hold_seconds = 1.2
+icon = &"key"
+
+[sub_resource type="Resource" id="r17"]
+script = ExtResource("2")
+event = &"spider_came"
+intent = &"point"
+priority = 30
+seconds = 2.5
+hold_seconds = 0.4
+icon = &"alert"
+
+[sub_resource type="Resource" id="r18"]
+script = ExtResource("2")
+event = &"verse_done"
+intent = &"enjoy"
+priority = 45
+seconds = 1.2
+hold_seconds = 0.6
+icon = &"note"
+
+[sub_resource type="Resource" id="r19"]
+script = ExtResource("2")
+event = &"song_done"
+intent = &"enjoy"
+priority = 46
+seconds = 2.4
+hold_seconds = 1.0
+icon = &"joy"
+
+[sub_resource type="Resource" id="r20"]
+script = ExtResource("2")
+event = &"wolf_whimpered"
+intent = &"point"
+priority = 12
+seconds = 1.6
+hold_seconds = 0.0
+icon = &"alert"
+
+[sub_resource type="Resource" id="r21"]
+script = ExtResource("2")
+event = &"wolf_growled"
+intent = &"startle"
+priority = 47
+seconds = 1.0
+hold_seconds = 0.45
+icon = &"alert"
+
+[sub_resource type="Resource" id="r22"]
+script = ExtResource("2")
+event = &"heart_lost"
+intent = &"cry"
+priority = 49
+seconds = 1.9
+hold_seconds = 1.1
+
+[sub_resource type="Resource" id="r23"]
+script = ExtResource("2")
+event = &"wolf_calmed"
+intent = &"enjoy"
+priority = 45
+seconds = 2.4
+hold_seconds = 0.6
+icon = &"joy"
+
+[sub_resource type="Resource" id="r24"]
+script = ExtResource("2")
+event = &"trap_opened"
+intent = &"enjoy"
+priority = 45
+seconds = 1.6
+hold_seconds = 0.5
+icon = &"joy"
+
+[sub_resource type="Resource" id="r25"]
+script = ExtResource("2")
+event = &"whistle_given"
+intent = &"enjoy"
+priority = 48
+seconds = 3.0
+hold_seconds = 1.2
+icon = &"whistle"
+
+[sub_resource type="Resource" id="r26"]
+script = ExtResource("2")
+event = &"whistled"
+intent = &"call"
+priority = 20
+seconds = 1.0
+hold_seconds = 0.35
+icon = &"note"
+
+[sub_resource type="Resource" id="r27"]
+script = ExtResource("2")
+event = &"wolf_came"
+intent = &"enjoy"
+priority = 20
+seconds = 1.4
+hold_seconds = 0.0
+icon = &"joy"
+
+[sub_resource type="Resource" id="r28"]
+script = ExtResource("2")
+event = &"feather_found"
+intent = &"gaze"
+priority = 46
+seconds = 3.6
+hold_seconds = 1.6
+icon = &"photo"
+
+[sub_resource type="Resource" id="r29"]
+script = ExtResource("2")
+event = &"bear_stirred"
+intent = &"point"
+priority = 12
+seconds = 1.2
+hold_seconds = 0.0
+icon = &"alert"
+
+[sub_resource type="Resource" id="r30"]
+script = ExtResource("2")
+event = &"bear_woke"
+intent = &"startle"
+priority = 47
+seconds = 1.4
+hold_seconds = 0.0
+icon = &"alert"
+
+[sub_resource type="Resource" id="r31"]
+script = ExtResource("2")
+event = &"bear_gave_up"
+intent = &"enjoy"
+priority = 44
+seconds = 1.8
+hold_seconds = 0.0
+icon = &"joy"
+
+[sub_resource type="Resource" id="r32"]
+script = ExtResource("2")
+event = &"mother_heard"
+intent = &"peek"
+priority = 30
+seconds = 2.0
+hold_seconds = 0.6
+icon = &"alert"
+
+[sub_resource type="Resource" id="r33"]
+script = ExtResource("2")
+event = &"log_stuck"
+intent = &"refuse"
+priority = 40
+seconds = 1.1
+hold_seconds = 0.6
+icon = &"whistle"
+
+[sub_resource type="Resource" id="r34"]
+script = ExtResource("2")
+event = &"bear_held"
+intent = &"point"
+priority = 48
+seconds = 2.5
+hold_seconds = 0.0
+icon = &"hive"
+
+[sub_resource type="Resource" id="r35"]
+script = ExtResource("2")
+event = &"hive_fell"
+intent = &"enjoy"
+priority = 49
+seconds = 2.0
+hold_seconds = 0.0
+icon = &"joy"
+
+[sub_resource type="Resource" id="r36"]
+script = ExtResource("2")
+event = &"bear_left"
+intent = &"enjoy"
+priority = 49
+seconds = 2.0
+hold_seconds = 0.0
+icon = &"joy"
+
+[sub_resource type="Resource" id="r40"]
+script = ExtResource("2")
+event = &"spider_rushed"
+intent = &"startle"
+priority = 47
+seconds = 0.6
+hold_seconds = 0.0
+icon = &"alert"
+
+[sub_resource type="Resource" id="green_feather"]
+script = ExtResource("2")
+event = &"green_feather_found"
+intent = &"enjoy"
+priority = 48
+seconds = 5.0
+hold_seconds = 1.6
+icon = &"photo_father"
+
+[sub_resource type="Resource" id="r50"]
+script = ExtResource("2")
+event = &"rock_rolled"
+intent = &"enjoy"
+priority = 45
+seconds = 1.6
+hold_seconds = 0.6
+icon = &"rainbow_worm"
+
+[sub_resource type="Resource" id="r51"]
+script = ExtResource("2")
+event = &"rainbow_worm_found"
+intent = &"eat"
+priority = 40
+seconds = 1.2
+hold_seconds = 0.8
+icon = &"rainbow_worm"
+
+[sub_resource type="Resource" id="r52"]
+script = ExtResource("2")
+event = &"rock_empty"
+intent = &"refuse"
+priority = 45
+seconds = 1.1
+hold_seconds = 0.6
+icon = &"nothing"
+
+[resource]
+script = ExtResource("1")
+id = &"red"
+radius = 0.4
+walk_speed = 2.8
+energy_per_walking_second = 0.0084
+heart = &"heart"
+hungry_below = 0.3
+walks_on_first_pad = false
+push_energy = 0.08
+shows_pushes = false
+rock_pushes = 8
+rock_worm_chance = 0.5
+is_first_pad_shown = false
+pad_help_after = 4
+is_wrong_pad_lost = true
+wolf_range = 1.4
+wolf_shows_mouse = false
+fish_windows = Array[float]([0.7, 1.0, 1.4])
+bear_stop_seconds = 0.3
+bear_run_share = 0.9
+is_spider_strict = true
+reactions = Array[ExtResource("2")]([SubResource("r0"), SubResource("r1"), SubResource("r2"), SubResource("r3"), SubResource("r4"), SubResource("r5"), SubResource("r6"), SubResource("r7"), SubResource("r8"), SubResource("r9"), SubResource("r10"), SubResource("r11"), SubResource("r12"), SubResource("r13"), SubResource("r14"), SubResource("r15"), SubResource("r16"), SubResource("r17"), SubResource("r18"), SubResource("r19"), SubResource("r20"), SubResource("r21"), SubResource("r22"), SubResource("r23"), SubResource("r24"), SubResource("r25"), SubResource("r26"), SubResource("r27"), SubResource("r28"), SubResource("r29"), SubResource("r30"), SubResource("r31"), SubResource("r32"), SubResource("r33"), SubResource("r34"), SubResource("r35"), SubResource("r36"), SubResource("r40"), SubResource("green_feather"), SubResource("r50"), SubResource("r51"), SubResource("r52")])

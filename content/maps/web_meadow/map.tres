@@ -1,0 +1,506 @@
+[gd_resource type="Resource" script_class="MapData" format=3]
+
+[ext_resource type="Script" path="res://core/map_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/obstacle_data.gd" id="2"]
+[ext_resource type="Script" path="res://core/gate_data.gd" id="3"]
+[ext_resource type="Script" path="res://core/scenery_data.gd" id="4"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-12.02, -12.35)
+radius = 1
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-10.5, -12.12)
+radius = 1
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-16.27, -10.6)
+radius = 1
+
+[sub_resource type="Resource" id="o3"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-14.77, -10.87)
+radius = 1
+
+[sub_resource type="Resource" id="o4"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-13.22, -10.72)
+radius = 1
+
+[sub_resource type="Resource" id="o5"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-11.28, -10.67)
+radius = 1
+
+[sub_resource type="Resource" id="o6"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-17.47, -9.37)
+radius = 1
+
+[sub_resource type="Resource" id="o7"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-15.52, -9.34)
+radius = 1
+
+[sub_resource type="Resource" id="o8"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-13.75, -9.17)
+radius = 1
+
+[sub_resource type="Resource" id="o9"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-12.32, -9.45)
+radius = 1
+
+[sub_resource type="Resource" id="o10"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-10.62, -9.22)
+radius = 1
+
+[sub_resource type="Resource" id="o11"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-19.75, -7.87)
+radius = 1
+
+[sub_resource type="Resource" id="o12"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-18.01, -7.94)
+radius = 1
+
+[sub_resource type="Resource" id="o13"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-16.58, -7.7)
+radius = 1
+
+[sub_resource type="Resource" id="o14"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-11.29, -7.77)
+radius = 1
+
+[sub_resource type="Resource" id="o15"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-20.85, -6.53)
+radius = 1
+
+[sub_resource type="Resource" id="o16"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-19.09, -6.26)
+radius = 1
+
+[sub_resource type="Resource" id="o17"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-21.38, -4.84)
+radius = 1
+
+[sub_resource type="Resource" id="o18"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-19.82, -4.97)
+radius = 1
+
+[sub_resource type="Resource" id="o19"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-22.58, -3.45)
+radius = 1
+
+[sub_resource type="Resource" id="o20"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-20.66, -3.63)
+radius = 1
+
+[sub_resource type="Resource" id="o21"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-13.78, -3.37)
+radius = 1
+
+[sub_resource type="Resource" id="o22"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-12.08, -3.65)
+radius = 1
+
+[sub_resource type="Resource" id="o23"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-10.65, -3.42)
+radius = 1
+
+[sub_resource type="Resource" id="o24"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-21.65, -1.94)
+radius = 1
+
+[sub_resource type="Resource" id="o25"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-19.99, -2.07)
+radius = 1
+
+[sub_resource type="Resource" id="o26"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-22.44, 2.35)
+radius = 1
+
+[sub_resource type="Resource" id="o27"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-18.92, 2.44)
+radius = 1
+
+[sub_resource type="Resource" id="o28"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-17.15, 2.23)
+radius = 1
+
+[sub_resource type="Resource" id="o29"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-15.72, 2.26)
+radius = 1
+
+[sub_resource type="Resource" id="o30"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-10.42, 2.38)
+radius = 1
+
+[sub_resource type="Resource" id="o31"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-21.41, 3.86)
+radius = 1
+
+[sub_resource type="Resource" id="o32"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-19.98, 3.73)
+radius = 1
+
+[sub_resource type="Resource" id="o33"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-18.25, 3.66)
+radius = 1
+
+[sub_resource type="Resource" id="o34"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-22.49, 5.25)
+radius = 1
+
+[sub_resource type="Resource" id="o35"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-20.53, 5.07)
+radius = 1
+
+[sub_resource type="Resource" id="o36"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-18.95, 5.34)
+radius = 1
+
+[sub_resource type="Resource" id="o37"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-12.25, 5.05)
+radius = 1
+
+[sub_resource type="Resource" id="o38"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-10.67, 5.28)
+radius = 1
+
+[sub_resource type="Resource" id="o39"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-19.83, 6.63)
+radius = 1
+
+[sub_resource type="Resource" id="o40"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-19.15, 8.24)
+radius = 1
+
+[sub_resource type="Resource" id="o41"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-18.31, 9.46)
+radius = 1
+
+[sub_resource type="Resource" id="o42"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-16.51, 9.7)
+radius = 1
+
+[sub_resource type="Resource" id="o43"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-15.78, 10.96)
+radius = 1
+
+[sub_resource type="Resource" id="o44"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-14.3, 11.4)
+radius = 1
+
+[sub_resource type="Resource" id="o45"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-9.9, 11.7)
+radius = 1
+
+[sub_resource type="Resource" id="o46"]
+script = ExtResource("2")
+kind = &"tall_grass"
+position = Vector2(-11.21, 12.53)
+radius = 1
+
+[sub_resource type="Resource" id="o47"]
+script = ExtResource("2")
+kind = &"water"
+position = Vector2(14.6, -15)
+radius = 4.25
+
+[sub_resource type="Resource" id="o48"]
+script = ExtResource("2")
+kind = &"water"
+position = Vector2(14.93, -12)
+radius = 3.92
+
+[sub_resource type="Resource" id="o49"]
+script = ExtResource("2")
+kind = &"water"
+position = Vector2(14.39, -9)
+radius = 4.03
+
+[sub_resource type="Resource" id="o50"]
+script = ExtResource("2")
+kind = &"water"
+position = Vector2(14.41, -6)
+radius = 4.21
+
+[sub_resource type="Resource" id="o51"]
+script = ExtResource("2")
+kind = &"water"
+position = Vector2(14.94, -3)
+radius = 3.86
+
+[sub_resource type="Resource" id="o52"]
+script = ExtResource("2")
+kind = &"water"
+position = Vector2(14.57, 0)
+radius = 4.15
+
+[sub_resource type="Resource" id="o53"]
+script = ExtResource("2")
+kind = &"water"
+position = Vector2(14.28, 3)
+radius = 4.12
+
+[sub_resource type="Resource" id="o54"]
+script = ExtResource("2")
+kind = &"water"
+position = Vector2(14.83, 6)
+radius = 3.87
+
+[sub_resource type="Resource" id="o55"]
+script = ExtResource("2")
+kind = &"water"
+position = Vector2(14.77, 9)
+radius = 4.23
+
+[sub_resource type="Resource" id="o56"]
+script = ExtResource("2")
+kind = &"water"
+position = Vector2(14.26, 12)
+radius = 3.99
+
+[sub_resource type="Resource" id="o57"]
+script = ExtResource("2")
+kind = &"water"
+position = Vector2(14.65, 15)
+radius = 3.94
+
+[sub_resource type="Resource" id="o58"]
+script = ExtResource("2")
+kind = &"spruce"
+position = Vector2(0.1, -7.4)
+radius = 0.55
+
+[sub_resource type="Resource" id="o59"]
+script = ExtResource("2")
+kind = &"birch"
+position = Vector2(6.1, -7.5)
+radius = 0.55
+
+[sub_resource type="Resource" id="o60"]
+script = ExtResource("2")
+kind = &"nest"
+position = Vector2(-11.8, 7.5)
+radius = 0.7
+
+[sub_resource type="Resource" id="o61"]
+script = ExtResource("2")
+kind = &"log"
+position = Vector2(-1.6, 7.4)
+radius = 0.6
+
+[sub_resource type="Resource" id="o62"]
+script = ExtResource("2")
+kind = &"log"
+position = Vector2(-0.6, 7.2)
+radius = 0.6
+
+[sub_resource type="Resource" id="o63"]
+script = ExtResource("2")
+kind = &"log"
+position = Vector2(0.4, 7)
+radius = 0.6
+
+[sub_resource type="Resource" id="o64"]
+script = ExtResource("2")
+kind = &"rock"
+position = Vector2(7.2, 5.4)
+radius = 0.9
+
+[sub_resource type="Resource" id="o65"]
+script = ExtResource("2")
+kind = &"rock"
+position = Vector2(8.3, 4.7)
+radius = 0.5
+
+[sub_resource type="Resource" id="o66"]
+script = ExtResource("2")
+kind = &"rock"
+position = Vector2(-6.4, -7.2)
+radius = 0.7
+
+[sub_resource type="Resource" id="o67"]
+script = ExtResource("2")
+kind = &"spruce"
+position = Vector2(-3.6, -9.6)
+radius = 0.5
+
+[sub_resource type="Resource" id="o68"]
+script = ExtResource("2")
+kind = &"oak"
+position = Vector2(-6.8, 7.9)
+radius = 0.65
+
+[sub_resource type="Resource" id="o69"]
+script = ExtResource("2")
+kind = &"willow"
+position = Vector2(8.6, -8.6)
+radius = 0.6
+
+[sub_resource type="Resource" id="o70"]
+script = ExtResource("2")
+kind = &"willow"
+position = Vector2(20.6, -4.6)
+radius = 0.6
+
+[sub_resource type="Resource" id="o71"]
+script = ExtResource("2")
+kind = &"rock"
+position = Vector2(19.8, 2.6)
+radius = 0.55
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("4")
+picture = "plants/mushrooms"
+position = Vector2(1.6, -9.3)
+width = 1.2
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("4")
+picture = "plants/mushrooms"
+position = Vector2(-3.9, 7.4)
+width = 1.1
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("4")
+picture = "plants/fern"
+position = Vector2(-1.9, -8.9)
+width = 1.4
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("4")
+picture = "plants/fern"
+position = Vector2(7.6, -7.6)
+width = 1.3
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("4")
+picture = "plants/fern"
+position = Vector2(-5.4, 8.2)
+width = 1.3
+
+[sub_resource type="Resource" id="s5"]
+script = ExtResource("4")
+picture = "plants/mushrooms"
+position = Vector2(21.6, -3.6)
+width = 1.1
+
+[sub_resource type="Resource" id="g0"]
+script = ExtResource("3")
+place = Vector2(-23.3, 0)
+reach = 0.8
+leads_to = &"meadow"
+arrives_at = Vector2(12.2, 0.4)
+
+[sub_resource type="Resource" id="g1"]
+script = ExtResource("3")
+place = Vector2(23.3, 0)
+reach = 0.8
+leads_to = &"wolf_forest"
+arrives_at = Vector2(-17.4, 0.3)
+
+[resource]
+script = ExtResource("1")
+half_size = Vector2(24, 14)
+obstacles = Array[ExtResource("2")]([SubResource("o0"), SubResource("o1"), SubResource("o2"), SubResource("o3"), SubResource("o4"), SubResource("o5"), SubResource("o6"), SubResource("o7"), SubResource("o8"), SubResource("o9"), SubResource("o10"), SubResource("o11"), SubResource("o12"), SubResource("o13"), SubResource("o14"), SubResource("o15"), SubResource("o16"), SubResource("o17"), SubResource("o18"), SubResource("o19"), SubResource("o20"), SubResource("o21"), SubResource("o22"), SubResource("o23"), SubResource("o24"), SubResource("o25"), SubResource("o26"), SubResource("o27"), SubResource("o28"), SubResource("o29"), SubResource("o30"), SubResource("o31"), SubResource("o32"), SubResource("o33"), SubResource("o34"), SubResource("o35"), SubResource("o36"), SubResource("o37"), SubResource("o38"), SubResource("o39"), SubResource("o40"), SubResource("o41"), SubResource("o42"), SubResource("o43"), SubResource("o44"), SubResource("o45"), SubResource("o46"), SubResource("o47"), SubResource("o48"), SubResource("o49"), SubResource("o50"), SubResource("o51"), SubResource("o52"), SubResource("o53"), SubResource("o54"), SubResource("o55"), SubResource("o56"), SubResource("o57"), SubResource("o58"), SubResource("o59"), SubResource("o60"), SubResource("o61"), SubResource("o62"), SubResource("o63"), SubResource("o64"), SubResource("o65"), SubResource("o66"), SubResource("o67"), SubResource("o68"), SubResource("o69"), SubResource("o70"), SubResource("o71")])
+gates = Array[ExtResource("3")]([SubResource("g0"), SubResource("g1")])
+scenery = Array[ExtResource("4")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5")])
+pads = PackedVector3Array(11, -1.44, 4, 12.44, -1.58, 5, 13.88, -1.45, 6, 15.32, -1.55, 7, 16.76, -1.42, 8, 18.2, -1.54, 9, 10.75, 0.05, 2, 12.28, -0.05, 3, 13.81, 0.08, 4, 15.34, -0.04, 5, 16.87, 0.06, 6, 18.4, -0.08, 7, 10.75, 1.58, 0, 12.22, 1.46, 1, 13.69, 1.56, 2, 15.16, 1.42, 3, 16.63, 1.55, 4, 18.1, 1.45, 5)
+songs = Array[PackedInt32Array]([PackedInt32Array(6, 1, 8), PackedInt32Array(14, 9, 3, 4), PackedInt32Array(10, 15, 16, 17, 11)])
+crossing = PackedInt32Array(6, 1, 8, 15, 10, 11)
+soils = PackedVector3Array(-2.1, 8.4, 0.75)
+lilies = PackedVector3Array(12.4, -5.5, 1.2, 16.4, -7.2, 1, 13.1, 6.4, 1.2, 16.6, 4.4, 1, 15.2, 9.4, 1.2)
+path = PackedVector2Array(-24, 0, -20, 0.5, -16, -1, -11.5, -0.5, -6, 1, 0, 0.3, 5, -0.7, 9.4, 0.2, 14.6, 0, 19.6, 0.2, 24, 0)
+path_half_width = 0.6
+has_current = true
+places = Dictionary[StringName, Vector2]({&"web": Vector2(3.05, -7.2), &"nest": Vector2(-11.8, 7.9), &"bed": Vector2(-11.8, 9.1), &"den": Vector2(8, -5), &"frog": Vector2(13.4, -3.7), &"leaves": Vector2(-2.1, 8.3)})
+trails = Dictionary[StringName, PackedVector2Array]({&"to_nest": PackedVector2Array(3.05, -5.6, 0, 0.2, -6, 1, -11.5, -0.4, -13.2, -0.6, -12.6, 3, -16.4, 4.6, -17.4, 7, -14.9, 8.7, -13.3, 10.2, -9.7, 9.7), &"mouse": PackedVector2Array(-8.8, 9.5, -10.9, 10.45, -6.9, 10, -5, 9.5, -3.8, 9.9)})
+door = Vector2(-21.4, 0.3)

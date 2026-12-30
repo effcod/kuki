@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/character_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/reaction_data.gd" id="2"]
+
+[sub_resource type="Resource" id="r0"]
+script = ExtResource("2")
+event = &"acorn_fell"
+intent = &"sad"
+priority = 10
+seconds = 2.0
+hold_seconds = 2.0
+icon = &"sad"
+
+[sub_resource type="Resource" id="r1"]
+script = ExtResource("2")
+event = &"acorn_stored"
+intent = &"cheer"
+priority = 20
+seconds = 3.0
+hold_seconds = 3.0
+icon = &"joy"
+
+[sub_resource type="Resource" id="r2"]
+script = ExtResource("2")
+event = &"place_shown"
+intent = &"point"
+priority = 30
+seconds = 5.0
+hold_seconds = 5.0
+icon = &"alert"
+
+[sub_resource type="Resource" id="r3"]
+script = ExtResource("2")
+event = &"water_poured"
+intent = &"cheer"
+priority = 20
+seconds = 1.4
+hold_seconds = 1.4
+icon = &"joy"
+
+[sub_resource type="Resource" id="r4"]
+script = ExtResource("2")
+event = &"thirst_gone"
+intent = &"cheer"
+priority = 25
+seconds = 3.0
+hold_seconds = 3.0
+icon = &"joy"
+
+[sub_resource type="Resource" id="r5"]
+script = ExtResource("2")
+event = &"stick_given"
+intent = &"cheer"
+priority = 25
+seconds = 1.2
+hold_seconds = 1.2
+icon = &"joy"
+
+[resource]
+script = ExtResource("1")
+id = &"squirrel"
+name = "Zrzka"
+kind = "veverka"
+kind_in_english = "squirrel"
+radius = 0.3
+reactions = Array[ExtResource("2")]([SubResource("r0"), SubResource("r1"), SubResource("r2"), SubResource("r3"), SubResource("r4"), SubResource("r5")])

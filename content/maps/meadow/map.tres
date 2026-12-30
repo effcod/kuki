@@ -1,0 +1,211 @@
+[gd_resource type="Resource" script_class="MapData" format=3]
+
+[ext_resource type="Script" path="res://core/map_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/obstacle_data.gd" id="2"]
+[ext_resource type="Script" path="res://core/gate_data.gd" id="3"]
+[ext_resource type="Script" path="res://core/scenery_data.gd" id="4"]
+[ext_resource type="Script" path="res://core/rock_data.gd" id="5"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2")
+kind = &"house"
+position = Vector2(-10.3, -6)
+radius = 2.2
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2")
+kind = &"tree"
+position = Vector2(6, -4)
+radius = 0.8
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2")
+kind = &"water"
+position = Vector2(8, 5)
+radius = 2.2
+
+[sub_resource type="Resource" id="o3"]
+script = ExtResource("2")
+kind = &"water"
+position = Vector2(10, 4.2)
+radius = 1.8
+
+[sub_resource type="Resource" id="o4"]
+script = ExtResource("2")
+kind = &"water"
+position = Vector2(6.4, 5.6)
+radius = 1.4
+
+[sub_resource type="Resource" id="o5"]
+script = ExtResource("5")
+kind = &"rock"
+position = Vector2(-1.6, -6.6)
+radius = 0.9
+worm = Vector2(-0.95, -6.35)
+rolls_to = PackedVector2Array(-2.9, -6.2, -2.1, -8.6, 0.3, -4.7)
+
+[sub_resource type="Resource" id="o6"]
+script = ExtResource("5")
+kind = &"rock"
+position = Vector2(-0.2, -7.2)
+radius = 0.55
+worm = Vector2(0.45, -6.95)
+rolls_to = PackedVector2Array(1.4, -7.2, 0, -8.4, 0.8, -6.2)
+
+[sub_resource type="Resource" id="o7"]
+script = ExtResource("5")
+kind = &"rock"
+position = Vector2(12.2, -1.9)
+radius = 0.8
+worm = Vector2(12.85, -1.65)
+rolls_to = PackedVector2Array(11, -1.2, 13.4, -2.7)
+
+[sub_resource type="Resource" id="o8"]
+script = ExtResource("5")
+kind = &"rock"
+position = Vector2(11.2, -2.9)
+radius = 0.5
+worm = Vector2(10.55, -2.65)
+rolls_to = PackedVector2Array(10.4, -3.6, 11.5, -4, 8.5, -3.6)
+
+[sub_resource type="Resource" id="o9"]
+script = ExtResource("2")
+kind = &"house"
+position = Vector2(-13.72, -5.06)
+radius = 1
+
+[sub_resource type="Resource" id="o10"]
+script = ExtResource("2")
+kind = &"house"
+position = Vector2(-12.42, -4.46)
+radius = 1
+
+[sub_resource type="Resource" id="o11"]
+script = ExtResource("2")
+kind = &"house"
+position = Vector2(-11.22, -3.81)
+radius = 1
+
+[sub_resource type="Resource" id="o12"]
+script = ExtResource("2")
+kind = &"house"
+position = Vector2(-10.3, -3.45)
+radius = 1
+
+[sub_resource type="Resource" id="o13"]
+script = ExtResource("2")
+kind = &"house"
+position = Vector2(-9.65, -3.79)
+radius = 1
+
+[sub_resource type="Resource" id="o14"]
+script = ExtResource("2")
+kind = &"house"
+position = Vector2(-8.6, -4.37)
+radius = 1
+
+[sub_resource type="Resource" id="o15"]
+script = ExtResource("2")
+kind = &"house"
+position = Vector2(-7.6, -4.98)
+radius = 1
+
+[sub_resource type="Resource" id="o16"]
+script = ExtResource("2")
+kind = &"house"
+position = Vector2(-12.6, -6.8)
+radius = 1.8
+
+[sub_resource type="Resource" id="o17"]
+script = ExtResource("2")
+kind = &"house"
+position = Vector2(-8.3, -6.6)
+radius = 1.6
+
+[sub_resource type="Resource" id="o18"]
+script = ExtResource("2")
+kind = &"house"
+position = Vector2(-10.5, -8.2)
+radius = 1.6
+
+[sub_resource type="Resource" id="o19"]
+script = ExtResource("2")
+kind = &"mailbox"
+position = Vector2(-5.6, -2.6)
+radius = 0.3
+
+[sub_resource type="Resource" id="o20"]
+script = ExtResource("2")
+kind = &"lantern"
+position = Vector2(-12.3, -1.5)
+radius = 0.3
+
+[sub_resource type="Resource" id="o21"]
+script = ExtResource("2")
+kind = &"bowl"
+position = Vector2(4.1, -3.2)
+radius = 0.42
+
+[sub_resource type="Resource" id="o22"]
+script = ExtResource("2")
+kind = &"stump"
+position = Vector2(9.4, -1.9)
+radius = 0.55
+
+[sub_resource type="Resource" id="g0"]
+script = ExtResource("3")
+place = Vector2(14.1, 0.4)
+reach = 0.7
+leads_to = &"web_meadow"
+arrives_at = Vector2(-21.4, 0.3)
+is_overgrown = true
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("4")
+picture = "plants/mushrooms"
+position = Vector2(4.6, -5)
+width = 1.1
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("4")
+picture = "scenery/log"
+position = Vector2(-1.5, 11.6)
+width = 2.4
+
+[resource]
+script = ExtResource("1")
+half_size = Vector2(15, 11)
+obstacles = Array[ExtResource("2")]([SubResource("o0"), SubResource("o1"), SubResource("o2"), SubResource("o3"), SubResource("o4"), SubResource("o5"), SubResource("o6"), SubResource("o7"), SubResource("o8"), SubResource("o9"), SubResource("o10"), SubResource("o11"), SubResource("o12"), SubResource("o13"), SubResource("o14"), SubResource("o15"), SubResource("o16"), SubResource("o17"), SubResource("o18"), SubResource("o19"), SubResource("o20"), SubResource("o21"), SubResource("o22")])
+gates = Array[ExtResource("3")]([SubResource("g0")])
+scenery = Array[ExtResource("4")]([SubResource("s0"), SubResource("s1")])
+lilies = PackedVector3Array(8.6, 4.1, 1.1, 10.6, 4.6, 0.9, 6.6, 5.6, 0.8)
+path = PackedVector2Array(-7.6, -2, -6.6, -0.7, -4, 0.2, 0, -0.4, 4, -0.6, 8, 0.6, 14.6, 0.4)
+path_half_width = 0.7
+soils = PackedVector3Array(-6.5, 3, 1.2, -0.5, 4, 1.2, 10, -6, 1.1, -4.5, -8, 1)
+door = Vector2(-7.4, -1.7)
+home = Vector2(-10.6, -2.3)
+home_ramp = PackedVector3Array(-7.74, -2.4, 0.45, -8, -2.8, 0.42, -8.22, -3.2, 0.42, -8.5, -3.55, 0.42, -8.76, -3.87, 0.45)
+home_floor = PackedVector3Array(-9.24, -4.6, 0.6, -8.7, -4.55, 0.3, -10.05, -5, 0.65, -10.3, -4.4, 0.35, -10.85, -5.6, 0.6)
+home_route = PackedVector2Array(-7.4, -1.7, -7.74, -2.4, -8, -2.8, -8.22, -3.2, -8.5, -3.55, -8.76, -3.87, -9.24, -4.6, -10.05, -5)
+places = Dictionary[StringName, Vector2]({
+&"room_nest": Vector2(-10.85, -5.6),
+&"room_left": Vector2(-9.95, -4.75),
+&"room_right": Vector2(-8.75, -4.75),
+&"room_photo": Vector2(-9.1, -4.45),
+&"room_door": Vector2(-8.76, -3.87),
+&"wolf_bed": Vector2(-10.2, 0.3),
+&"family": Vector2(-7.2, 0.3),
+&"room_mother": Vector2(-11.25, -4.84),
+&"room_photo_new": Vector2(-9.8, -4.75),
+&"room_photo_old": Vector2(-8.6, -4.2),
+&"room_family": Vector2(-10, -4.75),
+&"mother": Vector2(-3.9, -2.3)
+})
+bowl = Vector2(4.1, -3.2)
+stone = Vector2(-2, -3.6)
+stone_radius = 0.6
+tree = Vector2(6, -4)
+gift = Vector2(6, -2.4)
+stump = Vector2(9.4, -1.9)
+stump_radius = 0.55
+exit = Vector2(12.8, 0.4)

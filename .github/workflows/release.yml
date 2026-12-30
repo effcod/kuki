@@ -1,0 +1,110 @@
+# Vydání: značka v0.1.0 spustí všechny kontroly, sestaví hru pro Linux a Android a vytvoří zkušební vydání.
+# Ruční spuštění je zkouška nanečisto: totéž, jen se nic nevydá a soubory zůstanou u běhu ke stažení.
+name: Vydání
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Kontroly a sestavení
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GODOT_VERSION: 4.8-stable
+      GODOT_SHA512: 3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b
+      TEMPLATES_SHA512: 1a9f118018565249d83751c9278940b08c1c00bf5c02951a55741a122cefed497fe7178832ec3818b3887f7adab03b0e4f07b0526080325292d2a08679f7e307
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Značka odpovídá verzi hry
+        run: |
+          version=$(sed -n 's/^config\/version="\(.*\)"$/\1/p' project.godot)
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Značka $GITHUB_REF_NAME neodpovídá verzi $version v project.godot."
+            exit 1
+          fi
+
+      - name: Godot a šablony pro export
+        run: |
+          from="https://github.com/godotengine/godot/releases/download/$GODOT_VERSION"
+          templates="$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}"
+          mkdir -p "$RUNNER_TEMP/godot" "$templates"
+          cd "$RUNNER_TEMP/godot"
+          curl -fsSL --retry 3 -o godot.zip "$from/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          curl -fsSL --retry 3 -o templates.tpz "$from/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          sha512sum --check --strict <<< "$GODOT_SHA512  godot.zip"
+          sha512sum --check --strict <<< "$TEMPLATES_SHA512  templates.tpz"
+          unzip -q godot.zip
+          unzip -q -j templates.tpz templates/version.txt templates/linux_release.x86_64 templates/android_release.apk -d "$templates"
+          rm godot.zip templates.tpz
+          echo "GODOT=$PWD/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Všechny kontroly a balíček pro Linux
+        run: ./verify.sh
+        env:
+          GROUPS_AT_ONCE: 4
+          SUITES_LIMIT: 1800
+
+      - name: Podepsaný balíček pro Android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.ANDROID_KEYSTORE_USER }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_PATH: ${{ runner.temp }}/kuki.keystore
+        run: |
+          trap 'rm -f "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"' EXIT
+          (umask 077 && base64 --decode <<< "$KEYSTORE_BASE64" > "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH")
+          JAVA_HOME="$JAVA_HOME_17_X64" tools/export_android.sh
+
+      - name: Soubory k vydání
+        run: |
+          mkdir build/release
+          mv build/kuki-*-linux-x86_64.tar.gz build/android/kuki-*-android.apk build/release/
+          cd build/release
+          sha256sum kuki-* | tee SHA256SUMS
+          cp ../../.github/release-notes.md .
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kuki
+          path: build/release/
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Výpisy kontrol, když něco neprojde
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vypisy
+          path: build/logs/
+          if-no-files-found: ignore
+
+  release:
+    name: Zkušební vydání
+    needs: build
+    if: github.ref_type == 'tag' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: kuki
+
+      - name: Vydat
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum --check --strict SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --title "Kuki ${GITHUB_REF_NAME#v}" \
+            --notes-file release-notes.md kuki-* SHA256SUMS

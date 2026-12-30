@@ -1,0 +1,2493 @@
+{
+  "animals/worm.png": {
+    "description": "žížalka vykukuje z hlíny",
+    "origin": "obrázek zadavatele, kuratka/prepared/characters/worm/frame_00.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      108,
+      82
+    ]
+  },
+  "chicks/rainbow_model.glb": {
+    "description": "3D duhové kuřátko s kostrou, 15 tisíc trojúhelníků",
+    "origin": "tělo z kuratka/uploaded/red_clean.png a red_shape.glb, barvy podle kuratka/uploaded/kure.png",
+    "tool": "Nano Banana (Google), bez brýlí a batohu FLUX.2 klein 4B (Apache 2.0), tvar TripoSG (MIT), tools/build_rainbow_chick.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      1.27,
+      1.9,
+      1.53
+    ]
+  },
+  "chicks/rainbow_model.png": {
+    "description": "barvy 3D duhového kuřátka",
+    "origin": "tělo z kuratka/uploaded/red_clean.png a red_shape.glb, barvy podle kuratka/uploaded/kure.png",
+    "tool": "Nano Banana (Google), bez brýlí a batohu FLUX.2 klein 4B (Apache 2.0), tvar TripoSG (MIT), tools/build_rainbow_chick.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "chicks/rainbow_model_blink.png": {
+    "description": "barvy 3D duhového kuřátka se zavřenýma očima",
+    "origin": "tělo z kuratka/uploaded/red_clean.png a red_shape.glb, barvy podle kuratka/uploaded/kure.png",
+    "tool": "Nano Banana (Google), bez brýlí a batohu FLUX.2 klein 4B (Apache 2.0), tvar TripoSG (MIT), tools/build_rainbow_chick.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "chicks/red_model.glb": {
+    "description": "3D červené kuřátko s kostrou, 15 tisíc trojúhelníků",
+    "origin": "obrázek zadavatele, kuratka/uploaded/red_clean.png a red_shape.glb",
+    "tool": "Nano Banana (Google), bez brýlí a batohu FLUX.2 klein 4B (Apache 2.0), tvar TripoSG (MIT), tools/build_chick_model.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      1.27,
+      1.9,
+      1.29
+    ]
+  },
+  "chicks/red_model.png": {
+    "description": "barvy 3D červeného kuřátka",
+    "origin": "obrázek zadavatele, kuratka/uploaded/red_clean.png a red_shape.glb",
+    "tool": "Nano Banana (Google), bez brýlí a batohu FLUX.2 klein 4B (Apache 2.0), tvar TripoSG (MIT), tools/build_chick_model.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "chicks/red_model_blink.png": {
+    "description": "barvy 3D červeného kuřátka se zavřenýma očima",
+    "origin": "obrázek zadavatele, kuratka/uploaded/red_clean.png a red_shape.glb",
+    "tool": "Nano Banana (Google), bez brýlí a batohu FLUX.2 klein 4B (Apache 2.0), tvar TripoSG (MIT), tools/build_chick_model.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "ground/grass.png": {
+    "description": "hustá nízká tráva, opakuje se",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_ground.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "ground/soil.png": {
+    "description": "kyprá hlína s kamínky, opakuje se",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_ground.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "icon.svg": {
+    "description": "Ikona hry: hlava červeného kuřátka na zeleném pozadí (dočasná)",
+    "origin": "vlastní",
+    "tool": "Claude Code, ručně psané SVG",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "icon_background.svg": {
+    "description": "Zelené pozadí ikony hry pro Android, který si ikonu ořezává sám",
+    "origin": "vlastní",
+    "tool": "Claude Code, výřez z icon.svg",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      432,
+      432
+    ]
+  },
+  "icon_chick.svg": {
+    "description": "Hlava z ikony hry s okrajem kolem, aby ji Android neořízl",
+    "origin": "vlastní",
+    "tool": "Claude Code, výřez z icon.svg",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      432,
+      432
+    ]
+  },
+  "plants/bluebell.png": {
+    "description": "zvonek",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/flowers/bluebell.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      148,
+      148
+    ]
+  },
+  "plants/buttercup.png": {
+    "description": "pryskyřník",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/flowers/buttercup.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      191,
+      199
+    ]
+  },
+  "plants/clover.png": {
+    "description": "jetel",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/zem2/zem2_06.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      80,
+      53
+    ]
+  },
+  "plants/daisy.png": {
+    "description": "kopretiny",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/flowers/daisy.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      176,
+      142
+    ]
+  },
+  "plants/fern.png": {
+    "description": "kapradí",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/zem1/zem1_12.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      107,
+      81
+    ]
+  },
+  "plants/leaves.png": {
+    "description": "listová růžice",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/zem2/zem2_07.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      76,
+      51
+    ]
+  },
+  "plants/mushrooms.png": {
+    "description": "houby",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/zem2/zem2_17.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      121,
+      71
+    ]
+  },
+  "plants/poppy.png": {
+    "description": "vlčí mák",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/flowers/poppy.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      178,
+      192
+    ]
+  },
+  "scenery/acorn.png": {
+    "description": "jeden oříšek",
+    "origin": "obrázek zadavatele, kuratka/prepared/objects/acorn_pile.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      77,
+      69
+    ]
+  },
+  "scenery/birch.png": {
+    "description": "bříza",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/trees/birch.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      232,
+      262
+    ]
+  },
+  "scenery/bowl.png": {
+    "description": "prázdné korýtko pro veverku",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/home/feeder.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      315,
+      210
+    ]
+  },
+  "scenery/bowl_water.png": {
+    "description": "voda do korýtka",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/home/feeder.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      315,
+      210
+    ]
+  },
+  "scenery/coop.png": {
+    "description": "domeček kuřátek s fotografií celé rodiny",
+    "origin": "obrázek zadavatele, kuratka/uploaded/home.jpeg",
+    "tool": "Real-ESRGAN (BSD-3), FLUX.2 klein (Apache 2.0), tools/make_house.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      1492,
+      1258
+    ]
+  },
+  "scenery/hollow_tree.png": {
+    "description": "strom s dutinou, bydlí v něm veverka",
+    "origin": "obrázek zadavatele, kuratka/prepared/objects/hollow_tree.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      392,
+      482
+    ]
+  },
+  "scenery/lantern.png": {
+    "description": "lucerna na větvi",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/home/lantern_post.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      148,
+      167
+    ]
+  },
+  "scenery/log.png": {
+    "description": "ležící kmen",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/zem1/zem1_13.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      262,
+      149
+    ]
+  },
+  "scenery/mailbox.png": {
+    "description": "poštovní schránka",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/home/mailbox.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      90,
+      171
+    ]
+  },
+  "scenery/oak.png": {
+    "description": "dub",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/trees/oak.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      377,
+      396
+    ]
+  },
+  "scenery/pebble.png": {
+    "description": "malý kámen",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/zem2/zem2_10.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      73,
+      50
+    ]
+  },
+  "scenery/rock.png": {
+    "description": "kámen",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/zem2/zem2_08.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      116,
+      76
+    ]
+  },
+  "scenery/spruce.png": {
+    "description": "smrk",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/trees/spruce.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      270,
+      403
+    ]
+  },
+  "scenery/stump.png": {
+    "description": "pařez, veverčina tajná skrýš",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/zem1/zem1_01.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      165,
+      107
+    ]
+  },
+  "scenery/willow.png": {
+    "description": "vrba",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/trees/willow.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      339,
+      365
+    ]
+  },
+  "sounds/chick/alert.wav": {
+    "description": "dočasné pípání kuřátka: upozornění",
+    "origin": "vlastní",
+    "tool": "tools/make_chirps.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.22
+    ]
+  },
+  "sounds/chick/eat.wav": {
+    "description": "dočasné pípání kuřátka: jedení",
+    "origin": "vlastní",
+    "tool": "tools/make_chirps.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.36
+    ]
+  },
+  "sounds/chick/happy.wav": {
+    "description": "dočasné pípání kuřátka: radost",
+    "origin": "vlastní",
+    "tool": "tools/make_chirps.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.39
+    ]
+  },
+  "sounds/chick/hungry.wav": {
+    "description": "dočasné pípání kuřátka: hlad",
+    "origin": "vlastní",
+    "tool": "tools/make_chirps.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.62
+    ]
+  },
+  "sounds/chick/sad.wav": {
+    "description": "dočasné pípání kuřátka: zklamání",
+    "origin": "vlastní",
+    "tool": "tools/make_chirps.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.48
+    ]
+  },
+  "sounds/chick/sleepy.wav": {
+    "description": "dočasné pípání kuřátka: usínání",
+    "origin": "vlastní",
+    "tool": "tools/make_chirps.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.85
+    ]
+  },
+  "sounds/meadow/acorn_fell.ogg": {
+    "description": "oříšek dopadl na zem",
+    "origin": "Kenney (kenney.nl), balíček „50 RPG sound effects“, https://opengameart.org/content/50-rpg-sound-effects, bookPlace2",
+    "tool": "hotový soubor",
+    "license": "CC0-1.0",
+    "date": "2026-12-29",
+    "size": [
+      0.35
+    ]
+  },
+  "sounds/meadow/acorn_thrown.ogg": {
+    "description": "veverka hodila oříšek",
+    "origin": "Kenney (kenney.nl), balíček „Interface Sounds“, https://opengameart.org/content/interface-sounds, drop_001",
+    "tool": "hotový soubor",
+    "license": "CC0-1.0",
+    "date": "2026-12-29",
+    "size": [
+      0.11
+    ]
+  },
+  "sounds/meadow/birds.ogg": {
+    "description": "ptáci a vítr na louce, smyčka",
+    "origin": "Spring Spring, „Birds and Wind - Ambient“, https://opengameart.org/content/birds-and-wind-ambient-birds-wind-and-synth",
+    "tool": "hotový soubor",
+    "license": "CC0-1.0",
+    "date": "2026-12-29",
+    "size": [
+      83.78
+    ]
+  },
+  "sounds/meadow/dig.ogg": {
+    "description": "hrabání v hlíně",
+    "origin": "Kenney (kenney.nl), balíček „50 RPG sound effects“, https://opengameart.org/content/50-rpg-sound-effects, cloth1",
+    "tool": "hotový soubor",
+    "license": "CC0-1.0",
+    "date": "2026-12-29",
+    "size": [
+      0.66
+    ]
+  },
+  "sounds/meadow/step_1.ogg": {
+    "description": "krok v trávě",
+    "origin": "Kenney (kenney.nl), balíček „50 RPG sound effects“, https://opengameart.org/content/50-rpg-sound-effects, footstep04",
+    "tool": "hotový soubor",
+    "license": "CC0-1.0",
+    "date": "2026-12-29",
+    "size": [
+      0.32
+    ]
+  },
+  "sounds/meadow/step_2.ogg": {
+    "description": "krok v trávě",
+    "origin": "Kenney (kenney.nl), balíček „50 RPG sound effects“, https://opengameart.org/content/50-rpg-sound-effects, footstep05",
+    "tool": "hotový soubor",
+    "license": "CC0-1.0",
+    "date": "2026-12-29",
+    "size": [
+      0.28
+    ]
+  },
+  "sounds/meadow/step_3.ogg": {
+    "description": "krok v trávě",
+    "origin": "Kenney (kenney.nl), balíček „50 RPG sound effects“, https://opengameart.org/content/50-rpg-sound-effects, footstep09",
+    "tool": "hotový soubor",
+    "license": "CC0-1.0",
+    "date": "2026-12-29",
+    "size": [
+      0.22
+    ]
+  },
+  "sounds/meadow/step_pushed.ogg": {
+    "description": "stupínek se posouvá",
+    "origin": "Kenney (kenney.nl), balíček „50 RPG sound effects“, https://opengameart.org/content/50-rpg-sound-effects, creak1",
+    "tool": "hotový soubor",
+    "license": "CC0-1.0",
+    "date": "2026-12-29",
+    "size": [
+      0.66
+    ]
+  },
+  "sounds/meadow/worm_found.ogg": {
+    "description": "kuřátko našlo žížalku",
+    "origin": "Kenney (kenney.nl), balíček „Interface Sounds“, https://opengameart.org/content/interface-sounds, confirmation_002",
+    "tool": "hotový soubor",
+    "license": "CC0-1.0",
+    "date": "2026-12-29",
+    "size": [
+      0.54
+    ]
+  },
+  "sounds/music/acorn_stored.ogg": {
+    "description": "veverka uložila oříšek, znělka",
+    "origin": "Kenney (kenney.nl), balíček „85 Short music jingles“, https://opengameart.org/content/85-short-music-jingles, jingles_STEEL02",
+    "tool": "hotový soubor",
+    "license": "CC0-1.0",
+    "date": "2026-12-29",
+    "size": [
+      1.39
+    ]
+  },
+  "sounds/music/meadow.mp3": {
+    "description": "jemná hudba na louku",
+    "origin": "lindseysewell, „COTTAGECORE“, https://freesound.org/people/lindseysewell/sounds/512929/, zmenšená verze ze stránky",
+    "tool": "hotový soubor, z konce uříznuté ticho",
+    "license": "CC0-1.0",
+    "date": "2026-12-29",
+    "size": [
+      163
+    ]
+  },
+  "sounds/music/sleep.ogg": {
+    "description": "kuřátko usíná, znělka",
+    "origin": "Kenney (kenney.nl), balíček „85 Short music jingles“, https://opengameart.org/content/85-short-music-jingles, jingles_STEEL03",
+    "tool": "hotový soubor",
+    "license": "CC0-1.0",
+    "date": "2026-12-29",
+    "size": [
+      1.39
+    ]
+  },
+  "ui/alert.svg": {
+    "description": "ikona: pozor, něco se děje",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/bubble.svg": {
+    "description": "ikona: bublina nad hlavou",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/button.svg": {
+    "description": "ikona: podklad tlačítka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/dig.svg": {
+    "description": "ikona: hrabání",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/drink.svg": {
+    "description": "ikona: nabrat vodu",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/energy.svg": {
+    "description": "ikona: energie",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/fly.svg": {
+    "description": "ikona: let",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/heart.svg": {
+    "description": "ikona: život",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/jump.svg": {
+    "description": "ikona: skok",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/nothing.svg": {
+    "description": "ikona: nic tu není",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/pour.svg": {
+    "description": "ikona: nalít vodu do korýtka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/sad.svg": {
+    "description": "ikona: smutek, smutný smajlík se slzou",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/sleep.svg": {
+    "description": "ikona: spánek a noc",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/sun.svg": {
+    "description": "ikona: den",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/thirsty.svg": {
+    "description": "ikona: žízeň",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/water.svg": {
+    "description": "ikona: voda v zobáčku",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/worm.svg": {
+    "description": "ikona: žížalka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "fonts/baloo2.ttf": {
+    "description": "písmo Baloo 2 pro název hry a jména kuřátek",
+    "origin": "Google Fonts, github.com/google/fonts/tree/main/ofl/baloo2",
+    "tool": "staženo",
+    "license": "OFL-1.1",
+    "date": "2026-12-29",
+    "size": [
+      683200
+    ]
+  },
+  "fonts/baloo2-license.txt": {
+    "description": "licence písma Baloo 2",
+    "origin": "Google Fonts, github.com/google/fonts/tree/main/ofl/baloo2",
+    "tool": "staženo",
+    "license": "OFL-1.1",
+    "date": "2026-12-29",
+    "size": [
+      4384
+    ]
+  },
+  "plants/tuft.png": {
+    "description": "nízký trs trávy",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_plants.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      200,
+      96
+    ]
+  },
+  "plants/tuft_wide.png": {
+    "description": "široký nízký trs trávy",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_plants.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      260,
+      90
+    ]
+  },
+  "plants/meadow_grass.png": {
+    "description": "vysoká luční tráva",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_plants.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      230,
+      210
+    ]
+  },
+  "plants/reeds.png": {
+    "description": "rákos s orobincem",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_plants.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      200,
+      300
+    ]
+  },
+  "plants/lily.png": {
+    "description": "lekníny na hladině",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_plants.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      220,
+      120
+    ]
+  },
+  "ui/push.svg": {
+    "description": "ikona: odvalit kámen",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/sickle.svg": {
+    "description": "ikona: srp",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/stick.svg": {
+    "description": "ikona: dřívko",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/give.svg": {
+    "description": "ikona: položit dřívko",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/knock.svg": {
+    "description": "ikona: zaťukat na pařez",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "scenery/stick.png": {
+    "description": "dřívko, které kuřátko nosí veverce",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_story_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      221,
+      98
+    ]
+  },
+  "scenery/board.png": {
+    "description": "prkénko před dutinou, zastaví oříšky",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_story_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      216,
+      80
+    ]
+  },
+  "scenery/stump_open.png": {
+    "description": "otevřený pařez, uvnitř byl srp",
+    "origin": "úprava obrázku scenery/stump.png",
+    "tool": "tools/make_story_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      165,
+      107
+    ]
+  },
+  "scenery/stump_lid.png": {
+    "description": "víko pařezu",
+    "origin": "úprava obrázku scenery/stump.png",
+    "tool": "tools/make_story_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      86,
+      50
+    ]
+  },
+  "sounds/meadow/knock.wav": {
+    "description": "duté zaťukání na pařez",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_story_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.45
+    ]
+  },
+  "plants/tall_grass.png": {
+    "description": "vysoká tráva, neprůchozí trs",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/grass_tiles/trava2_03.png",
+    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      216,
+      117
+    ]
+  },
+  "scenery/grass_nest.png": {
+    "description": "travnatý domeček na spaní",
+    "origin": "obrázek zadavatele, kuratka/uploaded/trava2.jpeg",
+    "tool": "Nano Banana (Google), zvětšeno Real-ESRGAN (BSD-3), tools/make_nest.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      760,
+      438
+    ]
+  },
+  "scenery/web.png": {
+    "description": "pavučina",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_web_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      320,
+      320
+    ]
+  },
+  "animals/mouse.png": {
+    "description": "myška",
+    "origin": "vyrobeno pro hru, kuratka/uploaded/myska_pavouk.png",
+    "tool": "FLUX.2 klein 4B, výřez tools/make_web_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      230,
+      241
+    ]
+  },
+  "animals/spider.png": {
+    "description": "ospalý pavouk",
+    "origin": "vyrobeno pro hru, kuratka/uploaded/pavouk.png",
+    "tool": "FLUX.2 klein 4B, výřez tools/make_web_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      480,
+      229
+    ]
+  },
+  "ui/cut.svg": {
+    "description": "ikona: sekat",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "animals/squirrel_model.glb": {
+    "description": "3D veverka s kostrou, 12 tisíc trojúhelníků",
+    "origin": "obrázek zadavatele, kuratka/uploaded/squirrel_clean.png (z veverka.jpeg) a squirrel_shape.glb",
+    "tool": "Nano Banana (Google), tvar TripoSG (MIT), tools/build_squirrel_model.sh",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.52,
+      1.05,
+      1.9
+    ]
+  },
+  "animals/squirrel_model.png": {
+    "description": "barvy 3D veverky",
+    "origin": "obrázek zadavatele, kuratka/uploaded/squirrel_clean.png (z veverka.jpeg) a squirrel_shape.glb",
+    "tool": "Nano Banana (Google), tvar TripoSG (MIT), tools/build_squirrel_model.sh",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/squirrel_model_blink.png": {
+    "description": "barvy 3D veverky se zavřenýma očima",
+    "origin": "obrázek zadavatele, kuratka/uploaded/squirrel_clean.png (z veverka.jpeg) a squirrel_shape.glb",
+    "tool": "Nano Banana (Google), tvar TripoSG (MIT), tools/build_squirrel_model.sh",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "scenery/web_torn.png": {
+    "description": "pavučina roztržená srpem",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_web_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      320,
+      320
+    ]
+  },
+  "sounds/animals/squeak.wav": {
+    "description": "dočasné pískání myšky",
+    "origin": "vlastní",
+    "tool": "tools/make_chirps.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.34
+    ]
+  },
+  "ui/key.svg": {
+    "description": "ikona: klíč od vlkovy pasti",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/note.svg": {
+    "description": "ikona: písnička",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "plants/pad.png": {
+    "description": "velký leknín, po kterém se dá skákat",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_plants.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      256,
+      256
+    ]
+  },
+  "animals/frog.png": {
+    "description": "zpívající žába",
+    "origin": "vyrobeno pro hru, kuratka/uploaded/zaba.png",
+    "tool": "FLUX.2 klein 4B, výřez tools/make_web_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      300,
+      311
+    ]
+  },
+  "sounds/animals/frog.wav": {
+    "description": "zakvákání žáby, tón písničky",
+    "origin": "vlastní",
+    "tool": "tools/make_chirps.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.55
+    ]
+  },
+  "ui/title_k_big.png": {
+    "description": "písmeno „K“ v nadpisu",
+    "origin": "vyrobeno pro hru, písmena podle písma Baloo 2",
+    "tool": "tools/make_title.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      210,
+      240
+    ]
+  },
+  "ui/title_u.png": {
+    "description": "písmeno „u“ v nadpisu",
+    "origin": "vyrobeno pro hru, písmena podle písma Baloo 2",
+    "tool": "tools/make_title.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      198,
+      212
+    ]
+  },
+  "ui/title_k_small.png": {
+    "description": "písmeno „k“ v nadpisu",
+    "origin": "vyrobeno pro hru, písmena podle písma Baloo 2",
+    "tool": "tools/make_title.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      195,
+      250
+    ]
+  },
+  "ui/title_i.png": {
+    "description": "písmeno „i“ v nadpisu",
+    "origin": "vyrobeno pro hru, písmena podle písma Baloo 2",
+    "tool": "tools/make_title.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      127,
+      211
+    ]
+  },
+  "ui/title_egg.png": {
+    "description": "vajíčko místo tečky nad i v nadpisu",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_title.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      140,
+      167
+    ]
+  },
+  "animals/butterfly_wing.png": {
+    "description": "pravá křídla motýlka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_title.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      110,
+      150
+    ]
+  },
+  "animals/butterfly_body.png": {
+    "description": "tělo motýlka s tykadly",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_title.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      60,
+      110
+    ]
+  },
+  "scenery/bush.png": {
+    "description": "keř s rovnými pruty",
+    "origin": "složeno z obrázku zadavatele, kuratka/prepared/environment/trees/oak.png",
+    "tool": "Nano Banana (Google), složení tools/make_forest_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      332,
+      315
+    ]
+  },
+  "scenery/bush_cut.png": {
+    "description": "keř, ze kterého kuřátko uřízlo dřívko",
+    "origin": "složeno z obrázku zadavatele, kuratka/prepared/environment/trees/oak.png",
+    "tool": "Nano Banana (Google), složení tools/make_forest_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      332,
+      284
+    ]
+  },
+  "scenery/thicket.png": {
+    "description": "houští s úkrytem",
+    "origin": "složeno z obrázku zadavatele, kuratka/prepared/environment/trees/oak.png",
+    "tool": "Nano Banana (Google), složení tools/make_forest_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      600,
+      363
+    ]
+  },
+  "scenery/bear_prints.png": {
+    "description": "medvědí stopy",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_forest_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      420,
+      150
+    ]
+  },
+  "scenery/spruce_dark.png": {
+    "description": "smrk z tmavého lesa",
+    "origin": "obrázek zadavatele, kuratka/prepared/environment/trees/spruce.png",
+    "tool": "Nano Banana (Google), složení tools/make_forest_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      270,
+      403
+    ]
+  },
+  "scenery/photo_red.png": {
+    "description": "fotografie večer, kdy je hrdina ještě ve vajíčku",
+    "origin": "obrázek zadavatele, kuratka/uploaded/home.jpeg",
+    "tool": "Real-ESRGAN (BSD-3), FLUX.2 klein (Apache 2.0), tools/make_house.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      248,
+      238
+    ]
+  },
+  "scenery/photo_rainbow.png": {
+    "description": "fotografie večer, kdy je hrdina ještě ve vajíčku",
+    "origin": "obrázek zadavatele, kuratka/uploaded/home.jpeg",
+    "tool": "Real-ESRGAN (BSD-3), FLUX.2 klein (Apache 2.0), tools/make_house.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      248,
+      238
+    ]
+  },
+  "chicks/egg_red.png": {
+    "description": "skořápka vajíčka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      512,
+      512
+    ]
+  },
+  "chicks/egg_rainbow.png": {
+    "description": "skořápka vajíčka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      512,
+      512
+    ]
+  },
+  "chicks/egg_cracks.png": {
+    "description": "praskliny vajíčka, v průhlednosti kousek, který vypadne",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      512,
+      512
+    ]
+  },
+  "sounds/chick/in_egg.wav": {
+    "description": "dočasný zvuk: tlumené pípnutí z vajíčka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.41
+    ]
+  },
+  "sounds/chick/first_peep.wav": {
+    "description": "dočasný zvuk: první pípnutí",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.46
+    ]
+  },
+  "sounds/chick/call.wav": {
+    "description": "dočasný zvuk: tázavé pípnutí, je tu někdo?",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.45
+    ]
+  },
+  "sounds/chick/scared.wav": {
+    "description": "dočasný zvuk: vyděšené pípnutí",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.34
+    ]
+  },
+  "sounds/chick/sob_1.wav": {
+    "description": "dočasný zvuk: smutné pískání",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.78
+    ]
+  },
+  "sounds/chick/sob_2.wav": {
+    "description": "dočasný zvuk: smutné pískání",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.84
+    ]
+  },
+  "sounds/chick/sob_3.wav": {
+    "description": "dočasný zvuk: smutné pískání",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.91
+    ]
+  },
+  "sounds/home/crack_1.wav": {
+    "description": "dočasný zvuk: prasknutí skořápky",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.35
+    ]
+  },
+  "sounds/home/crack_2.wav": {
+    "description": "dočasný zvuk: prasknutí skořápky",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.35
+    ]
+  },
+  "sounds/home/crack_3.wav": {
+    "description": "dočasný zvuk: rozlomení skořápky",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      0.35
+    ]
+  },
+  "sounds/home/owl.wav": {
+    "description": "dočasný zvuk: zahoukání sovy",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      1.94
+    ]
+  },
+  "sounds/home/wind.wav": {
+    "description": "dočasný zvuk: večerní vítr, smyčka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      8.0
+    ]
+  },
+  "sounds/home/photo.wav": {
+    "description": "dočasný zvuk: hrací strojek u fotografie rodiny",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      5.1
+    ]
+  },
+  "sounds/home/mystery.wav": {
+    "description": "dočasný zvuk: hrací strojek, fotografie se změnila",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_egg.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      3.4
+    ]
+  },
+  "ui/skip.svg": {
+    "description": "ikona: přeskočit úvod",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/pet.svg": {
+    "description": "ikona: pohlazení",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "sounds/wolf/whimper.wav": {
+    "description": "vlk kňučí",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_forest_sounds.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1.44
+    ]
+  },
+  "sounds/wolf/growl.wav": {
+    "description": "vlk zavrčí na toho, kdo jde bez ryby",
+    "origin": "schots, „angry tiger“, https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav",
+    "tool": "tools/make_forest_sounds.py (úprava a složení nahrávek)",
+    "license": "CC0-1.0",
+    "date": "2026-12-30",
+    "size": [
+      1.26
+    ]
+  },
+  "sounds/wolf/bite.wav": {
+    "description": "kousnutí, kreslené klapnutí",
+    "origin": "Kenney (kenney.nl), „50 RPG sound effects“, https://opengameart.org/content/50-rpg-sound-effects",
+    "tool": "tools/make_forest_sounds.py (úprava a složení nahrávek)",
+    "license": "CC0-1.0",
+    "date": "2026-12-30",
+    "size": [
+      0.25
+    ]
+  },
+  "sounds/wolf/bark_happy.wav": {
+    "description": "vlk má radost, tři štěknutí",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_forest_sounds.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      0.75
+    ]
+  },
+  "sounds/wolf/howl.wav": {
+    "description": "krátké zavytí",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_forest_sounds.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      2.29
+    ]
+  },
+  "sounds/bear/snore_loop.wav": {
+    "description": "medvěd spí, smyčka nádech a výdech",
+    "origin": "Joseph Sardin, „Ronflements“, https://commons.wikimedia.org/wiki/File:Joseph_Sardin_-_Ronflements.oga",
+    "tool": "tools/make_forest_sounds.py (úprava a složení nahrávek)",
+    "license": "CC0-1.0",
+    "date": "2026-12-30",
+    "size": [
+      5.2
+    ]
+  },
+  "sounds/bear/grumble.wav": {
+    "description": "medvěd otevřel oko, zabručení",
+    "origin": "schots, „angry tiger“, https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav",
+    "tool": "tools/make_forest_sounds.py (úprava a složení nahrávek)",
+    "license": "CC0-1.0",
+    "date": "2026-12-30",
+    "size": [
+      1.69
+    ]
+  },
+  "sounds/bear/roar.wav": {
+    "description": "medvěd zařve a vyrazí",
+    "origin": "schots, „angry tiger“, https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav",
+    "tool": "tools/make_forest_sounds.py (úprava a složení nahrávek)",
+    "license": "CC0-1.0",
+    "date": "2026-12-30",
+    "size": [
+      1.82
+    ]
+  },
+  "sounds/bear/stomp.wav": {
+    "description": "medvědí dupnutí",
+    "origin": "Kenney (kenney.nl), „50 RPG sound effects“, https://opengameart.org/content/50-rpg-sound-effects",
+    "tool": "tools/make_forest_sounds.py (úprava a složení nahrávek)",
+    "license": "CC0-1.0",
+    "date": "2026-12-30",
+    "size": [
+      0.47
+    ]
+  },
+  "sounds/hen/cluck_soft.wav": {
+    "description": "máma tiše kvokne ze stromu",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_forest_sounds.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      0.64
+    ]
+  },
+  "sounds/hen/cluck_happy.wav": {
+    "description": "máma radostně kvoká",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_forest_sounds.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1.52
+    ]
+  },
+  "sounds/forest/bees_loop.wav": {
+    "description": "včely bzučí, smyčka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_forest_sounds.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      4.0
+    ]
+  },
+  "sounds/forest/whistle.wav": {
+    "description": "píšťalka na vlka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_forest_sounds.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      0.79
+    ]
+  },
+  "sounds/forest/twig_snap.wav": {
+    "description": "praskla větvička",
+    "origin": "Kenney (kenney.nl), „50 RPG sound effects“, https://opengameart.org/content/50-rpg-sound-effects",
+    "tool": "tools/make_forest_sounds.py (úprava a složení nahrávek)",
+    "license": "CC0-1.0",
+    "date": "2026-12-30",
+    "size": [
+      0.25
+    ]
+  },
+  "sounds/forest/leaves_rustle.wav": {
+    "description": "zašustění listí, houští",
+    "origin": "Joseph Sardin, „Pas dans les feuilles“, https://commons.wikimedia.org/wiki/File:Joseph_Sardin_-_Pas_dans_les_feuilles.ogg",
+    "tool": "tools/make_forest_sounds.py (úprava a složení nahrávek)",
+    "license": "CC0-1.0",
+    "date": "2026-12-30",
+    "size": [
+      0.98
+    ]
+  },
+  "sounds/forest/rod_cast.wav": {
+    "description": "nahození prutu, švih a odvíjení vlasce",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_forest_sounds.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      0.96
+    ]
+  },
+  "sounds/forest/float_plop.wav": {
+    "description": "splávek se potopil",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_forest_sounds.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      0.33
+    ]
+  },
+  "sounds/forest/fish_out.wav": {
+    "description": "ryba venku z vody, šplouchnutí a plácání",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_forest_sounds.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      0.99
+    ]
+  },
+  "sounds/forest/lock_click.wav": {
+    "description": "cvaknutí zámku",
+    "origin": "SpaceJoe, „lock 1 close“, https://commons.wikimedia.org/wiki/File:342618_spacejoe_lock-1-close-lock-3.wav; SpaceJoe, „lock 3 open“, https://commons.wikimedia.org/wiki/File:342706_spacejoe_lock-3-open-lock-3.wav",
+    "tool": "tools/make_forest_sounds.py (úprava a složení nahrávek)",
+    "license": "CC0-1.0",
+    "date": "2026-12-30",
+    "size": [
+      0.22
+    ]
+  },
+  "sounds/forest/trap_open.wav": {
+    "description": "otevření pasti",
+    "origin": "Kenney (kenney.nl), „50 RPG sound effects“, https://opengameart.org/content/50-rpg-sound-effects",
+    "tool": "tools/make_forest_sounds.py (úprava a složení nahrávek)",
+    "license": "CC0-1.0",
+    "date": "2026-12-30",
+    "size": [
+      0.79
+    ]
+  },
+  "sounds/forest/hive_fall.wav": {
+    "description": "dopad úlu a rozzlobené včely",
+    "origin": "Kenney (kenney.nl), „50 RPG sound effects“, https://opengameart.org/content/50-rpg-sound-effects",
+    "tool": "tools/make_forest_sounds.py (úprava a složení nahrávek)",
+    "license": "CC0-1.0",
+    "date": "2026-12-30",
+    "size": [
+      1.2
+    ]
+  },
+  "sounds/forest/log_drag.wav": {
+    "description": "vlk táhne kládu",
+    "origin": "Kenney (kenney.nl), „50 RPG sound effects“, https://opengameart.org/content/50-rpg-sound-effects",
+    "tool": "tools/make_forest_sounds.py (úprava a složení nahrávek)",
+    "license": "CC0-1.0",
+    "date": "2026-12-30",
+    "size": [
+      1.9
+    ]
+  },
+  "sounds/home/camera_flash.wav": {
+    "description": "závěrka a blesk fotoaparátu",
+    "origin": "SpaceJoe, „lock 1 close“, https://commons.wikimedia.org/wiki/File:342618_spacejoe_lock-1-close-lock-3.wav; Kenney (kenney.nl), „50 RPG sound effects“, https://opengameart.org/content/50-rpg-sound-effects",
+    "tool": "tools/make_forest_sounds.py (úprava a složení nahrávek)",
+    "license": "CC0-1.0",
+    "date": "2026-12-30",
+    "size": [
+      0.97
+    ]
+  },
+  "sounds/music/heart_lost.wav": {
+    "description": "ztratil jsi srdíčko",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_forest_sounds.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1.06
+    ]
+  },
+  "sounds/music/heart_gained.wav": {
+    "description": "získal jsi srdíčko",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_forest_sounds.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1.3
+    ]
+  },
+  "sounds/music/chase_loop.ogg": {
+    "description": "hudba k honičce, smyčka",
+    "origin": "Komiku, album „Animal Summer Music Camp“, https://archive.org/details/komiku-animal-summer-music-camp, 03 „Run ! Because !“",
+    "tool": "tools/make_forest_sounds.py (úprava a složení nahrávek)",
+    "license": "CC0-1.0",
+    "date": "2026-12-30",
+    "size": [
+      18.0
+    ]
+  },
+  "sounds/music/family_loop.ogg": {
+    "description": "závěrečná animace, klidná smyčka",
+    "origin": "Komiku, album „Animal Summer Music Camp“, https://archive.org/details/komiku-animal-summer-music-camp, 34 „Sleepy time, good night !“",
+    "tool": "tools/make_forest_sounds.py (úprava a složení nahrávek)",
+    "license": "CC0-1.0",
+    "date": "2026-12-30",
+    "size": [
+      67.96
+    ]
+  },
+  "ui/heart_empty.svg": {
+    "description": "ikona: ztracené srdíčko",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/joy.svg": {
+    "description": "ikona: radost, usměvavé kuřátko",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/fish.svg": {
+    "description": "ikona: ryba",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/rod.svg": {
+    "description": "ikona: prut",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/bite.svg": {
+    "description": "ikona: splávek se potápí, teď klepnout",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/mouse.svg": {
+    "description": "ikona: myška",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/whistle.svg": {
+    "description": "ikona: píšťalka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/feather.svg": {
+    "description": "ikona: béžové pírko od mámy",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/feather_green.svg": {
+    "description": "ikona: zelené pírko z ocasu kohouta",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/photo.svg": {
+    "description": "ikona: fotografie s mámou",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/photo_father.svg": {
+    "description": "ikona: fotografie s tátou",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/hive.svg": {
+    "description": "ikona: úl s včelou",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/leaf.svg": {
+    "description": "ikona: listí",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/wolf.svg": {
+    "description": "ikona: vlk",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/bear.svg": {
+    "description": "ikona: medvěd",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "scenery/leaf_pile.png": {
+    "description": "hromada spadaného listí",
+    "origin": "obrázek zadavatele, kuratka/uploaded/forest_big.png (z zem2.jpeg)",
+    "tool": "Nano Banana (Google), zvětšeno Real-ESRGAN (BSD-3), tools/make_wolf_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      227,
+      130
+    ]
+  },
+  "scenery/leaf.png": {
+    "description": "jeden spadaný list",
+    "origin": "obrázek zadavatele, kuratka/uploaded/forest_big.png (z zem2.jpeg)",
+    "tool": "Nano Banana (Google), zvětšeno Real-ESRGAN (BSD-3), tools/make_wolf_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      48,
+      42
+    ]
+  },
+  "scenery/wolf_bed.png": {
+    "description": "vlčí pelíšek",
+    "origin": "obrázek zadavatele, kuratka/uploaded/forest_big.png (z home.jpeg)",
+    "tool": "Nano Banana (Google), zvětšeno Real-ESRGAN (BSD-3), tools/make_wolf_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      340,
+      212
+    ]
+  },
+  "scenery/wolf_bed_front.png": {
+    "description": "přední okraj vlčího pelíšku",
+    "origin": "obrázek zadavatele, kuratka/uploaded/forest_big.png (z home.jpeg)",
+    "tool": "Nano Banana (Google), zvětšeno Real-ESRGAN (BSD-3), tools/make_wolf_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      340,
+      212
+    ]
+  },
+  "scenery/trap_back.png": {
+    "description": "past na vlka, zadní čelist a spodek",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_wolf_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      176,
+      112
+    ]
+  },
+  "scenery/trap_front.png": {
+    "description": "past na vlka, přední čelist",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_wolf_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      176,
+      112
+    ]
+  },
+  "scenery/trap_open.png": {
+    "description": "otevřená past",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_wolf_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      176,
+      112
+    ]
+  },
+  "scenery/rod.png": {
+    "description": "prut na ryby",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_wolf_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      236,
+      100
+    ]
+  },
+  "scenery/bobber.png": {
+    "description": "splávek",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_wolf_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      48,
+      70
+    ]
+  },
+  "scenery/fish.png": {
+    "description": "ryba",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_wolf_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      124,
+      78
+    ]
+  },
+  "scenery/mother_tree.png": {
+    "description": "starý strom s dutinou, ve které je máma",
+    "origin": "obrázek zadavatele, kuratka/uploaded/forest_big.png (z priroda.jpeg a veverka.jpeg)",
+    "tool": "Nano Banana (Google), zvětšeno Real-ESRGAN (BSD-3), tools/make_bear_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      760,
+      800
+    ]
+  },
+  "scenery/mother_tree_dark.png": {
+    "description": "tma v dutině, patří za mámu",
+    "origin": "obrázek zadavatele, kuratka/uploaded/forest_big.png (z veverka.jpeg)",
+    "tool": "Nano Banana (Google), zvětšeno Real-ESRGAN (BSD-3), tools/make_bear_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      760,
+      800
+    ]
+  },
+  "scenery/feather.png": {
+    "description": "bílé pírko, ve hře se barví",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_bear_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      72,
+      84
+    ]
+  },
+  "scenery/feather_tail.png": {
+    "description": "zelené pírko z kohoutího ocasu",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_bear_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      77,
+      128
+    ]
+  },
+  "plants/thorns.png": {
+    "description": "trní",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_bear_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      258,
+      202
+    ]
+  },
+  "scenery/fallen_log.png": {
+    "description": "těžká kláda přes vchod do stromu",
+    "origin": "obrázek zadavatele, kuratka/uploaded/forest_big.png (z zem1.jpeg)",
+    "tool": "Nano Banana (Google), zvětšeno Real-ESRGAN (BSD-3), tools/make_bear_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      374,
+      211
+    ]
+  },
+  "scenery/hive.png": {
+    "description": "úl visící na větvi",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_bear_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      124,
+      160
+    ]
+  },
+  "scenery/hive_fallen.png": {
+    "description": "spadlý prasklý úl s medem",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_bear_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      178,
+      120
+    ]
+  },
+  "animals/bee.png": {
+    "description": "včela",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_bear_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      64,
+      56
+    ]
+  },
+  "animals/bear_model.glb": {
+    "description": "3D medvěd s kostrou, 12 tisíc trojúhelníků",
+    "origin": "obrázek zadavatele, kuratka/uploaded/bear_clean.png (z medved.jpeg) a bear_shape.glb",
+    "tool": "Nano Banana (Google), zvětšení Real-ESRGAN (BSD-3), tvar TripoSG (MIT), tools/build_four_legs_model.sh",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1.46,
+      2.06,
+      3.4
+    ]
+  },
+  "animals/bear_model.png": {
+    "description": "barvy 3D medvěda",
+    "origin": "obrázek zadavatele, kuratka/uploaded/bear_clean.png (z medved.jpeg) a bear_shape.glb",
+    "tool": "Nano Banana (Google), zvětšení Real-ESRGAN (BSD-3), tvar TripoSG (MIT), tools/build_four_legs_model.sh",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/bear_model_blink.png": {
+    "description": "barvy 3D medvěda se zavřenýma očima",
+    "origin": "obrázek zadavatele, kuratka/uploaded/bear_clean.png (z medved.jpeg) a bear_shape.glb",
+    "tool": "Nano Banana (Google), zvětšení Real-ESRGAN (BSD-3), tvar TripoSG (MIT), tools/build_four_legs_model.sh",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/wolf_model.glb": {
+    "description": "3D vlk s kostrou, 12 tisíc trojúhelníků",
+    "origin": "obrázek zadavatele, kuratka/uploaded/wolf_clean.png (z vlk.jpeg) a wolf_shape.glb",
+    "tool": "Nano Banana (Google), zvětšení Real-ESRGAN (BSD-3), tvar TripoSG (MIT), tools/build_four_legs_model.sh",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1.03,
+      2.07,
+      2.6
+    ]
+  },
+  "animals/wolf_model.png": {
+    "description": "barvy 3D vlka",
+    "origin": "obrázek zadavatele, kuratka/uploaded/wolf_clean.png (z vlk.jpeg) a wolf_shape.glb",
+    "tool": "Nano Banana (Google), zvětšení Real-ESRGAN (BSD-3), tvar TripoSG (MIT), tools/build_four_legs_model.sh",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/wolf_model_blink.png": {
+    "description": "barvy 3D vlka se zavřenýma očima",
+    "origin": "obrázek zadavatele, kuratka/uploaded/wolf_clean.png (z vlk.jpeg) a wolf_shape.glb",
+    "tool": "Nano Banana (Google), zvětšení Real-ESRGAN (BSD-3), tvar TripoSG (MIT), tools/build_four_legs_model.sh",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/wolf_model_growl.png": {
+    "description": "barvy 3D vlka, když vrčí: stažené obočí, přimhouřené oči a vyceněné zuby",
+    "origin": "obrázek zadavatele, kuratka/uploaded/wolf_clean.png (z vlk.jpeg) a wolf_shape.glb, výraz dokreslený kódem",
+    "tool": "Nano Banana (Google), zvětšení Real-ESRGAN (BSD-3), tvar TripoSG (MIT), tools/build_four_legs_model.sh",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/mother_model.glb": {
+    "description": "3D máma slepička s kostrou, 11 tisíc trojúhelníků",
+    "origin": "obrázek zadavatele, kuratka/uploaded/mother_clean.png (z family_photo.png); míry těla z mother_shape.glb",
+    "tool": "Nano Banana (Google), zvětšení Real-ESRGAN (BSD-3), tvar TripoSG (MIT), díly a barvy tools/build_mother_model.sh",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1.08,
+      1.9,
+      1.47
+    ]
+  },
+  "animals/mother_model.png": {
+    "description": "barvy 3D mámy slepičky",
+    "origin": "obrázek zadavatele, kuratka/uploaded/mother_clean.png (z family_photo.png); míry těla z mother_shape.glb",
+    "tool": "Nano Banana (Google), zvětšení Real-ESRGAN (BSD-3), tvar TripoSG (MIT), díly a barvy tools/build_mother_model.sh",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/mother_model_blink.png": {
+    "description": "barvy 3D mámy slepičky se zavřenýma očima",
+    "origin": "obrázek zadavatele, kuratka/uploaded/mother_clean.png (z family_photo.png); míry těla z mother_shape.glb",
+    "tool": "Nano Banana (Google), zvětšení Real-ESRGAN (BSD-3), tvar TripoSG (MIT), díly a barvy tools/build_mother_model.sh",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/bear_model_roar.png": {
+    "description": "barvy 3D medvěda, když řve: tlama dokořán, zuby a jazyk",
+    "origin": "obrázek zadavatele, kuratka/uploaded/bear_clean.png (z medved.jpeg) a bear_shape.glb, výraz dokreslený kódem",
+    "tool": "Nano Banana (Google), zvětšení Real-ESRGAN (BSD-3), tvar TripoSG (MIT), tools/build_four_legs_model.sh",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "ui/eye.svg": {
+    "description": "ikona: medvěd má otevřené oko",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/heart_rainbow.svg": {
+    "description": "ikona: život duhového kuřátka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/tap.svg": {
+    "description": "ikona: ťuknutí na vajíčko",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/pencil.svg": {
+    "description": "ikona: přejmenovat",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/yes.svg": {
+    "description": "ikona: potvrdit jméno",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/no.svg": {
+    "description": "ikona: nechat staré jméno",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "scenery/photo_family_red.png": {
+    "description": "nová rodinná fotka, když se hraje za kuřátko Juli: máma, Juli, Maja a vlkův čumák",
+    "origin": "vyfoceno ve hře z jejích vlastních modelů",
+    "tool": "tools/make_family_photo.sh",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      500,
+      500
+    ]
+  },
+  "scenery/photo_family_rainbow.png": {
+    "description": "nová rodinná fotka, když se hraje za kuřátko Maja: máma, Juli, Maja a vlkův čumák",
+    "origin": "vyfoceno ve hře z jejích vlastních modelů",
+    "tool": "tools/make_family_photo.sh",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      500,
+      500
+    ]
+  },
+  "scenery/photo_lights.png": {
+    "description": "světlo na starou fotografii: kde je Juli (červená), Maja (zelená) a máma (modrá)",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_finale.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      248,
+      238
+    ]
+  },
+  "sounds/home/tone_1.wav": {
+    "description": "hrací strojek, na staré fotografii se někdo rozzářil",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_finale.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      2.42
+    ]
+  },
+  "sounds/home/tone_2.wav": {
+    "description": "hrací strojek, na staré fotografii se někdo rozzářil",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_finale.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      2.42
+    ]
+  },
+  "sounds/home/tone_3.wav": {
+    "description": "hrací strojek, na staré fotografii se někdo rozzářil",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_finale.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      2.42
+    ]
+  },
+  "scenery/coop_rail.png": {
+    "description": "přední zábradlí domečku, v závěru za ním máma spí",
+    "origin": "výřez z scenery/coop.png",
+    "tool": "tools/make_finale.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      546,
+      296
+    ]
+  },
+  "scenery/grass_nest_front.png": {
+    "description": "okraj otvoru travnatého domečku, patří před kuřátka",
+    "origin": "obrázek zadavatele, kuratka/uploaded/trava2.jpeg",
+    "tool": "Nano Banana (Google), zvětšeno Real-ESRGAN (BSD-3), tools/make_nest.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      760,
+      438
+    ]
+  },
+  "animals/rainbow_worm.png": {
+    "description": "duhová žížalka vykukuje z hlíny",
+    "origin": "obrázek zadavatele, kuratka/prepared/characters/worm/frame_00.png",
+    "tool": "Nano Banana (Google), tools/prepare_pictures.py, tools/make_rainbow_worm.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      108,
+      82
+    ]
+  },
+  "ui/rainbow_worm.svg": {
+    "description": "ikona: duhová žížalka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/play.svg": {
+    "description": "ikona: hrát dál",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/leave.svg": {
+    "description": "ikona: odejít na úvodní obrazovku",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "scenery/feather_tail_big.png": {
+    "description": "zelené pírko z kohoutího ocasu zblízka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_bear_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      286,
+      490
+    ]
+  },
+  "scenery/hollow.png": {
+    "description": "důlek po odvaleném kameni, leží naplocho",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_ground.py, tools/make_hollow.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      320,
+      320
+    ]
+  },
+  "scenery/lantern_dark.png": {
+    "description": "zhasnutá lucerna na větvi",
+    "origin": "úprava obrázku scenery/lantern.png",
+    "tool": "tools/make_story_props.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      148,
+      167
+    ]
+  },
+  "ui/peep.svg": {
+    "description": "ikona: zapípat",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/tune.svg": {
+    "description": "ikona: nota nad tím, kdo pípl",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "animals/mouse_asleep.png": {
+    "description": "spící myška",
+    "origin": "vyrobeno pro hru, kuratka/uploaded/myska_pavouk.png",
+    "tool": "FLUX.2 klein 4B, výřez tools/make_web_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      230,
+      241
+    ]
+  }
+}

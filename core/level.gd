@@ -1,0 +1,243 @@
+class_name Level
+extends RefCounted
+## Jedna mapa a co se na ní děje. Sama umí to, co platí všude: žížalky a zarostlé přechody.
+## Mapa s vlastními úkoly má třídu, která z téhle dědí, a zapíše se do Levels.
+
+## V jednom záhonu jsou za den jedna nebo dvě žížalky.
+const MOST_WORMS := 2
+const CUTS_NEEDED := 3
+const CUT_SECONDS := 0.6
+const CUT_REACH := 0.7
+const ACT_PRIORITY := 50
+const LEFT := &"left_map"
+
+var map: MapData
+## Kolik žížalek dnes zbývá v každé kypré půdě.
+var worms: Array[int] = []
+## Na kypré půdě ještě něco leží. Není vidět a žížalky se z ní vyhrabat nedají.
+var is_soil_covered: bool = false
+## Kolikrát už kuřátko seklo do trávy v zarostlém přechodu.
+var cuts: int = 0
+## Lekníny a písnička, podle které se po nich skáče. Na mapě bez leknínů nedělá nic.
+var song: FrogSong
+## Kdo na mapě ještě stojí a zvířata do něj nesmí vrazit, třeba přivolaný vlk. Nastavuje Game.
+var avoids: Array[ObstacleData] = []
+## Čemu se druhé kuřátko a vlk vyhnou, i když hráče to nezastaví, třeba běžícímu medvědovi.
+var dangers: Array[ObstacleData] = []
+## Druhé kuřátko a vlk. Nastavuje Game.
+var companions: Array[Character] = []
+## Vlk je na mapě s kuřátkem. Nastavuje Game.
+var is_wolf_here: bool = false
+## Tlačítka, která mají pulzovat, protože jedno z nich hráč teď potřebuje: whistle, jump.
+var hints: Array[StringName] = []
+## Kam kuřátko z tohohle místa vyskočí, když ne na leknín. INF znamená obyčejný skok.
+var hop_to: Vector2 = Vector2.INF
+## Události, po kterých hra uloží postup: milníky příběhu (H20, H22).
+var milestones: Array[StringName] = []
+## Události, které kuřátku vezmou srdíčko, a jak daleko od svého místa ho v metrech odhodí.
+var hits: Dictionary[StringName, float] = {}
+## Jestli kuřátko po ztrátě všech srdíček začíná level znovu až další ráno.
+var restarts_in_the_morning: bool = true
+## Srdíčka kuřátka. Příběh podle nich pozná, že přišlo o poslední.
+var hearts: Hearts
+## Kde je druhé kuřátko, INF znamená, že s námi nechodí. Nastavuje Game.
+var friend_at: Vector2 = Vector2.INF
+## Mapa chvíli vede všechny postavy sama, třeba při přivítání s mámou. Čas přitom stojí, noc ani
+## únava proto nepřijdou, a hráč se jen dívá.
+var is_leading: bool:
+	get = _is_leading
+## Někdo nebezpečný je vzhůru. Stisk z doby předtím už neplatí, kuřátko má utíkat, ne stát (H271).
+var is_alarmed: bool:
+	get = _is_alarmed
+## Kdo na mapě by teď odpověděl na pípnutí kuřátka, viz Peeping. Zvířatům se tím nic nezmění.
+var replies: Array[WorldEvent]:
+	get = _replies
+## Pípat jde kdykoli, jen ne při ději, který vede hra, při honičce, a dokud žába zpívá.
+var allows_peep: bool:
+	get = _allows_peep
+## Kuřátko má někoho nebezpečného nablízku, i když se zrovna nic neděje.
+var is_by_danger: bool:
+	get = _is_by_danger
+## Kam si kuřátko a pak i druhé kuřátko skočí lehnout. Prázdné znamená, že spí, kde stojí.
+var beds: Array[Vector2] = []
+var _chick: Character
+var _walkable: Walkable
+var _grass: Array[ObstacleData] = []
+var _random := RandomNumberGenerator.new()
+
+
+func _init(map_data: MapData, chick: Character) -> void:
+	map = map_data
+	_chick = chick
+	hearts = chick.hearts
+	_walkable = Walkable.new(map)
+	song = FrogSong.new(map, chick.data as ChickData)
+	_random.randomize()
+	for gate in map.gates:
+		if gate.is_overgrown:
+			_grass.append(ObstacleData.create(&"tall_grass", gate.place, gate.reach))
+
+
+func start_day() -> void:
+	worms.clear()
+	for _i in map.soils.size():
+		worms.append(_random.randi_range(1, MOST_WORMS))
+
+
+## Co se na mapě stalo, zatímco na ní kuřátko je a nespí.
+func tick(_delta: float, _day_time: float) -> Array[WorldEvent]:
+	return []
+
+
+## Mozky zvířat běží, i když kuřátko spí.
+func tick_animals(_delta: float) -> void:
+	pass
+
+
+## Co tady může kuřátko udělat, prázdné znamená nic zvláštního.
+func offer() -> StringName:
+	return &"cut" if _has_sickle() and _is_by_tall_grass() else &""
+
+
+## Hráč ťuknul, zatímco kuřátko něco dělá. Vrátí, jestli ťuknutí k činnosti patřilo.
+func help() -> bool:
+	return false
+
+
+## Záměr, kterým kuřátko nabídnutou věc provede.
+func begin(what: StringName) -> Intent:
+	if what != &"cut":
+		return null
+	_chick.look_at(_grass[0].position)
+	return Intent.new(&"cut", ACT_PRIORITY, CUT_SECONDS)
+
+
+## Kuřátko činnost dokončilo. Vrátí, co se tím stalo.
+func finish(what: StringName) -> Array[WorldEvent]:
+	if what != &"cut":
+		return []
+	cuts = mini(cuts + 1, CUTS_NEEDED)
+	var event := &"grass_opened" if is_open() else &"grass_cut"
+	return [WorldEvent.new(event, _chick.position, 0.0, _grass[0].position)]
+
+
+## Překážky, které na mapě nejsou napořád.
+func obstacles() -> Array[ObstacleData]:
+	var others: Array[ObstacleData] = []
+	if not is_open():
+		others.append_array(_grass)
+	return others
+
+
+## Kolik trávy v zarostlém přechodu ještě stojí, 1.0 až 0.0.
+func grass_left() -> float:
+	return 1.0 - float(cuts) / CUTS_NEEDED
+
+
+func is_open() -> bool:
+	return _grass.is_empty() or cuts >= CUTS_NEEDED
+
+
+## Přechod, ke kterému kuřátko právě došlo, jinak null.
+func gate_here() -> GateData:
+	for gate in map.gates:
+		if _chick.position.distance_to(gate.place) <= gate.reach:
+			if is_gate_open(gate):
+				return gate
+	return null
+
+
+## Jestli se přechodem dá projít. Mapa, která ho otevírá jinak než srpem, si to určí sama.
+func is_gate_open(gate: GateData) -> bool:
+	return is_open() or not gate.is_overgrown
+
+
+## Místo, kde se dá spát jako doma: ráno je plná energie a hra se uloží.
+func can_sleep() -> bool:
+	return map.is_in_home(_chick.position)
+
+
+## Kde kuřátko začíná, když se hra načte.
+func start_place() -> Vector2:
+	return map.door
+
+
+## Kuřátko přišlo o všechna srdíčka a začne level od začátku. Tady vrátí věci a skutky tak, jak je
+## mělo při prvním příchodu. Vrátí false, když už příběh pokračuje dál: pak se nic nemaže.
+func forget() -> bool:
+	return false
+
+
+## Zvířata na mapě vnímají, co se stalo. Když kuřátko odejde jinam, dozví se to jako LEFT.
+func perceive(_event: WorldEvent) -> void:
+	pass
+
+
+## Nejbližší suché a volné místo.
+func nearest_shore(from: Vector2) -> Vector2:
+	return _walkable.nearest_free(from, _chick.data.radius, obstacles())
+
+
+## Kuřátko jde spát, co drží v zobáčku, se může ztratit.
+func before_sleep() -> void:
+	pass
+
+
+func write(_data: SaveData) -> void:
+	pass
+
+
+func read(_data: SaveData) -> void:
+	pass
+
+
+func _is_leading() -> bool:
+	return false
+
+
+func _is_alarmed() -> bool:
+	return false
+
+
+func _replies() -> Array[WorldEvent]:
+	return []
+
+
+func _allows_peep() -> bool:
+	return not is_leading and not is_alarmed and not song.is_on()
+
+
+func _is_by_danger() -> bool:
+	return false
+
+
+func _has_sickle() -> bool:
+	return _chick.things.has(&"sickle")
+
+
+## Komu se srp zlomil a zase ho potřebuje, tomu se vrátí.
+func _return_sickle() -> void:
+	var is_broken := _chick.deeds.has(&"mouse_free") and _chick.deeds.has(&"branch_cut")
+	if not is_broken and not _has_sickle():
+		_chick.things.append(&"sickle")
+
+
+## Srp se zlomí, až je volná myška i uříznuté dřívko, v jakémkoli pořadí (H72).
+func _break_sickle() -> Array[WorldEvent]:
+	var is_needed := not (_chick.deeds.has(&"mouse_free") and _chick.deeds.has(&"branch_cut"))
+	if is_needed or not _has_sickle():
+		return []
+	_chick.things.erase(&"sickle")
+	return [WorldEvent.new(&"sickle_broke", _chick.position)]
+
+
+func _is_by_tall_grass() -> bool:
+	if is_open():
+		return false
+	var limit := _grass[0].radius + _chick.data.radius + CUT_REACH
+	return _chick.position.distance_to(_grass[0].position) <= limit
+
+
+func _carry(what: StringName) -> void:
+	_chick.carrying = what
+	_chick.wish = what

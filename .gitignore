@@ -1,6 +1,6 @@
 # Godot 4.2+ specific ignores
 ~*.dll
-
+.env
 # Godot 4+ specific ignores
 .godot/
 .nomedia
@@ -23,3 +23,11 @@ mono_crash.*.json
 *.exe
 # Uncomment if your project does not version PCK files as runtime dependencies.
 # *.pck
+
+# Pokusy na zahozeni, nikdy do gitu
+/temp/
+
+# Nastroje a vysledky kontrol
+/.venv/
+/build/
+__pycache__/

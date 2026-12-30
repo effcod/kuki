@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/character_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/reaction_data.gd" id="2"]
+
+[sub_resource type="Resource" id="r0"]
+script = ExtResource("2")
+event = &"mouse_freed"
+intent = &"cheer"
+priority = 50
+seconds = 2.4
+hold_seconds = 2.4
+icon = &"joy"
+
+[sub_resource type="Resource" id="r1"]
+script = ExtResource("2")
+event = &"key_given"
+intent = &"cheer"
+priority = 50
+seconds = 3.0
+hold_seconds = 3.0
+icon = &"joy"
+
+[resource]
+script = ExtResource("1")
+id = &"mouse"
+name = "Tinka"
+kind = "myška"
+kind_in_english = "mouse"
+radius = 0.3
+reactions = Array[ExtResource("2")]([SubResource("r0"), SubResource("r1")])

@@ -1,0 +1,107 @@
+class_name Story
+extends Node3D
+## Obraz úkolů jedné mapy: zvířata a věci, které se během hry mění. Mapa bez úkolů si vystačí s ním.
+## Mapa s vlastními úkoly má třídu, která z téhle dědí, a zapíše se do open().
+
+const SHAKE_SECONDS := 0.9
+
+## Tělo hráčova kuřátka, když s ním má příběh něco společného, třeba prut.
+var chick: ChickBody
+## Tělo druhého kuřátka, i když zrovna není vidět.
+var friend: ChickBody
+## Kde na mapě rostou květiny.
+var flowers := PackedVector2Array()
+
+
+static func open(level: Level) -> Story:
+	if level is MeadowLevel:
+		return MeadowStory.new(level as MeadowLevel)
+	if level is WebLevel:
+		return WebStory.new(level as WebLevel)
+	if level is ForestLevel:
+		return ForestStory.new(level as ForestLevel)
+	if level is BearLevel:
+		return BearStory.new(level as BearLevel)
+	return Story.new()
+
+
+func refresh(_darkness: float, _delta: float) -> void:
+	pass
+
+
+## Lístek přeletí obloukem z místa na místo a zmizí.
+func _throw_leaf(from: Vector3, to: Vector3, height: float, seconds: float) -> Sprite3D:
+	var leaf := Picture.stand(self, "scenery/leaf", Vector2.ZERO, 0.32)
+	leaf.rotation.z = randf_range(-PI, PI)
+	# Točí se kolem středu, ten proto musí zůstat nad zemí.
+	leaf.centered = true
+	leaf.offset = Vector2.ZERO
+	var up := Vector3(0, 0.12, 0)
+	Picture.fly(leaf, from + up, to + up, height, seconds)
+	leaf.create_tween().tween_callback(leaf.queue_free).set_delay(1.8)
+	return leaf
+
+
+func _shake(what: Node3D) -> void:
+	var shake := func(t: float) -> void:
+		what.rotation.z = sin(t * 38.0) * (1.0 - t) * 0.018
+		what.scale.y = 1.0 + sin(t * 30.0) * (1.0 - t) * 0.03
+	create_tween().tween_method(shake, 0.0, 1.0, SHAKE_SECONDS)
+
+
+## Pár lístků spadne na zem, spread je v metrech na každou stranu.
+func _drop_leaves(top: Vector3, spread: float, count: int, tint: Color = Color.WHITE) -> void:
+	for _i in count:
+		var from := top + Vector3(randf_range(-spread, spread), 0, 0)
+		var to := from + Vector3(randf_range(-0.6, 0.6), 0, randf_range(1.2, 1.9))
+		to.y = Picture.LIFT
+		_throw_leaf(from, to, 0.5, randf_range(0.7, 1.2)).modulate = tint
+
+
+func react(_event: WorldEvent) -> void:
+	pass
+
+
+## Bubliny nad zvířaty, každé má v seznamu pořád stejné místo. Kdo nic nechce, má prázdnou ikonu.
+func bubbles() -> Array[Bubble]:
+	return []
+
+
+## Smyčky ze Sounds.LOOPS, které mají znít, a jak silně, od 0.0 do 1.0.
+func loops() -> Dictionary[StringName, float]:
+	return {}
+
+
+## O kolik se má kamera posunout od kuřátka, aby bylo vidět něco důležitého.
+func glance() -> Vector2:
+	return Vector2.ZERO
+
+
+## Záběr, který příběh ukazuje místo kuřátka, viz FollowCamera.film(). S nulou na konci žádný není.
+func shot() -> Vector4:
+	return Vector4.ZERO
+
+
+## Srdíčko navíc letí k ukazateli: odkud a jaký kus cesty má za sebou. S nulou na konci neletí.
+func gift() -> Vector4:
+	return Vector4.ZERO
+
+
+## Srdíčko, které ze stejného místa letí k druhému kuřátku: kam a jaký kus cesty má za sebou.
+func friend_gift() -> Vector4:
+	return Vector4.ZERO
+
+
+## Jak moc se přítmí mapy rozjasnilo, viz Daylight.
+func sunny() -> float:
+	return 0.0
+
+
+## Jak tmavý večer se na mapě ukáže. Čas ani postavy se tím nemění.
+func dusk(darkness: float) -> float:
+	return darkness
+
+
+## Nálada hudby, viz Sounds.MUSIC. Prázdná je ticho.
+func mood() -> StringName:
+	return &"calm"

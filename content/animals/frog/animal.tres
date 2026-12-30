@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/character_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/reaction_data.gd" id="2"]
+
+[sub_resource type="Resource" id="r0"]
+script = ExtResource("2")
+event = &"verse_done"
+intent = &"cheer"
+priority = 40
+seconds = 1.4
+icon = &"joy"
+
+[sub_resource type="Resource" id="r1"]
+script = ExtResource("2")
+event = &"song_done"
+intent = &"cheer"
+priority = 50
+seconds = 3.0
+icon = &"joy"
+
+[resource]
+script = ExtResource("1")
+id = &"frog"
+name = "Kuňka"
+kind = "žába"
+kind_in_english = "frog"
+radius = 0.4
+hearing = 1.0
+reactions = Array[ExtResource("2")]([SubResource("r0"), SubResource("r1")])
