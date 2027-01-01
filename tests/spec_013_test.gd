@@ -28,7 +28,7 @@ func _open(chick: String, path: String = GameFixture.save_path()) -> void:
 	# Trsy s žížalkou se vrtí samy od sebe.
 	_game.happened.connect(
 		func(event: WorldEvent) -> void:
-			if event.kind != &"tuft_wiggled":
+			if event.kind != &"bark_rustled":
 				_seen.append(event.kind)
 	)
 
@@ -184,11 +184,11 @@ func test_steps_out_of_the_way_and_out_of_the_view() -> void:
 
 
 func test_changes_nothing_the_player_can_do() -> void:
-	_go_together(&"meadow", _game.map.tufts[0])
+	_go_together(&"meadow", FoodFixture.grass(_game))
 	GameFixture.run(_game, 1.0)
-	assert_str(String(_game.context())).is_equal("dig")
+	assert_str(String(_game.nearby)).is_equal("dig_grass")
 	_friend.position = _game.chick.position + _game.chick.facing * 0.5
-	assert_str(String(_game.context())).is_equal("dig")
+	assert_str(String(_game.nearby)).is_equal("dig_grass")
 	var before := _game.chick.position
 	_game.tick(GameFixture.TICK, _game.chick.facing)
 	assert_float(_game.chick.position.distance_to(before)).is_greater(0.08)

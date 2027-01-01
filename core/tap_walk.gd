@@ -95,6 +95,9 @@ func steer(delta: float) -> Vector2:
 		_way.remove_at(0)
 	if _way.size() == 1 and _chick.position.distance_to(_way[0]) <= CLOSE:
 		_way.clear()
+		if goal.who:
+			# Brouček mohl mezi dvěma pohledy uskočit jinam, kuřátko by se zastavilo na prázdném místě.
+			_look()
 	if has_arrived() or _is_in_vain(delta):
 		return Vector2.ZERO
 	var gap := _way[0] - _chick.position

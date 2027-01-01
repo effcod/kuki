@@ -114,9 +114,6 @@ func _check_places(map: MapData, rock: RockData, at: Vector2, message: String) -
 	for soil in map.soils:
 		var gap := at.distance_to(Vector2(soil.x, soil.y)) - soil.z - rock.radius
 		assert_float(gap).override_failure_message(message).is_greater(PASSAGE)
-	for tuft in map.tufts:
-		var gap := at.distance_to(tuft) - FoodSpot.RADIUS - rock.radius
-		assert_float(gap).override_failure_message(message).is_greater(0.0)
 	for thing in map.scenery:
 		if thing.picture in Picture.LYING:
 			var gap := at.distance_to(thing.position) - thing.width / 2.0
@@ -274,13 +271,13 @@ func _goals(map: StringName) -> Array[Vector2]:
 			# První bod trasy je pod pavučinou, kde visí myška.
 		&"wolf_forest":
 			goals.append_array([at[&"bush"] + Vector2(0, 1.6), at[&"branch"], at[&"forest"]])
-			goals.append_array([at[&"pond"] + Vector2(0, -2.8), data.tufts[0]])
+			goals.append_array([at[&"pond"] + Vector2(0, -2.8), FoodFixture.GRASS[map]])
 			goals.append_array([at[&"thicket"] + Vector2(0, 1), at[&"wolf"] + Vector2(0, 2.6)])
 			goals.append(at[&"wolf"] + Vector2(0, -2.6))
 		&"bear_forest":
 			goals.append_array([at[&"feather"] + Vector2(0, 1.5), at[&"log"] + Vector2(0, 1.25)])
 			goals.append_array([at[&"hive"], at[&"bear_exit"], at[&"wolf_from"]])
-			goals.append(data.tufts[0])
+			goals.append(FoodFixture.GRASS[map])
 			for i in range(1, 7):
 				goals.append(at[StringName("burrow_%d" % i)])
 	return goals

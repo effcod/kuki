@@ -10,7 +10,7 @@ Co se do této změny nevešlo, je v [backlog.md](../backlog.md).
 | hráč zmáčkne Esc | vrátí se na úvodní obrazovku; po výběru kuřátka pokračuje tam, kde byl |
 | hra se spustí | úvodní obrazovka má název Kuki a pod kuřátky jména Juli a Maja |
 | kuřátko vyhrabe žížalku | energie stoupne o 33 %, nejvýš do plna; v záhonu jsou za den jedna nebo dvě |
-| kuřátko celý den nejedlo a jde spát | probudí se s 30 % energie, i doma |
+| kuřátko celý den nejedlo a jde spát | venku se probudí s 30 % energie; v posteli od 0.3.1 o energii nepřijde ([070](070-grass-house-and-morning.md)) |
 | kuřátko jedlo a spí venku | první noc ráno 50 %, každou další za sebou 30 %; noc doma počítání vynuluje |
 | kuřátko je u domečku a hráč zamíří dovnitř | dojde po rampě samo a zastaví se před hnízdem, i když hráč směr pořád drží; do hnízda dojde, když směr pustí a zmáčkne znovu |
 | kuřátko je v domečku a hráč zamíří ven | dojde před domeček samo; cestou si to hráč může rozmyslet |

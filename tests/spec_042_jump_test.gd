@@ -3,6 +3,7 @@ extends MainButtonSuite
 ## ve spec_042_test.gd, vlastní soubor je kvůli délce, viz verify.sh.
 
 const SHORE := Vector2(9.2, 0.1)
+const PATH := Vector2(-4, -0.4)
 
 
 ## Při záběru se neskáče, tam platí každé klepnutí jako škubnutí prutem.
@@ -16,7 +17,12 @@ func test_the_chick_can_jump_at_every_place() -> void:
 			_open(map)
 			_set_up(name)
 			var message := "%s, %s" % [name, way]
-			assert_bool(_controls().offers_jump()).override_failure_message(message).is_true()
+			(
+				assert_bool(_controls().small_action() == Controls.JUMP)
+				. override_failure_message(message)
+				. is_true()
+			)
+			_settle_small()
 			_press_main_by(way)
 			var is_jumping := _chick().leap.is_airborne()
 			assert_bool(is_jumping).override_failure_message(message).is_true()
@@ -25,12 +31,13 @@ func test_the_chick_can_jump_at_every_place() -> void:
 
 
 ## Kdo ve skoku za chůze uvidí na tlačítku hrabání a zmáčkne ho, dopadne tam a hrabe, i když
-## dál drží směr a skok by ho nesl přes trs.
+## dál drží směr a skok by ho nesl přes záhon.
 func test_activity_pressed_in_a_moving_jump_is_always_done() -> void:
 	var pressed := 0
 	for id in CHICKS:
 		_open(&"meadow", id)
-		var tuft := _game.map.tufts[0]
+		var garden := FoodFixture.grass(_game)
+		FoodFixture.garden(_game, garden)
 		for skill: float in [0.0, 1.0]:
 			for i in 24:
 				_chick().brain.stop()
@@ -38,7 +45,7 @@ func test_activity_pressed_in_a_moving_jump_is_always_done() -> void:
 				_chick().leap.jump_skill = skill
 				_chick().energy.value = 1.0
 				# Přes okraj, aby ho skok mohl přenést na druhou stranu.
-				_put(tuft + Vector2(-0.9 - i * 0.1, FoodSpot.RADIUS * 0.85), Vector2.RIGHT)
+				_put(garden + Vector2(-1.1 - i * 0.1, 0.75), Vector2.RIGHT)
 				_main._show_ui(TICK)
 				_controls()._process(TICK)
 				_press(KEY_SHIFT)
@@ -57,38 +64,41 @@ func test_activity_pressed_in_a_moving_jump_is_always_done() -> void:
 
 func test_small_jump_is_there_only_next_to_an_activity() -> void:
 	_open(&"meadow")
-	_put(MEADOW)
+	_put(PATH)
 	_step(0.5)
-	assert_bool(_controls().offers_jump()).is_false()
-	assert_float(_controls()._jump_size).is_equal(0.0)
-	_tap(_controls().jump_center())
+	assert_str(String(_controls().small_action())).is_empty()
+	assert_float(_controls()._small_size).is_equal(0.0)
+	_tap(_controls().small_center())
 	assert_bool(_chick().leap.is_airborne()).is_false()
-	_set_up(&"tuft")
+	_set_up(&"food_log")
 	_step(0.5)
-	assert_float(_controls()._jump_size).is_equal(1.0)
+	assert_float(_controls()._small_size).is_equal(1.0)
 	# Kdo na něj sáhne, zrovna když mizí, taky skočí.
-	_put(MEADOW)
+	_put(PATH)
 	_step()
-	assert_float(_controls()._jump_size).is_between(0.1, 0.9)
-	_tap(_controls().jump_center())
+	assert_float(_controls()._small_size).is_between(0.1, 0.9)
+	_tap(_controls().small_center())
 	assert_bool(_chick().leap.is_airborne()).is_true()
 
 
-## Z rozběhu kuřátko vzlétne hlavním tlačítkem, malým i Shiftem, u trsu i mimo něj.
+## Z rozběhu kuřátko vzlétne hlavním tlačítkem, malým i Shiftem, u záhonu i mimo něj.
 func test_running_chick_flies_by_every_jump_button() -> void:
 	for way: String in ["mezerník", "velké tlačítko", "Shift", "malé tlačítko"]:
-		var is_by_tuft := way in ["Shift", "malé tlačítko"]
+		var is_by_garden := way in ["Shift", "malé tlačítko"]
 		_open(&"meadow")
-		_put(Vector2(-4.9, 5.0) if is_by_tuft else MEADOW, Vector2.RIGHT)
+		if is_by_garden:
+			FoodFixture.garden(_game, Vector2(-0.5, 5))
+		_put(Vector2(-4.9, 5.0) if is_by_garden else MEADOW, Vector2.RIGHT)
 		_key(KEY_RIGHT, true)
 		for _i in 60:
 			if _controls().jump_icon == &"fly":
 				break
 			_step()
-		if is_by_tuft:
-			# Doběhne až k trsu, na velkém je hrabání.
+		if is_by_garden:
+			# Doběhne až k záhonu, na velkém je hrabání.
 			_wait_for(&"dig")
 		assert_str(String(_controls().jump_icon)).override_failure_message(way).is_equal("fly")
+		_settle_small()
 		_press_main_by(way)
 		_key(KEY_RIGHT, false)
 		assert_array(_seen).override_failure_message(way).contains([&"took_off"])
@@ -133,7 +143,7 @@ func test_jump_has_the_big_button_at_the_lily_pads_and_under_the_hive() -> void:
 ## Co bylo na tlačítku při stisku, to se stane hned po dopadu nebo až kuřátko dodělá, co dělá.
 func test_early_press_happens_as_soon_as_it_can() -> void:
 	_open(&"meadow")
-	_set_up(&"tuft")
+	_set_up(&"food_log")
 	_press(KEY_SHIFT)
 	_step(0.1)
 	assert_str(String(_controls()._shown_main)).is_equal("dig")

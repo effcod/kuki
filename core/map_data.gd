@@ -26,8 +26,6 @@ const PAD_RADIUS := 0.8
 @export var path_half_width: float = 0.7
 ## Kruhy kypré půdy: x, y a poloměr.
 @export var soils: PackedVector3Array
-## Trsy trávy, ve kterých se dá vyhrabat žížalka, viz FoodSpot.
-@export var tufts: PackedVector2Array
 ## Středy spadlých kmenů a pařezů, ze kterých se dá vyhrabat žížalka, viz FoodSpot.
 @export var food_logs: PackedVector2Array
 ## Přechody do jiných map.
@@ -50,8 +48,8 @@ const PAD_RADIUS := 0.8
 @export var trails: Dictionary[StringName, PackedVector2Array] = {}
 ## Jaké stromy rostou za okrajem mapy, častější se opakují.
 @export var forest: Array[StringName] = [&"oak", &"spruce", &"willow", &"birch"]
-## Bílé pírko: x, y a jak vysoko musí kuřátko vyletět, aby na něj dosáhlo, viz WhiteFeather.
-@export var white_feather: Vector3 = Vector3.INF
+## Kde leží bílé pírko, viz WhiteFeather. INF znamená, že tu žádné není.
+@export var white_feather: Vector2 = Vector2.INF
 ## Co kvete v záhoncích, vždy po dvou: hlavní květina a její doplněk.
 @export var flowers: Array[StringName] = [
 	&"daisy", &"clover", &"bluebell", &"fern", &"buttercup", &"daisy", &"poppy", &"leaves"
@@ -166,6 +164,27 @@ func ground_at(point: Vector2) -> StringName:
 		if nearest.distance_to(point) <= path_half_width:
 			return PATH
 	return GRASS
+
+
+## Kolik místa v zelené trávě zbývá kolem hnědé půdy se středem v point. Záporné číslo znamená, že
+## by zasahovala do překážky, do vody, do záhonu, do domečku nebo do přechodu na jinou mapu.
+## Přes kraj cesty smí, kuřátko samo na cestě ale nestojí.
+func grass_room(point: Vector2) -> float:
+	var room := INF
+	for i in path.size() - 1:
+		var nearest := Geometry2D.get_closest_point_to_segment(point, path[i], path[i + 1])
+		room = minf(room, nearest.distance_to(point) - path_half_width)
+	for obstacle in obstacles:
+		room = minf(room, _gap(point, obstacle.position, obstacle.radius))
+	for circle: Vector3 in soils + home_ramp + home_floor:
+		room = minf(room, _gap(point, Vector2(circle.x, circle.y), circle.z))
+	for gate in gates:
+		room = minf(room, _gap(point, gate.place, gate.reach))
+	return room
+
+
+static func _gap(point: Vector2, center: Vector2, radius: float) -> float:
+	return point.distance_to(center) - radius - Tuning.DUG_RADIUS
 
 
 ## Středy keřů, které louku obklopují. Mezi sousedními nesmí být mezera.

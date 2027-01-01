@@ -102,7 +102,7 @@ func test_thing_in_the_wing_does_not_spoil_activities() -> void:
 			_chick().brain.stop()
 			body.refresh(_chick(), TICK, body.position)
 			assert_str(String(_in_wing())).is_equal("key")
-		_chick().position = _game.map.tufts[0]
+		_chick().position = _game.map.food_logs[0] + Vector2(0, 0.95)
 		_step()
 		_press(KEY_SPACE)
 		_step(0.5)

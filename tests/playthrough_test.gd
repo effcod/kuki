@@ -35,6 +35,11 @@ const STORY: Array[StringName] = [
 var _bot: StoryBot
 
 
+## Jen tady po cestě běhají broučci jako ve hře. Náhodu jim nastaví SameDice.
+func before() -> void:
+	Game.beetles_on_map = Tuning.BEETLES_ON_MAP
+
+
 func before_test() -> void:
 	GameFixture.forget_save()
 	_bot = StoryBot.new()
@@ -42,6 +47,7 @@ func before_test() -> void:
 
 
 func after() -> void:
+	Game.beetles_on_map = 0
 	GameFixture.forget_save()
 
 
@@ -99,6 +105,7 @@ func _check(slept_on: StringName, again: StringName) -> void:
 	assert_int(_bot.seen[again]).is_equal(2)
 	assert_bool(_bot.kept_after_restart).is_true()
 	assert_int(chick.hearts.value).is_equal(4)
+	assert_int(chick.leap.feathers).is_equal(Tuning.WHITE_FEATHERS)
 	assert_array(chick.things).contains_exactly_in_any_order([&"whistle", &"feather_green"])
 	# Kdo hru teď vypne, najde ji dohranou.
 	_bot.restart()

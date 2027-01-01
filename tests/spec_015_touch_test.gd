@@ -215,7 +215,7 @@ func test_every_button_and_key_counts_as_a_tap() -> void:
 	var camera := _main.get_node("Camera") as Camera3D
 	for at: Vector2 in [
 		controls.main_center(),
-		controls.jump_center(),
+		controls.small_center(),
 		controls.pet_center(),
 		camera.unproject_position(chick.position + Vector3(0, 0.6, 0)),
 	]:

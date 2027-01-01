@@ -63,7 +63,7 @@ func test_even_juli_rolls_the_stone_away_in_a_day_and_gets_home() -> void:
 	for _i in 8:
 		_push()
 	assert_float(_game.chick.energy.value).is_greater(0.3)
-	assert_bool(GameFixture.walk_to(_game, FoodFixture.tuft(_game))).is_true()
+	assert_bool(GameFixture.walk_to(_game, FoodFixture.worm(_game))).is_true()
 	_game.act()
 	GameFixture.run(_game, Game.DIG_SECONDS + 1.0)
 	assert_bool(_game.has_eaten).is_true()

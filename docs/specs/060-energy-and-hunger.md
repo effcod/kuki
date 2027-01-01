@@ -29,4 +29,4 @@ Jsou v `core/tuning.gd`, co se liší v těžší hře, v `content/difficulties/
 
 ## Co se nedělá
 
-Energie po noci (100, 50 a 30 %) a tři pohlazení po 5 % zůstávají. Kdy kuřátko usne v noci, je v zadání 061.
+Energie po noci (100, 50 a 30 %; v posteli od 0.3.1 nikdy míň než večer, [070](070-grass-house-and-morning.md)) a tři pohlazení po 5 % zůstávají. Kdy kuřátko usne v noci, je v zadání 061.

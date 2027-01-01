@@ -23,7 +23,7 @@ příběh celého levelu je v [level-2.md](../level-2.md).
 | kuřátko přijde na mapu nebo se hra načte | myška je tam, kde má podle denní doby být; nic navíc se neukládá (H315) |
 | hnízdo ještě není ukázané | nejde v něm spát |
 | kuřátko jde ve hnízdě spát | skočí dovnitř a lehne si, druhé kuřátko vedle něj; ráno kouká ven (H260 až H262) |
-| kuřátko spí ve hnízdě | hra se uloží a příště začne tady; kdo ten den nejedl, vstane unavený |
+| kuřátko spí ve hnízdě | hra se uloží a příště začne tady; kdo ten den nejedl, má ráno tolik energie, s kolika usnul ([070](070-grass-house-and-morning.md)) |
 | myška ještě není volná | pavouk není vidět |
 | od vysvobození uplyne 20 až 60 vteřin | pavouk se spustí shora, opraví pavučinu, lehne si vedle a spí |
 | kuřátko spadne do jezera | proud ho vrátí na břeh, ze kterého přišlo, po dozpívané písničce doplave na ten bližší ([010](010-frog-song.md)), v lehčí hře na leknín ([048](048-easier-pads.md)); z vody nejde vyskočit |

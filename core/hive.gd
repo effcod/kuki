@@ -31,7 +31,11 @@ func drop() -> void:
 
 
 func is_under(chick: Character) -> bool:
-	return is_there() and chick.position.distance_to(place) <= REACH
+	return is_hit_from(chick.position)
+
+
+func is_hit_from(at: Vector2) -> bool:
+	return is_there() and at.distance_to(place) <= REACH
 
 
 ## Kuřátko pod ním vyskočilo, v půlce skoku do něj strčí hlavou.

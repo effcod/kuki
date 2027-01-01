@@ -1,4 +1,4 @@
-"""Krok 2: namaluje srst, obličej a oblečení a uloží textury s otevřenýma a zavřenýma očima, pavoukovi i zamračenou.
+"""Krok 2: namaluje srst, obličej a oblečení a uloží textury s otevřenýma a zavřenýma očima, pavoukovi i zamračenou a žížalce i duhovou.
 
 Spouští ho tools/build_small_animals.sh. Barví podle místa ve 3D, proto na modelu nejsou vidět švy textury.
 """
@@ -10,17 +10,19 @@ import numpy as np
 HERE = Path(__file__).parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "four_legs")]
 import beetles
+import worm
 from plan import ANIMALS, LEG
 from texture import save, spread
 
 NAME, WORK, OUTPUT = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
-PLAN = (ANIMALS | beetles.BEETLES)[NAME]()
-SIZE, SHRINK = 2048, 2
+PLAN = (ANIMALS | beetles.BEETLES | {"worm": worm.worm})[NAME]()
+# Žížalka je ve hře malá, stačí jí poloviční textura.
+SIZE, SHRINK = 2048, 4 if NAME == "worm" else 2
 rgb = lambda text: np.array([int(text[i : i + 2], 16) for i in (0, 2, 4)]) / 255
 COLORS = {
     "mouse": {"fur": "8d8a8c", "ear": "8d8a8c", "skin": "f3a6a8", "nose": "e8717c", "scarf": "d8504a", "eye": "8d8a8c"},
     "spider": {"fur": "5f4a42", "leg": "53403a", "sock": "e06a4a", "cap": "4f86c9", "trim": "fff6e6", "eye": "5f4a42"},
-} | beetles.COLORS
+} | beetles.COLORS | worm.COLORS
 # Oči se malují zvlášť, srst pod nimi má barvu srsti, aby se kolem nich nerozpíjela.
 EYES = {"mouse": "17110f"}
 INK, WHISKER, CREAM = rgb("3a211b"), rgb("5b4a45"), rgb("fbe7c4")
@@ -80,8 +82,8 @@ def paint_spider(color, share, points, normals):
     return smile(color, points, 0.453, 0.133, 0.053, 0.012, 0.2)
 
 
-def paint_eyes(color, points, look):
-    """look: open, blink nebo angry."""
+def paint_eyes(color, points, look, skin):
+    """look: open, blink nebo angry. skin je barva víček."""
     for eye in PLAN["eyes"]:
         side = 1 if eye["middle"][0] > 0 else -1
         way = (points - eye["middle"]) / eye["radii"]
@@ -94,7 +96,6 @@ def paint_eyes(color, points, look):
         height, aside = way @ up, way @ right
         dot = lambda to, low: smooth(low - 0.02, low + 0.02, way @ (to / np.linalg.norm(to)))
         sleepy = eye["kind"] == "sleepy"
-        skin = rgb(COLORS[NAME]["eye"])
         ball = np.tile(rgb(EYES.get(NAME, "fffaf0")), (len(points), 1))
         if eye["kind"] != "bead":
             ball = mix(ball, rgb("17110f"), dot(front, 0.7))
@@ -115,7 +116,11 @@ def paint_eyes(color, points, look):
     return color
 
 
-PAINTERS = {"mouse": paint_mouse, "spider": paint_spider} | beetles.PAINTERS
+def paint_worm(color, share, points, normals):
+    return smile(worm.paint_rings(color, share, points, normals), points, 0.796, 0.05, 0.024, 0.012, 0.1)
+
+
+PAINTERS = {"mouse": paint_mouse, "spider": paint_spider, "worm": paint_worm} | beetles.PAINTERS
 
 
 def main():
@@ -127,17 +132,21 @@ def main():
     kinds = list(data["kinds"])
     share = lambda kind: paint[:, kinds.index(kind)]
     color = sum(share(kind)[:, None] * rgb(text) for kind, text in COLORS[NAME].items())
-    color = PAINTERS[NAME](color, share, points, normals)
+    coats = {"": (color, rgb(COLORS[NAME]["eye"]))}
+    if NAME == "worm":
+        coats["_rainbow"] = (worm.rainbow(points, share), rgb(worm.RAINBOW[0]))
     # Malované světlo shora a stín mezi díly, stejně jako u ostatních zvířat.
     light = 1.12 * (0.76 + 0.24 * smooth(-0.7, 0.7, normals[:, 1])) * (0.7 + 0.3 * smooth(0.1, 0.85, open_air))
     strip = np.zeros_like(used)
     strip[int(SIZE * 0.97) :] = True
     looks = {"open": "", "blink": "_blink"} | ({"angry": "_angry"} if NAME == "spider" else {})
-    for look, ending in looks.items():
-        texture = np.zeros((SIZE, SIZE, 3))
-        texture[used] = paint_eyes(color, points, look) * light[:, None]
-        texture[strip] = WHISKER
-        save(texture[used | strip], used | strip, OUTPUT / f"{NAME}_model{ending}.png", SHRINK)
+    for coat, (color, skin) in coats.items():
+        color = PAINTERS[NAME](color, share, points, normals)
+        for look, ending in looks.items():
+            texture = np.zeros((SIZE, SIZE, 3))
+            texture[used] = paint_eyes(color, points, look, skin) * light[:, None]
+            texture[strip] = WHISKER
+            save(texture[used | strip], used | strip, OUTPUT / f"{NAME}_model{coat}{ending}.png", SHRINK)
 
 
 main()

@@ -37,7 +37,6 @@ PICTURES = {
     "plants/poppy": ("environment/flowers/poppy", "vlčí mák", 235),
     "plants/bluebell": ("environment/flowers/bluebell", "zvonek", 0),
     "plants/buttercup": ("environment/flowers/buttercup", "pryskyřník", 0),
-    "animals/worm": ("characters/worm/frame_00", "žížalka vykukuje z hlíny", 0),
 }
 # Jetel má v prepared/ useknutý vršek, bere se proto z původního listu: vlevo, nahoře, vpravo a dole v bodech.
 CLOVER = (474, 560, 568, 638)

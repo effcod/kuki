@@ -132,6 +132,7 @@ static func from_dictionary(source: Dictionary) -> SaveData:
 	if version < 7:
 		data._replace_iron()
 	data.deeds = _names(source, "deeds")
+	WhiteFeather.merge_old(data.deeds)
 	# Do verze 8 se vysvobození myšky poznalo jen podle pavučiny.
 	if version < 9 and data.web_cuts >= WebLevel.WEB_CUTS:
 		data.deeds.append(&"mouse_free")

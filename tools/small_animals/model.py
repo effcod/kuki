@@ -14,9 +14,10 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).parent))
 from beetles import BEETLES
 from plan import ANIMALS
+from worm import worm
 
 NAME, WORK, OUTPUT = sys.argv[-3], Path(sys.argv[-2]), Path(sys.argv[-1])
-PLAN = (ANIMALS | BEETLES)[NAME]()
+PLAN = (ANIMALS | BEETLES | {"worm": worm})[NAME]()
 # Horní proužek textury je volný, berou si z něj barvu vousky.
 HAIR_STRIP = 0.96
 place = lambda p: (p[0], -p[2], p[1])

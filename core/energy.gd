@@ -4,8 +4,8 @@ extends RefCounted
 
 const FULL := 1.0
 const AFTER_NIGHT_OUTSIDE := 0.5
-## Ráno po dni bez jídla nebo po druhé a další noci venku. A první ráno, když se kuřátko
-## z vajíčka dostalo samo.
+## Nejméně tolik má ráno, kdo nejedl. Víc ne po druhé a další noci venku, po noci venku bez jídla
+## a první ráno, když se kuřátko z vajíčka dostalo samo.
 const AFTER_BAD_NIGHT := 0.3
 
 ## Postava snědla duhovou žížalku a až do rána se neunaví.
@@ -29,13 +29,16 @@ func eat_rainbow() -> void:
 	is_rainbow = true
 
 
-## nights_outside je počet nocí venku za sebou včetně té poslední, doma nula.
+## nights_outside je počet nocí venku za sebou včetně té poslední, doma nula. Spánek v posteli
+## energii nikdy nesníží (H717).
 func rest(has_eaten: bool, nights_outside: int) -> void:
 	is_rainbow = false
-	if not has_eaten or nights_outside > 1:
+	if nights_outside == 0:
+		value = FULL if has_eaten else maxf(value, AFTER_BAD_NIGHT)
+	elif not has_eaten or nights_outside > 1:
 		value = AFTER_BAD_NIGHT
 	else:
-		value = AFTER_NIGHT_OUTSIDE if nights_outside == 1 else FULL
+		value = AFTER_NIGHT_OUTSIDE
 
 
 ## Zpomalí jen ten, komu energie úplně došla, ale nikdy se nezastaví. Let se neřídí tímhle.

@@ -82,9 +82,17 @@ func offered() -> StringName:
 	return game.context()
 
 
-## Zmáčkne tlačítko: act, jump, pet nebo whistle.
+## Je na malém tlačítku hrabání v trávě?
+func _can_dig() -> bool:
+	return game.nearby == ChickActions.GRASS
+
+
+## Zmáčkne tlačítko: act, dig, jump, pet nebo whistle.
 func press(button: StringName) -> void:
-	game.call(button)
+	if button == &"dig":
+		game.act(ChickActions.GRASS)
+	else:
+		game.call(button)
 
 
 # ---

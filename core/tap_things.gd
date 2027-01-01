@@ -9,6 +9,11 @@ const STEP := 0.2
 const WAYS := 24
 ## Kuřátko se smí zastavit o tolik dřív, než je cíl. I tam se činnost musí nabízet.
 const STOPS_SHORT := 0.1
+## Hnědá půda v trávě. Ťuknutí na ni jednou hrábne, na trávu kolem jen dojde.
+const DUG := &"dug"
+## Jak daleko od jejího středu se zastaví, ať je vidět. Kdo stojí o něco dál, nikam nejde.
+const BY_DUG := 0.4
+const STILL_BY_DUG := 0.6
 ## Jak daleko v kypré půdě kuřátko zastaví.
 const INTO_SOIL := 0.3
 ## Kolik místa zůstane mezi kuřátkem a zvířetem. A blíž než takhle už kuřátko u postele je.
@@ -73,13 +78,13 @@ static func find(level: Level, chick: Character, night: Night) -> Array[TapGoal]
 	elif level is BearLevel:
 		all._in_the_bear_forest(level as BearLevel)
 	all._everywhere()
+	all._white_feather()
 	# Věci drží TapThings kvůli finds. Kdyby držel i on je, nikdy by se z paměti neuvolnily.
 	var things := all._things
 	for goal in things:
 		if goal.top() >= HIDES:
 			var at := goal.seen_at()
 			all._screens.append(Vector4(at.x, at.y, goal.wide, goal.top()))
-	all._white_feather()
 	all._things = []
 	return things
 
@@ -101,9 +106,12 @@ func _everywhere() -> void:
 			_use(&"worm", rock.worm, Vector2(0.5, 0.7), [&"dig"], 0.1, 0.7)
 	for spot in _level.food.spots:
 		if not spot.is_eaten:
-			var kind := &"food_log" if spot.is_log else &"tuft"
-			var size := Vector2(1.0, 1.1) if spot.is_log else Vector2(0.7, 1.0)
-			_use(kind, spot.position, size, [&"dig"], spot.radius, FoodSpot.REACH)
+			var size := Vector2(1.0, 1.1)
+			_use(&"food_log", spot.position, size, [&"dig"], FoodSpot.RADIUS, FoodSpot.REACH)
+	for spot in _level.dug.spots:
+		if not spot.is_empty:
+			var dig := func(goal: TapGoal) -> void: _dig_grass_at(goal)
+			_flat(DUG, spot.position, Tuning.DUG_RADIUS, dig)
 	if not _level.is_soil_covered:
 		for soil in map.soils:
 			var dig := func(goal: TapGoal) -> void: _dig_in(goal, soil.z)
@@ -141,15 +149,13 @@ func _everywhere() -> void:
 		_animal(&"wolf", _level.companions[1], Vector2(1.0, 1.6))
 
 
-## Přidává se až po tom, co kuřátko schová: visí ve vzduchu a stát za ním jde.
 func _white_feather() -> void:
 	if not _level.offers_white_feather:
 		return
-	var at := _level.map.white_feather
-	var place := Vector2(at.x, at.y)
+	var place := _level.map.white_feather
 	var feather := _flat(&"white_feather", place, 0.5).goes_to(place)
-	feather.tall = 1.2
-	feather.lifted = WhiteFeather.HANGS if at.z > 0.0 else WhiteFeather.STANDS
+	feather.tall = 0.8
+	feather.lifted = WhiteFeather.STANDS
 
 
 func _on_the_meadow(level: MeadowLevel) -> void:
@@ -421,6 +427,25 @@ func _dig_in(goal: TapGoal, radius: float) -> void:
 	_use_from(goal, _nearest(spots, middle, [&"", &"dig"]), middle)
 
 
+## Z kraje hnědé půdy, aby ji kuřátko nezakrylo. Kde to nejde, třeba u překážky, tam zprostředka.
+func _dig_grass_at(goal: TapGoal) -> void:
+	var middle := goal.stands
+	var spots := PackedVector2Array([middle])
+	_add_around(spots, middle, BY_DUG)
+	if _chick.position.distance_to(middle) <= STILL_BY_DUG:
+		spots.append(_chick.position)
+	for spot in _by_distance(spots):
+		var near := _level.dug.near(spot)
+		if near == null or near.position != middle or _level.dug.room(_level, spot) < 0.0:
+			continue
+		var is_blocked := not _offered(spot, middle).is_empty()
+		if is_blocked or not (spot == _chick.position or _is_free(spot)):
+			continue
+		_use_from(goal, spot, middle)
+		goal.is_under_chick = spot == _chick.position
+		return
+
+
 ## Skočí na leknín, na který by odtud doskočilo i tlačítkem. Ze břehu si k němu nejdřív dojde.
 func _hop(goal: TapGoal) -> void:
 	var pad := goal.stands
@@ -492,18 +517,8 @@ func _nearest(spots: PackedVector2Array, at: Vector2, offers: Array[StringName])
 	return Vector2.INF
 
 
-## Co by kuřátku z tohohle místa nabídla mapa. Kde by skočilo na leknín, má přednost skok (H408).
 func _offered(spot: Vector2, at: Vector2) -> StringName:
-	var position := _chick.position
-	var facing := _chick.facing
-	_chick.position = spot
-	_chick.look_at(at)
-	var offer := _level.offer()
-	if _level.song.hop_target(spot, _chick.facing).is_finite():
-		offer = ChickActions.JUMP
-	_chick.position = position
-	_chick.facing = facing
-	return offer
+	return ChickActions.offer_at(_level, _chick, spot, at)
 
 
 func _is_free(spot: Vector2) -> bool:

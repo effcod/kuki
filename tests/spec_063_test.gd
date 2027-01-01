@@ -62,7 +62,7 @@ func test_every_map_has_food_in_a_log_the_chick_can_reach() -> void:
 			assert_int(wood.size()).override_failure_message(message).is_equal(1)
 			var trunk: ObstacleData = wood[0]
 			assert_array([&"log", &"stump"]).contains([trunk.kind])
-			assert_float(trunk.radius).is_equal(FoodSpot.LOG_RADIUS)
+			assert_float(trunk.radius).is_equal(FoodSpot.RADIUS)
 			# Zepředu, tam je v kůře díra.
 			var cell := Vector2i(((place + Vector2(0, 1.2)) / GameFixture.CELL).round())
 			assert_bool(cells.has(cell)).override_failure_message(message).is_true()
@@ -73,12 +73,12 @@ func test_every_map_has_food_in_a_log_the_chick_can_reach() -> void:
 			assert_bool(place == _game.map.stump).is_false()
 
 
-## Pravidla jsou jako u trsu, jen místo trávy odpadne kůra.
+## První hrábnutí nenajde nic, třetí vždycky. Kůra přitom odpadává.
 func test_bark_is_peeled_until_the_worm_is_found() -> void:
 	_game.chick.energy.value = 0.2
 	_game.chick.position = _game.map.food_logs[0] + Vector2(0, 0.95)
 	_dig(0.0)
-	assert_array(_seen).contains([&"bark_peeled"]).not_contains([&"worm_found", &"tuft_raked"])
+	assert_array(_seen).contains([&"bark_peeled"]).not_contains([&"worm_found"])
 	_dig(0.51)
 	assert_array(_seen).contains([&"bark_peeled"]).not_contains([&"worm_found"])
 	_dig(1.0)
@@ -90,14 +90,14 @@ func test_bark_is_peeled_until_the_worm_is_found() -> void:
 	assert_str(String(_game.context())).is_equal("dig")
 
 
-func test_rainbow_worm_in_the_tuft_works_like_the_one_under_the_rock() -> void:
-	for chance: float in [Tuning.RAINBOW_IN_TUFT_CHANCE - 0.01, Tuning.RAINBOW_IN_TUFT_CHANCE]:
+func test_rainbow_worm_in_the_grass_works_like_the_one_under_the_rock() -> void:
+	for chance: float in [Tuning.RAINBOW_WORM_CHANCE - 0.01, Tuning.RAINBOW_WORM_CHANCE]:
 		FoodSpot.rainbow_dice = func() -> float: return chance
-		var is_rainbow := chance < Tuning.RAINBOW_IN_TUFT_CHANCE
+		var is_rainbow := chance < Tuning.RAINBOW_WORM_CHANCE
 		_start(GameFixture.new_game())
 		for spot in _game.level.food.spots:
 			assert_bool(spot.is_rainbow).is_equal(is_rainbow)
-		_game.chick.position = FoodFixture.tuft(_game)
+		_game.chick.position = FoodFixture.worm(_game)
 		_dig(0.0)
 		assert_bool(_seen.has(&"rainbow_worm_found")).is_equal(is_rainbow)
 		assert_bool(_seen.has(&"worm_found")).is_equal(not is_rainbow)
@@ -105,6 +105,7 @@ func test_rainbow_worm_in_the_tuft_works_like_the_one_under_the_rock() -> void:
 		assert_bool(_game.has_eaten).is_true()
 	# Nová žížalka si hází znovu.
 	FoodSpot.rainbow_dice = func() -> float: return 0.0
+	FoodFixture.eat_everything(_game)
 	_game.level.food.grow()
 	assert_bool(_game.level.food.spots[0].is_rainbow).is_true()
 
@@ -151,16 +152,17 @@ func test_eaten_worm_returns_everywhere_but_not_where_none_was() -> void:
 	assert_array(_game.chick.deeds).contains([&"rock_web_meadow_4_empty"])
 
 
-## Brouček uteče, trs i kmen počkají. Kdo u nich doběhne broučka, kteréhokoli druhu, chytí ho.
-func test_beetle_of_any_kind_goes_before_the_tuft_and_the_log() -> void:
+## Brouček uteče, tráva i kmen počkají. Kdo u nich doběhne broučka, kteréhokoli druhu, chytí ho.
+func test_beetle_of_any_kind_goes_before_the_grass_and_the_log() -> void:
 	for kind in Beetle.KINDS:
-		for place: Vector2 in [_game.map.tufts[0], _game.map.food_logs[0] + Vector2(0, 0.95)]:
+		for place: Vector2 in [FoodFixture.grass(_game), _game.map.food_logs[0] + Vector2(0, 0.95)]:
 			var message := "%s %s" % [kind, place]
 			_start(GameFixture.new_game())
 			_game.chick.position = place
 			_game.chick.energy.value = 0.1
 			_game.tick(GameFixture.TICK)
-			assert_str(String(_game.context())).override_failure_message(message).is_equal("dig")
+			var digs: Array[StringName] = [&"dig", ChickActions.GRASS]
+			assert_array(digs).override_failure_message(message).contains([_game.nearby])
 			var beetle := Beetle.new(_game.chick)
 			beetle.enter(_game.level)
 			beetle.kind = kind

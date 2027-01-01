@@ -6,8 +6,6 @@ uniform sampler2D picture : source_color, filter_linear_mipmap;
 uniform float turn = 0.0;
 // Kde je zrovna pruh lesku, 0.0 dole a 1.0 nahoře.
 uniform float shine = -1.0;
-// Kolikrát blíž ke kameře je, aniž by se na obrazovce pohnulo. Vysoké pírko má být před trávou.
-uniform float nearer = 1.0;
 
 void vertex() {
 	// Prohnuté do hloubky, z boku by jinak na okamžik zmizelo.
@@ -15,8 +13,6 @@ void vertex() {
 	float c = cos(turn);
 	float s = sin(turn);
 	VERTEX = vec3(VERTEX.x * c + bend * s, VERTEX.y, bend * c - VERTEX.x * s);
-	vec4 seen = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
-	POSITION = PROJECTION_MATRIX * vec4(seen.xyz * nearer, 1.0);
 }
 
 void fragment() {

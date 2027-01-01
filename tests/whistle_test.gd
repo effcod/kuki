@@ -19,7 +19,7 @@ func before_test() -> void:
 	# Trsy s žížalkou se vrtí samy od sebe.
 	_game.happened.connect(
 		func(event: WorldEvent) -> void:
-			if event.kind != &"tuft_wiggled":
+			if event.kind != &"bark_rustled":
 				_seen.append(event.kind)
 	)
 	await await_idle_frame()

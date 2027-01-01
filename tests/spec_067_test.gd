@@ -1,11 +1,12 @@
 extends TapThingsSuite
-## Brouček (docs/specs/067-beetle.md): běhá po cestě, utíká a kuřátko ho může chytit a sníst.
+## Brouček (docs/specs/067-beetle.md a 072-smarter-beetles.md): běhá po cestě, utíká a kuřátko
+## ho může chytit a sníst. Dva nejvzácnější druhy mu po delší honičce utečou.
 
 const MAPS: Array[StringName] = [&"meadow", &"web_meadow", &"wolf_forest", &"bear_forest"]
-## Kolikrát se na každé mapě honí, každý druh ťuknutím i směrem, a za jak dlouho ho musí chytit
-## i dítě, které jen drží směr.
+## Kolikrát se na každé mapě honí, každý druh ťuknutím i směrem, a za jak dlouho musí
+## honička skončit, i když dítě jen drží směr.
 const CHASES := 8
-const CATCHES_WITHIN := 30.0
+const ENDS_WITHIN := 30.0
 
 
 func before() -> void:
@@ -40,6 +41,10 @@ func _is_eaten() -> bool:
 	return _seen.has(Beetle.EATEN)
 
 
+func _is_over() -> bool:
+	return _is_eaten() or _seen.has(Beetle.HID)
+
+
 ## Popis toho, co je na místě broučka špatně, prázdné znamená nic.
 func _trouble() -> String:
 	if not _beetle().is_out():
@@ -47,7 +52,9 @@ func _trouble() -> String:
 	var at := _beetle().character.position
 	if not Walkable.new(_game.map).is_free(at, 0.15, _game.level.obstacles()):
 		return "je v překážce nebo mimo mapu na %s" % at
-	return "zaběhl od cesty na %s" % at if _beetle()._from_path(at) > 6.0 else ""
+	# Kdo umí uskočit, smí kuřátku proběhnout i kusem louky.
+	var most := 10.0 if Tuning.BEETLE_JUMPS[_beetle().kind] > 0.0 else 6.0
+	return "zaběhl od cesty na %s" % at if _beetle()._from_path(at) > most else ""
 
 
 ## Druhy vylézají tak často, jak říkají váhy v Tuning, a žádný nechybí.
@@ -69,7 +76,7 @@ func test_kinds_take_turns_by_their_weights() -> void:
 		)
 
 
-func test_every_kind_can_be_caught_on_every_map_by_tap_and_by_direction() -> void:
+func test_every_chase_ends_on_every_map_by_tap_and_by_direction() -> void:
 	for map in MAPS:
 		for dice in CHASES:
 			var is_by_tap := dice % 2 == 0
@@ -79,9 +86,9 @@ func test_every_kind_can_be_caught_on_every_map_by_tap_and_by_direction() -> voi
 			_run(5.0)
 			if is_by_tap:
 				_tap(&"beetle")
-			var left := CATCHES_WITHIN
+			var left := ENDS_WITHIN
 			var trouble := ""
-			while left > 0.0 and not _is_eaten() and trouble.is_empty():
+			while left > 0.0 and not _is_over() and trouble.is_empty():
 				var way := Vector2.ZERO
 				if not is_by_tap and beetle.is_out():
 					way = _chick().position.direction_to(beetle.character.position)
@@ -90,13 +97,15 @@ func test_every_kind_can_be_caught_on_every_map_by_tap_and_by_direction() -> voi
 				trouble = _trouble()
 			var message := "%s, %s, náhoda %d: %s" % [map, beetle.kind, dice, trouble]
 			assert_str(trouble).override_failure_message(message).is_empty()
-			assert_bool(_is_eaten()).override_failure_message(message + " nechytil se").is_true()
+			assert_bool(_is_over()).override_failure_message(message + " neskončilo to").is_true()
+			if Tuning.BEETLE_HIDES_AFTER[beetle.kind] == 0.0:
+				assert_bool(_is_eaten()).override_failure_message(message + " utekl").is_true()
 			assert_bool(_game.is_going).override_failure_message(message).is_false()
 
 
 func test_runs_away_when_the_chick_comes_close() -> void:
 	var beetle := _open_with_beetle(&"meadow")
-	_chick().position = beetle.character.position + Vector2(Tuning.BEETLE_FLEES_WITHIN - 0.2, 0)
+	_chick().position = beetle.character.position + Vector2(1.8, 0)
 	var before := beetle.distance()
 	_run(1.0)
 	assert_float(beetle.distance()).is_greater(before + 0.5)
@@ -125,6 +134,66 @@ func test_fills_the_chick_and_the_next_one_comes_later() -> void:
 	assert_bool(beetle.is_out()).is_false()
 	_run(3.0)
 	assert_bool(beetle.is_out()).is_true()
+
+
+## Zalézá do trávy, ne pod prstem tomu, kdo ho má na dosah tlačítka. Není to jídlo a jiný přijde
+## dřív než po snědeném.
+func test_a_rare_one_hides_in_the_grass_after_a_long_chase() -> void:
+	var beetle := _open_with_beetle(&"meadow")
+	beetle.kind = &"dark"
+	beetle._chase.lasts = Tuning.BEETLE_HIDES_AFTER[&"dark"]
+	for _i in 120:
+		_chick().position = beetle.character.position + Vector2(1.2, 0)
+		_run(TICK)
+		assert_bool(beetle.is_out()).is_true()
+		beetle._chase.lasts = Tuning.BEETLE_HIDES_AFTER[&"dark"]
+	var last := beetle.character.position
+	var left := 10.0
+	while beetle.is_out() and left > 0.0:
+		last = beetle.character.position
+		_chick().position = last + last.direction_to(_chick().position) * 2.0
+		_run(TICK)
+		left -= TICK
+	assert_bool(_seen.has(Beetle.HID)).is_true()
+	assert_float(beetle._grass_around(last)).is_greater_equal(Beetle.INTO_GRASS)
+	assert_bool(_game.has_eaten).is_false()
+	_run(Tuning.BEETLE_RETURNS_AFTER_HIDING - 1.0)
+	assert_bool(beetle.is_out()).is_false()
+	_run(2.0)
+	assert_bool(beetle.is_out()).is_true()
+
+
+## Kuřátko doběhlo na dosah právě v tomhle kroku, honička o tom ještě neví.
+func test_does_not_hide_from_the_chick_that_has_just_come_within_reach() -> void:
+	var beetle := _open_with_beetle(&"meadow")
+	beetle.kind = &"dark"
+	beetle._chase.lasts = Tuning.BEETLE_HIDES_AFTER[&"dark"] + Beetle.SEEKS_GRASS_FOR + 1.0
+	_chick().position = beetle.character.position + Vector2(Beetle.CATCH_WITHIN - 0.1, 0)
+	assert_bool(beetle._chase.may_hide()).is_true()
+	assert_bool(beetle._is_hidden()).is_false()
+	_chick().position = beetle.character.position + Vector2(Beetle.CATCH_WITHIN + 0.1, 0)
+	assert_bool(beetle._is_hidden()).is_true()
+
+
+## Každý druh si drží svůj odstup už od chvíle, kdy vyleze (H697). Brouček, který se objevil těsně
+## u medvěda, by šel dovnitř a honička by medvěda vzbudila.
+func test_no_kind_appears_where_the_bear_would_wake_up() -> void:
+	var beetle := _open_with_beetle(&"bear_forest")
+	var bear := (_game.level as BearLevel).bear
+	var seen: Dictionary[StringName, bool] = {}
+	for dice in 200:
+		beetle.random.seed = dice
+		beetle.enter(_game.level)
+		beetle._away = 0.0
+		beetle.tick(TICK, true)
+		if not beetle.is_out():
+			continue
+		seen[beetle.kind] = true
+		var keeps := bear.data.sneak_within + beetle._keeps_from_walls()
+		var gap := beetle.character.position.distance_to(bear.character.position)
+		var message := "%s, náhoda %d: %.2f m od medvěda" % [beetle.kind, dice, gap]
+		assert_float(gap).override_failure_message(message).is_greater_equal(keeps - 0.01)
+	assert_int(seen.size()).is_equal(Beetle.KINDS.size())
 
 
 func test_hides_at_dusk_and_from_the_hunting_bear() -> void:

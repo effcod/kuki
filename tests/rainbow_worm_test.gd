@@ -303,7 +303,6 @@ func _check_ways(message: String) -> void:
 	var cells := GameFixture.reachable(_game, map.door, [_game.meadow.stone])
 	var goals: Array[Vector2] = [map.stone + Vector2(0, 1.1), map.exit + Vector2(-1.2, 0)]
 	goals.append_array([map.bowl + Vector2(-0.2, 0.9), map.gift, map.stump + Vector2(0, 1.1)])
-	goals.append_array(map.tufts)
 	for i in 4:
 		if _rocks().is_rolled(i):
 			goals.append(_rocks().rocks[i].worm)
@@ -317,9 +316,6 @@ func _check_ways(message: String) -> void:
 		if not _rocks().is_rolled(i):
 			continue
 		assert_float(map.water_distance(rock.position)).is_greater(rock.radius)
-		for tuft in map.tufts:
-			var gap := rock.position.distance_to(tuft) - FoodSpot.RADIUS
-			assert_float(gap).is_greater(rock.radius)
 		for other: ObstacleData in map.obstacles + _game.meadow.obstacles():
 			if other != rock:
 				var gap := rock.position.distance_to(other.position) - other.radius

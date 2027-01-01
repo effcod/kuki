@@ -308,9 +308,19 @@ func _fish(delta: float, events: Array[WorldEvent]) -> void:
 
 ## Místo pro splávek: ve vodě, kam prut dosáhne a kde ho kuřátko nezakryje. INF, když žádné není.
 func _cast_spot() -> Vector2:
+	# Kousky tůně, na které se dosáhne: místo od kuřátka a jak velké je, kde je dost hluboko.
+	var ponds := PackedVector3Array()
+	for thing in map.obstacles:
+		var gap := thing.position - _chick.position
+		var deep := thing.radius - SPOT_DEPTH
+		if thing.kind == MapData.WATER and gap.length() <= FARTHEST_CAST + deep:
+			ponds.append(Vector3(gap.x, gap.y, deep))
+	if ponds.is_empty():
+		return Vector2.INF
 	for way in _casts:
-		if map.water_distance(_chick.position + way) <= -SPOT_DEPTH:
-			return _chick.position + way
+		for pond in ponds:
+			if way.distance_to(Vector2(pond.x, pond.y)) <= pond.z:
+				return _chick.position + way
 	return Vector2.INF
 
 

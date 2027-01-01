@@ -210,7 +210,7 @@ func test_wolf_and_bear_only_stand_against_each_other() -> void:
 	_seen.clear()
 	GameFixture.run(_game, 18.0)
 	var expected: Array[StringName] = [
-		&"wolf_defended", &"friend_cheered", &"mother_called", &"hungry", &"tuft_wiggled"
+		&"wolf_defended", &"friend_cheered", &"mother_called", &"hungry", &"bark_rustled"
 	]
 	for kind in _seen:
 		assert_array(expected).contains([kind])

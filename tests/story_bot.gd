@@ -32,6 +32,8 @@ var restarts_after: StringName = &""
 var kept_after_restart: bool = false
 ## Píská jen u klády, kde píšťalku nabízí hlavní tlačítko. Jinak kdekoli.
 var whistles_by_log: bool = false
+## Vezme si bílé pírko za lekníny? Příběh ho nepotřebuje.
+var takes_white_feather: bool = true
 ## Kolikrát kde spalo a kolikrát kde přišlo o všechna srdíčka.
 var nights: Dictionary[StringName, int] = {}
 var defeats: Dictionary[StringName, int] = {}
@@ -219,9 +221,27 @@ func _food() -> NextStep:
 
 func _eat() -> void:
 	_aim("jídlo")
-	var food := _food().place
-	if _cross_to(food) and walk_to(food, 0.45):
+	# Malé tlačítko se ukáže až chvíli po tom, co kuřátko do trávy vejde.
+	if game.nearby == ChickActions.GRASS:
+		wait_for(_can_dig, 1.0)
+	if _can_dig():
+		_dig()
+		return
+	var food := _food()
+	# U kmene se hrabání nabízí, kde kuřátko stojí, do něj se jít nedá.
+	var is_grass := food.action == ChickActions.GRASS
+	if not is_grass and offered() == &"dig":
 		act(&"dig")
+	elif _cross_to(food.place) and walk_to(food.place, 0.15 if is_grass else 0.45):
+		if not is_grass:
+			act(&"dig")
+
+
+## Jednou hrábne v trávě, kde stojí.
+func _dig() -> void:
+	if wait_for(func() -> bool: return not is_busy(), 2.0):
+		press(&"dig")
+		wait_for(func() -> bool: return not is_free() or not is_busy(), 8.0)
 
 
 func _leave_home() -> void:
@@ -366,8 +386,16 @@ func _behind_the_grass() -> void:
 		else:
 			_aim("počkat, až půjde pavouk spát")
 			wait(4.0)
+	elif takes_white_feather and level.offers_white_feather:
+		_take_the_white_feather()
 	else:
 		go_to(&"wolf_forest")
+
+
+func _take_the_white_feather() -> void:
+	_aim("bílé pírko")
+	if _cross_to(game.map.white_feather):
+		walk_to(game.map.white_feather, 0.3)
 
 
 func _follow_the_mouse(mouse: Vector2) -> void:
@@ -380,13 +408,21 @@ func _follow_the_mouse(mouse: Vector2) -> void:
 	walk_to(spot(mouse, beside, 4.0), 0.5, 1.2)
 
 
+## Kdo ještě skáče podle žáby, je na druhé straně, až když písničku dokončí.
+func _is_across() -> bool:
+	return at().x > MIDDLE_OF_THE_LAKE and game.level.song.is_over()
+
+
+func _has_crossed_to(to: Vector2) -> bool:
+	return (to.x > MIDDLE_OF_THE_LAKE) == _is_across()
+
+
 ## Kudy na druhou stranu jezera. Vrátí true, když už tam kuřátko je.
 func _cross_to(to: Vector2) -> bool:
 	if where() != &"web_meadow":
 		return true
-	# Kdo ještě skáče podle žáby, je na druhé straně, až když písničku dokončí.
-	var is_across := at().x > MIDDLE_OF_THE_LAKE and game.level.song.is_over()
-	if (to.x > MIDDLE_OF_THE_LAKE) == is_across:
+	var is_across := _is_across()
+	if _has_crossed_to(to):
 		return true
 	if not game.level.song.is_over():
 		_sing()

@@ -7,7 +7,6 @@ const LONGEST := 6.0
 
 
 ## Odkud se na louce dá letět doprava, aniž by se o něco zavadilo.
-## Dál od trsu, u něj by mezerník hrabal.
 func _take_off(skill: float, feathers: int, by: Callable = _press.bind(KEY_SPACE)) -> void:
 	_chick().leap.land()
 	_chick().brain.stop()

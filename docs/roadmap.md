@@ -35,6 +35,7 @@ Jsi kuřátko, které po volné louce hledá svou rodinu. Každý, koho najdeš,
 | Verze | Téma | Co ověří | Odhad |
 |---|---|---|---|
 | 0.3.0 | Sytá louka a první mávnutí | vydrží děti běhat, jíst a létat bez úkolu? | **hotová ke hraní**, ověřuje se na dětech |
+| 0.3.1 | Hrabání všude a opravy po hraní | nají se dítě, kde se mu zachce? | 4 až 6 h |
 | 0.4.0 | Kam doletím, tam smím (předběžný návrh) | odstraní volnost zaseknutí a nudu? | určí plánování |
 | 0.5.0 | Sourozenci | chtějí najít dalšího? | 16 až 22 h |
 | 0.6.0 | Hry s rodinou | pustí si hru i po konci? | 12 až 18 h |
@@ -57,8 +58,22 @@ známé drobnosti v [backlog.md](backlog.md#drobnosti-z-verze-030). Plán schvá
   - první mávnutí a dvě bílá pírka. Trénink skoku a letu opakováním zůstává.
 - **Pryč:** kypré záhony, povinná noc, zpomalení unaveného kuřátka dřív, než energie dojde.
 - **Co sledovat:** Létají jen tak? Zkusí druhé pírko znovu? Jdou po duhové žížalce jako první (pak se energie ubere víc)? Přestanou kvůli hladu létat
-  (pak zlevní let)? Zůstanou v noci vzhůru, nebo se mladší bojí tmy? Honí broučka a nacházejí trsy samy?
+  (pak zlevní let)? Zůstanou v noci vzhůru, nebo se mladší bojí tmy? Honí broučka a přijdou samy na hrabání?
 - **Když ne:** jedna opravná verze. Když nepomůže, těžiště se přesune z letu na legrační činnosti a hry s rodinou jdou dřív.
+
+## 0.3.1 Hrabání všude a opravy po hraní
+
+Obsah zadal zadavatel 1. 1. 2027 po hraní 0.3.0, rozhodnutí jsou v [decisions.md](decisions.md#verze-031-hrabání-všude-a-opravy-po-hraní).
+
+- **Cíl pro hráče:** hrabat jde kdekoli v zelené trávě a žížalky vypadají hezky, v travnatém domečku se dá spát a má stěny,
+  bílé pírko je odměna za jezerem a vzácní broučci dají práci.
+- **Rozsah:**
+  - hrabání kdekoli v trávě a 3D žížalka
+  - travnatý domeček se stěnami, spánek v posteli nebere energii
+  - jedno bílé pírko za lekníny v levelu 2
+  - vzácnější broučci lépe uhýbají, dva nejvzácnější můžou utéct
+- **Pryč:** trsy jiné trávy, pírko na louce a pírko nad vchodem do levelu 2.
+- **Co sledovat:** Hrabou jen tak? Najdou malé tlačítko samy? Vzdají to, když žížalka dlouho není? Honí roháčka znovu, když uteče?
 
 ## 0.4.0 Kam doletím, tam smím
 
@@ -69,6 +84,7 @@ Plánovat se má, až děti 0.3.0 hrály aspoň dva dny.
 |---|---|---|
 | volné přechody mezi mapami | na další mapu se dostane pírky nebo pomalejší snadnou cestou, bez povinných úkolů | hlavní věc verze a největší (H606) |
 | konec návratu na začátek levelu | po zranění se pokračuje poblíž | rozhodnuto v H604 |
+| druhé bílé pírko, které hlídá medvěd | druhé mávnutí a výzvu | rozhodl zadavatel (H740) |
 | další 3 až 4 bílá pírka, dvě těžká | delší let a výzva pro starší dítě | jen když děti v 0.3.0 létaly |
 | houba, která vyhodí (N5) | skok do výšky bez pírek | malá věc |
 | lucerna od domečku v křídle (N88) | větší a teplejší světlý kruh v noci | jen když děti v noci zůstávaly vzhůru |
@@ -96,7 +112,7 @@ Plánovat se má, až děti 0.3.0 hrály aspoň dva dny.
 | nelétají | místo dalších pírek přijdou dřív legrační činnosti a hry s rodinou |
 | jdou vždy nejdřív po duhové žížalce | energie se ubere ještě víc |
 | v noci jdou hned spát | lucerna počká a noc se zkrátí |
-| nehoní broučky nebo nenacházejí trsy | jídlo se zjednoduší, než se přidá další |
+| nehoní broučky nebo neumějí najít žížalku | jídlo se zjednoduší, než se přidá další |
 
 ## 0.5.0 Sourozenci
 

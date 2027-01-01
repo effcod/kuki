@@ -165,8 +165,8 @@ func _play_bear() -> void:
 	bot.wait(3.0)
 
 
-## S druhým kuřátkem a vlkem domů: chůze, skoky a lety, píšťalka, píp a kámen. Doma s bílým pírkem
-## mávne ve dne i v noci, probdí svítání, další noc prospí a hru načte.
+## S druhým kuřátkem a vlkem domů: chůze, skoky a lety, píšťalka, píp a kámen. Cestou vezme bílé
+## pírko, doma s ním mávne ve dne i v noci, probdí svítání, další noc prospí a hru načte.
 func _play_friend() -> void:
 	_continue("3_after_trap.json", &"red", DifficultyData.EASY)
 	var random := RandomNumberGenerator.new()
@@ -174,6 +174,9 @@ func _play_friend() -> void:
 	bot.wait(8.0)
 	for map: StringName in [&"wolf_forest", &"web_meadow", &"meadow"]:
 		bot.travel_to(map)
+		if bot.game.level.offers_white_feather:
+			bot.walk_to(bot.game.map.white_feather, 0.3)
+			bot.wait(1.0)
 		bot.wander(20.0, random)
 		bot.game.whistle()
 		bot.wait(6.0)
@@ -191,10 +194,9 @@ func _play_friend() -> void:
 	bot.wander(20.0, random)
 
 
-## Na louce vezme bílé pírko, když ho ještě nemá, rozběhne se od něj k vodě, vzlétne a mávne.
+## Na louce se rozběhne k vodě, vzlétne a mávne.
 func _fly_and_flap() -> void:
-	var feather := bot.game.map.white_feather
-	bot.walk_to(Vector2(feather.x, feather.y), 0.3)
+	bot.walk_to(Vector2(-4.4, -1.0), 0.3)
 	bot.wait(1.0)
 	var way := bot.at().direction_to(bot.game.map.bowl)
 	for _i in 45:
@@ -252,8 +254,8 @@ func _after_tick() -> void:
 
 
 func _on_event(event: WorldEvent) -> void:
-	# Trsy se vrtí pořád a hru to nemění, záznam by byl jen delší.
-	if event.kind == &"tuft_wiggled":
+	# Kůra na kmenech šustí pořád a hru to nemění, záznam by byl jen delší.
+	if event.kind == &"bark_rustled":
 		return
 	lines.append(
 		"%d ! %s %s %d" % [_step + 1, event.kind, _place(event.position), roundi(event.loudness)]

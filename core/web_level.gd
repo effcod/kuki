@@ -18,18 +18,18 @@ const BUSH_RADIUS := 1.0
 const BED := &"bed"
 const BESIDE := 0.52
 const NEST_REACH := 2.3
-## Kdo si vzal klíč a je od místa na spaní takhle daleko, u hnízda už jen nepostává. Klíč dostane
-## nejvýš 4,8 m od něj.
-const LEAVES_NEST := 5.0
 ## Stěny travnatého domečku, měřeno od místa na spaní: x, y a poloměr. Dovnitř se jde zepředu.
+## Boky sahají až k patě stěny na obrázku (NestView), jinak by kuřátko prošlo skrz.
 const NEST_WALLS: Array[Vector3] = [
 	Vector3(0.0, -1.7, 1.0),
 	Vector3(-1.1, -1.5, 0.8),
 	Vector3(1.1, -1.5, 0.8),
 	Vector3(-1.0, -2.3, 0.7),
 	Vector3(1.0, -2.3, 0.7),
-	Vector3(-1.4, -0.7, 0.35),
-	Vector3(1.4, -0.7, 0.35)
+	Vector3(-1.6, -0.75, 0.45),
+	Vector3(1.6, -0.75, 0.45),
+	Vector3(-1.35, -0.15, 0.3),
+	Vector3(1.35, -0.15, 0.3)
 ]
 const GIFT_REACH := 2.6
 const GIFT_AFTER := 1.5
@@ -100,7 +100,6 @@ func is_mouse_free() -> bool:
 func start_day(has_slept: bool = true) -> void:
 	super(has_slept)
 	if key_given and has_slept:
-		is_story_by_bed = false
 		life.start_day()
 
 
@@ -128,8 +127,6 @@ func tick(delta: float, day_time: float) -> Array[WorldEvent]:
 			hits[&"spider_bit"] = den.throws()
 	if not key_given and not mouse.brain.is_holding():
 		_lead(delta, events)
-	if key_given and _chick.position.distance_to(_bed) > LEAVES_NEST:
-		is_story_by_bed = false
 	return events
 
 
@@ -361,6 +358,7 @@ func _lead(delta: float, events: Array[WorldEvent]) -> void:
 	_until_gift -= delta
 	if _until_gift <= 0.0:
 		key_given = true
+		is_story_by_bed = false
 		mouse.carrying = &""
 		mouse.wish = &""
 		_chick.things.append(&"key")

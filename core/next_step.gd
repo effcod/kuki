@@ -46,6 +46,16 @@ const ON_PAD := 0.5
 ## Kruh, kterému se cesta vyhne, a jak velký je kolem ležícího medvěda.
 const FOE := &"foe"
 const BEAR_ROOM := 3.0
+## Jak se hledá nejbližší tráva k hrabání: po jakých krocích, kolik jich je, kolika směry a jak
+## daleko od jejího kraje.
+const GRASS_STEP := 0.25
+const GRASS_RINGS := 32
+const GRASS_WAYS := 16
+## Když se k nejbližší trávě musí oklikou, o kolik kruhů dál se ještě hledá rovná cesta.
+const GRASS_EXTRA := 4
+const INTO_GRASS := 0.35
+## O kolik smí kuřátko, které tam jde, zůstat stát dřív.
+const STOPS_SHORT := 0.15
 
 var kind: StringName
 var place: Vector2
@@ -107,12 +117,82 @@ static func bed(level: Level, chick: Character) -> NextStep:
 	return NextStep.new(BED, there, &"sleep", &"sleep")
 
 
-## Nejbližší trs, kmen nebo záhon, kde je žížalka. Null, když na mapě žádný není nebo je za jezerem.
+## Kde se najíst: nejbližší tráva, ve které se dá hrabat. U kmene nebo záhonu se žížalkou, když už
+## u něj kuřátko stojí, nebo když v okolí tráva není. Null na leknínu, nejdřív je potřeba na břeh.
 static func food(level: Level, chick: Character) -> NextStep:
+	var sure := _sure_food(level, chick)
+	if sure and chick.position.distance_to(sure.place) <= sure.reach:
+		return sure
+	var grass := _nearest_grass(level, chick)
+	return NextStep.new(FOOD, grass, &"worm", ChickActions.GRASS) if grass.is_finite() else sure
+
+
+## Nejbližší místo v trávě, kde se hrabání nabídne, INF, když v okolí není. Přednost má to, ke
+## kterému se jde rovně.
+static func _nearest_grass(level: Level, chick: Character) -> Vector2:
+	var from := level.map.door if level.map.is_on_home(chick.position) else chick.position
+	if level.song.holds(from):
+		return Vector2.INF
+	var is_enough := level.dug.room(level, from) >= ChickActions.GRASS_EDGE
+	if is_enough and _is_just_grass(level, chick, from, from):
+		return from
+	var walkable := Walkable.new(level.map)
+	var walls := level.obstacles() + foes(level, chick)
+	var around := Vector2.INF
+	var last := GRASS_RINGS
+	# Kdo stojí v něčím kruhu, třeba u medvěda, od toho nevede rovná cesta nikam.
+	var is_shut_in := not walkable.is_line_clear(from, from, walls)
+	# Jak daleko kterým směrem tráva určitě není. Místa se tam nezkoušejí, rada by hru zdržela.
+	var none_until := PackedFloat32Array()
+	none_until.resize(GRASS_WAYS)
+	for ring in range(1, GRASS_RINGS + 1):
+		if ring > last:
+			break
+		for i in GRASS_WAYS:
+			var away := ring * GRASS_STEP
+			if away < none_until[i]:
+				continue
+			var there := from + Vector2.from_angle(TAU * i / GRASS_WAYS) * away
+			if not walkable.is_on_map(there, chick.data.radius):
+				none_until[i] = INF
+				continue
+			var room := level.dug.room(level, there)
+			if room < INTO_GRASS:
+				none_until[i] = away + INTO_GRASS - room
+				continue
+			var is_clear := walkable.is_line_clear(from, there, walls)
+			if not is_clear and around.is_finite():
+				continue
+			if not walkable.is_free(there, chick.data.radius, walls):
+				continue
+			if _is_lake_between(level, from, there):
+				continue
+			if not _is_just_grass(level, chick, from, there):
+				continue
+			if is_clear or is_shut_in:
+				return there
+			around = there
+			last = ring + GRASS_EXTRA
+	return around
+
+
+## Nabídne se v at hrabání, když kuřátko přijde z from? Kámen, voda, keř a všechno, co se tam dá
+## dělat, mají na tlačítku přednost.
+static func _is_just_grass(level: Level, chick: Character, from: Vector2, at: Vector2) -> bool:
+	for stop: Vector2 in [at, at.move_toward(from, STOPS_SHORT)]:
+		if not ChickActions.offer_at(level, chick, stop, at).is_empty():
+			return false
+		if level is BearLevel and (level as BearLevel).hive.is_hit_from(stop):
+			return false
+	return true
+
+
+## Nejbližší kmen nebo záhon, kde je žížalka. Null, když na mapě žádný není nebo je za jezerem.
+static func _sure_food(level: Level, chick: Character) -> NextStep:
 	var best: NextStep = null
 	for spot in level.food.spots:
 		if not spot.is_eaten:
-			var how_near := spot.radius + FoodSpot.REACH + chick.data.radius
+			var how_near := FoodSpot.RADIUS + FoodSpot.REACH + chick.data.radius
 			best = _nearer_food(level, chick, best, spot.position, how_near)
 	if level.is_soil_covered:
 		return best

@@ -153,6 +153,11 @@ func above_head() -> Vector3:
 	return above.lerp(hiding.bubble - position, hiding.share) if hiding else above
 
 
+## Kde má zobáček.
+func beak() -> Vector3:
+	return _drop.global_position
+
+
 ## Kam na hlavě patří čepička ze skořápky.
 func crown() -> Transform3D:
 	var rest := _rest(&"head")
@@ -310,8 +315,8 @@ func _animate(blend: float) -> void:
 	for i in _raised.size():
 		_raised[i] = lerpf(_raised[i], 1.0 if i == holder else 0.0, blend)
 		var loose := maxf(_pose[&"flap"], YAWN_LIFTS_WINGS * yawn)
-		var bend := lerpf(loose, maxf(loose, HOLDS_UP), _raised[i])
-		_bend(_wings[i].bone_name, Vector3(0, 0, bend * (-1.0 if i == 0 else 1.0)))
+		var raised := lerpf(loose, maxf(loose, HOLDS_UP), _raised[i])
+		_bend(_wings[i].bone_name, Vector3(0, 0, raised * (-1.0 if i == 0 else 1.0)))
 	_bend(&"leg_l", Vector3(_pose[&"stride"], 0, 0))
 	_bend(&"leg_r", Vector3(-_pose[&"stride"], 0, 0))
 	_bend(&"tail", Vector3(_pose[&"perk"], _pose[&"wag"], 0))

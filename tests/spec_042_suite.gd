@@ -110,7 +110,15 @@ func _press_main_by(way: String) -> void:
 		"Shift":
 			_press(KEY_SHIFT)
 		"malé tlačítko":
-			_tap(_controls().jump_center())
+			_tap(_controls().small_center())
+
+
+## Jako by na malém tlačítku už chvíli bylo to, co tam patří. Jinak se při výměně čeká.
+func _settle_small() -> void:
+	_controls()._small = &""
+	_controls()._small_size = 0.0
+	_controls()._small_gone = INF
+	_controls()._process(TICK)
 
 
 ## Připraví místo, u kterého se něco nabízí.
@@ -120,8 +128,6 @@ func _set_up(place: StringName) -> void:
 	match place:
 		&"nest":
 			_put(map.home_route[-1])
-		&"tuft":
-			_put(map.tufts[0])
 		&"food_log":
 			_put(map.food_logs[0] + Vector2(0, 0.95))
 		&"rock":

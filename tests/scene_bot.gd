@@ -101,8 +101,14 @@ func offered() -> StringName:
 	return controls().action_icon
 
 
+func _can_dig() -> bool:
+	return controls()._small == Controls.DIG and controls()._small_size >= 1.0
+
+
 func press(button: StringName) -> void:
 	match button:
+		&"dig":
+			_press_small()
 		&"act", &"jump":
 			_press_what(button)
 		&"whistle":
@@ -144,6 +150,17 @@ func _press_main() -> void:
 	else:
 		_touch(controls().main_center(), true, 1)
 		_touch(controls().main_center(), false, 1)
+
+
+## Hrabání v trávě má malé tlačítko a klávesu E.
+func _press_small() -> void:
+	pressed[ChickActions.GRASS] = pressed.get(ChickActions.GRASS, 0) + 1
+	if plays == Plays.KEYS:
+		_key(KEY_E, true)
+		_key(KEY_E, false)
+	else:
+		_touch(controls().small_center(), true, 1)
+		_touch(controls().small_center(), false, 1)
 
 
 func _steer(way: Vector2) -> void:

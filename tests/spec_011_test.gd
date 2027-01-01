@@ -63,7 +63,7 @@ func test_every_place_in_the_forest_can_be_reached() -> void:
 		places[&"wolf"] + Vector2(0, 2.6),
 		places[&"wolf"] + Vector2(0, -2.6),
 		places[&"forest"],
-		_game.map.tufts[0],
+		FoodFixture.grass(_game),
 	]:
 		var cell := Vector2i((place / GameFixture.CELL).round())
 		assert_bool(cells.has(cell)).override_failure_message(str(place)).is_true()
@@ -87,7 +87,7 @@ func test_dark_forest_cannot_be_crossed() -> void:
 func test_tired_chick_reaches_the_worms_in_time() -> void:
 	_go_to_forest()
 	_game.chick.energy.value = 0.3
-	assert_bool(GameFixture.walk_to(_game, FoodFixture.tuft(_game))).is_true()
+	assert_bool(GameFixture.walk_to(_game, FoodFixture.worm(_game))).is_true()
 	assert_bool(_game.is_sleeping()).is_false()
 	_game.act()
 	GameFixture.run(_game, Game.DIG_SECONDS + 0.1)

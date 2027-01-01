@@ -11,6 +11,7 @@ var may_play: bool = false
 var _friend := ChickBody.new()
 var _wolf := FreeWolfView.new()
 var _beetles: Array[BeetleView] = []
+var _grass := StirredGrass.new()
 var _game: Game
 
 
@@ -26,6 +27,14 @@ func build(game: Game) -> void:
 		add_child(view)
 		view.build(beetle)
 		_beetles.append(view)
+	add_child(_grass)
+	_grass.build()
+	game.happened.connect(_on_happened)
+
+
+func _on_happened(event: WorldEvent) -> void:
+	if event.kind == Beetle.HID:
+		_grass.stir(event.target)
 
 
 func friend_body() -> ChickBody:

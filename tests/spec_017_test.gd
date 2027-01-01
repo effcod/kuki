@@ -200,8 +200,6 @@ func test_bed_stands_out_of_the_way() -> void:
 		var near := Geometry2D.get_closest_point_to_segment(BED, map.path[i], map.path[i + 1])
 		assert_float(near.distance_to(BED) - 0.7).is_greater(2.5)
 	assert_float(BED.distance_to(map.door)).is_greater(2.5)
-	for tuft in map.tufts:
-		assert_float(BED.distance_to(tuft)).is_greater(2.5)
 	for place: Vector2 in [map.stone, map.tree, map.gift, map.stump, map.bowl, map.exit]:
 		assert_float(BED.distance_to(place)).is_greater(6.0)
 	# Mezi pelíškem a čímkoli jiným projde kuřátko i vlk.
@@ -219,7 +217,6 @@ func test_everything_is_still_reachable_with_the_bed() -> void:
 	var places: Array[Vector2] = [map.exit, GameFixture.nest(_game), map.gift + Vector2(0, 0.5)]
 	places.append_array([map.stone + Vector2(0, 1.1), map.stump + Vector2(0, 1.1)])
 	places.append(map.bowl + Vector2(0, WaterQuest.BOWL_REACH - 0.2))
-	places.append_array(map.tufts)
 	# Kolem pelíšku se dá obejít dokola.
 	for i in 16:
 		places.append(BED + Vector2.from_angle(TAU * i / 16.0) * 2.0)

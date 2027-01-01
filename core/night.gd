@@ -8,8 +8,9 @@ const SLEEP_SECONDS := 3.5
 const IN_BED := 0.1
 ## Odkud se spánek nabídne. V celém domečku ne, hráč by místo skoku prospal den (H408).
 const BED_REACH := 1.3
-## Jak dlouho tam musí kuřátko klidně stát, než se spánek nabídne, a jak dlouho po skoku. Kdo
-## u hnízda poskakuje, by jinak dalším stiskem prospal den (H442).
+## Jak dlouho tam musí kuřátko klidně stát, než se spánek nabídne, a jak dlouho po skoku, hrábnutí
+## nebo stisku naprázdno. Kdo u hnízda poskakuje nebo tluče do klávesy E, by jinak dalším stiskem
+## prospal den (H442, H716, H708).
 const STANDS := 0.5
 const AFTER_JUMP := 1.5
 ## Ťuknutím se spí, jen když aspoň tak dlouho předtím kuřátko u postele stálo a hráč neťukal.
@@ -57,13 +58,19 @@ func is_sleepy() -> bool:
 
 func is_offered(level: Level) -> bool:
 	var is_calm := _until_offer <= 0.0 and _is_by_bed(level)
-	var is_too_soon := level.is_story_by_bed and not _clock.is_dusk()
-	return is_calm and not (is_sleeping() or is_still_home or is_too_soon)
+	return is_calm and not (is_sleeping() or is_still_home or _is_too_soon(level))
 
 
 ## Hráč ťukl na kuřátko, na věc nebo na zem.
 func notice_tap() -> void:
 	_since_tap = 0.0
+
+
+## Hráč zmáčkl činnost a nic se nenabízelo. U postele se ani nehrabe, další stisk by proto hned
+## prospal den, viz AFTER_JUMP.
+func notice_press(level: Level) -> void:
+	if _is_by_bed(level):
+		_until_offer = maxf(_until_offer, AFTER_JUMP)
 
 
 ## Smí si kuřátko lehnout, když teď hráč ťukne na postel?
@@ -86,10 +93,11 @@ func tick(delta: float, level: Level) -> bool:
 	return _clock.day != day
 
 
-## Rampa ještě není venku, na prahu proto nabídka nebliká.
+## Rampa ještě není venku, na prahu proto nabídka nebliká. Kdo hru načetl v hnízdě a na klíč v něm
+## teprve čeká, nemusí potom ven, aby se mohl vyspat.
 func watch_leaving(level: Level) -> void:
 	var is_inside := level.map.is_on_home(_chick.position) or level.is_at_bed
-	is_still_home = is_still_home and is_inside
+	is_still_home = is_still_home and is_inside and not _is_too_soon(level)
 
 
 func fall_asleep(level: Level, at_home: bool) -> void:
@@ -134,18 +142,25 @@ func _is_idle() -> bool:
 	return not (_chick.walking or _chick.leap.is_airborne() or is_busy)
 
 
+## U postele se odehrává příběh a ještě se nestmívá.
+func _is_too_soon(level: Level) -> bool:
+	return level.is_story_by_bed and not _clock.is_dusk()
+
+
 func _is_by_bed(level: Level) -> bool:
 	return _chick.position.distance_to(level.nest) <= BED_REACH
 
 
 ## Reakce, třeba na pohlazení, klid nepřeruší, ale nepočítá se do něj.
 func _watch_calm(delta: float, level: Level) -> void:
-	if _chick.leap.is_airborne():
+	var doing := _chick.brain.current
+	if _chick.leap.is_airborne() or (doing != null and doing.kind == &"dig"):
 		_until_offer = AFTER_JUMP
 	elif not _chick.brain.is_holding():
 		_until_offer -= delta
 	_since_tap += delta
 	_since_arrival += delta
-	if _chick.walking or not _is_by_bed(level):
+	# Klid před koncem příběhu se nepočítá, jinak by měsíc přišel zároveň s klíčem (H442).
+	if _chick.walking or not _is_by_bed(level) or _is_too_soon(level):
 		_until_offer = maxf(_until_offer, STANDS)
 		_since_arrival = 0.0

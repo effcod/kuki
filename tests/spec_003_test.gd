@@ -107,7 +107,7 @@ func test_without_energy_worm_stays_and_chick_peeps_until_it_eats() -> void:
 	assert_float(icon.y).is_equal_approx(12.0, 0.1)
 	assert_int(_count(&"hungry")).is_equal(2)
 	_run(2.0)
-	_game.chick.position = FoodFixture.tuft(_game)
+	_game.chick.position = FoodFixture.worm(_game)
 	_game.act()
 	_run(Game.DIG_SECONDS + 2.0)
 	_seen.clear()
@@ -144,7 +144,7 @@ func test_without_energy_chick_walks_half_as_fast_but_flies_the_same() -> void:
 
 
 func test_chick_without_energy_still_digs_and_eats() -> void:
-	_game.chick.position = FoodFixture.tuft(_game)
+	_game.chick.position = FoodFixture.worm(_game)
 	_game.chick.energy.value = 0.0
 	_game.act()
 	_run(Game.DIG_SECONDS + 0.5)

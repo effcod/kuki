@@ -14,7 +14,7 @@ var friend: ChickBody
 var flowers := PackedVector2Array()
 var _rocks: RockView
 var _white_feather: WhiteFeatherView
-var _food: FoodView
+var _dug: DugView
 var _logs: LogView
 
 
@@ -23,8 +23,8 @@ func _init(level: Level) -> void:
 	add_child(_rocks)
 	_white_feather = WhiteFeatherView.new(level)
 	add_child(_white_feather)
-	_food = FoodView.new(level.food.spots)
-	add_child(_food)
+	_dug = DugView.new(level.dug)
+	add_child(_dug)
 	_logs = LogView.new(level)
 	add_child(_logs)
 
@@ -44,7 +44,7 @@ static func open(level: Level) -> Story:
 func refresh(_darkness: float, delta: float) -> void:
 	_rocks.refresh(delta)
 	_white_feather.refresh(delta)
-	_food.refresh(delta)
+	_dug.refresh(delta)
 	_logs.refresh(delta)
 
 
@@ -79,8 +79,22 @@ func _drop_leaves(top: Vector3, spread: float, count: int, tint: Color = Color.W
 
 func react(event: WorldEvent) -> void:
 	_rocks.react(event)
-	_food.react(event)
 	_logs.react(event)
+
+
+## Nakreslí ve tmě to, co se na mapě objeví až při hraní, viz DugView.rehearse().
+func rehearse(at: Vector3) -> void:
+	_dug.rehearse(at)
+
+
+## Hnědá půda na mapě, viz DugView.holes.
+func holes() -> PackedVector4Array:
+	return _dug.holes
+
+
+## Kuřátko v trávě vytáhne z půdy se středem ve spot žížalku.
+func pull_worm(spot: Vector2, at: Vector2, is_rainbow: bool) -> void:
+	_dug.pull_worm(spot, at, chick, is_rainbow)
 
 
 func show_white_feather(is_shown: bool) -> void:

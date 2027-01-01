@@ -1,15 +1,4 @@
 {
-  "animals/worm.png": {
-    "description": "žížalka vykukuje z hlíny",
-    "origin": "obrázek zadavatele, kuratka/prepared/characters/worm/frame_00.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
-    "license": "vlastní",
-    "date": "2026-12-29",
-    "size": [
-      108,
-      82
-    ]
-  },
   "chicks/rainbow_model.glb": {
     "description": "3D duhové kuřátko s kostrou, 15 tisíc trojúhelníků",
     "origin": "tělo z kuratka/uploaded/red_clean.png a red_shape.glb, barvy podle kuratka/uploaded/kure.png",
@@ -2389,17 +2378,6 @@
       438
     ]
   },
-  "animals/rainbow_worm.png": {
-    "description": "duhová žížalka vykukuje z hlíny",
-    "origin": "obrázek zadavatele, kuratka/prepared/characters/worm/frame_00.png",
-    "tool": "Nano Banana (Google), tools/prepare_pictures.py, tools/make_rainbow_worm.py",
-    "license": "vlastní",
-    "date": "2026-12-30",
-    "size": [
-      108,
-      82
-    ]
-  },
   "ui/rainbow_worm.svg": {
     "description": "ikona: duhová žížalka",
     "origin": "vyrobeno pro hru",
@@ -2899,6 +2877,62 @@
     "size": [
       1024,
       1024
+    ]
+  },
+  "animals/worm_model.glb": {
+    "description": "3D žížalka s kostí v každém kroužku, společná pro obyčejnou i duhovou, 3 tisíce trojúhelníků",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      0.37,
+      1.0,
+      0.35
+    ]
+  },
+  "animals/worm_model.png": {
+    "description": "barvy 3D žížalky",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      512,
+      512
+    ]
+  },
+  "animals/worm_model_blink.png": {
+    "description": "barvy 3D žížalky se zavřenýma očima",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      512,
+      512
+    ]
+  },
+  "animals/worm_model_rainbow.png": {
+    "description": "barvy duhové 3D žížalky",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      512,
+      512
+    ]
+  },
+  "animals/worm_model_rainbow_blink.png": {
+    "description": "barvy duhové 3D žížalky se zavřenýma očima",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      512,
+      512
     ]
   },
   "ui/beetle.svg": {

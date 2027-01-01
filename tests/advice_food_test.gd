@@ -37,20 +37,25 @@ func _check(place: Vector2) -> void:
 	assert_vector(step.place).is_equal(place)
 
 
-func test_nearest_tuft_with_a_worm_is_the_goal() -> void:
-	var tufts := _game.map.tufts
-	_game.chick.position = tufts[0] + Vector2(1, 0)
-	_check(tufts[0])
-	_game.level.food.spots[0].is_eaten = true
-	_game.level.food.spots[0]._until_grown = INF
-	_check(tufts[1])
+func test_nearest_grass_is_the_goal_and_the_log_only_for_who_stands_by_it() -> void:
+	_game.chick.position = FoodFixture.grass(_game)
+	_check(_game.chick.position)
+	_game.chick.position = _game.map.food_logs[0] + Vector2(0, 0.95)
+	_check(_game.map.food_logs[0])
+	# Z vyjedeného kmene i z cesty do trávy kousek vedle.
 	FoodFixture.eat_everything(_game)
+	for from: Vector2 in [_game.chick.position, Vector2(-4, -0.4)]:
+		_game.chick.position = from
+		var step := NextStep.food(_game.level, _game.chick)
+		assert_str(String(step.action)).is_equal("dig_grass")
+		assert_float(step.place.distance_to(from)).is_less(2.0)
+	FoodFixture.no_food(_game)
 	assert_object(NextStep.food(_game.level, _game.chick)).is_null()
 
 
 func test_food_under_the_leaves_or_across_the_lake_is_no_goal() -> void:
 	_game.visit(&"web_meadow")
-	FoodFixture.eat_everything(_game)
+	FoodFixture.no_food(_game)
 	_game.level.worms.fill(1)
 	assert_object(NextStep.food(_game.level, _game.chick)).is_null()
 	_game.level.is_soil_covered = false
@@ -61,39 +66,35 @@ func test_food_under_the_leaves_or_across_the_lake_is_no_goal() -> void:
 
 ## Kuřátko dojde po stopách, vyhrabe žížalku a rada tím skončí. Veverka u toho nehází.
 func test_starving_chick_finds_the_worm_by_the_arrows() -> void:
-	for i in _game.level.food.spots.size():
-		FoodFixture.tuft(_game, i)
+	_game.level.dug.luck = func() -> float: return 0.0
 	_wait_for_advice()
 	assert_array(_heard).contains([&"way_shown"]).not_contains([&"acorn_led"])
 	assert_str(String(_game.chick.icon())).is_equal("worm")
 	assert_bool(_game.advice.is_here).is_false()
-	assert_str(String(_game.advice.button(_game.context()))).is_empty()
+	assert_str(String(_game.advice.button(_game.nearby))).is_empty()
 	_game.chick.position = _game.advice.way[-1]
 	_game.tick(TICK)
-	assert_str(String(_game.context())).is_equal("dig")
-	assert_str(String(_game.advice.button(_game.context()))).is_equal("action")
-	_game.act()
-	GameFixture.run(_game, 2.0)
+	assert_str(String(_game.advice.button(_game.nearby))).is_equal("dig")
+	for _i in 2:
+		_game.act()
+		GameFixture.run(_game, 2.0)
 	assert_array(_heard).contains([&"worm_found"])
 	assert_object(_game.advice.step).is_null()
 
 
-## Vyjedený trs nic nenabízí a stopy vedou k jinému.
-func test_empty_tuft_is_not_taken_for_the_goal() -> void:
-	_game.chick.position = _game.map.tufts[0] + Vector2(1, 0)
-	_game.level.food.spots[0].is_eaten = true
-	_game.level.food.spots[0]._until_grown = INF
-	_wait_for_advice()
-	assert_str(String(_game.context())).is_empty()
-	assert_bool(_game.advice.is_here).is_false()
-	assert_str(String(_game.advice.button(&"dig"))).is_empty()
-	var goal := _game.map.tufts[1]
-	assert_vector(_game.advice.way[-1]).is_equal_approx(goal, Vector2(0.3, 0.3))
+## Na místě, kde už se žížalka našla, se nehrabe a stopy vedou kousek vedle.
+func test_empty_soil_is_not_taken_for_the_goal() -> void:
+	_game.chick.position = FoodFixture.worm(_game)
+	_game.level.dug.spots[0].dig(true)
+	_game.tick(TICK)
+	assert_str(String(_game.nearby)).is_empty()
+	var step := NextStep.food(_game.level, _game.chick)
+	assert_float(step.place.distance_to(_game.chick.position)).is_between(0.5, 2.0)
 
 
 ## Kde jídlo není, vede rada k příběhu a v bublině je příběh, ne žížalka.
 func test_without_food_the_bubble_shows_where_the_arrows_lead() -> void:
-	FoodFixture.eat_everything(_game)
+	FoodFixture.no_food(_game)
 	_wait_for_advice()
 	assert_str(String(_game.advice.step.kind)).is_equal("water")
 	assert_str(String(_game.chick.icon())).is_equal("drink")
@@ -112,7 +113,7 @@ func test_hunger_goes_before_the_bed_at_dusk() -> void:
 	_game.clock.time = 0.70
 	_wait_for_advice()
 	assert_str(String(_game.advice.step.kind)).is_equal("food")
-	FoodFixture.eat_everything(_game)
+	FoodFixture.no_food(_game)
 	_game.advice.step = null
 	_wait_for_advice()
 	assert_str(String(_game.advice.step.kind)).is_equal("bed")
@@ -126,7 +127,7 @@ func test_even_who_has_no_energy_is_sent_to_far_food() -> void:
 		_game.chick.things.append(&"whistle")
 		_game.chick.remember(BearLevel.FEATHER)
 		_game.chick.remember(FallenLog.TRIED)
-		FoodFixture.eat_everything(_game)
+		FoodFixture.no_food(_game)
 		_game.level.food.spots[0].grow()
 		for energy: float in [0.09, 0.0]:
 			_advise_at(_game.map.places[&"log"] + Vector2(-0.2, 1.05), energy)
@@ -193,7 +194,9 @@ func _follows() -> bool:
 			if _game.level is BearLevel:
 				(_game.level as BearLevel).bear.settle()
 			_game.tick(TICK, chick.position.direction_to(place))
-	return _game.context() == &"dig"
+	if _game.level is BearLevel:
+		(_game.level as BearLevel).bear.settle()
+	return _game.nearby in [&"dig", ChickActions.GRASS]
 
 
 ## Po konci příběhu už se neradí nic, ani cesta k jídlu.

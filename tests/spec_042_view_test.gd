@@ -63,7 +63,7 @@ func test_bubble_stays_where_it_is_when_an_activity_appears() -> void:
 				var row := floorf(i / 20.0) / 14.0
 				_main.game.map.soils = soils
 				_look_from(half * (2.0 * Vector2(column, row) - Vector2.ONE))
-				var was_offered := controls.offers_jump()
+				var was_offered := controls.small_action() == Controls.JUMP
 				var before := _pointing()
 				if before.is_empty() or was_offered:
 					continue
@@ -71,13 +71,13 @@ func test_bubble_stays_where_it_is_when_an_activity_appears() -> void:
 				_main.game.map.soils = everywhere
 				_main._show_ui(TICK)
 				# Ve vodě a na kameni hrabat nejde.
-				if not controls.offers_jump():
+				if controls.small_action() != Controls.JUMP:
 					continue
 				_main._show_ui(1.0)
 				assert_vector(before[0].position).is_equal(at)
 				for button: Vector3 in [
 					Vector3(controls.main_center().x, controls.main_center().y, 74.0),
-					Vector3(controls.jump_center().x, controls.jump_center().y, 44.0),
+					Vector3(controls.small_center().x, controls.small_center().y, 44.0),
 					Vector3(controls.peep_center().x, controls.peep_center().y, 40.0),
 				]:
 					var gap := at.distance_to(Vector2(button.x, button.y)) - button.z

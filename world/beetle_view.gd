@@ -4,6 +4,8 @@ extends Node3D
 
 ## Za jak dlouho vyleze ze země a zase do ní zaleze.
 const APPEARS_FOR := 0.3
+## Jak vysoko vyskočí, když před kuřátkem uskočí stranou.
+const JUMPS_UP := 0.3
 
 var _beetle: Beetle
 var _bodies: Dictionary[StringName, BeetleBody] = {}
@@ -37,7 +39,8 @@ func refresh(delta: float, meadow: Meadow, may_show: bool) -> void:
 	_shown.visible = may_show and _share > 0.0
 	_shown.scale = Vector3.ONE * maxf(_share, 0.01)
 	if _who:
-		_shown.refresh(_who, delta, meadow.stand_at(_who.position))
+		var jump := Vector3.UP * JUMPS_UP * _beetle.jump_height()
+		_shown.refresh(_who, delta, meadow.stand_at(_who.position) + jump)
 
 
 func _hide_body() -> void:

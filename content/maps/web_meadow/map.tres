@@ -273,7 +273,7 @@ radius = 1
 [sub_resource type="Resource" id="o44"]
 script = ExtResource("2")
 kind = &"tall_grass"
-position = Vector2(-14.3, 11.4)
+position = Vector2(-14.3, 11.6)
 radius = 1
 
 [sub_resource type="Resource" id="o45"]
@@ -720,7 +720,6 @@ songs = Array[PackedInt32Array]([PackedInt32Array(6, 1, 8), PackedInt32Array(14,
 crossing = PackedInt32Array(6, 1, 8, 15, 10, 11)
 straight_crossing = PackedInt32Array(6, 7, 8, 9, 10, 11)
 soils = PackedVector3Array(-2.1, 8.4, 0.75)
-tufts = PackedVector2Array(-18.5, -3.5, -14, 1.2, -12.8, -6, -15.2, 7, -8.8, 7.5, -7.5, 2.1, 1.2, -4.5, 2, 6)
 food_logs = PackedVector2Array(-5.3, 2.2)
 lilies = PackedVector3Array(12.4, -5.5, 1.2, 16.4, -7.2, 1, 13.1, 6.4, 1.2, 16.6, 4.4, 1, 15.2, 9.4, 1.2)
 path = PackedVector2Array(-24, 0, -20, 0.5, -16, -1, -11.5, -0.5, -6, 1, 0, 0.3, 5, -0.7, 9.4, 0.2, 14.6, 0, 19.6, 0.2, 24, 0)
@@ -728,5 +727,5 @@ path_half_width = 0.6
 has_current = true
 places = Dictionary[StringName, Vector2]({&"web": Vector2(3.05, -7.2), &"nest": Vector2(-11.8, 7.9), &"bed": Vector2(-11.8, 9.1), &"den": Vector2(8, -5), &"frog": Vector2(13.4, -3.7), &"leaves": Vector2(-2.1, 8.3)})
 trails = Dictionary[StringName, PackedVector2Array]({&"to_nest": PackedVector2Array(3.05, -5.6, 0, 0.2, -6, 1, -11.5, -0.4, -13.2, -0.6, -12.6, 3, -16.4, 4.6, -17.4, 7, -14.9, 8.7, -13.3, 10.2, -9.7, 9.7), &"mouse": PackedVector2Array(-8.8, 9.5, -10.9, 10.45, -6.9, 10, -5, 9.5, -3.8, 9.9)})
-white_feather = Vector3(-11.2, 0.1, 1.55)
+white_feather = Vector2(20.8, 2.3)
 door = Vector2(-21.4, 0.3)

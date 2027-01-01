@@ -62,8 +62,7 @@ func test_log_is_blocked_and_there_is_no_food_at_first() -> void:
 	assert_str(String(_game.context())).is_empty()
 	for _i in 4:
 		_dig()
-	assert_int(_seen.count(&"nothing_found")).is_equal(4)
-	assert_array(_seen).not_contains([&"leaves_raked", &"worm_found"])
+	assert_array(_seen).not_contains([&"leaves_raked", &"worm_found", &"grass_dug"])
 	assert_float(_level.leaves.left()).is_equal(1.0)
 	assert_bool(_game.has_eaten).is_false()
 
@@ -180,22 +179,23 @@ func test_hungry_chick_eats_here_and_wakes_up_full_in_the_nest() -> void:
 
 
 ## Kdo se ve hnízdě vyspí hladový, plnou energii nemá.
-func test_hungry_night_in_the_nest_stays_bad() -> void:
+func test_hungry_night_in_the_nest_adds_no_energy() -> void:
 	_clear_leaves()
 	_level.nest_shown = true
 	_put(BY_NEST)
-	GameFixture.run(_game, Night.STANDS + 0.1)
+	GameFixture.run(_game, Night.AFTER_JUMP + 0.1)
+	_game.chick.energy.value = 0.6
 	_game.act()
 	GameFixture.run(_game, 3.7)
 	assert_int(_game.clock.day).is_equal(2)
-	assert_float(_game.chick.energy.value).is_equal_approx(0.3, 0.001)
+	assert_float(_game.chick.energy.value).is_equal_approx(0.6, 0.001)
 
 
 func test_cleared_leaves_do_not_come_back_after_loading() -> void:
 	_clear_leaves()
 	_level.nest_shown = true
 	_put(BY_NEST)
-	GameFixture.run(_game, Night.STANDS + 0.1)
+	GameFixture.run(_game, Night.AFTER_JUMP + 0.1)
 	_game.act()
 	GameFixture.run(_game, 3.7)
 	_open(GameFixture.load_game())

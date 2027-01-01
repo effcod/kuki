@@ -26,8 +26,8 @@ var tall: float = 0.0
 var lifted: float = 0.0
 ## Jde s ní odtud něco dělat? Platí až po settle().
 var is_useful: bool = false
-## Je to postel, na které kuřátko stojí a může si lehnout? Zakrývá ji, pohlazení proto platí jen
-## pro jeho tělo a zbytek obrázku patří posteli.
+## Je to postel nebo hnědá půda, na které kuřátko stojí a může ji použít? Zakrývá ji, pohlazení
+## proto platí jen pro jeho tělo a zbytek obrázku patří jí.
 var is_under_chick: bool = false
 ## Dostane tenhle cíl a doplní do něj, odkud věc použít.
 var finds := Callable()

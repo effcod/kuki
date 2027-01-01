@@ -27,7 +27,7 @@ const PRESSED: Array[StringName] = [
 	&"mailbox"
 ]
 ## Cíle bota, ke kterým rada není, protože nejsou krokem příběhu. Pod listím je jen hnízdo na noc.
-const NOT_STEPS: Array[String] = ["ven z domečku", "listí", "počkat na píšťalku"]
+const NOT_STEPS: Array[String] = ["ven z domečku", "listí", "bílé pírko", "počkat na píšťalku"]
 ## Co leží pořád na stejném místě mapy.
 const PLACES: Dictionary[String, StringName] = {
 	"nakrmit vlka": &"wolf",

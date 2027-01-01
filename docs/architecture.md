@@ -58,18 +58,20 @@ i animace v `ui/thing_column.gd`, kreslí je `Hud`. Co z toho je v křídle, ví
 
 1. Když se staví mapa, `Main._process()` jen postaví další kus a skončí ([přechod](#přechod-mezi-mapami)).
    Jinak zavolá `Game.tick()` s uplynulým časem a směrem od hráče. Delší snímek se dělí na kroky po 0,05 s.
-2. `Game._tick_once()` posune denní dobu (`Night`), kuřátko (`ChickWalk`), hlad, úkoly levelu (`Level.tick()`), trsy na všech navštívených
-   mapách, bílé pírko, přechody mezi mapami, zvířata, broučka, druhé kuřátko a vlka.
+2. `Game._tick_once()` posune denní dobu (`Night`), kuřátko (`ChickWalk`), hlad, úkoly levelu (`Level.tick()`), kmeny s jídlem a hnědou půdu
+   na všech navštívených mapách, bílé pírko, přechody mezi mapami, zvířata, broučka, druhé kuřátko a vlka.
 3. Dokončený záměr předá levelu (`Level.finish()`, hrabání `ChickActions`), ten vrátí, co se stalo.
 4. Každou událost dostane kuřátko, zvířata levelu, druhé kuřátko, vlk a rada (`Advice`). Potom ji `Game` vyšle signálem `happened`.
    `Main` ji předá zvukům, obrazu líhnutí a příběhu levelu (`Story.react()`). Zvuk zazní hned, obraz počká, až bude mapa hotová.
 5. `Main` podle stavu hry překreslí svět i ukazatele.
 
 Hlavní tlačítko a mezerník ([042](specs/042-main-button.md)) se ptají `Game.main_action`, prázdné znamená skok.
-Je to `Game.context()`, tedy hlavně `Level.offer()`, jen u leknínů a pod úlem má přednost skok. Nové místo přidá svou nabídku
+`main_action` je `Game.context()`, tedy hlavně `Level.offer()`, jen u leknínů a pod úlem má přednost skok. Nové místo přidá svou nabídku
 do `Level.offer()`, ovládání se nemění. Stisk založí záměr v `Level.begin()`. Novou nabídku přidej i do `ALL` a `PLACES`
 v `tests/offers.gd` a do `_set_up()` ve `spec_042_suite`. Když se na to zapomene, sada nebo boti spadnou, pokud na nabídku narazí (T71).
-Klávesa E dělá vždy `context()`, Shift vždy skok.
+Klávesa E dělá vždy `context()`, a když ten nic nenabízí, hrabe v trávě, Shift vždy skok.
+Malé tlačítko nad velkým má skok, když velké nabízí něco jiného, a hrabání, když je `Game.nearby` `ChickActions.GRASS`. Výměnu ikony pod prstem
+hlídá `Controls._tick_small()`: nová ikona přijde, až stará zmizí, a stisk do té doby dělá to staré.
 
 ### Ťuknutí na zem
 
@@ -83,7 +85,7 @@ Zadání je [049](specs/049-tap-to-walk.md). Cesta ťuknutí:
 | `ui/controls.gd` | co je ještě ťuknutí a co už joystick (`TAPS`) |
 | `world/tap_finder.gd` | na co hráč na obrazovce ukázal |
 | `world/tap_mark.gd` | kruh na místě, kam ťukl |
-| `core/tap_goal.gd` | cíl a co se udělá po příchodu: nic, hlavní tlačítko, nebo skok |
+| `core/tap_goal.gd` | cíl a co se udělá po příchodu: nic, hlavní tlačítko, skok, nebo hrábnutí do hnědé půdy |
 | `core/tap_things.gd` | na které věci jde ťuknout a odkud se použijí |
 | `world/tap_glow.gd` | záře ťuknuté věci |
 | `core/tap_walk.gd` | kudy se jde: po suchu, po rampě domečku, po leknínech a kolem nebezpečných |
@@ -133,7 +135,8 @@ Zadání je [041](specs/041-dark-passage.md). Stejně se staví i první mapa po
    svůj čas. Kus, který vrátí `false`, se v dalším snímku zavolá znovu, tak se čeká na soubory.
 4. Kusy louky dává `Meadow.build_steps()`. Louka je schovaná a nikdo na ni nesahá, dokud není celá.
 5. `Unveiling` ukáže mapu při prvním kreslení po dávkách. Grafická karta si tehdy připravuje obrázky a shadery
-   a všechno naráz by obraz na dlouho zastavilo.
+   a všechno naráz by obraz na dlouho zastavilo. Co má vlastní shader a objeví se až při hraní, ukáže ve tmě `rehearse()`
+   (rada v `AdviceView`, žížalka v `DugView`), jinak obraz zastaví, až se to objeví.
 6. Při dlouhé stavbě jdou tmou stopy (`ui/footsteps.gd`). Hýbou se jen mezi kusy, jeden kus proto nesmí trvat dlouho.
    Čekání se měří skutečnými hodinami (`Passage.clock`), z dlouhého snímku totiž Godot předá do `_process()` jen kousek času.
    Čas v jiné aplikaci se do něj nepočítá.
@@ -169,7 +172,7 @@ a rozhoduje, kdy se co stane. Jak se to stane, vědí části:
 
 ## Levely
 
-`Level` umí, co platí všude: trsy se žížalkou, kameny k odvalení, zarostlé přechody a lekníny. Level s vlastními úkoly z něj dědí.
+`Level` umí, co platí všude: hrabání v trávě, kmeny s jídlem, kameny k odvalení, zarostlé přechody a lekníny. Level s vlastními úkoly z něj dědí.
 Jeho obraz stejně tak dědí ze `Story`.
 
 | Mapa | Logika | Obraz | Co v ní je |
@@ -211,9 +214,8 @@ vyhnout, `NextStep.foes()`. Událost `way_shown` nebo `acorn_led` pak ukáže
 
 Stačí data, žádný kód:
 
-1. Založ `content/maps/<jméno>/map.tres`: velikost, překážky, cesta, voda, trsy se žížalkou (`tufts`, 6 až 8), aspoň jeden kmen nebo pařez
-   s jídlem (`food_logs`), ozdoby, začátek (`door`) a přechody (`gates`). Bílé pírko (`white_feather`) mapa mít nemusí, třetí číslo je výška,
-   do které kuřátko musí vyletět.
+1. Založ `content/maps/<jméno>/map.tres`: velikost, překážky, cesta, voda, aspoň jeden kmen nebo pařez
+   s jídlem (`food_logs`), ozdoby, začátek (`door`) a přechody (`gates`). Bílé pírko (`white_feather`) mapa mít nemusí.
 2. Na sousední mapě přidej přechod se stejným jménem v `leads_to`.
 
 Meze: přechod vede jen doleva nebo doprava a cesta má končit u něj. Zem unese 16 bodů cesty (i s pokračováním za přechody),
@@ -224,7 +226,7 @@ Prohlédnout mapu jde hned: `godot --path . res://world/main.tscn -- --map=<jmé
 na určitém místě s `--at=<místo>`, jména jsou v `places` mapy, a těžší s `--difficulty=hard`. Uložená hra se nezmění.
 
 Testy samy projdou všechny složky: přechod musí vést na bezpečné místo, zem se musí vejít do shaderu a každá překážka musí být vidět.
-Počet trsů a kmenů hlídají `spec_062_test.gd` a `spec_063_test.gd`.
+Že je z každého místa blízko k jídlu, hlídá `spec_068_test.gd`, kmeny `spec_063_test.gd`.
 Náhodnou chůzi po mapě a dosažitelnost míst přidej podle `walk_wolf_forest_test.gd` a `spec_011_test.gd`.
 
 ### Level s úkoly
@@ -261,7 +263,7 @@ Věci a skutky se ukládají samy. Pole v `SaveData` potřebuje jen to, co se do
 
 ### Druh broučka
 
-1. Jméno druhu přidej do `Beetle.KINDS` a jeho sytost, rychlost a váhu do `BEETLE_ENERGY`, `BEETLE_SPEED` a `BEETLE_WEIGHTS` v `core/tuning.gd`.
+1. Jméno druhu přidej do `Beetle.KINDS` a do každého slovníku `BEETLE_…` v `core/tuning.gd` jeho číslo (sytost, rychlost, váha, kdy utíká, jak kličkuje, uskakuje a kdy zaleze).
 2. Díly těla popiš v `tools/small_animals/beetles.py` a model vyrob přes `tools/build_small_animals.sh beetle_<druh>`.
 3. Soubory `assets/animals/beetle_<druh>_model` (`.glb`, `.png`, `_blink.png`) zapiš do katalogu a do `Ahead.FILES`.
 
@@ -332,8 +334,9 @@ chick.energy.spend(chick.rules.push_energy)
   Kameny, duhové žížalky pod nimi a bílé pírko v nich jsou na každé mapě, level přidává svoje přes `append_array()`.
   Předání píšťalky ukládá `Game` na každé mapě. Místo ani denní doba se neukládají, po načtení je ráno a kuřátko stojí
   na `Level.start_place()`: u vchodu, v levelu 2 po nalezení hnízda v něm.
-- Trsy, kmeny ani brouček se neukládají. Kolik má kuřátko bílých pírek, spočítá `Progress` při načtení ze skutků `white_feather_<mapa>`
+- Hnědá půda, kmeny ani brouček se neukládají. Kolik má kuřátko bílých pírek, spočítá `Progress` při načtení ze skutků `white_feather_<mapa>`
   (`WhiteFeather.count()`), jiný skutek tak proto začínat nesmí.
+  Pírko z louky, které bylo jen ve verzi 0.3.0, změní `SaveData` při načtení v to za lekníny (`WhiteFeather.merge_old()`).
 - Co se stihlo mezi uloženími, zůstane jen v paměti (`Main._paused`), dokud se aplikace nezavře.
 - Každé kuřátko má svůj soubor (`Main.SAVES`). Obsah popisuje `core/save_data.gd`, z hry ho sbírá a do ní vrací
   `core/progress.gd`, na disk píše `core/save_file.gd`. Kdy se ukládá, rozhoduje `Game`.
@@ -388,7 +391,7 @@ Příkaz se ukončí, až když 4 minuty nic nevypíše. Na hodně vytíženém 
 | Sada | Co dělá |
 |---|---|
 | `playthrough_test.gd` | projde příběh od vajíčka do konce za obě kuřátka a obě náročnosti |
-| `old_saves_test.gd`, `old_saves_0_2_0_early_test.gd`, `old_saves_0_2_0_late_test.gd` | načtou a dohrají uložené hry z 0.1.2 a z 0.2.0 |
+| `old_saves_test.gd`, `old_saves_0_2_0_*_test.gd`, `old_saves_0_3_0_*_test.gd` | načtou a dohrají uložené hry z 0.1.2, z 0.2.0 a z 0.3.0 |
 | `recording_test.gd` | porovná každý krok hry se záznamem v `tests/records/` |
 
 - Hraje je `tests/story_bot.gd` (co v příběhu dělat) nad `tests/bot_player.gd` (chůze a tlačítka). Stav hry jen čte. Kdo přidá do příběhu
@@ -422,7 +425,7 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
   Proto jde bez okna ověřit, že kuřátko nikde neprojde a nezasekne se. Cestu kolem nich hledá `core/pathfinder.gd`.
 - **Skok a let** počítá `core/leap.gd` i s tréninkem. Překážky platí i ve vzduchu. Událost skok ani let nepřeruší.
   Mávnutí za letu ([064](specs/064-wing-flap.md)) je `Leap.flap()`, pírka se kuřátku přidají v `chick.leap.feathers`.
-- **Bílá pírka** ([065](specs/065-white-feathers.md)): kde na mapě je, ví `MapData.white_feather`, sebere ho `core/white_feather.gd` a zapíše jako skutek.
+- **Bílé pírko** ([071](specs/071-one-white-feather.md)) je zatím jen v levelu 2: kde na mapě leží, ví `MapData.white_feather`, sebere ho `core/white_feather.gd` a zapíše jako skutek.
   Obraz je `world/white_feather_view.gd`, přidává ho každému levelu `Story`, otáčí se a leskne
   v `white_feather.gdshader`. Řádka nahoře je `ui/feather_row.gd`, kreslí ji `Hud`. Dokud kuřátko poprvé nemávne, napovídá tlačítko
   (`Controls.hints_flap`), po posledním mávnutí zešedne (`is_flap_spent`).
@@ -449,14 +452,16 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
   Cestu dolů a zpět řídí `core/squirrel_trip.gd`. Dokud je pryč, oříšky nepadají. Přerušenou cestu ráno zopakuje.
 - **Dřívko a pařez** mají stav v `core/stick.gd` a `core/stump.gd`, vzhled v `world/story_props.gd`. Do zobáčku se vejde jen jedna věc.
 - **Spadlé oříšky** jsou jen obraz, i když do nich jde kopnout: `world/acorns.gd`. Úkol v `core/acorn_quest.gd` o nich neví.
-- **Trsy se žížalkou:** místa jsou v `MapData.tufts`, stav jednoho v `core/food_spot.gd`, všech na mapě v `core/tufts.gd` (`Level.food`), obraz ve `world/food_view.gd`.
-  Tiká je `Game` na všech mapách, kde už kuřátko bylo, protože dorůstají i bez něj. Hrabání v trsu
-  nabízí `Level.offer()` jako poslední, úkol i kámen mají přednost, a v `ChickActions.offer()` i brouček.
-  Náhodu si testy nastaví v `Tufts.luck`.
-  Nový trs nedávej za strom ani keř: kuřátko by u něj nebylo vidět, hlídá to `spec_050_view_test.gd`.
-  Kmen nebo pařez s jídlem je `FoodSpot` s `is_log`, místo je v `MapData.food_logs` a musí se shodovat se středem překážky
-  druhu `log` nebo `stump`; díru v kůře kreslí `world/log_view.gd`. Na jedné mapě může být jen jeden kmen druhu `log`, `Meadow` z jeho
-  překážek skládá jeden obrázek.
+- **Hrabání v trávě** ([068](specs/068-dig-in-grass.md)): hnědá místa mapy drží `core/dug_ground.gd` (`Level.dug`), jedno `core/dug_spot.gd`.
+  Kde se dá hrabat, počítá `DugGround.room()` z trávy, překážek a postelí, do mapy se nic nezapisuje. Kdy se to nabízí, rozhoduje
+  `ChickActions.may_dig_grass()`, ven to dává `Game.nearby`. Hrábnutí vyšle událost `grass_dug`, žížalka `worm_found` nebo `rainbow_worm_found`.
+  Náhodu si testy nastaví v `level.dug.luck`, místo v trávě na každé mapě a hnědou půdu s jistou žížalkou dá `FoodFixture`.
+  Obraz: `world/dug_view.gd` počítá, jak je které místo otevřené a rozryté (`holes`), a vytahuje žížalku. Půdu kreslí `ground.gdshader`, rostliny
+  na ní zmenší `plants.gdshader`, oběma ji předá `Meadow.holes`. Délka pole v shaderech je `DugView.MOST` a poloměr `Tuning.DUG_RADIUS`, mění se spolu.
+- **Jídlo v kmenech:** místa jsou v `MapData.food_logs`, stav jednoho v `core/food_spot.gd`, všech na mapě v `core/food_logs.gd` (`Level.food`).
+  Tiká je `Game` na všech mapách, kde už kuřátko bylo, protože dorůstají i bez něj. Náhodu si testy nastaví v `level.food.luck`.
+  Místo se musí shodovat se středem překážky druhu `log` nebo `stump`; díru v kůře kreslí `world/log_view.gd`.
+  Na jedné mapě může být jen jeden kmen druhu `log`, `Meadow` z jeho překážek skládá jeden obrázek.
 - **Kameny s duhovou žížalkou:** `core/worm_rocks.gd` počítá strčení, vybere, kam se kámen skutálí (`RockData.rolls_to` z mapy),
   a jednou rozhodne, jestli pod ním žížalka je. Pravděpodobnost určuje náročnost, výsledek ve skutcích. Obraz je `world/rock_view.gd`.
   Řadu zbývajících strčení nad hlavou dává `Level.pushes`. Na louce leží kameny pořád stejně (jsou v `obstacles`), jinde je vybere
@@ -467,6 +472,8 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
   jeden za kuřátkem a jeden před ním (`world/nest_view.gd`). Oba musí stát na stejném místě, jinak se ze strany rozejdou.
   Vnitřek proto staví `Picture.stand_inside()`: na obrazovce lícuje s předním dílem, ale hloubku má jako zem (`inside.gdshader`, T28).
   Stejně je udělaný vlčí pelíšek a dutina máminého stromu.
+  Stěny jsou kruhy `WebLevel.NEST_WALLS` podle obrázku ([070](specs/070-grass-house-and-morning.md)). Vepředu kolem nich vede cesta myšky:
+  kdo je zvětší, ať pustí `mouse_guide_test.gd`, mezi stěnou a trávou musí myška obejít stojící kuřátko.
 - **Myška a pavouk:** ke hnízdu vede `core/mouse_guide.gd`, kuřátka cestou obchází přes `core/sidestep.gd`.
   Po předání klíče žije podle `core/mouse_life.gd` (místa jsou v mapě, trasa `mouse`, na prvním spí). Žaludy, které sbírá,
   má `core/mouse_acorns.gd` a kreslí je `world/fallen_acorns.gd`. Kde pod dubem kvůli nim nic neroste, ví `MouseAcorns.is_among()`. Na rozdíl od oříšků na louce o nich logika ví. Pavučinu opravuje `core/spider_repair.gd`.
@@ -488,7 +495,8 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
   honičky určuje náročnost.
   Kdo mu stojí v cestě, říká `Level.avoids`, komu se vyhýbá druhé kuřátko a vlk, `Level.dangers`.
 - **Brouček** je `core/beetle.gd`: kde vyleze, jak utíká a kdy ho kuřátko chytí ([067](specs/067-beetle.md)). Patří hře a chodí
-  s kuřátkem po mapách. Obraz je `world/beetle_view.gd`, tělo `world/beetle_body.gd`, čísla druhů `core/tuning.gd`.
+  s kuřátkem po mapách. Průběh jedné honičky, tedy uskočení, únavu a kdy smí zalézt, drží `core/beetle_chase.gd`
+  ([072](specs/072-smarter-beetles.md)). Trsy, které se za zalezlým zavlní, jsou `world/stirred_grass.gd`. Obraz je `world/beetle_view.gd`, tělo `world/beetle_body.gd`, čísla druhů `core/tuning.gd`.
   V noci, při scénách a při honičce zmizí (`Level.allows_beetles`). [Nový druh](#druh-broučka) je jen model a čísla.
 - **Vlk proti medvědovi:** přetahovanou řídí `core/bear_hold.gd`. Úl a včely, které medvěda vyženou, jsou `core/hive.gd`.
 - **Kláda a máma:** kláda je `core/fallen_log.gd`. Když je medvěd pryč, vlk k ní doběhne (`core/log_haul.gd`) a přivítání
@@ -498,7 +506,7 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
 - **Schování do křoví** je jen obraz (`world/hiding.gd`), v `core/` kuřátko stojí vedle. Jestli ho medvěd ztratil, rozhoduje `Bear`.
   Stejně si do něj kuřátka vlezou spát ([052](specs/052-sleep-in-the-burrow.md)), jen je tam pošle `BearLevel.sleeps_in_shelter`.
 - **Kde se dá spát**, říká `Level.nest`, INF znamená, že teď nikde. `Night` podle něj nabídne spánek a `Level.is_at_bed` pozná,
-  že kuřátko ráno ještě neodešlo. `Level.can_sleep()` je něco jiného: kde se spí jako doma, i když kuřátko usne samo.
+  že kuřátko ráno ještě neodešlo. `Level.is_story_by_bed` ve dne spánek zdrží, dokud myška nedá klíč. `Level.can_sleep()` je něco jiného: kde se spí jako doma, i když kuřátko usne samo.
   Rada do postele vede jen kuřátko, které je `Game.is_sleepy`. `Level.nest` nečte, `NextStep.bed()` zná jen domeček a hnízdo v levelu 2. Do úkrytu u medvěda proto nevede.
 - **Průchod do medvědího lesa** zavírají stromy z `GateData.trees`, zmizí po skutku `wolf_free`.
 - **Píp** je `core/peeping.gd`: kdo smí odpovědět, říká `Level.replies`, kde se pípat nedá, `Level.allows_peep`. Mozky postav nemění.
@@ -523,7 +531,7 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
   Průchody mezi mapami jsou posekané i za okrajem, zarostlé až po posekání. Přítmí lesa určuje `MapData.gloom`, po záchraně mámy se rozjasní (`Story.sunny()`).
 - **Stavba po krocích:** `Meadow.build_steps()` vrátí stavbu mapy jako řadu krátkých kroků, `build()` je projde najednou.
   Všechny berou z jedné náhody, volají se proto popořadě. Nová výsadba patří až za ty dnešní, těsně před
-  `_make_room_for_things()`: změní pak jen trávu kolem rozházených kamenů a trsů, jinak všechno, co se sází po ní (T67).
+  `_make_room_for_things()`: změní pak jen trávu kolem rozházených kamenů, jinak všechno, co se sází po ní (T67).
 - **Vzhled země** (voda, odstíny trávy, stíny mraků, okraj cesty) počítá `world/ground.gdshader`, nepravidelnost bere z obrázku `ground/noise.png`.
 - **Vržené stíny:** věci a stromy `Picture.cast_from()` a `Picture.casts()`, 3D postavy samy v `world/model_body.gd`, jen když stojí na zemi.
   Je to tentýž obrázek nebo model položený na zem, světla Godotu hra nepoužívá.
@@ -540,10 +548,12 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
   Světlejší kruh kolem kuřátka a teplý kolem lucerny počítá `world/lamp_light.gdshader`. Jak tmavá je noc na mapě, říká
   `Story.night_darkness()`, čísla jsou v `core/tuning.gd` ([066](specs/066-darkness.md)). Zívání před nocí hlídá `world/night_yawns.gd`.
   Jak dlouho trvá den, šero a noc, je v `core/tuning.gd`, části dne z toho počítá `DayClock`. Co se děje podle denní doby, píše se jako část dne (T79).
-- **3D postavy** jsou kuřátka, veverka, vlk, medvěd, máma, myška, pavouk a broučci. Model a kostru vyrábějí skripty v `tools/`, pózy a pohyby počítá tělo ve `world/`.
-  Obě kuřátka mají stejné tělo a kostru, pohyby jsou proto společné. Myšku, pavouka a broučky skládá z oblých dílů
-  `tools/small_animals/plan.py` (broučky popisuje `beetles.py`), předlohu nemají.
+- **3D postavy** jsou kuřátka, veverka, vlk, medvěd, máma, myška, pavouk, broučci a žížalka. Model a kostru vyrábějí skripty v `tools/`, pózy a pohyby počítá tělo ve `world/`.
+  Obě kuřátka mají stejné tělo a kostru, pohyby jsou proto společné. Myšku, pavouka, broučky a žížalku skládá z oblých dílů
+  `tools/small_animals/plan.py` (broučky popisuje `beetles.py`, žížalku `worm.py`), předlohu nemají.
   Osm nohou pavouka ohýbá `world/spider_leg.gd`, šest nohou broučka `world/beetle_body.gd`. Malovaná je už jen žába.
+  Žížalka (`world/worm_body.gd`) není `Body`: nikam nechodí a jak moc kouká nebo jak ji kuřátko tahá, jí říká ten, kdo ji postavil
+  (`peek()`, `pull_out()`). Co má být v zemi, uřízne `world/worm.gdshader`, drží tak i v díře v kůře. Obyčejná a duhová se liší jen barvami.
 - **Zvuky a hudbu** spouští `world/sounds.gd`. Zazní jen to, co kuřátko může slyšet. Smyčky a náladu hudby určuje příběh levelu
   (`Story.loops()`, `Story.mood()`), napínavá hraje jen při honičce s medvědem. Přivítání a závěr mají vlastní. Kameru posune `Story.glance()`.
   Co hraje dlouho a mění za hraní hlasitost, je `LoopPlayer` (`world/loop_player.gd`) a mění se jen jeho `loudness`. Nikdy ne `volume_db`,

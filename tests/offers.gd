@@ -28,7 +28,6 @@ const ALL: Dictionary[StringName, StringName] = {
 ## tam nabízí.
 const PLACES: Array[Array] = [
 	[&"meadow", &"nest", &"sleep"],
-	[&"meadow", &"tuft", &"dig"],
 	[&"meadow", &"food_log", &"dig"],
 	[&"meadow", &"rock", &"push"],
 	[&"meadow", &"rock_worm", &"dig"],
@@ -44,7 +43,6 @@ const PLACES: Array[Array] = [
 	[&"meadow", &"beetle", &"beetle"],
 	[&"web_meadow", &"web", &"cut"],
 	[&"web_meadow", &"leaves", &"dig"],
-	[&"web_meadow", &"tuft", &"dig"],
 	[&"web_meadow", &"food_log", &"dig"],
 	[&"web_meadow", &"rock", &"push"],
 	[&"web_meadow", &"bed", &"sleep"],
@@ -56,9 +54,9 @@ const PLACES: Array[Array] = [
 	[&"wolf_forest", &"hungry_wolf", &"fish"],
 	[&"wolf_forest", &"trap", &"key"],
 	[&"wolf_forest", &"rock", &"push"],
-	[&"wolf_forest", &"tuft", &"dig"],
+	[&"wolf_forest", &"food_log", &"dig"],
 	[&"wolf_forest", &"beetle", &"beetle"],
-	[&"bear_forest", &"tuft", &"dig"],
+	[&"bear_forest", &"food_log", &"dig"],
 	[&"bear_forest", &"beetle", &"beetle"],
 	[&"bear_forest", &"shelter", &"sleep"],
 	[&"bear_forest", &"log", &"push"],

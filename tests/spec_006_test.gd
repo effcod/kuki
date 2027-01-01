@@ -87,26 +87,26 @@ func test_the_way_back_leads_to_the_meadow_and_nothing_bounces() -> void:
 
 func test_there_is_no_food_by_the_gate_of_the_second_map() -> void:
 	GameFixture.go_to_second_map(_game)
-	assert_str(String(_game.context())).is_empty()
+	assert_str(String(_game.nearby)).is_empty()
 	_game.act()
 	GameFixture.run(_game, Game.DIG_SECONDS + 0.1)
-	assert_array(_seen).contains([&"nothing_found"])
+	assert_array(_seen).not_contains([&"worm_found", &"grass_dug"])
 	# Hlína v dutém kmeni je pod listím, viz 018.
 	_seen.clear()
 	_game.chick.brain.stop()
 	_game.chick.position = Vector2(-2.1, 9.4)
 	_game.chick.facing = Vector2.UP
 	assert_bool(_game.level.is_soil_covered).is_true()
-	assert_str(String(_game.context())).is_empty()
+	assert_str(String(_game.nearby)).is_empty()
 	_game.act()
 	GameFixture.run(_game, Game.DIG_SECONDS + 0.1)
-	assert_array(_seen).contains([&"nothing_found"])
+	assert_array(_seen).not_contains([&"worm_found", &"grass_dug"])
 
 
 func test_important_places_are_reachable_but_the_far_shore_is_not() -> void:
 	GameFixture.go_to_second_map(_game)
 	for place: Vector2 in [
-		Vector2(3, -5.8), Vector2(8, -3.6), Vector2(-14, 8.75), Vector2(-0.5, 8.5)
+		Vector2(3, -5.8), Vector2(8, -3.6), Vector2(-14.25, 8.75), Vector2(-0.5, 8.5)
 	]:
 		assert_bool(_reaches(place)).override_failure_message(str(place)).is_true()
 	assert_bool(_reaches(Vector2(20.0, 0.25))).is_false()
@@ -124,7 +124,7 @@ func test_night_on_the_second_map_is_a_night_outside_and_is_not_saved() -> void:
 
 
 func test_worms_do_not_grow_back_when_the_chick_only_walks_away() -> void:
-	FoodFixture.eat_everything(_game)
+	FoodFixture.no_food(_game)
 	GameFixture.go_to_second_map(_game)
 	GameFixture.run(_game, 2.0, Vector2.LEFT)
 	assert_object(_game.level).is_same(_game.meadow)

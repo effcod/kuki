@@ -17,7 +17,7 @@ const PART_OF_THE_MAP: Dictionary[StringName, String] = {
 }
 ## Několik překážek vedle sebe pod jedním širokým obrázkem.
 const WIDE: Array[StringName] = [
-	&"log", &"thicket", &"web", &"wolf", &"bear", &"burrow", &"mother_tree"
+	&"log", &"thicket", &"web", &"wolf", &"bear", &"burrow", &"mother_tree", &"nest"
 ]
 ## Křoví na schování má překážky do oblouku. O kolik metrů dál za obrázkem než jinde smí být.
 const ARCHED: Dictionary[StringName, float] = {&"burrow": 0.3}

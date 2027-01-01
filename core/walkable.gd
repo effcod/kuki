@@ -54,6 +54,11 @@ func _fits(point: Vector2, radius: float, obstacles: Array[ObstacleData], wades:
 			continue
 		if point.distance_to(obstacle.position) < obstacle.radius + radius - TOLERANCE:
 			return false
+	return is_on_map(point, radius)
+
+
+## Nepřesahuje postava přes okraj mapy?
+func is_on_map(point: Vector2, radius: float) -> bool:
 	return _border_ratio(point, radius) <= 1.0 + TOLERANCE
 
 

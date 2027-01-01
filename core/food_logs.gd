@@ -1,24 +1,22 @@
-class_name Tufts
+class_name FoodLogs
 extends RefCounted
-## Všechny trsy, kmeny a pařezy se žížalkou na jedné mapě: u kterého kuřátko stojí a jestli v něm
-## žížalku vyhrabe.
+## Všechny kmeny a pařezy se žížalkou na jedné mapě: u kterého kuřátko stojí a jestli z něj
+## žížalku vyhrabe. Hrabání v trávě má DugGround.
 
 var spots: Array[FoodSpot] = []
 ## Náhoda od 0.0 do 1.0, podle které kuřátko žížalku najde. Testy si nastaví vlastní.
 var luck: Callable
 var _chick: Character
-## U kterého trsu se hrabání už nabízí. Zmizí až o ChickActions.DIG_STAYS dál.
+## U kterého kmene se hrabání už nabízí. Zmizí až o ChickActions.DIG_STAYS dál.
 var _near: FoodSpot
 
 
 func _init(map: MapData, chick: Character, random: RandomNumberGenerator) -> void:
 	_chick = chick
 	luck = random.randf
-	# Každý se zavrtí jindy, ať se nehýbe celá louka najednou.
-	for place in map.tufts:
-		spots.append(FoodSpot.new(place, float(spots.size()) / map.tufts.size()))
+	# Z každého žížalka vykoukne jindy.
 	for i in map.food_logs.size():
-		spots.append(FoodSpot.new(map.food_logs[i], (i + 0.5) / map.food_logs.size(), true))
+		spots.append(FoodSpot.new(map.food_logs[i], (i + 0.5) / map.food_logs.size()))
 
 
 func grow() -> void:
@@ -34,12 +32,12 @@ func tick(delta: float) -> Array[WorldEvent]:
 	return events
 
 
-## Je na tomhle místě trs, kmen nebo pařez?
+## Je na tomhle místě kmen nebo pařez?
 func is_at(place: Vector2) -> bool:
 	return spots.any(func(spot: FoodSpot) -> bool: return spot.position == place)
 
 
-## Nejbližší trs se žížalkou, do kterého odtud kuřátko dosáhne, jinak null.
+## Nejbližší kmen se žížalkou, na který odtud kuřátko dosáhne, jinak null.
 func here() -> FoodSpot:
 	var best: FoodSpot = null
 	var at := _chick.position
@@ -56,7 +54,7 @@ func here() -> FoodSpot:
 func dig() -> WorldEvent:
 	var spot := here()
 	var chance: float = luck.call()
-	var kind := &"bark_peeled" if spot.is_log else &"tuft_raked"
+	var kind := &"bark_peeled"
 	if spot.dig(chance):
 		kind = &"rainbow_worm_found" if spot.is_rainbow else &"worm_found"
 		if spot.is_rainbow:

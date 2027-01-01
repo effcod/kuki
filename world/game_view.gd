@@ -81,15 +81,17 @@ func _show_ui(delta: float = get_process_delta_time()) -> void:
 	_controls.offers_peep = game.can_peep()
 	_controls.things = _hud.things
 	var is_new_whistle := not game.chick.deeds.has(FreeWolf.CALLED)
-	var offered := game.context()
+	var offered := game.nearby
 	var advised := game.advice.button(offered)
 	_controls.hints_whistle = (
 		is_new_whistle or game.level.hints.has(&"whistle") or advised == &"whistle"
 	)
 	_controls.hints_jump = game.level.hints.has(&"jump") or advised == &"jump"
 	_controls.hints_action = advised == &"action"
+	_controls.hints_dig = advised == &"dig"
 	var can_act := not game.is_sleeping() and game.finale == null
 	_controls.action_icon = game.main_action if can_act else &""
+	_controls.offers_dig = can_act and offered == ChickActions.GRASS
 	_show_column()
 	var leap := game.chick.leap
 	_controls.jump_icon = &"fly" if leap.flying or game.will_fly else &"jump"

@@ -124,6 +124,7 @@ func _unveil(map: StringName) -> bool:
 	# Od nejrůznějších věcí k rostlinám, ty si jsou podobné a zvládnou se najednou.
 	_chick.position = _meadow.stand_at(game.chick.position)
 	_way_view.rehearse(_chick.position)
+	_story.rehearse(_chick.position)
 	var things: Array[Node] = [_chick]
 	if _hatching:
 		things.append_array(_hatching.get_children())
@@ -152,6 +153,7 @@ func _show_world(delta: float, is_stopped: bool = false) -> void:
 	_meadow.wildlife.refresh(moving, game.chick.position, maxf(darkness, gloom))
 	_meadow.show_behind_tree(game.chick.position, moving)
 	_story.refresh(darkness, moving)
+	_meadow.holes = _story.holes()
 	var is_calm := _chick.pastime.doing.is_empty() and game.is_carefree()
 	_company.may_play = is_calm and not is_stopped
 	_company.refresh(moving, _meadow)

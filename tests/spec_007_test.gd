@@ -316,13 +316,15 @@ func test_progress_of_the_second_map_survives_saving_at_home() -> void:
 		assert_bool((_game.level as WebLevel).key_given).is_true()
 
 
-func test_sleeping_there_without_food_leaves_the_chick_tired() -> void:
+## Kdo nejedl, plný sil nevstane, o energii ale spánkem nepřijde (H717).
+func test_sleeping_there_without_food_keeps_the_energy() -> void:
 	_free_mouse()
 	_follow_mouse(60.0)
 	_go_to_nest()
+	_game.chick.energy.value = 0.7
 	_game.act()
 	GameFixture.run(_game, Game.SLEEP_SECONDS + 0.1)
-	assert_float(_game.chick.energy.value).is_equal_approx(Energy.AFTER_BAD_NIGHT, 0.05)
+	assert_float(_game.chick.energy.value).is_equal_approx(0.7, 0.01)
 
 
 func test_lake_returns_the_chick_to_the_shore_it_came_from() -> void:

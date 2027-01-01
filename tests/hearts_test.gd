@@ -60,7 +60,7 @@ func before_test() -> void:
 	# Trsy s žížalkou se vrtí samy od sebe.
 	_game.happened.connect(
 		func(event: WorldEvent) -> void:
-			if event.kind != &"tuft_wiggled":
+			if event.kind != &"bark_rustled":
 				_seen.append(event.kind)
 	)
 	_game.travelled.connect(func() -> void: _travels += 1)
@@ -169,6 +169,7 @@ func test_chick_is_not_thrown_to_another_map() -> void:
 
 
 func test_bite_interrupts_digging() -> void:
+	_game.chick.position = FoodFixture.grass(_game)
 	_game.act()
 	assert_str(String(_game.chick.action())).is_equal("dig")
 	_bite(_game.chick.position + Vector2(1.0, 0))

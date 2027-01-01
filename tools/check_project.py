@@ -149,7 +149,7 @@ problems += [f"tools/build_assets.sh: chybí {name}" for name in sorted(used - b
 # má háčky nebo čárky, začíná velkým písmenem, nebo jsou to aspoň dvě slova.
 TEXT = re.compile(r"[^\W\d_][^\W\d_]+ [^\W\d_]+|^[A-ZÁ-Ž][^\W\d_]|(?=[^\x00-\x7f])\w")
 # Jména kuřátek a uzlů a slova Godotu. Text pro hráče sem nepatří, patří do texts/en.po.
-NOT_TEXTS = {"Juli", "Maja", "Chick", "Sprite3D", "MeshInstance3D", "Skeleton3D", "Voice%d"}
+NOT_TEXTS = {"Juli", "Maja", "Chick", "Sprite3D", "MeshInstance3D", "MultiMeshInstance3D", "Skeleton3D", "Voice%d"}
 STRING = r'"(?:\\.|[^"\\])*"'
 # Texty v kódu bez poznámek, jmen (&"…", ^"…", $"…") a výpisů pro toho, kdo hru vyvíjí. Ty hráč nevidí.
 INSIDE = rf"(?:[^()\"]|{STRING})*"

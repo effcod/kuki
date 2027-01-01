@@ -108,25 +108,27 @@ func test_chick_out_of_earshot_does_nothing() -> void:
 	assert_vector(_game.chick.facing).is_equal(facing)
 
 
-func test_worm_in_the_tuft_gives_energy_once() -> void:
+func test_worm_in_the_grass_gives_energy_once() -> void:
 	_game.chick.energy.value = 0.4
-	_dig_at(FoodFixture.tuft(_game))
+	_dig_at(FoodFixture.worm(_game))
 	assert_array(_seen).contains([&"worm_found"])
 	assert_str(String(_game.chick.action())).is_equal("eat")
 	assert_float(_game.chick.energy.value).is_greater(0.5)
 	_run(2.0)
 	_seen.clear()
-	_dig_at(FoodFixture.tuft(_game))
-	assert_array(_seen).contains([&"nothing_found"])
+	# Žížalka je venku, a než místo zaroste, hrabat se tu nedá.
+	_game.act()
+	_run(1.0)
+	assert_array(_seen).is_empty()
 
 
-func test_digging_on_path_finds_nothing_and_shows_it() -> void:
+func test_nobody_digs_on_the_path() -> void:
 	_game.chick.energy.value = 0.8
-	_dig_at(Vector2(-4, -0.4))
-	assert_array(_seen).contains([&"nothing_found"])
-	assert_str(String(_game.chick.action())).is_equal("refuse")
-	assert_str(String(_game.chick.icon())).is_equal("nothing")
-	assert_float(_game.chick.energy.value).is_less_equal(0.8)
+	_dig_at(Vector2(4, -0.1))
+	assert_str(String(_game.map.ground_at(_game.chick.position))).is_equal("path")
+	assert_array(_seen).is_empty()
+	assert_str(String(_game.chick.action())).is_equal("idle")
+	assert_float(_game.chick.energy.value).is_equal_approx(0.8, 0.01)
 
 
 func test_sleep_at_home_restores_energy_and_saves() -> void:
@@ -175,7 +177,7 @@ func test_petting_makes_chick_happy() -> void:
 
 
 func test_whole_day_can_be_played_without_a_window() -> void:
-	assert_bool(GameFixture.walk_to(_game, FoodFixture.tuft(_game))).is_true()
+	assert_bool(GameFixture.walk_to(_game, FoodFixture.worm(_game))).is_true()
 	_game.act()
 	_run(1.0)
 	assert_bool(_game.has_eaten).is_true()

@@ -104,7 +104,7 @@ func _hold(seconds: float) -> void:
 
 
 func test_press_during_a_short_action_is_done_right_after_it() -> void:
-	_game.chick.position = _game.map.tufts[0]
+	_game.chick.position = FoodFixture.grass(_game)
 	_hold(0.6)
 	_game.act()
 	GameFixture.run(_game, 0.3)
@@ -122,7 +122,7 @@ func test_press_during_a_short_action_is_done_right_after_it() -> void:
 ## Dvojí ťuknutí nehrabe dvakrát a starý stisk už neplatí. Kdo zmáčkl měsíc, usne hned potom,
 ## i když kuřátko zrovna něco dodělávalo (H438).
 func test_press_is_not_remembered_when_it_would_surprise() -> void:
-	_game.chick.position = _game.map.tufts[0]
+	_game.chick.position = FoodFixture.grass(_game)
 	_game.act()
 	GameFixture.run(_game, 0.3)
 	_game.act()

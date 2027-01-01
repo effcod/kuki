@@ -62,7 +62,7 @@ func test_peep_costs_nothing_and_stops_nothing() -> void:
 		_game.peep()
 		GameFixture.run(_game, 0.5, Vector2.RIGHT)
 		assert_float(_game.chick.position.x).is_greater(from.x + 0.5)
-		_game.chick.position = _game.map.tufts[0]
+		_game.chick.position = FoodFixture.grass(_game)
 		_game.act()
 		GameFixture.run(_game, 0.2)
 		_game.peep()
@@ -248,7 +248,7 @@ func test_button_covers_no_other_one() -> void:
 	var controls := _open_main(&"red").get_node("Ui/Controls") as Controls
 	var peep := controls.peep_center()
 	assert_float(peep.distance_to(controls.pet_center())).is_greater(40.0 + 46.0)
-	assert_float(peep.distance_to(controls.jump_center())).is_greater(40.0 + 44.0)
+	assert_float(peep.distance_to(controls.small_center())).is_greater(40.0 + 44.0)
 	assert_float(peep.distance_to(controls.main_center())).is_greater(40.0 + 1.13 * 74.0)
 
 

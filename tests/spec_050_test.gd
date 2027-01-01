@@ -14,7 +14,7 @@ const USED: Array[Array] = [
 	[&"meadow", &"open_stump", &"stump", &"take"],
 	[&"meadow", &"", &"rock", &"push"],
 	[&"meadow", &"worm", &"worm", &"dig"],
-	[&"meadow", &"", &"tuft", &"dig"],
+	[&"meadow", &"dug", &"dug", &"dig"],
 	[&"meadow", &"", &"food_log", &"dig"],
 	[&"meadow", &"sickle", &"grass", &"cut"],
 	[&"meadow", &"letter", &"mailbox", &"take"],
@@ -27,7 +27,8 @@ const USED: Array[Array] = [
 	[&"wolf_forest", &"rod", &"water", &"fish"],
 	[&"wolf_forest", &"fish", &"trapped_wolf", &"throw"],
 	[&"wolf_forest", &"key", &"trapped_wolf", &"open"],
-	[&"wolf_forest", &"", &"tuft", &"dig"],
+	[&"wolf_forest", &"dug", &"dug", &"dig"],
+	[&"bear_forest", &"dug", &"dug", &"dig"],
 	[&"bear_forest", &"", &"log", &"push"],
 ]
 
@@ -443,6 +444,8 @@ func _prepare(ready: StringName) -> void:
 			meadow.stump.is_open = true
 		&"worm":
 			_roll_a_rock()
+		&"dug":
+			FoodFixture.worm(_game)
 		&"sickle":
 			chick.things = [&"sickle"]
 		&"letter":

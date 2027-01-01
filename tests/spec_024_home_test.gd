@@ -48,8 +48,6 @@ func test_mother_stands_in_nobodys_way() -> void:
 	for i in map.path.size() - 1:
 		var near := Geometry2D.get_closest_point_to_segment(at, map.path[i], map.path[i + 1])
 		assert_float(near.distance_to(at)).is_greater(radius + 0.7)
-	for tuft in map.tufts:
-		assert_float(at.distance_to(tuft)).is_greater(radius + FoodSpot.RADIUS)
 	for obstacle in map.obstacles:
 		var gap := at.distance_to(obstacle.position) - obstacle.radius - radius
 		assert_float(gap).override_failure_message("Moc blízko: %s" % obstacle.kind).is_greater(0.1)

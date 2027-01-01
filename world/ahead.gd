@@ -39,6 +39,11 @@ const FILES: Array[String] = [
 ]
 ## Co je na víc mapách.
 const COMMON: Array[String] = [
+	"res://assets/animals/worm_model.glb",
+	"res://assets/animals/worm_model.png",
+	"res://assets/animals/worm_model_blink.png",
+	"res://assets/animals/worm_model_rainbow.png",
+	"res://assets/animals/worm_model_rainbow_blink.png",
 	"res://assets/ground/grass.png",
 	"res://assets/ground/noise.png",
 	"res://assets/ground/soil.png",

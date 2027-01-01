@@ -906,7 +906,6 @@
 3874 ! jumped -14.55;1.60 0
 3875 nabídka: 
 3875 kuřátko: -14.74;1.60 -180° jump  výška 0.17
-3880 nabídka: dig
 3880 kuřátko: -15.20;1.60 -180° jump  výška 0.41
 3885 kuřátko: -15.67;1.60 -180° jump  výška 0.41
 3885 vlk v pasti: 3.20;-1.50 171° trapped fish
@@ -918,7 +917,6 @@
 3905 hra: wolf_forest den 1 energie 0.97 srdíčka 3/3
 3905 kuřátko: -16.98;1.60 -180° jump  výška 0.36
 3910 kuřátko: -17.44;1.60 -180° jump  výška 0.46
-3915 nabídka: 
 3915 kuřátko: -17.91;1.60 -180° jump  výška 0.32
 3915 vlk v pasti: 3.20;-1.50 172° trapped fish
 3920 ! landed -18.38;1.60 0
@@ -2216,7 +2214,6 @@
 9190 hra: wolf_forest den 1 energie 0.92 srdíčka 3/3
 9190 kuřátko: -16.94;0.76 45° jump  výška 0.37
 9190 vlk v pasti: 3.20;-1.50 174° trapped fish
-9195 nabídka: dig
 9195 kuřátko: -16.61;1.09 45° jump  výška 0.62
 9195 vlk v pasti: 3.20;-1.50 173° trapped fish
 9200 kuřátko: -16.28;1.42 45° jump  výška 0.61
@@ -2232,7 +2229,6 @@
 9220 vlk v pasti: 3.20;-1.50 168° trapped fish
 9225 kuřátko: -15.68;3.14 90° jump  výška 0.60
 9225 vlk v pasti: 3.20;-1.50 166° trapped fish
-9230 nabídka: 
 9230 kuřátko: -15.68;3.60 90° jump  výška 0.65
 9230 vlk v pasti: 3.20;-1.50 165° trapped fish
 9235 kuřátko: -15.68;4.07 90° jump  výška 0.46
@@ -2255,13 +2251,11 @@
 9295 vlk v pasti: 3.20;-1.50 164° trapped fish
 9300 kuřátko: -15.68;3.32 -90° walk
 9300 vlk v pasti: 3.20;-1.50 166° trapped fish
-9305 nabídka: dig
 9305 kuřátko: -15.68;2.86 -90° walk
 9305 vlk v pasti: 3.20;-1.50 167° trapped fish
 9310 kuřátko: -15.40;2.67 0° walk
 9313 ! jumped -15.22;2.67 0
 9315 kuřátko: -14.94;2.67 0° jump  výška 0.31
-9320 nabídka: 
 9320 kuřátko: -14.47;2.67 0° jump  výška 0.63
 9325 nabídka: push
 9325 kuřátko: -14.00;2.67 0° jump  výška 0.70

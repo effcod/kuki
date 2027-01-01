@@ -215,7 +215,7 @@ func test_fish_and_the_fed_wolf_are_saved_at_once() -> void:
 		assert_str(String(_game.context())).is_equal("key")
 
 
-## Jídlo platí do rána, i když se hra mezitím vypne. Bez něj by po noci doma vstalo unavené.
+## Jídlo platí do rána, i když se hra mezitím vypne. Bez něj unavené po noci doma nevstane plné sil.
 func test_food_of_the_day_counts_after_loading() -> void:
 	for id in CHICKS:
 		for has_eaten: bool in [true, false]:
@@ -226,6 +226,7 @@ func test_food_of_the_day_counts_after_loading() -> void:
 			assert_bool(_game.has_eaten).is_equal(has_eaten)
 			_game.visit(&"meadow")
 			_game.chick.position = GameFixture.nest(_game)
+			_game.chick.energy.value = 0.1
 			_game._night.fall_asleep(_game.level, true)
 			GameFixture.run(_game, Game.SLEEP_SECONDS + 0.2)
 			assert_int(_game.clock.day).is_equal(2)

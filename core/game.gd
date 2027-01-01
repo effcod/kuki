@@ -66,6 +66,13 @@ var is_new: bool:
 var main_action: StringName:
 	get:
 		return _actions.main(level)
+## Všechno, co se tady dá dělat, i hrabání v trávě. To má malé tlačítko nad velkým.
+var nearby: StringName:
+	get:
+		var is_busy := hatching or finale or is_defeated()
+		if not is_busy and _actions.may_dig_grass(level):
+			return ChickActions.GRASS
+		return context()
 ## Vzlétne kuřátko, když teď hráč stiskne skok?
 var will_fly: bool:
 	get:
@@ -196,13 +203,18 @@ func _arrive() -> void:
 		# Místo ke skoku může být až na druhém břehu, odtud by skočilo do vody.
 		if level.song.reaches(chick.position, goal.looks_to()):
 			jump()
+	elif goal.what == TapThings.DUG and goal.then == TapGoal.Then.ACT:
+		act(ChickActions.GRASS)
 	elif goal.then == TapGoal.Then.ACT and not main_action.is_empty():
 		act()
 
 
-## Udělá to, co nabízí místo. Když nenabízí nic, kuřátko zkusí hrabat.
-func act() -> void:
+## Udělá to, co nabízí místo. Když nenabízí nic, kuřátko hrabe v trávě, je-li tu nějaká. S only
+## udělá jedině to, a jen když se to nabízí, třeba hrabání v trávě.
+func act(only: StringName = &"") -> void:
 	_tap_walk.stop()
+	if not only.is_empty() and only != nearby:
+		return
 	if help() or is_defeated():
 		return
 	if context() == ChickActions.WHISTLE:
@@ -222,7 +234,7 @@ func _repeat_press(delta: float) -> void:
 	var what := _actions.take_press(delta, level)
 	if what == ChickActions.JUMP:
 		jump()
-	elif not what.is_empty() and what == context():
+	elif not what.is_empty() and what == nearby:
 		act()
 
 
@@ -338,7 +350,7 @@ func _tick_hatching(delta: float) -> void:
 	if not hatching.is_over():
 		return
 	if hatching.was_alone():
-		chick.energy.rest(false, 0)
+		chick.energy.value = Energy.AFTER_BAD_NIGHT
 	hatching = null
 	chick.remember(Progress.NOT_WALKED)
 	_walk.put(chick.position)
@@ -438,13 +450,15 @@ func _tick_advice(delta: float) -> void:
 		advice.forget()
 		return
 	var is_bedtime := is_sleepy and not _night.is_still_home
-	for event in advice.tick(delta, level, wolf, is_bedtime, context):
+	var offered := func() -> StringName: return nearby
+	for event in advice.tick(delta, level, wolf, is_bedtime, offered):
 		_announce(event)
 
 
 ## Jídlo dorůstá všude, ale slyšet a vidět je jen to, které je na mapě s kuřátkem.
 func _tick_food(delta: float) -> void:
 	for visited: Level in _levels.values():
+		visited.dug.tick(delta)
 		for event in visited.food.tick(delta):
 			if visited == level:
 				_announce(event)
@@ -464,7 +478,7 @@ func _tick_beetles(delta: float) -> void:
 	for beetle in beetles:
 		var who := beetle.character
 		for event in beetle.tick(delta, is_calm and not clock.is_dusk(), _actions.grabbed):
-			has_eaten = true
+			has_eaten = has_eaten or event.kind == Beetle.EATEN
 			if is_going and _tap_walk.goal.who == who:
 				_tap_walk.stop()
 			_announce(event)

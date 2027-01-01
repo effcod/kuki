@@ -101,8 +101,11 @@ func _rest(bone_name: StringName) -> Transform3D:
 
 ## Ohne kost o úhly v osách modelu, ať je sama natočená jakkoli.
 func _bend(bone_name: StringName, angles: Vector3) -> void:
-	var bone := _skeleton.find_bone(bone_name)
-	var rest := _skeleton.get_bone_global_rest(bone).basis.orthonormalized()
+	bend(_skeleton, _skeleton.find_bone(bone_name), angles)
+
+
+static func bend(skeleton: Skeleton3D, bone: int, angles: Vector3) -> void:
+	var rest := skeleton.get_bone_global_rest(bone).basis.orthonormalized()
 	var turn := rest.inverse() * Basis.from_euler(angles) * rest
-	var own := _skeleton.get_bone_rest(bone).basis.get_rotation_quaternion()
-	_skeleton.set_bone_pose_rotation(bone, own * turn.get_rotation_quaternion())
+	var own := skeleton.get_bone_rest(bone).basis.get_rotation_quaternion()
+	skeleton.set_bone_pose_rotation(bone, own * turn.get_rotation_quaternion())

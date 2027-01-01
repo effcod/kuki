@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccputw6ap5t1a"
-path="res://.godot/imported/rainbow_worm.png-63632d5b4704eeda4cff93b626b2af0d.ctex"
+uid="uid://djuowlgwu8pkj"
+path="res://.godot/imported/worm_model.png-088dff42d0601e8061ec5871a417bc0c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animals/rainbow_worm.png"
-dest_files=["res://.godot/imported/rainbow_worm.png-63632d5b4704eeda4cff93b626b2af0d.ctex"]
+source_file="res://assets/animals/worm_model.png"
+dest_files=["res://.godot/imported/worm_model.png-088dff42d0601e8061ec5871a417bc0c.ctex"]
 
 [params]
 
@@ -24,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5

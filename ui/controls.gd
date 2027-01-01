@@ -2,10 +2,12 @@ class_name Controls
 extends Control
 ## Dotyk i klávesnice. Tažení prstem kdekoli určuje směr, vpravo dole jsou tlačítka.
 ## Velké tlačítko a mezerník udělají to, co ukazuje ikona: činnost, když ji místo nabízí, jinak
-## skok. Vedle činnosti je skok na malém tlačítku a na Shiftu je pořád. Vlevo jsou věci u kuřátka,
-## viz ThingColumn.
+## skok. Malé tlačítko nad ním má to druhé: vedle činnosti skok, vedle skoku hrabání v trávě. Na
+## Shiftu je skok pořád a na E všechno kromě něj. Vlevo jsou věci u kuřátka, viz ThingColumn.
 
 signal action_pressed
+## Malé tlačítko s hrabáním v trávě.
+signal dig_pressed
 signal jump_pressed
 signal pet_pressed
 signal whistle_pressed
@@ -26,7 +28,7 @@ const TAPS: Array[Vector2] = [Vector2(DEAD_ZONE, 1.5), Vector2(30.0, 0.45), Vect
 ## aspoň tak daleko.
 const TAPPING_DEAD_ZONE := 45.0
 const MAIN_RADIUS := 74.0
-const JUMP_RADIUS := 44.0
+const SMALL_RADIUS := 44.0
 const PET_RADIUS := 46.0
 const PEEP_RADIUS := 40.0
 const SKIP_RADIUS := 34.0
@@ -35,6 +37,13 @@ const HINT_SECONDS := 1.1
 const DIGITS := 9
 const NO_FINGER := -1
 const JUMPS: Array[StringName] = [&"jump", &"fly"]
+## Co dělá malé tlačítko.
+const DIG := &"dig"
+const JUMP := &"jump"
+## Kdo na malé tlačítko už mířil, když se na něm vyměnilo hrabání za skok nebo naopak, nesmí
+## zmáčknout to druhé. Nová věc proto funguje až za tuhle chvíli po tom, co zmizela stará.
+const SWAP_SECONDS := 0.35
+const SMALL_SPEED := 6.0
 ## Velké tlačítko poskočí, když se na něm objeví nebo z něj zmizí činnost. Nová ikona je na něm
 ## hned celá, ať je vidět, co stisk udělá.
 const POP_SECONDS := 0.3
@@ -48,6 +57,8 @@ const SPENT := Color(0.62, 0.64, 0.7, 0.75)
 ## Co místo nabízí, prázdné znamená, že velké tlačítko skáče.
 var action_icon: StringName = &""
 var jump_icon: StringName = &"jump"
+## Kuřátko stojí v zelené trávě a může v ní hrabat.
+var offers_dig: bool = false
 ## V úvodu hráč jen ťuká. Z tlačítek zůstane přeskočení, a když se dá kuřátko pohladit, i pohlazení.
 var is_story: bool = false
 var offers_pet: bool = false
@@ -69,6 +80,8 @@ var hints_flap: bool = false
 var is_flap_spent: bool = false
 ## Kuřátko právě poradilo činnost, která je na velkém tlačítku.
 var hints_action: bool = false
+## Hladové kuřátko si má vyhrabat žížalku v trávě.
+var hints_dig: bool = false
 ## Hra čeká na rychlé klepnutí kamkoli. Platí pak už dotek každého prstu, ne až jeho zvednutí.
 var wants_taps: bool = false:
 	set(value):
@@ -98,13 +111,16 @@ var _held: float = 0.0
 var _seconds: float = 0.0
 ## Dotek už se jako klepnutí ohlásil, zvednutí prstu ho nesmí ohlásit podruhé.
 var _is_tap_told: bool = false
-## Jak velké je velké tlačítko a malý skok, od 0.0 do 1.0.
+## Jak velké je velké a malé tlačítko, od 0.0 do 1.0.
 var _main_size: float = 1.0
-var _jump_size: float = 0.0
+var _small_size: float = 0.0
+## Co je na malém tlačítku vidět, i když zrovna mizí, a jak dlouho už to vidět není.
+var _small: StringName = &""
+var _small_gone: float = INF
 var _shown_main: StringName = &""
 var _pop_left: float = 0.0
 var _pressed_glow: Dictionary[StringName, float] = {
-	&"main": 0.0, &"jump": 0.0, &"pet": 0.0, &"peep": 0.0
+	&"main": 0.0, &"small": 0.0, &"pet": 0.0, &"peep": 0.0
 }
 
 
@@ -138,16 +154,11 @@ func main_icon() -> StringName:
 	return &"" if wants_taps else jump_icon
 
 
-## Malý skok je vidět, jen když je na velkém tlačítku něco jiného a skočit přitom jde.
-func offers_jump() -> bool:
-	return not action_icon.is_empty() and not wants_taps
-
-
 func main_center() -> Vector2:
 	return size - Vector2(100, 100)
 
 
-func jump_center() -> Vector2:
+func small_center() -> Vector2:
 	return size - Vector2(100, 230)
 
 
@@ -164,7 +175,16 @@ func skip_center() -> Vector2:
 	return Vector2(size.x - 58, 54)
 
 
-## Kde na obrazovce tlačítka jsou. Bubliny a jmenovky postav se jim vyhnou. Malý skok má místo
+## Co má být na malém tlačítku: skok, hrabání v trávě, nebo nic.
+func small_action() -> StringName:
+	if wants_taps:
+		return &""
+	if not action_icon.is_empty():
+		return JUMP
+	return DIG if offers_dig else &""
+
+
+## Kde na obrazovce tlačítka jsou. Bubliny a jmenovky postav se jim vyhnou. Malé tlačítko má místo
 ## pořád, bubliny by jinak s každou nabídkou uskočily.
 func taken() -> Array[Rect2]:
 	if is_story:
@@ -174,7 +194,7 @@ func taken() -> Array[Rect2]:
 		return story
 	var areas: Array[Rect2] = [
 		_area(main_center(), MAIN_RADIUS),
-		_area(jump_center(), JUMP_RADIUS),
+		_area(small_center(), SMALL_RADIUS),
 		_area(pet_center(), PET_RADIUS),
 	]
 	if offers_peep:
@@ -199,10 +219,23 @@ func _process(delta: float) -> void:
 			_pop_left = POP_SECONDS
 		_shown_main = icon
 	_main_size = move_toward(_main_size, 0.0 if icon.is_empty() else 1.0, delta * 6.0)
-	_jump_size = move_toward(_jump_size, 1.0 if offers_jump() else 0.0, delta * 6.0)
+	_tick_small(delta)
 	for button in _pressed_glow:
 		_pressed_glow[button] = move_toward(_pressed_glow[button], 0.0, delta * 5.0)
 	queue_redraw()
+
+
+## Stará věc z malého tlačítka nejdřív zmizí, teprve potom naroste nová.
+func _tick_small(delta: float) -> void:
+	var wanted := small_action()
+	if _small_size <= 0.0:
+		_small_gone += delta
+		if not wanted.is_empty() and (wanted == _small or _small_gone >= SWAP_SECONDS):
+			_small = wanted
+	var is_shown := not wanted.is_empty() and wanted == _small
+	_small_size = move_toward(_small_size, 1.0 if is_shown else 0.0, delta * SMALL_SPEED)
+	if _small_size > 0.0:
+		_small_gone = 0.0
 
 
 func _input(event: InputEvent) -> void:
@@ -259,8 +292,8 @@ func _finger_down(finger: int, at: Vector2) -> void:
 		return
 	if not main_icon().is_empty() and at.distance_to(main_center()) <= MAIN_RADIUS:
 		_press_main()
-	elif _is_jump_seen() and at.distance_to(jump_center()) <= JUMP_RADIUS:
-		_press_jump()
+	elif _is_small_there() and at.distance_to(small_center()) <= SMALL_RADIUS:
+		_press_small()
 	elif at.distance_to(pet_center()) <= PET_RADIUS:
 		_press_pet()
 	elif offers_peep and at.distance_to(peep_center()) <= PEEP_RADIUS:
@@ -356,20 +389,36 @@ func _press_main() -> void:
 		_press_action()
 
 
+## Klávesa udělá, co místo nabízí, a v trávě hrabe.
 func _press_action() -> void:
-	_pressed_glow[&"main"] = 1.0
+	if not action_icon.is_empty():
+		_pressed_glow[&"main"] = 1.0
+	elif offers_dig:
+		_pressed_glow[&"small"] = 1.0
 	action_pressed.emit()
+
+
+## Platí, co je na tlačítku vidět. Mezi výměnou nedělá nic.
+func _press_small() -> void:
+	var does := _small if _small_size > 0.0 else small_action()
+	if does != _small and _small_gone < SWAP_SECONDS:
+		return
+	if does == JUMP:
+		_press_jump()
+	elif does == DIG:
+		_pressed_glow[&"small"] = 1.0
+		dig_pressed.emit()
 
 
 func _press_jump() -> void:
 	if not is_flap_spent:
-		_pressed_glow[&"jump" if offers_jump() else &"main"] = 1.0
+		_pressed_glow[&"small" if small_action() == JUMP else &"main"] = 1.0
 	jump_pressed.emit()
 
 
-## Dokud malý skok mizí, pořád platí, prst na něj už mířil.
-func _is_jump_seen() -> bool:
-	return offers_jump() or _jump_size > 0.0
+## Dokud to, co na malém tlačítku bylo, mizí, pořád platí, prst na to už mířil.
+func _is_small_there() -> bool:
+	return not small_action().is_empty() or _small_size > 0.0
 
 
 func _press_pet() -> void:
@@ -415,10 +464,7 @@ func _draw() -> void:
 			_draw_tap_hint()
 		return
 	_draw_main()
-	if _jump_size > 0.0:
-		var radius := JUMP_RADIUS * _jump_size * (_flap_beat() if hints_flap else 1.0)
-		var tint := SPENT if is_flap_spent else Color.WHITE
-		_draw_button(jump_center(), radius, jump_icon, _pressed_glow[&"jump"], 1.0, tint)
+	_draw_small()
 	_draw_button(pet_center(), PET_RADIUS, &"pet", _pressed_glow[&"pet"])
 	if offers_peep:
 		_draw_button(peep_center(), PEEP_RADIUS, &"peep", _pressed_glow[&"peep"])
@@ -452,6 +498,20 @@ func _draw_main() -> void:
 	var radius := MAIN_RADIUS * _main_size * grows
 	var icon_grows := 1.0 + pop * POP_ICON
 	_draw_button(main_center(), radius, _shown_main, _pressed_glow[&"main"], icon_grows, tint)
+
+
+func _draw_small() -> void:
+	if _small_size <= 0.0:
+		return
+	var icon := _small
+	var grows := _beat() if hints_dig else 1.0
+	var tint := Color.WHITE
+	if _small == JUMP:
+		icon = jump_icon
+		grows = _flap_beat() if hints_flap else 1.0
+		tint = SPENT if is_flap_spent else tint
+	var radius := SMALL_RADIUS * _small_size * grows
+	_draw_button(small_center(), radius, icon, _pressed_glow[&"small"], 1.0, tint)
 
 
 ## Jak je tlačítko, které hráč teď potřebuje, zrovna velké.

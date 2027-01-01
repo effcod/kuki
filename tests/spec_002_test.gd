@@ -154,8 +154,8 @@ func test_night_inside_counts_as_sleep_at_home() -> void:
 func test_button_changes_with_the_place() -> void:
 	_game.chick.position = Vector2(-4, 1.2)
 	assert_str(String(_game.context())).is_empty()
-	for tuft in _game.map.tufts:
-		_game.chick.position = tuft
+	for place in _game.map.food_logs:
+		_game.chick.position = place + Vector2(0, 0.95)
 		assert_str(String(_game.context())).is_equal("dig")
 	_game.chick.position = _shore()
 	assert_str(String(_game.context())).is_equal("drink")

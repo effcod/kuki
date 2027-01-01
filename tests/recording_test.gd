@@ -6,8 +6,9 @@ extends GdUnitTestSuite
 const COVERS: Dictionary[StringName, Array] = {
 	&"story_red_hard":
 	[
-		"! tuft_raked",
+		"! grass_dug",
 		"! worm_found",
+		"! white_feather_found",
 		"! petted",
 		"! spider_bit",
 		"! heart_lost",
@@ -17,9 +18,10 @@ const COVERS: Dictionary[StringName, Array] = {
 	],
 	&"story_rainbow_easy":
 	[
-		"! white_feather_found",
 		"! petted",
+		"! grass_dug",
 		"! worm_found",
+		"! white_feather_found",
 		"! bitten",
 		"! song_done",
 		"! family_met",
@@ -32,6 +34,7 @@ const COVERS: Dictionary[StringName, Array] = {
 	# Ráno 3 přijde bez spánku, ráno 4 po spánku.
 	&"friend":
 	[
+		"! white_feather_found",
 		"! wolf_came",
 		"! friend_answered",
 		"druhé: ",

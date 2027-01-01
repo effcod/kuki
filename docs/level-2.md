@@ -46,11 +46,11 @@ myška je zase v pavučině a klíč má u sebe ([014](specs/014-hearts-and-wolf
 
 | Kdy | Jídlo | Spánek |
 |---|---|---|
-| než kuřátko pomůže myšce | trsy a pařez tady i doma na louce | jen doma |
+| než kuřátko pomůže myšce | tráva a pařez tady i doma na louce | jen doma |
 | potom | totéž | doma i ve hnízdě, hra se uloží |
 | po vyhrabání listí z dutého kmene | navíc žížalky v kmeni | doma i ve hnízdě |
 
-Jídlo v trávě je tu od 0.3.0 ([062](specs/062-worm-tufts.md), [063](specs/063-logs-and-rainbow-worms.md)). Předtím tu před vyhrabáním listí žádné nebylo
+Jídlo v trávě je tu od 0.3.0 ([068](specs/068-dig-in-grass.md), [063](specs/063-logs-and-rainbow-worms.md)). Předtím tu před vyhrabáním listí žádné nebylo
 a výprava stála na tom, jestli kuřátko stihne návrat. Pomoc myšce má pořád velkou odměnu: hnízdo.
 Kdo v něm chce vstát s plnou energií, musí ten den něco sníst (H41), je jedno kde.
 Ve hnízdě si kuřátko lehne dovnitř a druhé, když už s ním chodí, vedle něj (H260, H261).

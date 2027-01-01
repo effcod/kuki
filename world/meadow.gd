@@ -22,6 +22,9 @@ const WIDE_THINGS: Dictionary[StringName, Array] = {
 }
 ## Místo před kmenem nebo pařezem, kam z něj spadne kůra a žížalka.
 const BEFORE_LOG := Vector2(0, 0.65)
+## Jak dlouho je nalezená žížalka vidět.
+const FOUND_SECONDS := 0.9
+const WORM_SIZE := 0.8
 const LANTERN_WIDTH := 1.6
 ## Na kolik kroků se kreslení rostlin rozdělí. Kolik druhů vyroste, se předem neví.
 const CROWD_STEPS := 8
@@ -65,6 +68,10 @@ var sits_at: Vector2 = Vector2.INF
 var wildlife: Wildlife
 ## Podle čeho se rostliny rozmístí. Testy zkoušejí i jiná rozmístění, než jaké má hra.
 var planting: int = 11
+## Hnědá půda, kterou kuřátko vyhrabalo v trávě, viz DugView.holes. Kreslí ji zem, proto na ní
+## sedí barva trávy, stíny i noc, a rostliny na ní zmizí.
+var holes := PackedVector4Array():
+	set = _show_holes
 
 var _map: MapData
 ## Společná s MeadowPlants, hlína se rozlétá podle toho, co z ní po sázení zbylo.
@@ -79,6 +86,8 @@ var _ground := ShaderMaterial.new()
 var _is_way_open: bool = false
 var _is_soil_covered: bool = false
 var _tree: Sprite3D
+## Všechno, co na vyhrabané půdě přestane růst.
+var _growing: Array[ShaderMaterial] = []
 ## Lucerny na mapě, svítí jen za šera a v noci.
 var _lanterns: Array[Lantern] = []
 
@@ -108,6 +117,7 @@ func build_steps(map: MapData) -> Array[Callable]:
 		steps.append(_show_crowds.bind(step))
 	steps.append(_show_uncut)
 	steps.append(_add_ways)
+	steps.append(_find_growing)
 	steps.append_array(in_parts(_place_things, _map.obstacles.size(), THINGS_AT_ONCE))
 	steps.append(_place_wide_things)
 	if _map.has_home():
@@ -199,6 +209,17 @@ func refresh(grass_left: float, darkness: float, is_soil_covered: bool = false) 
 		lantern.shine(darkness)
 
 
+func _show_holes(now: PackedVector4Array) -> void:
+	if now == holes:
+		return
+	holes = now.duplicate()
+	var all := now.duplicate()
+	all.resize(DugView.MOST)
+	for paint: ShaderMaterial in [_ground] + _growing:
+		paint.set_shader_parameter("holes", all)
+		paint.set_shader_parameter("hole_count", now.size())
+
+
 ## Dub s veverkou i ten s úlem jsou velké a kuřátko za nimi zmizí celé. Dokud tam je, je přes ně
 ## vidět.
 func show_behind_tree(at: Vector2, delta: float) -> void:
@@ -218,10 +239,10 @@ func show_behind_tree(at: Vector2, delta: float) -> void:
 	_tree.sorting_offset = 0.0 if is_whole else DRAW_GAP * (_plants.crowds.size() + 1)
 
 
-## Žížalka vykoukne, když ji kuřátko najde.
-func show_worm(at: Vector2, picture: String = "animals/worm") -> void:
-	# V trsu trávy hned před ním, v záhonu vedle kuřátka, aby byla vidět, ale pořád v hlíně.
-	var place := at + (BEFORE_LOG if _map.food_logs.has(at) else Vector2(0, 0.2))
+## Žížalka vykoukne, když ji kuřátko najde u kmene nebo v záhonu.
+func show_worm(at: Vector2, is_rainbow: bool) -> void:
+	# Hned před kmenem, v záhonu vedle kuřátka, aby byla vidět, ale pořád v hlíně.
+	var place := at + BEFORE_LOG
 	var soil := _map.soil_at(at)
 	if soil >= 0:
 		place = at + Vector2(0.75, 0.3)
@@ -229,21 +250,20 @@ func show_worm(at: Vector2, picture: String = "animals/worm") -> void:
 		if center.x < at.x:
 			place.x = at.x - 0.75
 		place = center + (place - center).limit_length(_map.soils[soil].z * 0.9)
-	var worm := Picture.stand(self, picture, place, 0.75, 0.1)
-	var tween := worm.create_tween()
-	tween.tween_property(worm, "scale", Vector3.ONE, 0.15).from(Vector3(1, 0.1, 1))
-	tween.tween_property(worm, "scale", Vector3(0.8, 0.05, 1), 0.25).set_delay(0.5)
-	tween.tween_callback(worm.queue_free)
+	_peek(place, is_rainbow, FOUND_SECONDS)
 
 
 ## Žížalka sama vykoukne z hlíny, chvíli se rozhlíží a schová se.
 func peek_worm(at: Vector2) -> void:
-	var worm := Picture.stand(self, "animals/worm", at + Vector2(0, 0.2), 0.75, 0.1)
+	_peek(at + Vector2(0, 0.2), false, WormBody.PEEK_SECONDS)
+
+
+func _peek(at: Vector2, is_rainbow: bool, seconds: float) -> void:
+	var worm := WormBody.new(at, WORM_SIZE)
+	worm.is_rainbow = is_rainbow
+	add_child(worm)
 	var tween := worm.create_tween()
-	tween.tween_property(worm, "scale", Vector3.ONE, 0.3).from(Vector3(1, 0.05, 1))
-	var sway := func(t: float) -> void: worm.rotation.z = 0.14 * sin(t * 3.0 * TAU)
-	tween.tween_method(sway, 0.0, 1.0, 2.0)
-	tween.tween_property(worm, "scale", Vector3(0.8, 0.05, 1), 0.25)
+	tween.tween_method(worm.peek_once, 0.0, 1.0, seconds)
 	tween.tween_callback(worm.queue_free)
 
 
@@ -329,6 +349,14 @@ func _add_ways() -> void:
 	add_child(_uncut)
 	add_child(_mown)
 	_open_ways(false)
+
+
+## Rostliny, na kterých holes něco mění. Stromy ne, pod těmi se hrabat nedá.
+func _find_growing() -> void:
+	for crowd: MultiMeshInstance3D in find_children("*", "MultiMeshInstance3D", true, false):
+		var paint := crowd.multimesh.mesh.surface_get_material(0) as ShaderMaterial
+		if paint and paint.get_shader_parameter("yields") == 1.0 and not _growing.has(paint):
+			_growing.append(paint)
 
 
 ## Cestička vede průchodem dál za okraj mapy. V zarostlém až potom, co ho kuřátko poseká.

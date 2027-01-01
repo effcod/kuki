@@ -162,7 +162,11 @@ func _is_by_danger() -> bool:
 
 
 func _is_alarmed() -> bool:
-	return bear.is_hunting() or bear.phase in [&"stirring", &"watching", &"searching"]
+	return is_hunted or bear.phase in [&"stirring", &"watching", &"searching"]
+
+
+func _is_hunted() -> bool:
+	return bear.is_hunting()
 
 
 ## Při přivítání tlačítka nic nedělají, ať hráč mačká cokoli.

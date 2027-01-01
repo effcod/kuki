@@ -93,7 +93,7 @@ func test_any_step_or_press_ends_it_at_once() -> void:
 		assert_str(String(_main._chick.pastime.doing)).is_empty()
 		_watch(1.5)
 		_wait_for_play()
-		_game.chick.position = _game.map.tufts[0]
+		_game.chick.position = FoodFixture.grass(_game)
 		_game.act()
 		_main._process(TICK)
 		assert_str(String(_main._chick._action)).is_equal("dig")

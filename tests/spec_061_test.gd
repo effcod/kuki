@@ -90,7 +90,7 @@ func test_nobody_falls_asleep_on_the_way() -> void:
 
 func test_digging_is_finished_before_the_sleep() -> void:
 	_open()
-	_game.chick.position = FoodFixture.tuft(_game)
+	_game.chick.position = FoodFixture.worm(_game)
 	_game.clock.time = DayClock.NIGHT
 	_game.chick.energy.value = 0.1
 	_run(Night.DOZES_AFTER - 0.2)

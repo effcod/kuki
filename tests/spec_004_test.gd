@@ -46,10 +46,13 @@ func _push_stone() -> void:
 	_run(MeadowLevel.PUSH_SECONDS + 1.0)
 
 
-func test_worm_adds_two_thirds_and_tuft_has_only_one() -> void:
+func test_worm_adds_two_thirds_and_digging_costs_a_bit() -> void:
 	for expected: float in [0.66 - 0.0067, -0.0067]:
 		_game.chick.energy.value = 0.3
-		_dig_at(FoodFixture.tuft(_game))
+		var soil := FoodFixture.worm(_game)
+		if expected < 0.0:
+			_game.level.dug.luck = func() -> float: return 1.0
+		_dig_at(soil)
 		assert_float(_game.chick.energy.value).is_equal_approx(0.3 + expected, 0.001)
 
 
@@ -113,8 +116,6 @@ func test_player_can_change_mind_on_the_ramp() -> void:
 
 
 func test_passing_by_the_house_does_not_pull_chick_inside() -> void:
-	# Bílé pírko u cesty by ho zastavilo.
-	_game.chick.remember(WhiteFeather.deed(_game.map))
 	_game.chick.position = _game.map.door
 	_run(1.5, Vector2.RIGHT)
 	assert_float(_game.chick.position.x).is_greater(_game.map.door.x + 2.0)

@@ -13,7 +13,8 @@ var _bot: StoryBot
 var _saved: Dictionary
 
 
-## Jde jen za příběhem: nejí, nehladí se a spát nechodí, usne, leda když ho uspí hra sama.
+## Jde jen za příběhem: nejí, nehladí se, bílé pírko mine a spát nechodí, usne, leda když ho uspí
+## hra sama.
 ## Dohrát se musí i tak a na číslech energie, na jídle ani na délce dne pak test nezávisí.
 class HurriedBot:
 	extends StoryBot
@@ -40,8 +41,15 @@ func _load(name: String, chick: StringName, difficulty: StringName) -> void:
 	var path := GameFixture.save_path()
 	DirAccess.copy_absolute(FOLDER % [_version, name], path)
 	_saved = JSON.parse_string(FileAccess.get_file_as_string(path))
+	# Pírko z louky se při načtení mění v to za lekníny (docs/specs/071-one-white-feather.md).
+	var deeds: Array = _saved["deeds"]
+	if deeds.has("white_feather_meadow"):
+		deeds.erase("white_feather_meadow")
+		if not deeds.has("white_feather_web_meadow"):
+			deeds.append("white_feather_web_meadow")
 	_bot = HurriedBot.new()
 	_bot.limit = LONGEST
+	_bot.takes_white_feather = false
 	# Hra pokračuje se svou náročností, i kdyby si hráč teď vybral druhou.
 	var other := DifficultyData.HARD if difficulty == DifficultyData.EASY else DifficultyData.EASY
 	_bot.open(chick, other, path)
@@ -131,4 +139,31 @@ func _finish() -> void:
 	_bot.play(func() -> bool: return _bot.game.chick.deeds.has(Letter.ENDED))
 	_bot.travel_to(&"bear_forest")
 	_bot.travel_to(&"meadow")
+	assert_str(_bot.trouble).is_empty()
+
+
+## Dojde za lekníny, kde leží jediné bílé pírko (docs/specs/071-one-white-feather.md). Kdo nějaké
+## měl, má dál jedno a tady už nic není, ostatní ho tu dostanou. Mávnout pak jde za let jednou.
+func _visit_the_feather(had_feather: bool) -> void:
+	_bot.travel_to(&"wolf_forest")
+	_bot.travel_to(&"web_meadow")
+	assert_bool(_bot.walk_to(_bot.game.map.white_feather, 0.5, 30.0)).is_true()
+	assert_bool(_bot.has_seen(WhiteFeather.FOUND)).is_equal(not had_feather)
+	assert_bool(_bot.game.level.offers_white_feather).is_false()
+	assert_int(_bot.game.chick.leap.feathers).is_equal(1)
+	assert_array(_bot.game.chick.deeds).not_contains([WhiteFeather.OLD_DEED])
+	var flaps: int = _bot.seen.get(&"flapped", 0)
+	_bot.wait_for(func() -> bool: return not _bot.is_busy(), 5.0)
+	# Podél břehu je na rozběh místo.
+	for _i in 90:
+		if _bot.game.will_fly:
+			break
+		_bot.step(Vector2.DOWN)
+	assert_bool(_bot.game.will_fly).is_true()
+	# Odraz, mávnutí, a potřetí už nic.
+	for _i in 3:
+		_bot.press(&"jump")
+		for _step in 8:
+			_bot.step(Vector2.DOWN)
+	assert_int(_bot.seen.get(&"flapped", 0)).is_equal(flaps + 1)
 	assert_str(_bot.trouble).is_empty()

@@ -23,11 +23,11 @@ Dřív byl mezerník vždycky skok a činnost měla vlastní tlačítko a kláve
 | kuřátko je v domečku | spaní se nabídne do 1,3 m od hnízda, tedy tam, kam dojde samo; u dveří a u fotografie se skáče |
 | kuřátko je v levelu 2 u travnatého domečku | spaní se nabídne také až do 1,3 m od místa na spaní |
 | kuřátko je v medvědím lese před dírou do křoví | spaní se nabídne také do 1,3 m, jen když medvěd leží aspoň 8 m daleko nebo už v lese není ([052](052-sleep-in-the-burrow.md)) |
-| myška u travnatého domečku ukáže hnízdo a dá kuřátku klíč | na velkém tlačítku je skok; ve dne se spaní nabídne, až když kuřátko s klíčem odejde aspoň 5 m od místa na spaní a vrátí se; od šera hned (H453) |
+| myška u travnatého domečku ukáže hnízdo a dá kuřátku klíč | dokud klíč nemá, je na velkém tlačítku ve dne skok; s klíčem se spaní nabídne, jakmile u místa na spaní chvíli klidně stojí, ve dne i v noci ([070](070-grass-house-and-morning.md)) |
 | hra se načte po ukázání hnízda, ale před klíčem | platí to stejně |
-| kuřátko u hnízda s klíčem přespí dřív, než odejde 5 m | ráno stačí z hnízda vyjít a vrátit se |
-| hra se načte a kuřátko stojí v travnatém domečku | na velkém tlačítku je skok, spaní se nabídne, až když kuřátko vyjde ven a vrátí se |
-| kuřátko u hnízda chodí nebo poskakuje | na velkém tlačítku zůstane skok; spaní se nabídne, až když půl vteřiny klidně stojí, po skoku až po vteřině a půl |
+| kuřátko u hnízda s klíčem přespí | ráno stačí z hnízda vyjít a vrátit se |
+| hra se načte a kuřátko stojí v travnatém domečku s klíčem | na velkém tlačítku je skok, spaní se nabídne, až když kuřátko vyjde ven a vrátí se |
+| kuřátko u hnízda chodí nebo poskakuje | na velkém tlačítku zůstane skok; spaní se nabídne, až když půl vteřiny klidně stojí, po skoku, hrabání a stisku E naprázdno až po vteřině a půl |
 | hráč u hnízda skáče v rytmu a přestane do půl vteřiny po tom, co se objeví měsíc | kuřátko neusne |
 | kuřátko usne samo, v noci nebo únavou | v celém domečku a do 2,3 m od travnatého spí jako doma, stejně jako dřív |
 | příběh v levelu 4 potřebuje vlka a kuřátko stojí u klády | velké tlačítko nabídne píšťalku místo dalšího strčení, jakmile kládu jednou zkusilo |

@@ -11,6 +11,7 @@ Kam hra míří a v jakém pořadí, říká [roadmap.md](roadmap.md). Předchoz
 |---|---|---|
 | **0.2.0** | ovládání, rada kam dál, dva jazyky a připomínky z telefonu ([zadání 040 až 053](specs/)) | hotovo, [přehled níž](#co-je-v-020) je to, co se do ní nevešlo |
 | **0.3.0** | sytá louka a první mávnutí ([zadání 060 až 067](specs/)) | hotová ke hraní, [co se odložilo](#odloženo-z-plánu-030) |
+| **0.3.1** | hrabání všude, jedno bílé pírko a opravy po hraní ([zadání 068 až 072](specs/)) | hotová ke hraní, [rozhodnutí](decisions.md#verze-031-hrabání-všude-a-opravy-po-hraní) |
 | bez verze | [zvířátka žijí vlastním životem](#hlavní-téma-030-zvířátka-žijí-vlastním-životem), k tomu N55, N56, [N59](#k-n59-pavouk-kuřátko-zamotá-a-myška-ho-vysvobodí) a N61; z [doplnění](#doplnění-po-srovnání-s-jinými-hrami) body 1, 2 a 6 | původní téma 0.3.0 (H421), nahradila ho sytá louka (H600) |
 | **0.4.0, 0.5.0 a 1.0** | [mapa světa, nové schopnosti, zmrzlý kraj a první bratr](#pořadí) | směr rozhodnutý (H424), podoba z větší části návrh AI |
 | bez verze | ostatní náměty v tomhle souboru | k probrání |
@@ -18,8 +19,8 @@ Kam hra míří a v jakém pořadí, říká [roadmap.md](roadmap.md). Předchoz
 **Už ve hře je:** kuřátko se baví samo, píp s odpověďmi, motýl z květin a lucerna ([032](specs/032-lively-meadow.md)),
 duhová žížalka ([031](specs/031-rainbow-worm.md)), kopání do oříšků (H317), tráva se před kuřátkem rozhrne (H363),
 myška a pavouk ve 3D (H400), myška, která v levelu 2 žije po svém (H401), celá hra anglicky ([047](specs/047-two-languages.md)),
-věci, které si kuřátko vezme do křídla ([043](specs/043-things-in-hand.md)), mávnutí za letu a dvě bílá pírka ([064](specs/064-wing-flap.md),
-[065](specs/065-white-feathers.md)), žížalky v trávě a v kmenech ([062](specs/062-worm-tufts.md), [063](specs/063-logs-and-rainbow-worms.md)),
+věci, které si kuřátko vezme do křídla ([043](specs/043-things-in-hand.md)), mávnutí za letu a bílé pírko ([064](specs/064-wing-flap.md),
+[071](specs/071-one-white-feather.md)), žížalky kdekoli v trávě a v kmenech ([068](specs/068-dig-in-grass.md), [063](specs/063-logs-and-rainbow-worms.md)),
 broučci ([067](specs/067-beetle.md)) a noc, ve které se nemusí spát ([061](specs/061-night-without-sleep.md)).
 
 Značky v tabulkách:
@@ -58,7 +59,7 @@ Hotové části z tabulky zmizely, popis je v zadáních 040 až 053. Kde je v t
 Při plánování 0.3.0 (1. 1. 2027) odloženo do dalších verzí. Co už číslo má, je jen odkaz.
 
 - houba, která vyhodí (N5), pavučina jako trampolína (N24), praporek doletu (N22)
-- další bílá pírka (k H656)
+- druhé bílé pírko hlídá medvěd v 0.4.0 (H740), ostatní bílá pírka až potom (k H656)
 - zdřímnutí, když se nic neděje (H611, N86)
 - zrušení tréninku opakováním (H651 ho nechává), volné přechody mezi mapami (H606), konec návratu na začátek levelu (H604), viz [roadmap.md](roadmap.md)
 
@@ -177,7 +178,7 @@ Zvířata žijí svým režimem, louka taky. Je vidět, kudy kuřátko šlo a co
 |---|---|---|---|---|
 | N37 ★♥ | **Pošlapaná tráva.** Kudy kuřátko běží, tam se tráva sehne. Kdo chodí pořád stejně, vyšlape si pěšinku. | sehnutá se zvedne asi do minuty, pěšinka zaroste za den až dva | střední | 0.2.0 |
 | N38 ★♥ | **Utržená kytka.** Kytka z louky zmizí a kuřátko ji má v zobáčku. Může ji dát zvířeti, donést domů nebo pustit. | druhý den poupě, třetí den kvete | střední | 0.2.0 |
-| N39 | **Vyhrabaná hlína.** Po hrabání zůstane důlek, po dešti je z něj loužička. | do rána | snadné | – |
+| N39 | **Loužička v důlku.** Po hrabání zůstává hnědá půda ([068](specs/068-dig-in-grass.md)), po dešti by z ní byla loužička. | než půda zaroste | snadné | – |
 | N40 | **Kdo louku mění s námi.** Veverka shazuje listí, myška si odnese kytku na hnízdo, vlk vyleží trávu. | stejně jako po kuřátku | střední | – |
 | N41 | **Odkvetlé pampelišky.** Kuřátko foukne nebo proběhne, chmýří odletí a jinde vyrostou nové. | samo se to rozrůstá, ale jen do určitého počtu | střední | – |
 
@@ -614,7 +615,7 @@ Zadavatel ho napsal k N32 (oblékání), popisem patří k N31 (zahrádka).
 
 - **(Z)** Semínko si kuřátko vyslouží v nějaké hře, třeba ve [schovávané](#k-n60-hra-na-schovávanou) (N60) nebo v dalších plánovaných.
 - **(Z)** Zasadí se do záhonku, kde jsou žížalky, kdekoli ve hře. O žížalky z toho záhonku tím kuřátko přijde.
-- **(AI)** Záhonky od 0.3.0 ve hře nejsou, žížalky žijí v trsech trávy ([062](specs/062-worm-tufts.md)). Sázelo by se tedy místo trsu.
+- **(AI)** Záhonky od 0.3.0 ve hře nejsou, žížalky jsou kdekoli v trávě ([068](specs/068-dig-in-grass.md)). Sázelo by se tedy do hnědé půdy.
 - Náhrada, kterou k tomu zadavatel chtěl, už ve hře je: broučci běhají po cestě ([067](specs/067-beetle.md)) a v kmenech a pařezech
   jsou žížalky ([063](specs/063-logs-and-rainbow-worms.md)).
 
@@ -632,8 +633,7 @@ Zadavatel ho napsal k N32 (oblékání), popisem patří k N31 (zahrádka).
 
 ### Na co myslet (AI)
 
-- Na každé mapě je šest až osm trsů a žížalka v nich za 90 vteřin doroste. Kdo jeden zasadí, o jídlo na mapě nepřijde.
-  Kolik trsů smí zmizet, se musí omezit, jejich počet na mapě hlídá test.
+- Hrabat se dá všude v trávě, kdo kousek osází, o jídlo na mapě nepřijde. Kolik se toho smí osázet, se přesto musí omezit.
 - Den má od 0.3.0 i s nocí deset minut, 5 dní je tedy asi 50 minut hraní, kdo chodí spát, má je kratší. Vadnutí musí být vidět předem.
 - Barvy, tvary, stáří a poslední zalití se ukládají a dopočítají, i když je hráč na jiné mapě.
 

@@ -226,12 +226,12 @@ func test_nobody_walks_through_the_bear() -> void:
 			assert_bool(GameFixture.is_friend_well_placed(_game)).is_true()
 
 
-func test_one_worm_is_right_at_the_entrance() -> void:
+func test_chick_can_dig_right_at_the_entrance() -> void:
 	for id in CHICKS:
 		_enter_bear_forest(id)
-		assert_float(_game.map.tufts[0].distance_to(_game.map.door)).is_less(3.5)
-		_walk(FoodFixture.tuft(_game))
-		assert_str(_game.context()).is_equal("dig")
+		_walk(FoodFixture.grass(_game))
+		FoodFixture.worm(_game, _game.chick.position)
+		assert_str(String(_game.nearby)).is_equal("dig_grass")
 		_game.act()
 		GameFixture.run(_game, 1.0)
 		assert_array(_seen).contains([&"worm_found"])

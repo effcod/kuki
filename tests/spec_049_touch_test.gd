@@ -128,8 +128,6 @@ func test_dragging_is_never_a_tap() -> void:
 
 ## Než prst obrazovku pustí, kamera s kuřátkem popojede. Platí, na co hráč ukázal.
 func test_tap_while_walking_means_the_place_under_the_finger_when_it_landed() -> void:
-	# Bílé pírko u cesty by kuřátko zastavilo.
-	_main.game.chick.remember(WhiteFeather.deed(_main.game.map))
 	_main.game.go(TapGoal.new(_main.game.chick.position + Vector2(9, 0)))
 	_step(1.2)
 	var meant := TapFinder.ground(EMPTY, _main._camera)

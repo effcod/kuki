@@ -17,6 +17,14 @@ const PETS_A_DAY := 3
 const REMEMBERS_PRESS := 1.2
 const JUMP := &"jump"
 const WHISTLE := &"whistle"
+## Hrabání v zelené trávě. Mapa ho nenabízí a velké tlačítko kvůli němu skákat nepřestane.
+const GRASS := &"dig_grass"
+## O kolik dál od kraje trávy musí kuřátko být, aby se hrabání objevilo, než aby zůstalo.
+const GRASS_EDGE := 0.15
+## O kolik smí kuřátko, které došlo k hnědé půdě na kraji trávy, minout své místo.
+const MISSES := 0.1
+## Kdo stojí od středu hnědé půdy dál, otočí se k ní.
+const TURNS_FROM := 0.25
 
 ## Brouček, kterého hráč zrovna chytá tlačítkem. Sní ho Beetle, Game to potom smaže.
 var grabbed: Character
@@ -29,6 +37,8 @@ var _pressed: StringName = &""
 var _pressed_left: float = 0.0
 ## Kuřátko má hlínu na dosah, viz DIG_STAYS.
 var _is_by_soil: bool = false
+## Hrabání v trávě se právě nabízí, viz GRASS_EDGE.
+var _is_in_grass: bool = false
 ## Kolikrát dnes ještě pohlazení přidá energii.
 var _pets_left: int = PETS_A_DAY
 
@@ -47,9 +57,9 @@ func offer(level: Level) -> StringName:
 	if _night.is_offered(level):
 		return &"sleep"
 	var offered := level.offer()
-	# Trs počká, brouček by utekl.
-	var is_by_tuft := offered == &"dig" and level.food.here() != null
-	if not offered.is_empty() and not (is_by_tuft and _beetle_here(level)):
+	# Kmen počká, brouček by utekl.
+	var is_by_log := offered == &"dig" and level.food.here() != null
+	if not offered.is_empty() and not (is_by_log and _beetle_here(level)):
 		return offered
 	if _beetle_here(level):
 		return Beetle.OFFER
@@ -59,17 +69,64 @@ func offer(level: Level) -> StringName:
 ## Co je na hlavním tlačítku. Kde kuřátko vyskočí na určité místo, na leknín nebo pod úl, tam je
 ## na něm skok, i kdyby se dalo dělat i něco jiného (H408). Prázdné znamená skok.
 func main(level: Level) -> StringName:
-	var is_hopping := level.hop_to.is_finite()
-	is_hopping = is_hopping or level.song.hop_target(_chick.position, _chick.facing).is_finite()
-	return &"" if is_hopping else offer(level)
+	return &"" if _is_hopping(level) else offer(level)
 
 
-## Udělá to, co nabízí místo. Když nenabízí nic, kuřátko zkusí hrabat.
+## Co by mapa kuřátku nabídla, kdyby stálo v at a dívalo se na faces. Kde by skočilo na leknín, má
+## přednost skok (H408).
+static func offer_at(level: Level, chick: Character, at: Vector2, faces: Vector2) -> StringName:
+	var position := chick.position
+	var facing := chick.facing
+	chick.position = at
+	chick.look_at(faces)
+	var offered := level.offer()
+	if level.song.hop_target(at, chick.facing).is_finite():
+		offered = JUMP
+	chick.position = position
+	chick.facing = facing
+	return offered
+
+
+## Smí se tu hrabat v trávě? Jen když kuřátko stojí na zemi a místo nenabízí nic jiného.
+func may_dig_grass(level: Level) -> bool:
+	if _chick.leap.is_airborne() or _chick.is_tapped() or _night.is_sleeping():
+		return false
+	if level.is_leading or level.is_hunted or _is_hopping(level):
+		return false
+	if not offer(level).is_empty():
+		return false
+	var needs := 0.0 if _is_in_grass else GRASS_EDGE
+	var spot := level.dug.near(_chick.position)
+	if spot and not spot.is_empty:
+		needs = -MISSES
+	return level.dug.room(level, _chick.position) >= needs
+
+
+## Hrábne do trávy, nebo do hnědé půdy, která už tu je. Kdo běžel, kvůli tomu se zastaví.
+func dig_grass(level: Level) -> void:
+	if not may_dig_grass(level):
+		return
+	if _chick.brain.is_holding():
+		if _doing != GRASS:
+			_remember_press(GRASS)
+		return
+	_doing = GRASS
+	var spot := level.dug.near(_chick.position)
+	if spot and spot.position.distance_to(_chick.position) > TURNS_FROM:
+		_chick.look_at(spot.position)
+	_chick.brain.start(Intent.new(&"dig", Level.ACT_PRIORITY, DIG_SECONDS))
+
+
+## Udělá to, co nabízí místo. Když nenabízí nic, kuřátko hrabe v trávě, je-li tu nějaká.
 func act(level: Level) -> void:
 	var what := offer(level)
+	if what.is_empty():
+		_night.notice_press(level)
+		dig_grass(level)
+		return
 	if _chick.brain.is_holding() or _chick.leap.is_airborne():
 		# Dvojí ťuknutí nesmí udělat totéž dvakrát.
-		if not what in [&"", _doing]:
+		if what != _doing:
 			_remember_press(what)
 		return
 	_doing = what
@@ -135,10 +192,11 @@ func forget_press() -> void:
 	_pressed = &""
 
 
-## Zapamatuje si, jestli má kuřátko hlínu na dosah. Volá se jednou za krok, ať se nabídka mezi
-## nakreslením a stiskem nezmění.
+## Zapamatuje si, jestli má kuřátko na dosah hlínu a trávu. Volá se jednou za krok, ať se nabídka
+## mezi nakreslením a stiskem nezmění.
 func watch_soil(level: Level) -> void:
 	_is_by_soil = _soil_at(level, _dig_spot(level)) >= 0
+	_is_in_grass = may_dig_grass(level)
 
 
 ## Kuřátko je ve skoku a hned po dopadu udělá, co hráč mezitím zmáčkl.
@@ -162,6 +220,12 @@ func take_press(delta: float, level: Level) -> StringName:
 
 
 ## Brouček, kterého kuřátko chytí tlačítkem, jinak null.
+## Vyskočí odtud kuřátko na určité místo, na leknín nebo pod úl?
+func _is_hopping(level: Level) -> bool:
+	var is_by_hive := level.hop_to.is_finite()
+	return is_by_hive or level.song.hop_target(_chick.position, _chick.facing).is_finite()
+
+
 func _beetle_here(level: Level) -> Character:
 	for beetle in level.beetles:
 		if beetle.position.distance_to(_chick.position) <= Beetle.CATCH_WITHIN:
@@ -177,8 +241,8 @@ func _remember_press(what: StringName) -> void:
 
 func _finish_dig(level: Level) -> Array[WorldEvent]:
 	_chick.energy.spend(Tuning.DIG_ENERGY)
-	# Mapa může mít k hrabání něco vlastního, trs trávy nebo listí v dutém kmeni.
-	var raked := level.finish(&"dig")
+	# Mapa může mít k hrabání něco vlastního, kmen nebo hromadu listí.
+	var raked := _dig_in_grass(level) if _doing == GRASS else level.finish(&"dig")
 	# Snědená duhová žížalka se s ohlášením hned ukládá, hra o jídle proto musí vědět dřív.
 	_night.has_eaten = _night.has_eaten or _chick.energy.is_rainbow
 	if not raked.is_empty():
@@ -192,6 +256,13 @@ func _finish_dig(level: Level) -> Array[WorldEvent]:
 	level.worms[soil] -= 1
 	_eat_worm()
 	return [WorldEvent.new(&"worm_found", _chick.position, 0.0, spot)]
+
+
+func _dig_in_grass(level: Level) -> Array[WorldEvent]:
+	var event := level.dug.dig(_chick.position)
+	if event.kind == &"rainbow_worm_found":
+		_chick.energy.eat_rainbow()
+	return [event]
 
 
 func _eat_worm() -> void:

@@ -62,6 +62,9 @@ var is_leading: bool:
 ## Někdo nebezpečný je vzhůru. Stisk z doby předtím už neplatí, kuřátko má utíkat, ne stát (H271).
 var is_alarmed: bool:
 	get = _is_alarmed
+## Kuřátko právě někdo honí. Medvěd, který se jen vrtí nebo rozhlíží, ještě ne.
+var is_hunted: bool:
+	get = _is_hunted
 ## Kdo na mapě by teď odpověděl na pípnutí kuřátka, viz Peeping. Zvířatům se tím nic nezmění.
 var replies: Array[WorldEvent]:
 	get = _replies
@@ -94,8 +97,10 @@ var is_at_bed: bool:
 var beds: Array[Vector2] = []
 ## Kameny, které jdou odvalit.
 var rocks: WormRocks
-## Trsy trávy se žížalkou.
-var food: Tufts
+## Kmeny a pařezy se žížalkou.
+var food: FoodLogs
+## Hnědá půda, kterou kuřátko vyhrabalo v trávě.
+var dug: DugGround
 var _chick: Character
 var _walkable: Walkable
 var _grass: Array[ObstacleData] = []
@@ -112,7 +117,8 @@ func _init(map_data: MapData, chick: Character) -> void:
 	_walkable = Walkable.new(map)
 	song = FrogSong.new(map, chick.rules)
 	_random.randomize()
-	food = Tufts.new(map, chick, _random)
+	food = FoodLogs.new(map, chick, _random)
+	dug = DugGround.new(_random)
 	for gate in map.gates:
 		if gate.is_overgrown:
 			_grass.append(ObstacleData.create(&"tall_grass", gate.place, gate.reach))
@@ -261,6 +267,10 @@ func _is_leading() -> bool:
 
 func _is_alarmed() -> bool:
 	return false
+
+
+func _is_hunted() -> bool:
+	return is_alarmed
 
 
 func _replies() -> Array[WorldEvent]:

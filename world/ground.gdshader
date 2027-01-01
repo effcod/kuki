@@ -12,10 +12,15 @@ uniform vec3 soils[8];
 uniform int soil_count;
 uniform vec3 waters[16];
 uniform int water_count;
+// Co kuřátko vyhrabalo v trávě: místo, jak je půda otevřená a jak rozrytá.
+uniform vec4 holes[12];
+uniform int hole_count;
 
 // Textury jsou kreslené z pohledu kamery, na ležící zemi se proto do hloubky natáhnou.
 const vec2 GRASS_SIZE = vec2(8.0, 11.2);
 const vec2 SOIL_SIZE = vec2(4.6, 6.4);
+// Stejně velké jako Tuning.DUG_RADIUS.
+const float HOLE_RADIUS = 0.45;
 
 varying vec2 place;
 
@@ -102,6 +107,37 @@ void fragment() {
 		vec3 dirt = crumbs * (1.06 - 0.55 * lip) * (0.9 + 0.2 * broad);
 		color = mix(color, color * 0.62, 1.0 - smoothstep(0.02, 0.2, away));
 		color = mix(color, dirt, 1.0 - smoothstep(-0.07, 0.02, away));
+	}
+
+	vec4 hole = vec4(0.0);
+	float from_hole = 100.0;
+	for (int i = 0; i < hole_count; i++) {
+		float away = length(place - holes[i].xy);
+		if (away < from_hole) {
+			from_hole = away;
+			hole = holes[i];
+		}
+	}
+	if (from_hole < HOLE_RADIUS * 2.0) {
+		float open = hole.z;
+		float dug = hole.w;
+		vec2 out_of = (place - hole.xy) / HOLE_RADIUS;
+		// Zarůstá od kraje a mezi stébly, ne jako zmenšující se kolečko. Po prvním hrábnutí je půda
+		// menší a trčí z ní drny.
+		float away = from_hole - HOLE_RADIUS * (1.0 + 0.2 * dug) + rough * 0.22 + blades * (1.5 - 0.8 * dug);
+		away += (1.0 - open) * 0.6;
+		// S každým hrábnutím jsou hrudky jinde.
+		float clods = texture(earth, place / SOIL_SIZE * 1.5 + hole.xy + dug * 0.3).r;
+		float clay = smoothstep(0.12, 0.62, clods);
+		vec3 dirt = mix(vec3(0.27, 0.16, 0.09), vec3(0.66, 0.44, 0.27), clay);
+		// Uprostřed je jamka: vzadu do ní padá stín od trávy, vpředu je nakypřená hlína.
+		float pit = (1.0 - smoothstep(0.15, 0.95, length(out_of))) * dug;
+		float lip = smoothstep(-0.3, 0.0, away) * clamp(-out_of.y, -0.4, 1.0);
+		dirt *= (1.05 - 0.45 * pit) * (1.0 - 0.5 * lip) * (0.9 + 0.2 * broad);
+		color = mix(color, color * 0.62, (1.0 - smoothstep(0.0, 0.14, away)) * open);
+		// Hrudky, které vylétly na trávu kolem.
+		float thrown = step(0.72 - 0.16 * dug, clods) * (1.0 - smoothstep(0.02, 0.1 + 0.2 * dug, away)) * open;
+		color = mix(color, dirt, max(1.0 - smoothstep(-0.06, 0.02, away), thrown));
 	}
 
 	float water = 100.0;

@@ -73,7 +73,7 @@ func perceive(event: WorldEvent) -> void:
 
 
 ## is_bedtime říká, že kuřátko v noci usne únavou a smí si jít lehnout, context, co mu nabízí
-## místo, kde stojí, viz Game.context().
+## místo, kde stojí, viz Game.nearby.
 func tick(
 	delta: float, level: Level, wolf: FreeWolf, is_bedtime: bool, context: Callable
 ) -> Array[WorldEvent]:
@@ -110,8 +110,14 @@ func tick(
 	return [told]
 
 
-## Tlačítko, které hráč po radě potřebuje: action, jump, whistle, nebo žádné.
+## Tlačítko, které hráč po radě potřebuje: action, dig, jump, whistle, nebo žádné. Hrabání v trávě
+## potřebuje hladové kuřátko i bez rady, kdykoli si říká o jídlo. offered viz Game.nearby.
 func button(offered: StringName) -> StringName:
+	var eats := _chick.hunger.is_calling()
+	if step:
+		eats = step.kind == NextStep.FOOD
+	if offered == ChickActions.GRASS and eats:
+		return &"dig"
 	if step == null:
 		return &""
 	if not step.action.is_empty():

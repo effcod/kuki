@@ -1,7 +1,8 @@
 class_name TapBot
 extends SceneBot
 ## Projde příběh ve skutečné scéně jen ťukáním: na věci, na zem a na kuřátko. Joystick nemá vůbec
-## a tlačítko zmáčkne jediné, skok pod úlem. Když by potřeboval jiné, vzdá to a řekne kde.
+## a tlačítka zmáčkne jen dvě: skok pod úlem a první hrábnutí v trávě. Když by potřeboval jiné,
+## vzdá to a řekne kde.
 
 ## Kousek od ukazatelů a okraje obrazovky, kam dítě ještě ťukne.
 const SPARE := 12.0
@@ -199,6 +200,17 @@ func go_to(map: StringName) -> void:
 	_passes_by = false
 
 
+## Ťukne přímo na pírko, obrázek je kousek nad zemí. Když není vidět, jde k němu po zemi.
+func _take_the_white_feather() -> void:
+	for goal in game.tap_things:
+		if goal.what == &"white_feather" and _has_crossed_to(goal.place) and _tap_thing(goal):
+			_let_it_go()
+			return
+	_passes_by = true
+	super()
+	_passes_by = false
+
+
 ## Ťukne na myšku, kuřátko za ní jde samo.
 func _follow_the_mouse(mouse: Vector2) -> void:
 	_passes_by = true
@@ -245,8 +257,36 @@ func _gap(goal: TapGoal) -> float:
 	return maxf(0.0, gap - goal.wide) if goal.tall == 0.0 else gap
 
 
+## Do trávy ťukne na zem a hrábne tlačítkem, potom ťuká na hnědou půdu.
+func _eat() -> void:
+	_aim("jídlo")
+	if game.nearby == ChickActions.GRASS:
+		wait_for(_can_dig, 1.0)
+	if _can_dig():
+		_dig()
+		return
+	var food := _food()
+	if food.action != ChickActions.GRASS:
+		if walk_to(food.place, 0.45):
+			act(&"dig")
+		return
+	var to := food.place
+	if at().distance_to(to) <= TOO_CLOSE:
+		to = at() + at().direction_to(to) * (TOO_CLOSE + 0.5)
+	_passes_by = true
+	walk_to(to, 0.3, 15.0)
+	_passes_by = false
+
+
 func press(button: StringName) -> void:
 	match button:
+		&"dig":
+			for goal in game.tap_things:
+				if goal.what == TapThings.DUG and at().distance_to(goal.seen_at()) < 1.0:
+					if _tap_thing(goal):
+						step()
+						return
+			super(&"dig")
 		&"act":
 			if game.hatching or controls().wants_taps:
 				# Vejce i splávek stačí trefit kamkoli.

@@ -63,11 +63,13 @@ func test_tapping_too_early_does_not_count() -> void:
 
 
 func test_hungry_chick_easily_gets_to_food() -> void:
-	for tuft in _game.map.tufts.size():
+	for place: Vector2 in [
+		FoodFixture.grass(_game), Vector2(-9.5, 3), Vector2(1, -3), Vector2(9.5, -6)
+	]:
 		_game = GameFixture.new_game()
 		_game.hatch()
 		_hatch(0)
-		assert_bool(GameFixture.walk_to(_game, FoodFixture.tuft(_game, tuft))).is_true()
+		assert_bool(GameFixture.walk_to(_game, FoodFixture.worm(_game, place))).is_true()
 		var least := Tuning.HUNGER_BLINKS_BELOW
 		assert_float(_game.chick.energy.value).is_greater(least)
 		var before := _game.chick.energy.value

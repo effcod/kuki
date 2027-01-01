@@ -228,3 +228,22 @@ func test_events_of_the_new_map_wait_for_its_picture() -> void:
 		_main.free()
 	# Z přestřižené pavučiny odlétnou vlákna.
 	assert_int(pictures[1]).is_greater(pictures[0])
+
+
+## Karta si shader žížalky připraví ve tmě. Jinak by se hra zasekla, až poprvé vykoukne z kmene.
+func test_worm_is_drawn_in_the_dark_and_hidden_before_the_light() -> void:
+	for hatches: bool in [false, true]:
+		WorldView._drawn.clear()
+		_open(SaveFile.NOWHERE, hatches)
+		var was_drawn := false
+		while _main._passage.is_building():
+			_frame(FRAME)
+			OS.delay_msec(1)
+			if _main._story and _main._passage.is_building():
+				var worm := _main._story._dug._worm
+				var is_seen := _main._camera.is_position_in_frustum(worm.global_position)
+				was_drawn = was_drawn or (worm.is_visible_in_tree() and is_seen)
+		assert_bool(was_drawn).is_true()
+		assert_bool(_main._passage.is_dark).is_true()
+		assert_bool(_main._story._dug._worm.visible).is_false()
+		_main.free()

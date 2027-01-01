@@ -3,7 +3,7 @@ extends RefCounted
 ## Sází na louku rostliny, stromy a měkké stíny pod věcmi. Kde smí něco růst, říká FreeGrass.
 ## Louka je při každém spuštění stejná: každá rostlina si v _plant() bere ze společné náhody. Nová
 ## výsadba proto patří až za ty dnešní, těsně před _make_room_for_things(): změní pak jen trávu
-## kolem rozházených kamenů a trsů, jinak všechno, co se sází po ní.
+## kolem rozházených kamenů, jinak všechno, co se sází po ní.
 ## Sází se po krocích, viz Meadow.build_steps().
 
 ## Kolik záhonků, keřů okraje, stromů a jednotlivých rostlin se zkusí v jednom kroku stavby.
@@ -39,8 +39,6 @@ const HEM_FLOWERS := 0.14
 const STRAYS := 2.2
 ## Kolik místa zůstane kolem kamene, který jde odvalit.
 const ROCK_ROOM := 0.6
-## A kolem trsu se žížalkou, ať je na něj vidět. Měří se od jeho středu.
-const FOOD_ROOM := 0.9
 const GATE_TUFTS := 9
 const MOWN_TUFTS := 110
 const HEM_EVERY := 0.2
@@ -411,7 +409,6 @@ func _plant_feet() -> void:
 
 
 ## Kde kámen náhodně leží nebo se může skutálet, tam nic neroste, jen kolem něj nízká tráva.
-## Před trsem se žížalkou nesmí růst nic, co by ho zakrylo.
 func _make_room_for_things() -> void:
 	var taken := PackedVector3Array()
 	var lying: Array[RockData] = []
@@ -422,8 +419,6 @@ func _make_room_for_things() -> void:
 			taken.append(FreeGrass.circle(rock.position, rock.radius + ROCK_ROOM))
 			for place in rock.rolls_to:
 				taken.append(FreeGrass.circle(place, rock.radius))
-	for tuft in _map.tufts:
-		taken.append(FreeGrass.circle(tuft, FOOD_ROOM))
 	if taken.is_empty():
 		return
 	for picture in crowds:

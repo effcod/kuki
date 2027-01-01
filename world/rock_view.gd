@@ -3,7 +3,10 @@ extends Node3D
 ## Kameny, které jdou odvalit, a co po nich zůstane: důlek a někdy i duhová žížalka.
 ## A řada nad kuřátkem, kolik strčení zbývá.
 
-const WORM_WIDTH := 0.95
+const WORM_SIZE := 0.8
+## Kuřátko ji po nálezu chvilku vytahuje a pak ji má v zobáčku.
+const PULLS_AFTER := 0.2
+const PULLS := 0.6
 const ROLL_SPEED := 5.0
 ## Důlek proti kameni.
 const HOLLOW := Vector2(2.3, 2.4)
@@ -11,7 +14,7 @@ const HOLLOW := Vector2(2.3, 2.4)
 var _level: Level
 var _rocks: WormRocks
 var _stones: Array[Node3D] = []
-var _worms: Array[Sprite3D] = []
+var _worms: Array[WormBody] = []
 var _hollows: Array[MeshInstance3D] = []
 var _time: float = 0.0
 ## Naposledy ukázaná řada strčení. Po odvalení mizí celá vybarvená.
@@ -35,8 +38,10 @@ func _ready() -> void:
 		var width := rock.radius * 2.5
 		Picture.cast_from(Picture.stand(stone, picture, Vector2(0, rock.radius * 0.7), width, 0.08))
 		_stones.append(stone)
-		_worms.append(Picture.stand(self, "animals/rainbow_worm", rock.worm, WORM_WIDTH, 0.1))
-		_worms[i].visible = _rocks.is_worm_out(i)
+		var worm := WormBody.new(rock.worm, WORM_SIZE)
+		worm.is_rainbow = true
+		add_child(worm)
+		_worms.append(worm)
 
 
 func refresh(delta: float) -> void:
@@ -47,10 +52,8 @@ func refresh(delta: float) -> void:
 		_stones[i].position = _stones[i].position.lerp(to, minf(1.0, delta * ROLL_SPEED))
 		if _rocks.is_worm_out(i):
 			# Vykoukne, až když je kámen z cesty, a rozhlíží se.
-			var share := clampf(1.6 - _stones[i].position.distance_to(to) * 1.6, 0.05, 1.0)
-			_worms[i].visible = share > 0.05
-			_worms[i].scale.y = share
-			_worms[i].rotation.z = 0.1 * sin(_time * 2.6 + i)
+			var share := clampf(1.6 - _stones[i].position.distance_to(to) * 1.6, 0.0, 1.0)
+			_worms[i].peek(share, _time + i)
 
 
 func react(event: WorldEvent) -> void:
@@ -65,9 +68,8 @@ func react(event: WorldEvent) -> void:
 			for i in _worms.size():
 				if _rocks.rocks[i].worm == event.target:
 					var tween := _worms[i].create_tween()
-					tween.tween_property(_worms[i], "scale", Vector3(0.8, 0.05, 1), 0.25).set_delay(
-						0.5
-					)
+					var pull := func(share: float) -> void: _worms[i].pull_out(share, _time + i)
+					tween.tween_method(pull, 0.0, 1.0, PULLS).set_delay(PULLS_AFTER)
 					tween.tween_callback(_worms[i].hide)
 
 

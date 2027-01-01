@@ -38,6 +38,7 @@ const AGAIN_NEAR := 50.0
 const MENU := "res://world/choose.tscn"
 ## Barva hrudek, které odlétnou od hlíny.
 const EARTH := Color("7a5233")
+const STIRRED_GRASS := Color("c4e66a")
 const BARK := Color("8a6a48")
 
 const CHICK := "res://content/chicks/%s/chick.tres"
@@ -184,6 +185,7 @@ func _ready() -> void:
 	game.happened.connect(_on_happened)
 	game.travelled.connect(_on_travelled)
 	_controls.action_pressed.connect(_unless_dark(game.act))
+	_controls.dig_pressed.connect(_unless_dark(game.act.bind(ChickActions.GRASS)))
 	_controls.jump_pressed.connect(_unless_dark(game.jump))
 	_controls.pet_pressed.connect(_unless_dark(game.pet))
 	_controls.whistle_pressed.connect(_unless_dark(game.whistle))
@@ -461,7 +463,7 @@ func _show_event(event: WorldEvent) -> void:
 			_meadow.scatter_dirt(event.position + Vector2(0, 0.3), Color("7cc8ee"))
 		&"web_cut", &"mouse_freed":
 			_meadow.scatter_dirt(event.target, Color("eef4ee"))
-		&"grass_cut", &"grass_opened", &"nest_shown", &"tuft_raked":
+		&"grass_cut", &"grass_opened", &"nest_shown":
 			_meadow.scatter_dirt(event.target, Color("7fae3e"))
 		&"sickle_broke":
 			_meadow.drop_sickle(event.position)
@@ -472,11 +474,14 @@ func _show_event(event: WorldEvent) -> void:
 		&"rainbow_worm_found", Beetle.EATEN:
 			_meadow.scatter_dirt(event.target, EARTH)
 			# Tu pod kamenem ukazuje RockView.
-			if game.level.food.is_at(event.target):
-				_meadow.show_worm(event.target, "animals/rainbow_worm")
+			_show_found(event, true)
+		Beetle.HID:
+			_meadow.scatter_dirt(event.target, STIRRED_GRASS)
 		&"worm_found":
 			_meadow.scatter_dirt(event.target, EARTH)
-			_meadow.show_worm(event.target)
+			_show_found(event, false)
+		&"grass_dug":
+			_meadow.scatter_dirt(event.target, EARTH)
 		&"worm_peeked":
 			_meadow.peek_worm(event.target)
 		&"heart_lost":
@@ -500,6 +505,14 @@ func _show_event(event: WorldEvent) -> void:
 		&"nothing_found":
 			_meadow.scatter_dirt(event.target, Color("b9a988"))
 	_story.react(event)
+
+
+## Z půdy v trávě kuřátko žížalku vytáhne, u kmene a v záhonu sama vykoukne.
+func _show_found(event: WorldEvent, is_rainbow: bool) -> void:
+	if game.level.dug.spot_at(event.target):
+		_story.pull_worm(event.target, event.position, is_rainbow)
+	elif not is_rainbow or game.level.food.is_at(event.target):
+		_meadow.show_worm(event.target, is_rainbow)
 
 
 func _show_way(told: WorldEvent) -> void:
