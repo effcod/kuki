@@ -62,6 +62,11 @@ func sink(at: Vector2) -> void:
 			_sunk_left = SINK_SECONDS
 
 
+## Potopený leknín se vynoří hned a vyhoupne kuřátko zpátky.
+func rise() -> void:
+	_sunk_left = 0.0
+
+
 func refresh(delta: float) -> void:
 	_time += delta
 	_sunk_left -= delta

@@ -268,7 +268,7 @@ func test_whistle_works_in_the_very_moment_the_wolf_lets_go() -> void:
 
 func test_night_during_the_hold_puts_the_bear_back_to_sleep() -> void:
 	_hold_from(BY_LOG)
-	_game._fall_asleep(false)
+	_game._night.fall_asleep(_game.level, false)
 	_wait_until(func() -> bool: return not _game.is_sleeping())
 	assert_bool(_game.is_sleeping()).is_false()
 	_check_sleeping_bear()
@@ -346,6 +346,9 @@ func test_second_chick_comes_to_push_from_where_it_stands() -> void:
 	for at: Vector2 in [Vector2(10.5, -1.5), Vector2(16.0, -2.0), Vector2(13.0, -1.0)]:
 		_game._appear_at(BY_LOG)
 		_game.friend.chick.position = at
+		# Kdo už kládu zkusil, tomu se u ní místo strčení nabídne píšťalka.
+		_game.chick.deeds.erase(FallenLog.TRIED)
+		_game.tick(TICK)
 		_game.act()
 		GameFixture.run(_game, 1.3)
 		var friend := _game.friend.chick

@@ -127,9 +127,9 @@ func test_the_worm_fills_the_energy_and_keeps_it_full_until_the_night() -> void:
 		assert_float(_game.chick.energy.value).is_equal(1.0)
 		assert_bool(_game.chick.energy.is_rainbow).is_true()
 		_game.visit(&"meadow")
-		_game.chick.position = GameFixture.nest(_game)
-		GameFixture.run(_game, 0.1)
-		_game._is_still_home = false
+		GameFixture.stand_by_nest(_game)
+		GameFixture.run(_game, Night.AFTER_JUMP)
+		_game._night.is_still_home = false
 		_game.act()
 		GameFixture.run(_game, Game.SLEEP_SECONDS + 0.3)
 		assert_int(_game.clock.day).is_equal(2)
@@ -151,7 +151,7 @@ func test_one_rock_gives_one_worm_even_after_loading() -> void:
 		for place in _rocks().places:
 			places.append(place.position)
 		_game.chick.position = GameFixture.nest(_game)
-		_game._fall_asleep(true)
+		_game._night.fall_asleep(_game.level, true)
 		GameFixture.run(_game, Game.SLEEP_SECONDS + 0.3)
 		_load(id)
 		for i in 4:
@@ -350,6 +350,8 @@ func test_losing_all_hearts_keeps_the_rocks_rolled_and_the_worm_eaten() -> void:
 
 func test_the_meter_is_rainbow_only_after_the_worm_and_the_picture_follows_the_rock() -> void:
 	Main.chosen = MAJA
+	# Jiná sada ve stejném Godotu mohla nechat těžší hru, kameny by pak potřebovaly víc strčení.
+	Main.difficulty = GameFixture.difficulty_of(MAJA)
 	var main: Main = (load("res://world/main.tscn") as PackedScene).instantiate()
 	main.save_path = SaveFile.NOWHERE
 	main.opens_with_hatching = false

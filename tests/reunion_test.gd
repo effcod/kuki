@@ -120,7 +120,7 @@ func test_chick_that_falls_asleep_first_is_not_woken() -> void:
 		_game.tick(TICK)
 		_game.tick(TICK)
 		assert_str(String(_game.wolf.phase)).is_equal("hauling")
-		_game._fall_asleep(false)
+		_game._night.fall_asleep(_game.level, false)
 		while _game.is_sleeping():
 			_game.tick(TICK)
 			assert_bool(_reunion.is_on()).is_false()
@@ -217,3 +217,14 @@ func test_friend_and_wolf_go_on_when_nothing_follows() -> void:
 		GameFixture.run(_game, 3.0, Vector2.DOWN)
 		assert_float(_game.chick.position.y).is_greater(2.0)
 		assert_float(_game.friend.chick.position.distance_to(_game.chick.position)).is_less(3.2)
+
+
+## Věc z křídla kuřátko při přivítání schová, máma ho má pod křídlem (043).
+func test_chick_puts_the_thing_away_when_the_reunion_starts() -> void:
+	for id in CHICKS:
+		_open(id, BY_LOG)
+		_game.hold(&"whistle")
+		assert_str(String(_game.chick.in_wing)).is_equal("whistle")
+		_wait_until(func() -> bool: return _level.is_leading, 60.0)
+		assert_bool(_level.is_leading).is_true()
+		assert_str(String(_game.chick.in_wing)).is_empty()

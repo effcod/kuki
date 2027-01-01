@@ -1,5 +1,6 @@
 extends GdUnitTestSuite
 ## Které lekníny se potopí nadobro a kam kuřátko doplave (H300 až H302, H325), pro obě kuřátka.
+## Juli tu má těžší hru, Maja lehčí. Co je jen v lehčí, zkouší spec_048_test.gd.
 
 const TICK := GameFixture.TICK
 const JULI := &"red"
@@ -82,7 +83,8 @@ func test_wrong_leaf_outside_the_song_is_lost_only_for_juli() -> void:
 		# Skok už zmizelý leknín nenabízí.
 		var aim := _song.hop_target(_place(6), Vector2.RIGHT)
 		assert_bool(aim == _place(7)).is_equal(id != JULI)
-		_swim()
+		if id == JULI:
+			_swim()
 		for pad in UNSUNG:
 			_song.land(_place(pad))
 		assert_array(_gone()).is_equal(UNSUNG if id == JULI else [])
@@ -108,7 +110,7 @@ func test_leaf_from_the_song_always_comes_back() -> void:
 func test_only_one_path_stays_after_the_song() -> void:
 	for id in CHICKS:
 		_open(id)
-		var path := Array(_game.map.crossing)
+		var path := Array(_song.crossing)
 		var others := range(18).filter(func(pad: int) -> bool: return not path.has(pad))
 		assert_array(path.map(func(pad: int) -> int: return pad % 6)).is_equal(range(6))
 		_game.chick.position = WEST
@@ -133,7 +135,7 @@ func test_both_cross_by_the_path_there_and_back_with_the_friend() -> void:
 		_song.finish()
 		_game.chick.energy.value = 0.3
 		_game._appear_at(WEST)
-		var there := Array(_game.map.crossing)
+		var there := Array(_song.crossing)
 		var back := there.duplicate()
 		back.reverse()
 		for way: Array in [[there, EAST], [back, WEST]]:
@@ -155,16 +157,17 @@ func test_both_cross_by_the_path_there_and_back_with_the_friend() -> void:
 		assert_array(_seen).not_contains([&"splashed"])
 
 
-## Rovně se už jezero projít nedá a skok nikdy nemíří tam, kde leknín není.
+## Rovně se už jezero v těžší hře projít nedá a skok nikdy nemíří tam, kde leknín není.
 func test_path_needs_jumping_and_jumps_aim_only_at_it() -> void:
 	for id in CHICKS:
 		_open(id)
 		_song.finish()
-		_game.chick.position = WEST
-		GameFixture.run(_game, 6.0, Vector2.RIGHT)
-		assert_float(_game.chick.position.x).is_less(12.0)
-		var allowed: Array = Array(_game.map.crossing).map(_place)
-		for pad in _game.map.crossing:
+		if id == JULI:
+			_game.chick.position = WEST
+			GameFixture.run(_game, 6.0, Vector2.RIGHT)
+			assert_float(_game.chick.position.x).is_less(12.0)
+		var allowed: Array = Array(_song.crossing).map(_place)
+		for pad in _song.crossing:
 			for i in 32:
 				var aim := _song.hop_target(_place(pad), Vector2.from_angle(TAU * i / 32.0))
 				assert_bool(aim == Vector2.INF or allowed.has(aim)).is_true()
@@ -172,22 +175,20 @@ func test_path_needs_jumping_and_jumps_aim_only_at_it() -> void:
 
 ## Po písničce doplave na bližší břeh, i když vyšlo z toho druhého a cestou jsou lekníny.
 func test_after_the_song_the_chick_swims_to_the_nearer_shore() -> void:
-	for id in CHICKS:
-		_open(id)
-		_song.finish()
-		for place: Vector2 in [_place(7), _place(2), _place(12), _place(4), _place(9), _place(5)]:
-			for start: Vector2 in [WEST, EAST]:
-				_game._appear_at(start)
-				_game.chick.position = place
-				assert_bool(_game.is_in_water()).is_true()
-				var is_west := place.x < (WEST.x + EAST.x) / 2.0
-				var message := "%s z %s, vyšlo z %s" % [id, place, start]
-				var out := _swim()
-				(
-					assert_bool(out.x < (WEST.x + EAST.x) / 2.0)
-					. override_failure_message(message)
-					. is_equal(is_west)
-				)
+	_open(JULI)
+	_song.finish()
+	for place: Vector2 in [_place(7), _place(2), _place(12), _place(4), _place(9), _place(5)]:
+		for start: Vector2 in [WEST, EAST]:
+			_game._appear_at(start)
+			_game.chick.position = place
+			assert_bool(_game.is_in_water()).is_true()
+			var middle := (WEST.x + EAST.x) / 2.0
+			var out := _swim()
+			(
+				assert_bool(out.x < middle)
+				. override_failure_message("z %s, vyšlo z %s" % [place, start])
+				. is_equal(place.x < middle)
+			)
 
 
 ## Dokud není hotová žádná sloka, proud vrací na břeh, odkud kuřátko vyšlo.
@@ -247,7 +248,7 @@ func test_night_in_the_water_during_the_song_ends_on_a_finished_leaf() -> void:
 		_song.verses = 2
 		_game.chick.position = _place(11)
 		_game.tick(TICK)
-		_game._fall_asleep(false)
+		_game._night.fall_asleep(_game.level, false)
 		assert_bool(_game.is_in_water()).is_false()
 		assert_vector(_game.chick.position).is_equal(_place(4))
 
@@ -269,15 +270,14 @@ func test_way_back_to_the_verse_aims_at_finished_leaves() -> void:
 
 ## Usne ve vodě: ráno je na bližším břehu.
 func test_night_in_the_water_ends_on_the_nearer_shore() -> void:
-	for id in CHICKS:
-		_open(id)
-		_song.finish()
-		_game._appear_at(WEST)
-		_game.chick.position = _place(5)
-		_game.tick(TICK)
-		_game._fall_asleep(false)
-		assert_bool(_game.is_in_water()).is_false()
-		assert_float(_game.chick.position.x).is_greater(18.0)
+	_open(JULI)
+	_song.finish()
+	_game._appear_at(WEST)
+	_game.chick.position = _place(5)
+	_game.tick(TICK)
+	_game._night.fall_asleep(_game.level, false)
+	assert_bool(_game.is_in_water()).is_false()
+	assert_float(_game.chick.position.x).is_greater(18.0)
 
 
 func test_picture_of_a_lost_leaf_sinks_and_stays_away() -> void:

@@ -101,8 +101,8 @@ func _row() -> HeadIcon:
 
 
 func _cast() -> void:
-	_touch(_controls().action_center(), true)
-	_touch(_controls().action_center(), false)
+	_touch(_controls().main_center(), true)
+	_touch(_controls().main_center(), false)
 	_step(0.8)
 	assert_bool(_level.is_fishing()).is_true()
 
@@ -130,7 +130,7 @@ func test_steady_clicking_on_the_button_catches_the_fish() -> void:
 		_step()
 		var passed := 0.0
 		while passed < 45.0 and not _game.chick.things.has(&"fish"):
-			_click(_controls().action_center())
+			_click(_controls().main_center())
 			_step(pause)
 			passed += pause
 		var message := "každých %s s" % pause
@@ -145,13 +145,13 @@ func test_button_is_seen_only_during_the_bite() -> void:
 	for tug in 2:
 		controls._process(0.5)
 		assert_bool(_level.fishing.is_biting()).is_false()
-		assert_float(controls._action_size).is_equal(0.0)
+		assert_float(controls._main_size).is_equal(0.0)
 		assert_bool(controls.wants_taps).is_true()
 		_wait_for_bite()
 		controls._process(0.5)
-		assert_float(controls._action_size).is_equal(1.0)
-		assert_str(String(controls._shown_action)).is_equal("bite")
-		_click(controls.action_center())
+		assert_float(controls._main_size).is_equal(1.0)
+		assert_str(String(controls._shown_main)).is_equal("bite")
+		_click(controls.main_center())
 		_step()
 
 
@@ -214,7 +214,7 @@ func test_every_button_and_key_counts_as_a_tap() -> void:
 	var chick := _main.get_node("Chick") as ChickBody
 	var camera := _main.get_node("Camera") as Camera3D
 	for at: Vector2 in [
-		controls.action_center(),
+		controls.main_center(),
 		controls.jump_center(),
 		controls.pet_center(),
 		camera.unproject_position(chick.position + Vector3(0, 0.6, 0)),
@@ -296,8 +296,8 @@ func test_finger_that_still_steers_does_not_end_the_fishing() -> void:
 	_touch(EMPTY, true)
 	_drag(EMPTY + Vector2(0, 80))
 	_step(0.2)
-	_touch(_controls().action_center(), true, 1)
-	_touch(_controls().action_center(), false, 1)
+	_touch(_controls().main_center(), true, 1)
+	_touch(_controls().main_center(), false, 1)
 	_drag(EMPTY + Vector2(-80, 0))
 	_step(1.0)
 	assert_bool(_level.is_fishing()).is_true()

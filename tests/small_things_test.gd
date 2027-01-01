@@ -119,7 +119,8 @@ func test_press_during_a_short_action_is_done_right_after_it() -> void:
 	assert_bool(_game.chick.leap.is_airborne()).is_true()
 
 
-## Dvojí ťuknutí nehrabe dvakrát, starý stisk už neplatí a omylem se neusne.
+## Dvojí ťuknutí nehrabe dvakrát a starý stisk už neplatí. Kdo zmáčkl měsíc, usne hned potom,
+## i když kuřátko zrovna něco dodělávalo (H438).
 func test_press_is_not_remembered_when_it_would_surprise() -> void:
 	_game.chick.position = _game.map.soil_center(0)
 	_game.act()
@@ -133,12 +134,13 @@ func test_press_is_not_remembered_when_it_would_surprise() -> void:
 	_game.jump()
 	GameFixture.run(_game, Game.REMEMBERS_PRESS + 0.8)
 	assert_bool(_game.chick.leap.is_airborne()).is_false()
-	_game.chick.position = GameFixture.nest(_game)
+	GameFixture.stand_by_nest(_game)
 	assert_str(String(_game.context())).is_equal("sleep")
 	_hold(0.3)
 	_game.act()
-	GameFixture.run(_game, 0.6)
 	assert_bool(_game.is_sleeping()).is_false()
+	GameFixture.run(_game, 0.6)
+	assert_bool(_game.is_sleeping()).is_true()
 
 
 func test_chick_is_seen_through_the_big_oak() -> void:
@@ -201,13 +203,14 @@ func test_undergrowth_livens_up_the_bear_forest() -> void:
 	var bear := map.places[&"bear"]
 	assert_int(map.undergrowth.size()).is_greater(20)
 	var near := 0
-	for picture: String in main._meadow._crowds:
+	for picture: String in main._meadow._plants.crowds:
 		if picture.contains("spruce"):
 			continue
-		for plant in main._meadow._crowds[picture]:
+		for plant in main._meadow._plants.crowds[picture]:
 			if Vector2(plant.x, plant.y).distance_to(bear) < 7.0:
 				near += 1
-				assert_float(main._meadow._height(picture, absf(plant.z))).is_less(0.85)
+				var height := main._meadow._plants._grass.height(picture, absf(plant.z))
+				assert_float(height).is_less(0.85)
 	assert_int(near).is_greater(70)
 	for place in map.undergrowth:
 		assert_float(place.distance_to(bear)).is_greater(2.0)

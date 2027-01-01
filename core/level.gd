@@ -18,6 +18,8 @@ var map: MapData
 var worms: Array[int] = []
 ## Na kypré půdě ještě něco leží. Není vidět a žížalky se z ní vyhrabat nedají.
 var is_soil_covered: bool = false
+## U postele se zrovna odehrává kus příběhu. Kdo tam kvůli němu stojí, nechce prospat den.
+var is_story_by_bed: bool = false
 ## Kolikrát už kuřátko seklo do trávy v zarostlém přechodu.
 var cuts: int = 0
 ## Lekníny a písnička, podle které se po nich skáče. Na mapě bez leknínů nedělá nic.
@@ -58,6 +60,12 @@ var replies: Array[WorldEvent]:
 ## Pípat jde kdykoli, jen ne při ději, který vede hra, při honičce, a dokud žába zpívá.
 var allows_peep: bool:
 	get = _allows_peep
+## Rada, kam dál, počká, když kuřátku jde o srdíčka, viz Advice.
+var allows_advice: bool:
+	get = _allows_advice
+## Kruh, do kterého teď rada nevede, protože je tam někdo nebezpečný vzhůru. Null, když je klid.
+var advice_shuns: ObstacleData:
+	get = _advice_shuns
 ## Kuřátko má někoho nebezpečného nablízku, i když se zrovna nic neděje.
 var is_by_danger: bool:
 	get = _is_by_danger
@@ -65,6 +73,12 @@ var is_by_danger: bool:
 ## Nula znamená, že kuřátko u žádného takového není, nebo že má hrát bez téhle nápovědy.
 var pushes: Vector2i:
 	get = _pushes
+## Hnízdo nebo úkryt, u kterého se spánek nabídne. INF znamená, že tu teď spát nejde.
+var nest: Vector2:
+	get = _nest_place
+## Je kuřátko pořád tam, kde se vyspalo? Dokud neodejde, spánek se mu nenabídne (H136).
+var is_at_bed: bool:
+	get = _is_at_bed
 ## Kam si kuřátko a pak i druhé kuřátko skočí lehnout. Prázdné znamená, že spí, kde stojí.
 var beds: Array[Vector2] = []
 ## Kameny, které jdou odvalit.
@@ -206,8 +220,8 @@ func nearest_shore(from: Vector2) -> Vector2:
 	return _walkable.nearest_free(from, _chick.data.radius, obstacles())
 
 
-## Kuřátko jde spát, co drží v zobáčku, se může ztratit.
-func before_sleep() -> void:
+## Kuřátko jde spát, co drží v zobáčku, se může ztratit. at_home znamená, že spí jako doma.
+func before_sleep(_at_home: bool) -> void:
 	pass
 
 
@@ -235,8 +249,24 @@ func _allows_peep() -> bool:
 	return not is_leading and not is_alarmed and not song.is_on()
 
 
+func _allows_advice() -> bool:
+	return not is_alarmed
+
+
+func _advice_shuns() -> ObstacleData:
+	return null
+
+
 func _is_by_danger() -> bool:
 	return false
+
+
+func _nest_place() -> Vector2:
+	return map.nest() if map.has_home() else Vector2.INF
+
+
+func _is_at_bed() -> bool:
+	return can_sleep()
 
 
 func _pushes() -> Vector2i:

@@ -7,5 +7,4 @@ script = ExtResource("1")
 id = &"wolf"
 name = "Tara"
 kind = "vlk"
-kind_in_english = "wolf"
 radius = 0.75

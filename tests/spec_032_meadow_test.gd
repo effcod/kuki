@@ -67,10 +67,10 @@ func test_circle_of_light_lies_round_the_lantern_only_at_night() -> void:
 		var shade := _main._daylight._shade
 		var lantern := _main._meadow._lanterns[0]
 		_shine_at(0.3)
-		_main._show_lamp()
+		_main._show_lights()
 		assert_object(shade.material).is_same(_main._daylight._plain)
 		_shine_at(DayClock.NIGHT)
-		_main._show_lamp()
+		_main._show_lights()
 		assert_object(shade.material).is_same(_main._daylight._with_lamp)
 		var at: Vector2 = _main._daylight._with_lamp.get_shader_parameter(&"lamp")
 		var expected := _main._camera.unproject_position(lantern.middle())

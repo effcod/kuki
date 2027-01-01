@@ -57,6 +57,17 @@ func _fits(point: Vector2, radius: float, obstacles: Array[ObstacleData], wades:
 	return _border_ratio(point, radius) <= 1.0 + TOLERANCE
 
 
+## Mezi dvěma místy nic nestojí. S gap musí kolem úsečky zbýt na každé straně ještě tolik metrů.
+func is_line_clear(
+	from: Vector2, to: Vector2, extra: Array[ObstacleData], gap: float = 0.0
+) -> bool:
+	for wall: ObstacleData in _map.obstacles + extra:
+		var nearest := Geometry2D.get_closest_point_to_segment(wall.position, from, to)
+		if nearest.distance_to(wall.position) < wall.radius + gap:
+			return false
+	return true
+
+
 ## Nejbližší volné místo, třeba břeh pro toho, kdo stojí ve vodě.
 func nearest_free(from: Vector2, radius: float, extra: Array[ObstacleData]) -> Vector2:
 	for ring in range(1, 40):

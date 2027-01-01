@@ -3,7 +3,7 @@ extends GdUnitTestSuite
 
 const LEAVES := Vector2(-2.1, 8.3)
 const BY_LEAVES := Vector2(-2.1, 9.4)
-const BY_NEST := Vector2(-14.0, 8.9)
+const BY_NEST := Vector2(-11.8, 10.2)
 
 var _game: Game
 var _level: WebLevel
@@ -170,6 +170,7 @@ func test_hungry_chick_eats_here_and_wakes_up_full_in_the_nest() -> void:
 	assert_bool(_game.has_eaten).is_true()
 	assert_float(_game.chick.energy.value).is_greater(0.3)
 	assert_bool(GameFixture.walk_to(_game, BY_NEST)).is_true()
+	GameFixture.run(_game, Night.STANDS + 0.1)
 	assert_str(String(_game.context())).is_equal("sleep")
 	_game.act()
 	GameFixture.run(_game, 3.7)
@@ -183,6 +184,7 @@ func test_hungry_night_in_the_nest_stays_bad() -> void:
 	_clear_leaves()
 	_level.nest_shown = true
 	_put(BY_NEST)
+	GameFixture.run(_game, Night.STANDS + 0.1)
 	_game.act()
 	GameFixture.run(_game, 3.7)
 	assert_int(_game.clock.day).is_equal(2)
@@ -193,6 +195,7 @@ func test_cleared_leaves_do_not_come_back_after_loading() -> void:
 	_clear_leaves()
 	_level.nest_shown = true
 	_put(BY_NEST)
+	GameFixture.run(_game, Night.STANDS + 0.1)
 	_game.act()
 	GameFixture.run(_game, 3.7)
 	_open(GameFixture.load_game())

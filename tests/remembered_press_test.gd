@@ -18,13 +18,13 @@ func _start(id: StringName, map: StringName) -> void:
 func _press_jump() -> void:
 	_game.chick.brain.start(Intent.new(&"enjoy", 60, 0.4, 0.4))
 	_game.jump()
-	assert_str(String(_game._pressed)).is_equal("jump")
+	assert_str(String(_game._actions._pressed)).is_equal("jump")
 
 
 func _check_no_jump() -> void:
 	GameFixture.run(_game, Game.REMEMBERS_PRESS + 0.5)
 	assert_array(_seen).not_contains([&"jumped", &"took_off"])
-	assert_str(String(_game._pressed)).is_empty()
+	assert_str(String(_game._actions._pressed)).is_empty()
 
 
 func test_nothing_happens_after_the_last_heart_is_lost() -> void:
@@ -39,6 +39,18 @@ func test_nothing_happens_after_the_last_heart_is_lost() -> void:
 			_game.jump()
 			_game.tick(TICK)
 		_check_no_jump()
+
+
+## Srdíčka ještě zbývají. Kuřátko po dopadu nevyskočí jen proto, že hráč skok zmáčkl před zásahem.
+func test_nothing_happens_after_a_heart_is_lost() -> void:
+	for id in CHICKS:
+		_start(id, &"wolf_forest")
+		_press_jump()
+		_game._announce(WorldEvent.new(&"bitten", _game.chick.position + Vector2.LEFT))
+		assert_bool(_game.is_defeated()).is_false()
+		GameFixture.run(_game, Game.REMEMBERS_PRESS + 0.5)
+		assert_array(_seen).contains([&"heart_lost", &"landed"])
+		assert_array(_seen).not_contains([&"jumped", &"took_off"])
 
 
 func test_nothing_happens_on_the_next_map() -> void:
@@ -59,7 +71,7 @@ func test_nothing_happens_when_the_family_meets_and_in_the_finale() -> void:
 		_level.perceive(WorldEvent.new(LogHaul.BEGINS, LOG))
 		assert_bool(_level.is_leading).is_true()
 		_game.tick(TICK)
-		assert_str(String(_game._pressed)).is_empty()
+		assert_str(String(_game._actions._pressed)).is_empty()
 		# Mačkat při přivítání jde, ale nic se tím neschová na potom.
 		_finish(func(_i: int) -> void: _game.jump())
 		_game.tick(TICK)

@@ -132,7 +132,7 @@ func test_run_up_by_the_leaves_ends_on_a_leaf_not_in_the_water() -> void:
 	_game.chick.facing = Vector2.RIGHT
 	_game.chick.leap.running = 2.0
 	assert_bool(_game.chick.leap.can_fly()).is_true()
-	assert_bool(_game.will_fly()).is_false()
+	assert_bool(_game.will_fly).is_false()
 	_game.jump()
 	GameFixture.run(_game, 1.0, Vector2.RIGHT)
 	assert_bool(_game.is_in_water()).is_false()
@@ -154,6 +154,7 @@ func test_finished_verses_are_saved_and_older_saves_start_from_the_beginning() -
 	level.nest_shown = true
 	GameFixture.run(_game, 1.0)
 	_game.chick.position = _game.map.places[&"bed"]
+	GameFixture.run(_game, Night.AFTER_JUMP)
 	_game.act()
 	GameFixture.run(_game, Game.SLEEP_SECONDS + 0.3)
 	_load("red")

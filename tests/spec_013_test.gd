@@ -243,7 +243,7 @@ func test_crosses_the_lake_on_the_pads_and_back() -> void:
 
 ## Otočí se k dalšímu leknínu cesty, která po písničce zůstala.
 func _look_at_next_pad(way: Vector2) -> void:
-	var path := Array(_game.map.crossing)
+	var path := Array(_game.level.song.crossing)
 	if way == Vector2.LEFT:
 		path.reverse()
 	for pad: int in path:
@@ -299,7 +299,7 @@ func test_sleeps_next_to_the_chick_and_gets_up_with_it() -> void:
 	# Doma, v hnízdě v levelu 2 a venku v lese.
 	_go_together(&"meadow", _game.map.door)
 	_walk(4.0, Vector2(-0.5, -1))
-	assert_bool(_game.can_sleep_at_home()).is_true()
+	assert_bool(_game._night.is_offered(_game.level)).is_true()
 	_sleep_and_wake()
 	_go_together(&"web_meadow", Vector2(-12.3, 7.4))
 	(_game.level as WebLevel).nest_shown = true
@@ -310,7 +310,7 @@ func test_sleeps_next_to_the_chick_and_gets_up_with_it() -> void:
 
 func _sleep_and_wake() -> void:
 	var day := _game.clock.day
-	_game._fall_asleep(_game.level.can_sleep())
+	_game._night.fall_asleep(_game.level, _game.level.can_sleep())
 	GameFixture.run(_game, 2.0)
 	assert_bool(_game.is_sleeping()).is_true()
 	assert_str(String(_friend.action())).is_equal("sleep")

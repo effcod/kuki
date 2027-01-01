@@ -133,7 +133,7 @@ func test_worms_do_not_grow_back_when_the_chick_only_walks_away() -> void:
 
 func test_cut_grass_stays_cut_after_loading() -> void:
 	_game.meadow.cuts = Level.CUTS_NEEDED
-	_game.chick.position = GameFixture.nest(_game)
+	GameFixture.stand_by_nest(_game)
 	_game.act()
 	GameFixture.run(_game, Game.SLEEP_SECONDS + 0.2)
 	assert_bool(GameFixture.load_game().meadow.is_open()).is_true()

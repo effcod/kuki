@@ -1,97 +1,9 @@
-extends GdUnitTestSuite
+extends ReunionViewSuite
 ## Přivítání s mámou ve skutečné scéně bez okna: co z něj dítě uvidí a uslyší, za obě kuřátka.
 
-const CHICKS: Array[StringName] = [&"red", &"rainbow"]
-## Snímek pomalého telefonu, ať sada netrvá dlouho.
-const TICK := 0.05
-const BY_LOG := Vector2(12.6, -3.0)
 const LOG := Vector2(13.2, -4.2)
 const HUG := Vector2(13.7, -2.2)
 const NEARLY := Vector3.ONE * 0.001
-
-var _main: Main
-var _level: BearLevel
-var _reunion: Reunion
-var _story: BearStory
-
-
-func after_test() -> void:
-	await _next_frame()
-	Main._paused.clear()
-	Main.chosen = &"red"
-	GameFixture.forget_save()
-
-
-## Testy na snímky samy nečekají a Godotu se hromadí práce, která roste rychleji než jejich počet.
-## Bez čekání mezi dlouhými pokusy by ji za celou sadou doháněl přes minutu.
-func _next_frame() -> void:
-	await get_tree().process_frame
-
-
-func _open(id: StringName) -> void:
-	if is_instance_valid(_main):
-		_main.free()
-	Main._paused.clear()
-	GameFixture.forget_save()
-	Main.chosen = id
-	Main.difficulty = GameFixture.difficulty_of(id)
-	_show_main()
-	var chick := _main.game.chick
-	BearLevel.prepare(chick)
-	chick.remember(FreeWolf.CALLED)
-	chick.remember(BearLevel.FEATHER)
-	_main.game.visit(&"bear_forest")
-	_take_level()
-	_level.hive.drop()
-	_level.bear.leave()
-	_main.game._appear_at(BY_LOG)
-	_main._camera.jump_to(BY_LOG)
-	_main.game.wolf.phase = &"staying"
-	_main.game.wolf.stays_left = 20.0
-	_main.game.wolf.character.position = BY_LOG + Vector2(-1.8, 1.0)
-
-
-func _show_main() -> void:
-	var scene: PackedScene = load("res://world/main.tscn")
-	_main = auto_free(scene.instantiate())
-	_main.save_path = SaveFile.NOWHERE
-	_main.opens_with_hatching = false
-	_main.opens_menu = false
-	add_child(_main)
-	GameFixture.keep_assets()
-	_main.set_process(false)
-	_take_level()
-
-
-func _take_level() -> void:
-	_main._show_map()
-	_level = _main.game.level as BearLevel
-	_story = _main._story as BearStory
-	if _level:
-		_reunion = _level.reunion
-
-
-func _run(seconds: float) -> void:
-	for _i in roundi(seconds / TICK):
-		_main.game.tick(TICK, Vector2.ZERO)
-		_main._show_world(TICK)
-		_main._show_ui()
-
-
-func _run_to(step: StringName, passed: float = 0.0) -> void:
-	for _i in 900:
-		if _reunion.has_reached(step) and (_reunion.step() != step or _reunion.passed >= passed):
-			return
-		_run(TICK)
-	fail("Přivítání nedošlo ke kroku %s." % step)
-
-
-func _run_to_end() -> void:
-	for _i in 900:
-		if _reunion.is_over():
-			return
-		_run(TICK)
-	fail("Přivítání neskončilo.")
 
 
 func _on_screen(at: Vector2, height: float) -> Vector2:
@@ -102,10 +14,6 @@ func _is_seen(place: Vector2) -> bool:
 	if not _main.get_viewport().get_visible_rect().has_point(place):
 		return false
 	return not _main._hud.taken().any(func(area: Rect2) -> bool: return area.has_point(place))
-
-
-func _mother() -> MotherBody:
-	return _story._reunion._mother
 
 
 func test_mother_comes_out_of_the_dark_and_is_big_in_the_picture() -> void:
@@ -255,28 +163,6 @@ func test_silence_comes_before_the_mother_and_music_with_her() -> void:
 		_run_to(&"hug", 2.0)
 		assert_str(String(sounds._mood)).is_equal("finale")
 		assert_float(sounds._music_strength[&"finale"]).is_greater(0.9)
-
-
-## Odchod do menu uprostřed a návrat: přivítání pokračuje od stejného místa.
-func test_menu_in_the_middle_changes_nothing() -> void:
-	for id in CHICKS:
-		for step: StringName in [
-			&"drag", &"hush", &"peek", &"run", &"hug", &"friend_heart", &"heart"
-		]:
-			_open(id)
-			_run_to(step, 0.2)
-			var game := _main.game
-			_main.leave_to_menu()
-			_main.free()
-			_show_main()
-			assert_object(_main.game).is_same(game)
-			assert_bool(_level.is_leading).is_true()
-			_run(TICK)
-			var is_hidden := step in [&"drag", &"hush"]
-			assert_bool(_mother() == null).is_equal(is_hidden)
-			_run_to_end()
-			assert_int(_main.game.chick.hearts.value).is_equal(4)
-			await _next_frame()
 
 
 ## Kdo se do lesa vrátí po závěru, najde ho bez mámy a kládu vedle vchodu.

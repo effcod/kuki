@@ -63,8 +63,9 @@ func react(event: WorldEvent) -> void:
 
 
 func bubble() -> Bubble:
-	var icon := _level.wolf.character.icon() if visible else &""
-	return Bubble.new(icon, _body.position + _body.above_head())
+	if not visible:
+		return Bubble.new(&"", _body.position + _body.above_head())
+	return Bubble.of(_level.wolf.character, _body)
 
 
 ## Z kuřátka vyletí pár pírek a jedna malá kapka.

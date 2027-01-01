@@ -20,7 +20,7 @@ Navazuje na [002](002-first-impressions.md).
 
 | Co | Teď |
 |---|---|
-| plná energie vydrží | asi 140 vteřin nepřetržité chůze (den má 240 vteřin) |
+| plná energie vydrží | asi 214 vteřin nepřetržité chůze, v těžší hře 178 (den má 360 vteřin), viz [046](046-long-day-and-finger.md) |
 | skok / let / hrabání | 1 % / 3 % / 2 % |
 | strkání stupínku | 2,5× víc než chůze |
 | žížalka | +33 %, viz [004](004-second-tuning.md) |

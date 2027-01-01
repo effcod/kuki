@@ -18,6 +18,9 @@ const BUSH_RADIUS := 1.0
 const BED := &"bed"
 const BESIDE := 0.52
 const NEST_REACH := 2.3
+## Kdo si vzal klíč a je od místa na spaní takhle daleko, u hnízda už jen nepostává. Klíč dostane
+## nejvýš 4,8 m od něj.
+const LEAVES_NEST := 5.0
 ## Stěny travnatého domečku, měřeno od místa na spaní: x, y a poloměr. Dovnitř se jde zepředu.
 const NEST_WALLS: Array[Vector3] = [
 	Vector3(0.0, -1.7, 1.0),
@@ -97,6 +100,7 @@ func is_mouse_free() -> bool:
 func start_day() -> void:
 	super()
 	if key_given:
+		is_story_by_bed = false
 		life.start_day()
 
 
@@ -124,6 +128,8 @@ func tick(delta: float, day_time: float) -> Array[WorldEvent]:
 			hits[&"spider_bit"] = den.throws()
 	if not key_given and not mouse.brain.is_holding():
 		_lead(delta, events)
+	if key_given and _chick.position.distance_to(_bed) > LEAVES_NEST:
+		is_story_by_bed = false
 	return events
 
 
@@ -204,12 +210,21 @@ func _is_alarmed() -> bool:
 	return repair.phase == &"asleep" and den.is_awake()
 
 
+## V lehčí hře pavouk neublíží a u toho, kdo stojí, stojí taky. Rada by jinak nepřišla nikdy.
+func _allows_advice() -> bool:
+	return super() or not _chick.rules.is_spider_strict
+
+
 func can_sleep() -> bool:
 	return nest_shown and _chick.position.distance_to(_bed) <= NEST_REACH
 
 
+func _nest_place() -> Vector2:
+	return _bed if nest_shown else Vector2.INF
+
+
 ## Do travnatého domečku si kuřátka vlezou, ať jdou spát kdekoli kolem něj.
-func before_sleep() -> void:
+func before_sleep(_at_home: bool) -> void:
 	den.calm_down()
 	beds.clear()
 	if can_sleep():
@@ -246,6 +261,7 @@ func read(data: SaveData) -> void:
 	web_cuts = data.web_cuts
 	nest_shown = data.nest_shown
 	key_given = data.key_given
+	is_story_by_bed = nest_shown and not key_given
 	song.verses = mini(data.frog_verses, map.songs.size())
 	if data.spider_home:
 		repair.settle()
@@ -336,6 +352,7 @@ func _lead(delta: float, events: Array[WorldEvent]) -> void:
 	mouse.look_at(_chick.position)
 	if not nest_shown:
 		nest_shown = true
+		is_story_by_bed = true
 		mouse.carrying = &"key"
 		events.append(WorldEvent.new(&"nest_shown", mouse.position, HEARD_TO, _nest))
 	mouse.wish = &"key"

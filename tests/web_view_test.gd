@@ -36,13 +36,14 @@ func test_no_flower_shows_through_the_web_wherever_it_grows() -> void:
 		# První je to, které má hra.
 		var meadow := _open(11 + planting)
 		var tried := 0
-		for picture in meadow._crowds:
-			if not meadow._blooms(picture):
+		for picture in meadow._plants.crowds:
+			if not meadow._plants._blooms(picture):
 				continue
-			for plant in meadow._crowds[picture]:
+			for plant in meadow._plants.crowds[picture]:
 				tried += 1
 				var foot := Vector3(plant.x, Picture.LIFT, plant.y)
-				var head := foot + Picture.along() * meadow._height(picture, absf(plant.z)) * 0.8
+				var height := meadow._plants._grass.height(picture, absf(plant.z))
+				var head := foot + Picture.along() * height * 0.8
 				var nearest := INF
 				for side in SIDES:
 					for depth in DEPTHS:
@@ -59,7 +60,7 @@ func test_grass_grows_behind_the_web_instead_of_flowers() -> void:
 	var meadow := _open(11)
 	var grass := 0
 	for picture in Meadow.TUFTS:
-		for tuft in meadow._crowds[picture]:
+		for tuft in meadow._plants.crowds[picture]:
 			grass += int(
 				WebStory.is_seen_through(_map.places[WebLevel.WEB], Vector2(tuft.x, tuft.y))
 			)

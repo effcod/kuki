@@ -71,8 +71,8 @@ func test_standing_chick_plays_by_itself_after_a_few_seconds() -> void:
 				break
 		for move: StringName in [&"look_around", &"stretch", &"shake_off"]:
 			assert_array(seen).contains([move])
-		# V logice kuřátko pořád jen stojí.
-		assert_object(_game.chick.brain.current).is_null()
+		# V logice kuřátko pořád jen stojí, nejvýš občas ukáže, kam dál (045).
+		assert_bool(_game.chick.brain.current == null or _game.chick.is_showing()).is_true()
 
 
 func test_any_step_or_press_ends_it_at_once() -> void:

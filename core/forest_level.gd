@@ -76,7 +76,7 @@ func tick_animals(delta: float) -> void:
 	wolf.character.brain.tick(delta)
 
 
-func before_sleep() -> void:
+func before_sleep(_at_home: bool) -> void:
 	wolf.calm_down()
 
 

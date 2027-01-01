@@ -2,7 +2,7 @@
 
 ## The game
 
-Kuki, version 0.1.2
+Kuki, version 0.2.0
 Copyright (C) 2026 effcod
 
 This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 The full text of the license is in the file `LICENSE`. The notice above covers the whole game, including
 its graphics, sounds and story. The third-party parts listed below have their own licenses.
 
-Source code of this version: https://github.com/effcod/kuki (tag `v0.1.2`).
+Source code of this version: https://github.com/effcod/kuki (tag `v0.2.0`).
 
 The pictures and 3D models were made to the author's brief with artificial intelligence tools
 (Nano Banana by Google, FLUX.2 klein 4B, TripoSG, Real-ESRGAN) and custom scripts.
@@ -95,7 +95,7 @@ Attribution is not required, but we thank them:
 - Komiku, album “Animal Summer Music Camp” (https://archive.org/details/komiku-animal-summer-music-camp),
   tracks “Run ! Because !” and “Sleepy time, good night !”: music of the chase and of the ending, modified excerpts.
 
-All other sounds (the chicks' peeping, the mouse, the frog, hatching, the sounds in the house, tapping, the wolf's whining,
+All other sounds (the chicks' peeping, the squirrel, the mouse, the frog, hatching, the sounds in the house, tapping, the wolf's whining,
 barking and howling, the mother's clucking, the bees, the whistle, the fishing rod and the fish, losing and gaining a heart)
 are our own, made by scripts.
 

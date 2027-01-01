@@ -1,6 +1,7 @@
 # 010 Žabí písnička a průchod mezi levely
 
 Stav: **zadáno zadavatelem** (2026-12-29, H54, H76, H91; 2026-12-30, H134, H135, H300 až H302, H324), čeká na vyzkoušení. Druhá část [levelu 3](../level-3.md).
+Řádky s hvězdičkou platí jen v těžší hře, v lehčí je nahrazuje [048](048-easier-pads.md) (H423).
 
 ## Jak se to má chovat
 
@@ -17,14 +18,14 @@ Stav: **zadáno zadavatelem** (2026-12-29, H54, H76, H91; 2026-12-30, H134, H135
 | kuřátko u leknínu skočí | doskočí přesně na leknín, ke kterému míří, i bez tréninku, unavené a z kraje leknínu, na který došlo |
 | skočí na správný leknín | zazní jeho tón a leknín drží |
 | zvládne celou sloku | žába má radost a zazpívá další, sloky mají 3, 4 a 5 tónů |
-| skočí na špatný leknín | leknín se potopí a zase vynoří, proud vrátí kuřátko na nejbližší leknín z hotové sloky, nebo na břeh, když je blíž nebo ještě žádná hotová není, a sloka začne znovu; žába dozpívá, po pauze ji zazpívá celou od začátku a na první leknín jde zase dojít; hotové sloky zůstanou |
-| spadne vedle, mimo lekníny | proud ho donese stejně, na nejbližší pevný leknín nebo na břeh; na druhý břeh ho během písničky nepustí |
+| skočí na špatný leknín \* | leknín se potopí a zase vynoří, proud vrátí kuřátko na nejbližší leknín z hotové sloky, nebo na břeh, když je blíž nebo ještě žádná hotová není, a sloka začne znovu; žába dozpívá, po pauze ji zazpívá celou od začátku a na první leknín jde zase dojít; hotové sloky zůstanou |
+| spadne vedle, mimo lekníny \* | proud ho donese stejně, na nejbližší pevný leknín nebo na břeh; na druhý břeh ho během písničky nepustí |
 | vrací se po hotových leknínech ke sloce, na kterou ještě nedoskočí | skok míří na hotový leknín, i když vedle něj leží špatný |
 | chybuje v jedné sloce dvakrát | další správný leknín svítí, dokud na něj kuřátko neskočí |
 | chvíli nic nedělá | žába zazpívá zbytek sloky znovu |
 | skočí v těžší hře na leknín, který do žádné sloky nepatří | leknín se potopí a do konce levelu už se nevynoří; po načtení hry nebo když level začne znovu, je zpátky |
-| zvládne poslední sloku | nad vodou zůstane jen jedna řada, v každém sloupci jeden leknín; tam i zpět se po ní musí skákat, ostatní se potopí; platí to i po načtení |
-| po dozpívané písničce spadne do vody | doplave na bližší břeh, i když vyšlo z toho druhého |
+| zvládne poslední sloku \* | nad vodou zůstane jen jedna řada, v každém sloupci jeden leknín; tam i zpět se po ní musí skákat, ostatní se potopí; platí to i po načtení |
+| po dozpívané písničce spadne do vody \* | doplave na bližší břeh, i když vyšlo z toho druhého |
 | jde po leknínech pěšky | nespadne z nich, spadnout jde jen skokem; na jiný leknín sloky než první se pěšky nedostane |
 | má natrénovaný let a rozběhne se | jezero přeletí jako dřív a písnička je hotová, na cestu zpět mu zůstane stejná řada |
 | hráč uloží a spustí hru znovu | hotové sloky zůstanou |

@@ -12,7 +12,7 @@ Stav: **postavené, čeká na vyzkoušení zadavatelem** (2026-12-30). Zadání 
 | kuřátko přišlo v levelu 3 o všechna srdíčka | keř je zase celý a kuřátko má srp, prut si uřízne znovu |
 | starší hra: keř je uříznutý, ale prut kuřátko nemá | u keře leží dřívko, stačí ho sebrat |
 | kuřátko s prutem stojí u tůně a vlk ještě nejedl | tlačítko nabídne prut; po stisku nahodí a na hladině je splávek |
-| kuřátko čeká na záběr | tlačítko činnosti není vidět, nad kuřátkem jsou tři bledé rybky |
+| kuřátko čeká na záběr | velké tlačítko není vidět, nad kuřátkem jsou tři bledé rybky |
 | kuřátko chytá a má hlad nebo je večer | bublina s jídlem ani měsíček se neukáže, dokud nedochytá |
 | splávek se potopí | je to vidět i slyšet, prut se ohne, objeví se tlačítko (ikona nad kuřátkem ne) a hráč má 0,9 vteřiny na klepnutí kamkoli |
 | hráč klepne při záběru | jedna rybka se vybarví |

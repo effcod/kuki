@@ -46,7 +46,7 @@ const DIFFICULTIES: Array[Array] = [[&"easy", "Lehčí"], [&"hard", "Těžší"]
 const SURE: Array[Array] = [[&"no", "Ne"], [&"erase", "Ano"]]
 const YES := 1
 const CONFIRMS: Array[Key] = [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_E]
-const ERASES := "Uložená hra se smaže. · The saved game will be erased."
+const ERASES := "Uložená hra se smaže."
 const LOST := "Uloženou hru nejde přečíst. Nová ji nesmaže, odloží ji vedle."
 ## Vybrané kuřátko se otřepe a pak se raduje, druhé na něj mávne. Potom se setmí a začne hra.
 const JOY_SECONDS := 1.0
@@ -78,6 +78,7 @@ var _shown_for: float = 0.0
 var _shade: ColorRect
 var _field: NameField
 var _panel: ChoicePanel
+var _flags: LanguageSwitch
 ## Na co se panel ptá: jak těžká hra bude, nebo jestli začít znovu.
 var _asks_again: bool = false
 ## Náročnost rozehrané hry každého kuřátka, prázdná znamená, že žádnou nemá.
@@ -92,6 +93,7 @@ var _joy_left: float = 0.0
 
 
 func _ready() -> void:
+	Language.start()
 	if OS.get_cmdline_user_args().has("--smoke-test"):
 		get_tree().change_scene_to_file.call_deferred(GAME)
 		return
@@ -129,6 +131,11 @@ func _ready() -> void:
 	_shade.color = Color(Hud.TRAVEL_SHADE, 0.0)
 	_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_flags = LanguageSwitch.new()
+	_flags.languages = Language.ALL
+	_flags.chosen = Language.current()
+	_flags.picked.connect(Language.choose)
+	layer.add_child(_flags)
 	_field = NameField.new()
 	_field.confirmed.connect(_rename)
 	layer.add_child(_field)
@@ -162,8 +169,9 @@ func _process(delta: float) -> void:
 		_bodies[chick].refresh(character, delta, PLACES[chick])
 		wait += WAVE_SECONDS / PLACES.size()
 	_meadow.wildlife.refresh(delta, SPOT, 0.0)
-	# Pod otázkou by nadpis a jména překážely.
+	# Pod otázkou by nadpis, jména a vlaječky překážely.
 	_overlay.visible = not _panel.visible
+	_flags.visible = not _panel.visible and not _field.visible
 	_overlay.queue_redraw()
 
 
@@ -178,12 +186,16 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventKey:
 		var key: InputEventKey = event
 		if key.pressed and not key.echo and key.physical_keycode in CONFIRMS:
-			if _is_on_again:
+			if _flags.is_focused:
+				_flags.pick_next()
+			elif _is_on_again:
 				ask_again(_focused)
 			else:
 				pick(_focused)
 		elif key.pressed and not key.echo and key.physical_keycode == KEY_ESCAPE:
 			close()
+		elif key.pressed and _flags.is_focused:
+			_key_on_flags(key.physical_keycode)
 		elif key.pressed and key.physical_keycode in [KEY_LEFT, KEY_A]:
 			_focus(&"red")
 		elif key.pressed and key.physical_keycode in [KEY_RIGHT, KEY_D]:
@@ -191,11 +203,24 @@ func _input(event: InputEvent) -> void:
 		elif key.pressed and key.physical_keycode in [KEY_DOWN, KEY_S]:
 			_is_on_again = has_game(_focused)
 		elif key.pressed and key.physical_keycode in [KEY_UP, KEY_W]:
+			# Nahoru se jde od tlačítka zpátky ke jménu a od jména k vlaječkám, pokaždé novým stiskem.
+			_flags.is_focused = chosen.is_empty() and not _is_on_again and not key.echo
 			_is_on_again = false
+
+
+func _key_on_flags(key: Key) -> void:
+	match key:
+		KEY_LEFT, KEY_A:
+			_flags.step(-1)
+		KEY_RIGHT, KEY_D:
+			_flags.step(1)
+		KEY_DOWN, KEY_S:
+			_flags.is_focused = false
 
 
 func _focus(chick: StringName) -> void:
 	_focused = chick
+	_flags.is_focused = false
 	_is_on_again = false
 
 
@@ -213,8 +238,8 @@ func pick(chick: StringName) -> void:
 		return
 	_asks_again = false
 	_panel.open(name_of(chick), COLORS[chick], DIFFICULTIES)
-	var note := LOST if Main.is_lost(chick) else ""
-	_panel.ask("Jak těžká hra to má být?", "How hard should the game be?", note)
+	var note := tr(LOST) if Main.is_lost(chick) else ""
+	_panel.ask(tr("Jak těžká hra to má být?"), note)
 
 
 ## Než se postup vymaže, musí to hráč potvrdit. Předem je zvolené, že ne.
@@ -224,7 +249,7 @@ func ask_again(chick: StringName) -> void:
 	_focus(chick)
 	_asks_again = true
 	_panel.open(name_of(chick), COLORS[chick], SURE)
-	_panel.ask("Začít znovu od vajíčka?", "Start over from the egg?", ERASES)
+	_panel.ask(tr("Začít znovu od vajíčka?"), tr(ERASES))
 
 
 func _answer(index: int) -> void:
@@ -242,7 +267,7 @@ func choose(chick: StringName) -> void:
 	if not chosen.is_empty():
 		return
 	chosen = chick
-	_focused = chick
+	_focus(chick)
 	_joy_left = JOY_SECONDS
 	var toward := Vector2(PLACES[chick].x, absf(PLACES[chick].x))
 	for other in _characters:
@@ -319,7 +344,8 @@ func again_center(chick: StringName) -> Vector2:
 
 ## Zvětšení jména. Kreslení i klepání z něj musí vycházet stejně.
 func _beat(chick: StringName) -> float:
-	return BEAT + BEAT_SWING * sin(_time * 4.0) if chick == _focused else 1.0
+	var is_next := chick == _focused and not _flags.is_focused
+	return BEAT + BEAT_SWING * sin(_time * 4.0) if is_next else 1.0
 
 
 func _name_size(text: String) -> int:
@@ -333,7 +359,7 @@ func _name_size(text: String) -> int:
 
 func _open_field(chick: StringName) -> void:
 	_renamed = chick
-	_focused = chick
+	_focus(chick)
 	_field.open(name_of(chick), NAMES[chick], Character.LONGEST_NAME)
 
 
@@ -373,7 +399,7 @@ func _notification(what: int) -> void:
 
 
 func _tap(at: Vector2) -> void:
-	if not chosen.is_empty():
+	if not chosen.is_empty() or _flags.tap(at):
 		return
 	for chick in PLACES:
 		if _is_on_name(chick, at):
@@ -401,7 +427,7 @@ func _draw_overlay() -> void:
 	for chick in PLACES:
 		var text := name_of(chick)
 		_overlay.draw_set_transform(_name_center(chick), 0.0, Vector2.ONE * _beat(chick))
-		Lettering.write(_overlay, text, Vector2.ZERO, _name_size(text), COLORS[chick])
+		Lettering.write_as_is(_overlay, text, Vector2.ZERO, _name_size(text), COLORS[chick])
 		if chosen.is_empty():
 			Icons.draw(_overlay, &"pencil", _pencil_place(text), PENCIL_SIZE)
 	_overlay.draw_set_transform(Vector2.ZERO)

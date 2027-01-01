@@ -40,6 +40,7 @@ func _go(at: Vector2) -> void:
 
 func _run(seconds: float, wanted: Vector2 = Vector2.ZERO) -> void:
 	for _i in roundi(seconds / TICK):
+		_main._passage.tick(TICK)
 		_main.game.tick(TICK, wanted)
 		_main._show_world(TICK)
 		_main._show_ui()
@@ -57,9 +58,36 @@ func _bubble() -> Bubble:
 	return _story.bubbles()[1]
 
 
-## Kde je bublina na obrazovce, od 0 do 1.
+## Kde je právě nakreslená bublina s touhle ikonou, od 0 do 1.
+func _on_screen_now(kind: StringName) -> Vector2:
+	for icon: HeadIcon in _main._animal_icons.get_children():
+		if icon.is_pointing() and icon._kind == kind:
+			return icon.position / _main.get_viewport().get_visible_rect().size
+	return Vector2.INF
+
+
+## Kde by místo na mapě bylo na obrazovce, od 0 do 1.
 func _on_screen(place: Vector3) -> Vector2:
 	return _main._camera.unproject_position(place) / _main.get_viewport().get_visible_rect().size
+
+
+## Kudy vede rada ke kládě, tam dub kuřátko schoval celé. Úl před ním zůstává vidět.
+func test_chick_is_seen_behind_the_tree_with_the_hive() -> void:
+	var tree := _main._meadow._tree
+	var hive := _story.find_children("*", "HiveView", true, false)[0] as HiveView
+	# Průsvitný dub se kreslí až po úlu a přemaloval by ho, kdyby úl nebyl blíž ke kameře.
+	assert_float((hive._pivot.position - tree.position).dot(Picture.toward())).is_greater(0.05)
+	_go(Vector2(12.2, 6.4))
+	assert_float(tree.modulate.a).is_equal(1.0)
+	for place: Vector2 in [Vector2(14.2, 2.7), Vector2(14.2, 1.8), Vector2(12.2, 2.4)]:
+		_go(place)
+		_run(0.5)
+		assert_float(tree.modulate.a).is_equal_approx(0.6, 0.01)
+		# Do hloubky nepíše, jinak by kuřátko za ním bylo schované dál.
+		assert_int(tree.alpha_cut).is_equal(SpriteBase3D.ALPHA_CUT_DISABLED)
+	_go(Vector2(9.5, 3.6))
+	_run(0.5)
+	assert_float(tree.modulate.a).is_equal(1.0)
 
 
 func test_eyes_blink_in_the_tree_when_the_mother_clucks() -> void:
@@ -130,9 +158,11 @@ func test_hive_is_shown_over_the_wolf_and_on_the_way_to_the_hive() -> void:
 	assert_vector(_story.glance()).is_equal(Vector2.ZERO)
 	_main._camera.jump_to(_main.game.chick.position)
 	assert_str(String(_bubble().icon)).is_equal("hive")
-	var at := _on_screen(_bubble().place)
-	assert_float(at.x).is_between(0.05, 0.95)
-	assert_float(at.y).is_between(0.5, 0.95)
+	_run(1.0)
+	var at := _on_screen_now(&"hive")
+	# Úl je od klády přímo dolů.
+	assert_float(at.x).is_between(0.35, 0.6)
+	assert_float(at.y).is_between(0.75, 0.95)
 	# Blíž už je bublina přímo nad úlem.
 	_main.game.chick.position = Vector2(9.0, 4.0)
 	_run(TICK)
@@ -220,8 +250,10 @@ func test_whistle_shows_over_the_log_when_the_bear_is_gone() -> void:
 	assert_bool(_main._controls.hints_whistle).is_true()
 	# Z dálky vede bublina ke kládě.
 	_go(HIVE + Vector2(-9.0, 0.0))
-	assert_float(_bubble().place.x).is_greater(_main.game.chick.position.x + 3.0)
-	assert_float(_bubble().place.z).is_less(_main.game.chick.position.y)
+	_run(1.0)
+	var at := _on_screen_now(&"whistle")
+	assert_float(at.x).is_between(0.6, 0.98)
+	assert_float(at.y).is_between(0.02, 0.5)
 	_main.game.whistle()
 	_run(0.2)
 	assert_str(String(_bubble().icon)).is_empty()

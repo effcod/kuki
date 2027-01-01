@@ -167,7 +167,7 @@ func test_there_is_no_peeping_where_it_would_disturb() -> void:
 		_game.chick.brain.start(tapped)
 		_expect_silence("při ťukání a chytání")
 		_start(chick)
-		_game.chick.position = GameFixture.nest(_game)
+		GameFixture.stand_by_nest(_game)
 		_game.clock.time = 1.0
 		_game.act()
 		GameFixture.run(_game, 1.0)
@@ -247,10 +247,9 @@ func test_key_and_small_button_peep() -> void:
 func test_button_covers_no_other_one() -> void:
 	var controls := _open_main(&"red").get_node("Ui/Controls") as Controls
 	var peep := controls.peep_center()
-	assert_float(peep.distance_to(controls.whistle_center())).is_greater(40.0 + 46.0)
 	assert_float(peep.distance_to(controls.pet_center())).is_greater(40.0 + 46.0)
-	assert_float(peep.distance_to(controls.jump_center())).is_greater(40.0 + 60.0)
-	assert_float(peep.distance_to(controls.action_center())).is_greater(40.0 + 66.0)
+	assert_float(peep.distance_to(controls.jump_center())).is_greater(40.0 + 44.0)
+	assert_float(peep.distance_to(controls.main_center())).is_greater(40.0 + 1.13 * 74.0)
 
 
 ## Zobáček jde nahoru a ze zvířete, které odpovídá, vyletí nota nebo aspoň poskočí.

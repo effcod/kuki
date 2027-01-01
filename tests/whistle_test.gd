@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Píšťalka: tlačítko, klávesa a kdy je ji slyšet.
+## Píšťalka mezi věcmi, klávesa P a kdy je ji slyšet.
 
 var _main: Main
 var _game: Game
@@ -53,8 +53,7 @@ func _send_key(code: Key) -> void:
 
 
 func test_whistle_works_by_touch_and_by_key_only_when_the_chick_has_it() -> void:
-	var expected := Vector2(_controls().size.x - 345, _controls().size.y - 80)
-	assert_vector(_controls().whistle_center()).is_equal(expected)
+	var expected := Vector2(56, 132)
 	await _send_touch(expected)
 	await _send_key(KEY_P)
 	assert_array(_seen).not_contains([&"whistled"])
@@ -64,21 +63,6 @@ func test_whistle_works_by_touch_and_by_key_only_when_the_chick_has_it() -> void
 	assert_int(_seen.count(&"whistled")).is_equal(1)
 	await _send_key(KEY_P)
 	assert_int(_seen.count(&"whistled")).is_equal(2)
-
-
-func test_whistle_button_touches_no_other_button() -> void:
-	var controls := _controls()
-	var whistle := controls.whistle_center()
-	assert_float(whistle.distance_to(controls.pet_center())).is_greater(46.0 + 46.0)
-	assert_float(whistle.distance_to(controls.jump_center())).is_greater(46.0 + 60.0)
-	assert_float(whistle.distance_to(controls.action_center())).is_greater(46.0 + 66.0)
-
-
-func test_whistle_is_not_in_the_row_of_things() -> void:
-	var hud := _main.get_node("Ui/Hud") as Hud
-	_game.chick.things = [&"sickle", &"whistle", &"key"]
-	await await_idle_frame()
-	assert_array(hud.row_things()).is_equal([&"sickle", &"key"])
 
 
 func test_whistle_is_heard_only_when_the_chick_has_it_and_is_awake() -> void:

@@ -38,28 +38,14 @@ func test_older_game_after_the_finale_loads_without_the_feather() -> void:
 
 
 func test_feather_flashes_in_the_row_only_when_it_is_given() -> void:
-	var hud: Hud = auto_free(Hud.new())
-	add_child(hud)
-	hud.set_process(false)
-	hud.things = [&"key", &"feather"]
-	hud._process(TICK)
-	assert_float(hud._flash_left).is_equal(0.0)
-	var place := hud.thing_place(1)
-	hud.things = [&"feather"]
-	hud._process(TICK)
-	assert_float(hud._flash_left).is_equal(0.0)
-	hud.things = [&"key", &"feather"]
-	hud._process(TICK)
-	hud.things = [&"key"]
-	hud._process(TICK)
-	assert_vector(hud._flash_place).is_equal(place)
-	assert_float(hud._flash_left).is_equal(Hud.FLASH_SECONDS)
-	hud._process(1.0)
-	assert_float(hud._flash_left).is_equal(0.0)
+	var column := ThingColumn.new()
+	column.tick([&"key", &"feather"], false, TICK)
+	assert_array(column.vanishing()).is_empty()
+	column.tick([&"key"], false, TICK)
+	assert_array(column.vanishing()).is_equal([&"feather"])
+	column.tick([&"key"], false, 1.0)
+	assert_array(column.vanishing()).is_empty()
 	# Po ztrátě srdíček se pírko vrací na trní ve tmě.
-	hud.things = [&"feather"]
-	hud._process(TICK)
-	hud.travel_shade = 1.0
-	hud.things = []
-	hud._process(TICK)
-	assert_float(hud._flash_left).is_equal(0.0)
+	column.tick([&"key", &"feather"], false, TICK)
+	column.tick([&"key"], true, TICK)
+	assert_array(column.vanishing()).is_empty()

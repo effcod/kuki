@@ -118,9 +118,9 @@ func test_wolf_makes_room_again_for_a_chick_that_walked_behind_him() -> void:
 	_play_until(&"friend_met")
 	_play(1.5)
 	var game := _main.game
-	game._home_walk.stop()
+	game._walk._home_walk.stop()
 	game.chick.position = game.wolf.character.position + Vector2(0, -1.3)
 	_play(1.0)
-	assert_bool(game.wolf._is_in_way()).is_false()
+	assert_bool(game.wolf._walk.is_in_way()).is_false()
 	_play_until(&"whistle_given")
 	_assert_seen("Předání")

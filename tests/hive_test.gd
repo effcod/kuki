@@ -49,7 +49,7 @@ func _start_again(at: Vector2, energy: float = 1.0, time: float = 0.0) -> void:
 	_level.hive.hits = 0
 	_game.chick.leap.land()
 	_game.chick.brain.stop()
-	_game._hop = Vector2.INF
+	_game._walk.hop = Vector2.INF
 	_game.chick.hearts.refill()
 	_game.chick.energy.value = energy
 	_game.clock.time = time
@@ -132,7 +132,7 @@ func test_jump_under_the_hive_is_never_a_flight_and_lands_under_it() -> void:
 				while not _level.hive.is_under(_game.chick):
 					_game.tick(TICK, _game.chick.position.direction_to(HIVE))
 				_game.tick(TICK, -side)
-				assert_bool(_game.will_fly()).is_false()
+				assert_bool(_game.will_fly).is_false()
 				_game.jump()
 				assert_str(String(_game.chick.action())).is_equal("jump")
 				for _i in 60:
@@ -206,7 +206,7 @@ func test_night_and_leaving_during_the_escape_finish_it() -> void:
 		_game.jump()
 		_wait_until(func() -> bool: return _seen.has(&"bear_stung"))
 		if is_night:
-			_game._fall_asleep(false)
+			_game._night.fall_asleep(_game.level, false)
 			_wait_until(func() -> bool: return not _game.is_sleeping())
 		else:
 			_game.visit(&"wolf_forest")
@@ -220,7 +220,7 @@ func test_night_and_leaving_during_the_escape_finish_it() -> void:
 func test_hits_stay_after_the_night_but_not_after_defeat() -> void:
 	_start_again(HIVE)
 	_level.hive.hits = 2
-	_game._fall_asleep(false)
+	_game._night.fall_asleep(_game.level, false)
 	_wait_until(func() -> bool: return not _game.is_sleeping())
 	assert_int(_level.hive.hits).is_equal(2)
 	_game.chick.hearts.value = 1
@@ -235,7 +235,7 @@ func test_jump_interrupted_by_the_night_is_forgotten() -> void:
 	_start_again(HIVE)
 	_game.tick(TICK)
 	_game.jump()
-	_game._fall_asleep(false)
+	_game._night.fall_asleep(_game.level, false)
 	_wait_until(func() -> bool: return not _game.is_sleeping())
 	GameFixture.run(_game, 2.0)
 	assert_array(_seen).not_contains([&"hive_swayed", &"hive_shaken"])

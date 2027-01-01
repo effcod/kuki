@@ -1,6 +1,6 @@
 class_name Lettering
 extends RefCounted
-## Baculaté písmo úvodní obrazovky pro jména kuřátek a zvířat.
+## Baculaté písmo pro všechny nápisy ve hře. Text dostává už přeložený přes tr().
 
 const INK := Color("4a2a14")
 const WEIGHT := 800
@@ -28,6 +28,14 @@ static func fitting(text: String, font_size: int, most: float) -> int:
 
 ## Nápis vodorovně na střed, at je na lince písma. Tmavý obrys drží čitelnost na trávě i květinách.
 static func write(
+	canvas: CanvasItem, text: String, at: Vector2, font_size: int, color: Color
+) -> void:
+	Texts.check(text)
+	write_as_is(canvas, text, at, font_size, color)
+
+
+## Jen pro jméno kuřátka. Mohl ho napsat hráč, proto se nepřekládá a překlad se nehlídá.
+static func write_as_is(
 	canvas: CanvasItem, text: String, at: Vector2, font_size: int, color: Color
 ) -> void:
 	var left := HORIZONTAL_ALIGNMENT_LEFT

@@ -1,0 +1,2505 @@
+5 hra: web_meadow den 1 energie 1.00 srdíčka 3/3
+5 věci: sickle
+5 skutky: 1 saw_forest
+5 kuřátko: 9.66;0.36 45° walk
+5 druhé: není
+5 vlk: není
+5 myška: 3.05;-6.75 90° idle alert
+5 pavouk: není
+10 kuřátko: 10.04;0.44 0° walk
+15 kuřátko: 10.05;0.48 0° walk
+20 kuřátko: 10.05;0.54 0° walk
+25 kuřátko: 10.06;0.59 0° walk
+29 ! jumped 10.06;0.63 0
+30 hra: web_meadow den 1 energie 0.99 srdíčka 3/3
+30 kuřátko: 10.15;0.56 -40° jump  výška 0.15
+32 ! tone_2 10.75;0.05 14
+35 kuřátko: 10.35;0.39 -40° jump  výška 0.34
+40 kuřátko: 10.56;0.21 -40° jump  výška 0.28
+45 ! tone_2 10.75;0.05 14
+45 ! landed 10.75;0.05 0
+45 kuřátko: 10.75;0.05 -40° idle
+46 ! mouse_squeaks 3.05;-6.75 11
+50 kuřátko: 10.75;0.05 -139° point alert
+51 ! tone_5 12.44;-1.58 14
+58 ! jumped 10.75;0.05 0
+60 hra: web_meadow den 1 energie 0.98 srdíčka 3/3
+60 kuřátko: 10.75;0.05 -139° jump alert výška 0.15
+65 hra: web_meadow den 1 energie 0.97 srdíčka 3/3
+65 kuřátko: 10.75;-0.23 -90° jump alert výška 0.36
+70 ! tone_4 13.81;0.08 14
+70 kuřátko: 10.75;-0.70 -90° jump alert výška 0.32
+75 kuřátko: 10.75;-1.16 -90° jump alert výška 0.02
+76 ! pad_sank 11.00;-1.44 14
+76 ! splashed 10.75;-1.26 0
+80 kuřátko: 10.75;-1.26 -90° refuse water
+95 kuřátko: 10.64;-0.96 110° walk water
+100 kuřátko: 10.50;-0.58 110° walk water
+105 kuřátko: 10.37;-0.20 110° walk water
+110 kuřátko: 10.23;0.17 110° walk
+115 kuřátko: 10.09;0.55 110° walk
+117 ! jumped 10.07;0.62 0
+120 hra: web_meadow den 1 energie 0.96 srdíčka 3/3
+120 kuřátko: 10.33;0.36 -45° jump  výška 0.28
+125 kuřátko: 10.66;0.03 -45° jump  výška 0.39
+130 kuřátko: 10.99;-0.30 -45° jump  výška 0.26
+134 ! tone_2 10.75;0.05 14
+134 ! landed 11.26;-0.56 0
+135 ! jumped 11.26;-0.56 0
+135 hra: web_meadow den 1 energie 0.94 srdíčka 3/3
+135 kuřátko: 11.32;-0.62 -41° jump  výška 0.09
+140 kuřátko: 11.64;-0.90 -41° jump  výška 0.37
+145 kuřátko: 11.97;-1.18 -41° jump  výška 0.40
+146 ! tone_2 10.75;0.05 14
+150 kuřátko: 12.29;-1.45 -41° jump  výška 0.18
+153 ! tone_5 12.44;-1.58 14
+153 ! landed 12.44;-1.58 0
+154 ! jumped 12.44;-1.58 0
+155 hra: web_meadow den 1 energie 0.93 srdíčka 3/3
+155 kuřátko: 12.44;-1.71 -135° jump  výška 0.17
+160 kuřátko: 12.11;-2.04 -135° jump  výška 0.41
+165 ! tone_5 12.44;-1.58 14
+165 kuřátko: 11.78;-2.37 -135° jump  výška 0.41
+170 kuřátko: 11.45;-2.70 -135° jump  výška 0.15
+172 ! splashed 11.32;-2.83 0
+175 kuřátko: 11.32;-2.83 -135° refuse water
+184 ! tone_4 13.81;0.08 14
+190 kuřátko: 11.48;-2.66 48° walk water
+195 kuřátko: 11.74;-2.36 48° walk water
+200 kuřátko: 11.96;-2.12 48° refuse water
+201 ! jumped 11.96;-2.12 0
+205 hra: web_meadow den 1 energie 0.92 srdíčka 3/3
+205 kuřátko: 12.44;-1.55 50° jump  výška 0.36
+210 kuřátko: 12.92;-0.98 50° jump  výška 0.46
+215 kuřátko: 13.40;-0.40 50° jump  výška 0.32
+220 ! tone_4 13.81;0.08 14
+220 ! verse_done 13.81;0.08 14
+220 ! landed 13.81;0.08 0
+220 kuřátko: 13.81;0.08 50° enjoy note
+227 ! mouse_squeaks 3.05;-6.75 11
+240 kuřátko: 13.81;0.27 90° walk note
+245 kuřátko: 13.81;0.73 90° walk note
+250 kuřátko: 13.81;0.83 90° enjoy note
+254 ! jumped 13.81;0.83 0
+255 hra: web_meadow den 1 energie 0.91 srdíčka 3/3
+255 kuřátko: 13.80;0.90 99° jump  výška 0.18
+260 kuřátko: 13.77;1.09 99° jump  výška 0.44
+264 ! tone_2 13.69;1.56 14
+265 kuřátko: 13.74;1.27 99° jump  výška 0.46
+270 kuřátko: 13.71;1.46 99° jump  výška 0.23
+273 ! tone_2 13.69;1.56 14
+273 ! landed 13.69;1.56 0
+275 kuřátko: 13.69;1.56 99° idle
+278 ! jumped 13.69;1.56 0
+280 hra: web_meadow den 1 energie 0.90 srdíčka 3/3
+280 kuřátko: 13.69;1.56 99° jump  výška 0.26
+284 ! tone_5 15.34;-0.04 14
+285 kuřátko: 13.69;1.56 99° jump  výška 0.49
+290 kuřátko: 13.69;1.56 99° jump  výška 0.46
+295 kuřátko: 13.69;1.56 99° jump  výška 0.19
+298 ! landed 13.69;1.56 0
+300 kuřátko: 13.69;1.56 99° idle
+303 ! tone_7 15.32;-1.55 14
+313 ! jumped 13.69;1.56 0
+315 hra: web_meadow den 1 energie 0.89 srdíčka 3/3
+315 kuřátko: 13.49;1.76 135° jump  výška 0.26
+320 kuřátko: 13.16;2.09 135° jump  výška 0.50
+323 ! tone_8 16.76;-1.42 14
+325 hra: web_meadow den 1 energie 0.88 srdíčka 3/3
+325 kuřátko: 12.83;2.42 135° jump  výška 0.49
+330 kuřátko: 12.50;2.75 135° jump  výška 0.23
+333 ! splashed 12.30;2.95 0
+335 kuřátko: 12.30;2.95 135° refuse water
+350 kuřátko: 12.42;2.83 -45° walk water
+355 kuřátko: 12.70;2.55 -45° walk water
+360 kuřátko: 12.98;2.27 -45° walk water
+365 kuřátko: 13.15;2.10 -45° refuse water
+366 ! jumped 13.15;2.10 0
+370 hra: web_meadow den 1 energie 0.87 srdíčka 3/3
+370 kuřátko: 13.67;1.59 -44° jump  výška 0.40
+375 kuřátko: 14.19;1.08 -44° jump  výška 0.55
+380 kuřátko: 14.71;0.57 -44° jump  výška 0.45
+385 kuřátko: 15.23;0.06 -44° jump  výška 0.10
+387 ! tone_5 15.34;-0.04 14
+387 ! landed 15.34;-0.04 0
+390 kuřátko: 15.34;-0.23 -90° walk
+393 ! jumped 15.34;-0.41 0
+395 hra: web_meadow den 1 energie 0.86 srdíčka 3/3
+395 kuřátko: 15.34;-0.57 -91° jump  výška 0.28
+400 kuřátko: 15.33;-0.84 -91° jump  výška 0.54
+405 kuřátko: 15.33;-1.10 -91° jump  výška 0.55
+408 ! mouse_squeaks 3.05;-6.75 11
+410 kuřátko: 15.32;-1.37 -91° jump  výška 0.31
+414 ! tone_7 15.32;-1.55 14
+414 ! landed 15.32;-1.55 0
+415 kuřátko: 15.32;-1.55 -91° idle
+445 kuřátko: 15.45;-1.42 45° walk
+448 ! jumped 15.58;-1.29 0
+450 hra: web_meadow den 1 energie 0.85 srdíčka 3/3
+450 kuřátko: 15.76;-1.10 46° jump  výška 0.28
+455 kuřátko: 16.05;-0.79 46° jump  výška 0.55
+460 kuřátko: 16.35;-0.49 46° jump  výška 0.58
+465 kuřátko: 16.64;-0.18 46° jump  výška 0.35
+469 ! pad_sank 16.87;0.06 14
+469 ! splashed 16.87;0.06 0
+470 kuřátko: 16.87;0.06 46° refuse water
+485 kuřátko: 16.79;0.06 180° walk water
+490 kuřátko: 16.39;0.06 180° walk water
+495 kuřátko: 15.99;0.07 180° walk water
+500 kuřátko: 15.59;0.07 180° walk water
+505 kuřátko: 15.19;0.07 180° walk
+510 hra: web_meadow den 1 energie 0.84 srdíčka 3/3
+510 kuřátko: 14.79;0.07 180° walk
+514 ! jumped 14.55;0.08 0
+515 hra: web_meadow den 1 energie 0.83 srdíčka 3/3
+515 kuřátko: 14.35;0.06 -177° jump  výška 0.20
+520 kuřátko: 13.84;0.04 -177° jump  výška 0.53
+525 kuřátko: 13.33;0.01 -177° jump  výška 0.62
+530 kuřátko: 12.82;-0.02 -177° jump  výška 0.45
+535 kuřátko: 12.31;-0.05 -177° jump  výška 0.03
+536 ! pad_sank 12.28;-0.05 14
+536 ! splashed 12.28;-0.05 0
+540 kuřátko: 12.28;-0.05 -177° refuse water
+555 kuřátko: 11.96;-0.03 176° walk water
+560 kuřátko: 11.56;-0.00 176° walk water
+565 kuřátko: 11.48;0.00 176° refuse water
+570 kuřátko: 11.55;0.07 45° idle
+589 ! mouse_squeaks 3.05;-6.75 11
+590 kuřátko: 11.55;0.07 -141° point alert
+591 ! tone_2 13.69;1.56 14
+601 ! jumped 11.55;0.07 0
+605 hra: web_meadow den 1 energie 0.82 srdíčka 3/3
+605 kuřátko: 11.41;0.06 -179° jump alert výška 0.37
+610 ! tone_5 15.34;-0.04 14
+610 kuřátko: 11.23;0.06 -179° jump alert výška 0.62
+615 kuřátko: 11.06;0.06 -179° jump alert výška 0.61
+620 kuřátko: 10.88;0.05 -179° jump alert výška 0.35
+624 ! landed 10.75;0.05 0
+625 kuřátko: 10.75;0.05 -179° point alert
+629 ! tone_7 15.32;-1.55 14
+630 kuřátko: 11.08;0.38 45° walk alert
+635 kuřátko: 11.34;0.58 45° point alert
+640 kuřátko: 11.34;0.58 45° idle
+646 ! jumped 11.34;0.58 0
+649 ! tone_8 16.76;-1.42 14
+650 hra: web_meadow den 1 energie 0.81 srdíčka 3/3
+650 kuřátko: 11.53;0.77 45° jump  výška 0.45
+655 kuřátko: 11.72;0.96 45° jump  výška 0.65
+660 kuřátko: 11.91;1.15 45° jump  výška 0.60
+665 kuřátko: 12.10;1.34 45° jump  výška 0.31
+669 ! pad_sank 12.22;1.46 14
+669 ! splashed 12.22;1.46 0
+670 kuřátko: 12.22;1.46 45° refuse water
+685 kuřátko: 12.16;1.40 -136° walk water
+690 kuřátko: 11.87;1.13 -136° walk water
+695 kuřátko: 11.58;0.85 -136° walk water
+700 kuřátko: 11.30;0.57 -136° walk water
+705 kuřátko: 11.49;0.24 -45° walk
+710 kuřátko: 11.49;-0.09 -45° walk
+715 hra: web_meadow den 1 energie 0.80 srdíčka 3/3
+715 kuřátko: 11.49;-0.22 -45° idle
+730 ! tone_2 13.69;1.56 14
+736 ! jumped 11.49;-0.22 0
+740 hra: web_meadow den 1 energie 0.79 srdíčka 3/3
+740 kuřátko: 11.70;-0.51 -55° jump  výška 0.46
+745 kuřátko: 11.90;-0.80 -55° jump  výška 0.67
+749 ! tone_5 15.34;-0.04 14
+750 kuřátko: 12.10;-1.09 -55° jump  výška 0.63
+755 kuřátko: 12.30;-1.38 -55° jump  výška 0.35
+759 ! landed 12.44;-1.58 0
+760 kuřátko: 12.37;-1.51 135° walk
+765 kuřátko: 12.04;-1.18 135° walk
+768 ! tone_7 15.32;-1.55 14
+770 ! mouse_squeaks 3.05;-6.75 11
+770 kuřátko: 11.85;-1.05 -147° point alert
+785 kuřátko: 11.85;-1.05 135° point alert
+787 ! jumped 11.85;-1.05 0
+788 ! tone_8 16.76;-1.42 14
+790 hra: web_meadow den 1 energie 0.78 srdíčka 3/3
+790 kuřátko: 11.66;-0.87 135° jump alert výška 0.40
+795 kuřátko: 11.43;-0.64 135° jump alert výška 0.67
+800 kuřátko: 11.20;-0.40 135° jump alert výška 0.69
+805 kuřátko: 10.97;-0.17 135° jump alert výška 0.46
+810 ! landed 10.75;0.05 0
+810 kuřátko: 10.75;0.05 135° point alert
+813 ! jumped 10.75;0.05 0
+815 hra: web_meadow den 1 energie 0.77 srdíčka 3/3
+815 kuřátko: 10.75;0.24 90° jump alert výška 0.32
+820 kuřátko: 10.75;0.56 90° jump  výška 0.65
+825 kuřátko: 10.75;0.87 90° jump  výška 0.73
+830 kuřátko: 10.75;1.19 90° jump  výška 0.56
+835 kuřátko: 10.75;1.50 90° jump  výška 0.14
+837 ! pad_sank 10.75;1.58 14
+837 ! splashed 10.75;1.58 0
+840 kuřátko: 10.75;1.58 90° refuse water
+855 kuřátko: 10.61;1.38 -126° walk water
+860 kuřátko: 10.38;1.06 -126° walk water
+865 kuřátko: 10.15;0.73 -126° walk water
+870 kuřátko: 10.05;0.60 -126° idle
+875 ! jumped 10.07;0.65 0
+875 hra: web_meadow den 1 energie 0.76 srdíčka 3/3
+875 kuřátko: 10.10;0.63 -41° jump  výška 0.12
+880 kuřátko: 10.23;0.51 -41° jump  výška 0.56
+885 kuřátko: 10.37;0.38 -41° jump  výška 0.75
+890 kuřátko: 10.51;0.26 -41° jump  výška 0.69
+895 kuřátko: 10.65;0.14 -41° jump  výška 0.38
+897 ! tone_2 13.69;1.56 14
+899 ! landed 10.75;0.05 0
+900 kuřátko: 10.75;0.05 -41° idle
+904 ! jumped 10.55;-0.15 0
+905 hra: web_meadow den 1 energie 0.75 srdíčka 3/3
+905 kuřátko: 10.42;-0.28 -135° jump  výška 0.23
+910 kuřátko: 10.09;-0.61 -135° jump  výška 0.63
+915 kuřátko: 9.76;-0.94 -135° jump  výška 0.78
+916 ! tone_5 15.34;-0.04 14
+920 kuřátko: 9.43;-1.27 -135° jump  výška 0.67
+925 hra: web_meadow den 1 energie 0.74 srdíčka 3/3
+925 kuřátko: 9.10;-1.60 -135° jump  výška 0.32
+928 ! landed 8.90;-1.80 0
+930 kuřátko: 8.90;-1.80 -135° idle
+931 ! way_shown 8.90;-1.80 0
+935 ! tone_7 15.32;-1.55 14
+935 kuřátko: 8.90;-1.80 -146° show cut
+945 ! jumped 9.17;-2.06 0
+945 hra: web_meadow den 1 energie 0.73 srdíčka 3/3
+945 kuřátko: 9.23;-2.13 -45° jump  výška 0.12
+950 kuřátko: 9.56;-2.46 -45° jump  výška 0.58
+951 ! mouse_squeaks 3.05;-6.75 11
+955 ! tone_8 16.76;-1.42 14
+955 kuřátko: 9.89;-2.79 -45° jump alert výška 0.79
+960 kuřátko: 10.22;-3.12 -45° jump alert výška 0.74
+965 kuřátko: 10.55;-3.45 -45° jump alert výška 0.45
+970 ! splashed 10.88;-3.78 0
+970 kuřátko: 10.88;-3.78 -45° refuse water
+990 kuřátko: 9.17;-2.06 135° sleep sleep
+1095 hra: web_meadow den 2 energie 0.30 srdíčka 3/3
+1095 kuřátko: 9.17;-2.06 135° idle
+1125 ! tone_2 13.69;1.56 14
+1140 hra: web_meadow den 1 energie 1.00 srdíčka 3/3
+1140 skutky: 2 saw_forest
+1140 kuřátko: 9.40;0.10 90° idle
+1160 skutky: 1 saw_forest
+1160 kuřátko: 9.53;-0.03 -45° walk
+1162 ! jumped 9.60;-0.10 0
+1165 hra: web_meadow den 1 energie 0.99 srdíčka 3/3
+1165 kuřátko: 9.93;-0.42 -44° jump  výška 0.25
+1170 ! tone_2 13.69;1.56 14
+1170 kuřátko: 10.35;-0.82 -44° jump  výška 0.35
+1175 kuřátko: 10.77;-1.22 -44° jump  výška 0.19
+1178 ! pad_sank 11.00;-1.44 14
+1178 ! splashed 11.00;-1.44 0
+1180 kuřátko: 11.00;-1.44 -44° refuse water
+1184 ! mouse_squeaks 3.05;-6.75 11
+1189 ! tone_5 15.34;-0.04 14
+1195 kuřátko: 11.16;-1.46 -6° walk water
+1200 kuřátko: 11.56;-1.49 -6° walk water
+1205 kuřátko: 11.72;-1.51 -6° refuse water
+1208 ! jumped 11.72;-1.51 0
+1208 ! tone_7 15.32;-1.55 14
+1210 hra: web_meadow den 1 energie 0.98 srdíčka 3/3
+1210 kuřátko: 11.84;-1.52 -6° jump water výška 0.21
+1215 kuřátko: 12.05;-1.54 -6° jump  výška 0.37
+1220 kuřátko: 12.26;-1.56 -6° jump  výška 0.28
+1225 ! landed 12.44;-1.58 0
+1225 kuřátko: 12.44;-1.58 -6° idle
+1228 ! tone_8 16.76;-1.42 14
+1244 ! jumped 12.44;-1.30 0
+1245 hra: web_meadow den 1 energie 0.97 srdíčka 3/3
+1245 kuřátko: 12.59;-1.14 45° jump  výška 0.16
+1250 kuřátko: 12.98;-0.76 45° jump  výška 0.38
+1255 kuřátko: 13.36;-0.37 45° jump  výška 0.35
+1260 kuřátko: 13.75;0.02 45° jump  výška 0.07
+1261 ! landed 13.81;0.08 0
+1265 kuřátko: 13.81;0.08 45° idle
+1275 kuřátko: 13.81;0.55 90° walk
+1278 ! tone_2 13.69;1.56 14
+1280 kuřátko: 13.81;0.83 90° idle
+1290 kuřátko: 13.74;0.83 135° walk
+1295 hra: web_meadow den 1 energie 0.96 srdíčka 3/3
+1295 kuřátko: 13.55;0.83 135° idle
+1297 ! tone_5 15.34;-0.04 14
+1311 ! jumped 13.55;0.83 0
+1315 hra: web_meadow den 1 energie 0.95 srdíčka 3/3
+1315 kuřátko: 13.59;1.03 79° jump  výška 0.33
+1316 ! tone_7 15.32;-1.55 14
+1320 kuřátko: 13.62;1.23 79° jump  výška 0.41
+1325 kuřátko: 13.66;1.43 79° jump  výška 0.25
+1329 ! tone_2 13.69;1.56 14
+1329 ! landed 13.69;1.56 0
+1330 kuřátko: 13.69;1.56 79° idle
+1336 ! tone_8 16.76;-1.42 14
+1339 ! jumped 13.69;1.56 0
+1340 hra: web_meadow den 1 energie 0.94 srdíčka 3/3
+1340 kuřátko: 13.69;1.56 79° jump  výška 0.17
+1345 kuřátko: 13.69;1.56 79° jump  výška 0.41
+1355 kuřátko: 13.69;1.56 79° jump  výška 0.15
+1357 ! landed 13.69;1.56 0
+1360 kuřátko: 13.76;1.49 -45° walk
+1361 ! jumped 13.76;1.49 0
+1365 ! mouse_squeaks 3.05;-6.75 11
+1365 hra: web_meadow den 1 energie 0.93 srdíčka 3/3
+1365 kuřátko: 14.17;1.10 -44° jump  výška 0.36
+1370 kuřátko: 14.58;0.70 -44° jump  výška 0.46
+1375 kuřátko: 14.99;0.30 -44° jump  výška 0.32
+1380 ! tone_5 15.34;-0.04 14
+1380 ! landed 15.34;-0.04 0
+1380 kuřátko: 15.34;-0.04 -44° idle
+1385 kuřátko: 15.34;-0.13 -90° walk
+1390 kuřátko: 15.34;-0.60 -90° walk
+1395 kuřátko: 15.34;-0.79 -90° idle
+1417 ! jumped 15.34;-0.79 0
+1420 hra: web_meadow den 1 energie 0.92 srdíčka 3/3
+1420 kuřátko: 15.34;-0.94 -92° jump  výška 0.31
+1425 kuřátko: 15.33;-1.14 -92° jump  výška 0.48
+1430 kuřátko: 15.33;-1.33 -92° jump  výška 0.40
+1435 kuřátko: 15.32;-1.52 -92° jump  výška 0.07
+1436 ! tone_7 15.32;-1.55 14
+1436 ! landed 15.32;-1.55 0
+1440 kuřátko: 15.32;-1.55 -92° idle
+1445 kuřátko: 15.25;-1.48 135° walk
+1450 kuřátko: 14.92;-1.15 135° walk
+1455 kuřátko: 14.73;-1.02 135° idle
+1460 kuřátko: 14.59;-1.35 -135° walk
+1462 ! jumped 14.59;-1.42 0
+1465 hra: web_meadow den 1 energie 0.91 srdíčka 3/3
+1465 kuřátko: 14.45;-1.42 -177° jump  výška 0.32
+1470 kuřátko: 14.28;-1.43 -177° jump  výška 0.50
+1475 kuřátko: 14.10;-1.44 -177° jump  výška 0.43
+1480 kuřátko: 13.92;-1.45 -177° jump  výška 0.11
+1482 ! pad_sank 13.88;-1.45 14
+1482 ! splashed 13.88;-1.45 0
+1485 kuřátko: 13.88;-1.45 -177° refuse water
+1500 kuřátko: 13.64;-1.47 -175° walk water
+1505 kuřátko: 13.24;-1.51 -175° walk water
+1507 ! jumped 13.16;-1.51 0
+1510 hra: web_meadow den 1 energie 0.90 srdíčka 3/3
+1510 kuřátko: 13.02;-1.53 -175° jump water výška 0.33
+1515 kuřátko: 12.85;-1.54 -175° jump  výška 0.52
+1520 kuřátko: 12.67;-1.56 -175° jump  výška 0.46
+1525 kuřátko: 12.50;-1.57 -175° jump  výška 0.15
+1527 ! landed 12.44;-1.58 0
+1530 kuřátko: 12.44;-1.58 -175° idle
+1536 ! tone_2 13.69;1.56 14
+1540 ! jumped 12.44;-1.58 0
+1540 hra: web_meadow den 1 energie 0.89 srdíčka 3/3
+1540 kuřátko: 12.44;-1.67 -90° jump  výška 0.10
+1545 kuřátko: 12.44;-2.14 -90° jump  výška 0.45
+1546 ! mouse_squeaks 3.05;-6.75 11
+1550 kuřátko: 12.44;-2.61 -90° jump alert výška 0.55
+1555 ! tone_5 15.34;-0.04 14
+1555 kuřátko: 12.44;-3.07 -90° jump alert výška 0.40
+1560 hra: web_meadow den 1 energie 0.88 srdíčka 3/3
+1560 kuřátko: 12.44;-3.54 -90° jump alert výška 0.00
+1561 ! splashed 12.44;-3.63 0
+1565 kuřátko: 12.44;-3.63 -90° refuse water
+1574 ! tone_7 15.32;-1.55 14
+1580 kuřátko: 12.44;-3.31 90° walk water
+1585 kuřátko: 12.44;-2.91 90° walk water
+1590 kuřátko: 12.44;-2.51 90° walk water
+1594 ! tone_8 16.76;-1.42 14
+1595 kuřátko: 12.44;-2.35 90° idle
+1598 ! jumped 12.31;-2.35 0
+1600 hra: web_meadow den 1 energie 0.87 srdíčka 3/3
+1600 kuřátko: 12.11;-2.55 -135° jump  výška 0.28
+1605 kuřátko: 11.78;-2.88 -135° jump  výška 0.54
+1610 kuřátko: 11.45;-3.21 -135° jump  výška 0.55
+1615 kuřátko: 11.12;-3.54 -135° jump  výška 0.31
+1619 ! splashed 10.86;-3.81 0
+1620 kuřátko: 10.86;-3.81 -135° refuse water
+1635 kuřátko: 10.90;-3.74 55° walk water
+1640 kuřátko: 11.13;-3.41 55° walk water
+1645 kuřátko: 11.37;-3.09 55° walk water
+1650 hra: web_meadow den 1 energie 0.86 srdíčka 3/3
+1650 kuřátko: 11.60;-2.76 55° walk water
+1655 kuřátko: 11.83;-2.44 55° walk
+1660 kuřátko: 12.08;-2.11 45° walk
+1665 kuřátko: 12.41;-1.78 45° walk
+1670 kuřátko: 12.48;-1.34 90° walk
+1672 ! jumped 12.48;-1.25 0
+1675 hra: web_meadow den 1 energie 0.85 srdíčka 3/3
+1675 kuřátko: 12.72;-1.00 45° jump  výška 0.36
+1680 kuřátko: 13.03;-0.70 45° jump  výška 0.58
+1685 kuřátko: 13.33;-0.40 45° jump  výška 0.55
+1690 kuřátko: 13.64;-0.09 45° jump  výška 0.27
+1693 ! landed 13.81;0.08 0
+1695 kuřátko: 13.81;0.08 45° idle
+1705 kuřátko: 13.81;0.27 90° walk
+1710 kuřátko: 13.81;0.73 90° walk
+1715 kuřátko: 13.81;0.83 90° idle
+1723 ! tone_2 13.69;1.56 14
+1724 ! jumped 13.68;0.69 0
+1725 hra: web_meadow den 1 energie 0.84 srdíčka 3/3
+1725 kuřátko: 13.57;0.49 -119° jump  výška 0.20
+1727 ! mouse_squeaks 3.05;-6.75 11
+1730 kuřátko: 13.29;-0.02 -119° jump  výška 0.53
+1735 kuřátko: 13.01;-0.53 -119° jump  výška 0.62
+1740 kuřátko: 12.73;-1.04 -119° jump  výška 0.45
+1742 ! tone_5 15.34;-0.04 14
+1745 kuřátko: 12.46;-1.55 -119° jump  výška 0.03
+1746 ! landed 12.44;-1.58 0
+1748 ! jumped 12.44;-1.58 0
+1750 hra: web_meadow den 1 energie 0.83 srdíčka 3/3
+1750 kuřátko: 12.72;-1.58 0° jump  výška 0.30
+1755 kuřátko: 13.19;-1.58 0° jump  výška 0.59
+1760 kuřátko: 13.65;-1.58 0° jump  výška 0.63
+1761 ! tone_7 15.32;-1.55 14
+1765 kuřátko: 14.12;-1.58 0° jump  výška 0.42
+1770 ! splashed 14.59;-1.58 0
+1770 hra: web_meadow den 1 energie 0.82 srdíčka 3/3
+1770 kuřátko: 14.59;-1.58 0° refuse water
+1781 ! tone_8 16.76;-1.42 14
+1790 kuřátko: 14.42;-1.22 115° walk water
+1795 kuřátko: 14.25;-0.86 115° walk water
+1800 ! jumped 14.15;-0.64 0
+1800 hra: web_meadow den 1 energie 0.81 srdíčka 3/3
+1800 kuřátko: 14.20;-0.61 27° jump water výška 0.11
+1805 kuřátko: 14.46;-0.48 27° jump  výška 0.51
+1810 kuřátko: 14.72;-0.35 27° jump  výška 0.66
+1815 kuřátko: 14.97;-0.22 27° jump  výška 0.57
+1820 kuřátko: 15.23;-0.09 27° jump  výška 0.22
+1823 ! pad_sank 15.34;-0.04 14
+1823 ! splashed 15.34;-0.04 0
+1825 kuřátko: 15.34;-0.04 27° refuse water
+1840 kuřátko: 15.18;-0.03 176° walk water
+1845 kuřátko: 14.78;0.00 176° walk water
+1850 kuřátko: 14.54;0.02 176° refuse water
+1860 kuřátko: 14.54;0.02 176° idle
+1861 ! jumped 14.54;0.02 0
+1865 hra: web_meadow den 1 energie 0.80 srdíčka 3/3
+1865 kuřátko: 14.06;0.01 -178° jump  výška 0.46
+1870 kuřátko: 13.58;-0.01 -178° jump  výška 0.67
+1875 kuřátko: 13.10;-0.02 -178° jump  výška 0.63
+1878 ! tone_2 13.69;1.56 14
+1880 kuřátko: 12.61;-0.04 -178° jump  výška 0.35
+1884 ! pad_sank 12.28;-0.05 14
+1884 ! splashed 12.28;-0.05 0
+1885 kuřátko: 12.28;-0.05 -178° refuse water
+1897 ! tone_5 15.34;-0.04 14
+1900 kuřátko: 12.20;-0.04 176° walk water
+1905 kuřátko: 11.80;-0.02 176° walk water
+1908 ! mouse_squeaks 3.05;-6.75 11
+1910 kuřátko: 11.48;0.00 176° refuse water
+1915 kuřátko: 11.55;0.07 45° refuse water
+1916 ! tone_7 15.32;-1.55 14
+1920 kuřátko: 11.55;0.07 45° idle
+1936 ! tone_8 16.76;-1.42 14
+1948 ! jumped 11.55;0.07 0
+1950 hra: web_meadow den 1 energie 0.79 srdíčka 3/3
+1950 kuřátko: 11.83;0.07 0° jump  výška 0.31
+1955 kuřátko: 12.31;0.07 0° jump  výška 0.63
+1960 kuřátko: 12.78;0.07 0° jump  výška 0.70
+1965 kuřátko: 13.26;0.08 0° jump  výška 0.52
+1970 kuřátko: 13.73;0.08 0° jump  výška 0.10
+1971 ! landed 13.81;0.08 0
+1975 kuřátko: 13.81;0.08 0° idle
+1985 kuřátko: 13.81;0.36 90° walk
+1986 ! tone_2 13.69;1.56 14
+1989 ! jumped 13.81;0.64 0
+1990 hra: web_meadow den 1 energie 0.78 srdíčka 3/3
+1990 kuřátko: 13.80;0.72 97° jump  výška 0.22
+1995 kuřátko: 13.78;0.91 97° jump  výška 0.60
+2000 kuřátko: 13.75;1.10 97° jump  výška 0.73
+2005 ! tone_5 15.34;-0.04 14
+2005 kuřátko: 13.73;1.29 97° jump  výška 0.61
+2010 kuřátko: 13.70;1.48 97° jump  výška 0.24
+2013 ! tone_2 13.69;1.56 14
+2013 ! landed 13.69;1.56 0
+2015 kuřátko: 13.69;1.56 97° sleep sleep
+2120 hra: web_meadow den 2 energie 0.30 srdíčka 3/3
+2120 kuřátko: 13.69;1.56 97° idle
+2150 ! tone_2 13.69;1.56 14
+2165 ! jumped 9.40;0.10 0
+2165 hra: web_meadow den 1 energie 0.99 srdíčka 3/3
+2165 skutky: 2 saw_forest
+2165 kuřátko: 9.48;0.19 48° jump  výška 0.08
+2170 kuřátko: 9.88;0.63 48° jump  výška 0.32
+2175 kuřátko: 10.29;1.07 48° jump  výška 0.32
+2180 kuřátko: 10.69;1.52 48° jump  výška 0.06
+2181 ! pad_sank 10.75;1.58 14
+2181 ! splashed 10.75;1.58 0
+2185 kuřátko: 10.75;1.58 48° refuse water
+2200 skutky: 1 saw_forest
+2200 kuřátko: 10.75;1.26 -90° walk water
+2205 kuřátko: 10.75;0.86 -90° walk water
+2209 ! mouse_squeaks 3.05;-6.75 11
+2210 kuřátko: 11.03;0.78 0° refuse water
+2215 kuřátko: 11.03;0.78 0° idle
+2231 ! jumped 11.03;0.78 0
+2235 hra: web_meadow den 1 energie 0.98 srdíčka 3/3
+2235 kuřátko: 11.44;0.10 -59° jump  výška 0.31
+2236 ! tone_6 16.87;0.06 14
+2240 kuřátko: 11.85;-0.59 -59° jump  výška 0.36
+2245 kuřátko: 12.26;-1.27 -59° jump  výška 0.17
+2248 ! landed 12.44;-1.58 0
+2250 kuřátko: 12.44;-1.58 -59° idle
+2255 ! tone_3 15.16;1.42 14
+2260 kuřátko: 12.81;-1.58 0° walk
+2265 kuřátko: 13.19;-1.58 0° idle
+2273 ! jumped 13.19;-1.58 0
+2274 ! tone_4 16.63;1.55 14
+2275 hra: web_meadow den 1 energie 0.97 srdíčka 3/3
+2275 kuřátko: 13.55;-1.57 1° jump  výška 0.22
+2280 kuřátko: 14.15;-1.57 1° jump  výška 0.39
+2285 kuřátko: 14.75;-1.56 1° jump  výška 0.31
+2290 ! landed 15.32;-1.55 0
+2290 kuřátko: 15.32;-1.55 1° idle
+2291 ! jumped 15.32;-1.55 0
+2294 ! tone_5 18.10;1.45 14
+2295 hra: web_meadow den 1 energie 0.96 srdíčka 3/3
+2295 kuřátko: 15.71;-1.51 5° jump  výška 0.33
+2300 kuřátko: 16.11;-1.48 5° jump  výška 0.41
+2305 kuřátko: 16.50;-1.44 5° jump  výška 0.25
+2309 ! landed 16.76;-1.42 0
+2310 kuřátko: 16.76;-1.42 5° idle
+2313 ! tone_7 18.40;-0.08 14
+2320 kuřátko: 16.63;-1.55 -135° walk
+2325 hra: web_meadow den 1 energie 0.95 srdíčka 3/3
+2325 kuřátko: 16.30;-1.88 -135° walk
+2330 kuřátko: 16.17;-1.95 -135° idle
+2340 ! jumped 16.17;-1.95 0
+2340 hra: web_meadow den 1 energie 0.94 srdíčka 3/3
+2340 kuřátko: 16.12;-1.93 155° jump  výška 0.09
+2345 kuřátko: 15.90;-1.82 155° jump  výška 0.38
+2350 kuřátko: 15.67;-1.71 155° jump  výška 0.43
+2355 kuřátko: 15.44;-1.61 155° jump  výška 0.22
+2358 ! landed 15.32;-1.55 0
+2360 kuřátko: 15.32;-1.55 155° idle
+2361 ! jumped 15.32;-1.55 0
+2365 hra: web_meadow den 1 energie 0.93 srdíčka 3/3
+2365 kuřátko: 14.95;-1.52 176° jump  výška 0.36
+2370 kuřátko: 14.57;-1.50 176° jump  výška 0.46
+2375 kuřátko: 14.20;-1.47 176° jump  výška 0.32
+2380 ! pad_sank 13.88;-1.45 14
+2380 ! splashed 13.88;-1.45 0
+2380 kuřátko: 13.88;-1.45 176° refuse water
+2390 ! mouse_squeaks 3.05;-6.75 11
+2400 kuřátko: 14.28;-1.48 -4° walk water
+2405 ! jumped 14.60;-1.50 0
+2405 hra: web_meadow den 1 energie 0.92 srdíčka 3/3
+2405 kuřátko: 14.63;-1.50 -4° jump water výška 0.09
+2410 kuřátko: 14.82;-1.52 -4° jump water výška 0.41
+2415 kuřátko: 15.00;-1.53 -4° jump  výška 0.48
+2420 kuřátko: 15.18;-1.54 -4° jump  výška 0.30
+2424 ! landed 15.32;-1.55 0
+2425 ! jumped 15.32;-1.55 0
+2425 hra: web_meadow den 1 energie 0.91 srdíčka 3/3
+2425 kuřátko: 15.39;-1.54 5° jump  výška 0.10
+2430 kuřátko: 15.75;-1.51 5° jump  výška 0.42
+2434 ! tone_6 16.87;0.06 14
+2435 kuřátko: 16.11;-1.48 5° jump  výška 0.50
+2440 kuřátko: 16.46;-1.45 5° jump  výška 0.33
+2445 ! landed 16.76;-1.42 0
+2445 kuřátko: 16.76;-1.42 5° idle
+2453 ! tone_3 15.16;1.42 14
+2460 kuřátko: 17.09;-1.09 45° walk
+2465 kuřátko: 17.35;-0.89 45° idle
+2472 ! tone_4 16.63;1.55 14
+2483 ! jumped 17.35;-0.89 0
+2485 hra: web_meadow den 1 energie 0.90 srdíčka 3/3
+2485 kuřátko: 17.51;-0.77 38° jump  výška 0.26
+2490 kuřátko: 17.76;-0.58 38° jump  výška 0.50
+2492 ! tone_5 18.10;1.45 14
+2495 kuřátko: 18.01;-0.38 38° jump  výška 0.49
+2500 kuřátko: 18.27;-0.18 38° jump  výška 0.23
+2503 ! pad_sank 18.40;-0.08 14
+2503 ! splashed 18.40;-0.08 0
+2505 kuřátko: 18.40;-0.08 38° refuse water
+2511 ! tone_7 18.40;-0.08 14
+2520 kuřátko: 18.28;-0.18 -141° walk water
+2525 kuřátko: 17.97;-0.43 -141° walk water
+2530 kuřátko: 17.66;-0.69 -141° walk water
+2535 kuřátko: 17.35;-0.94 -141° walk water
+2536 ! jumped 17.35;-0.94 0
+2540 hra: web_meadow den 1 energie 0.89 srdíčka 3/3
+2540 kuřátko: 16.86;-1.09 -163° jump  výška 0.40
+2545 kuřátko: 16.38;-1.23 -163° jump  výška 0.55
+2550 kuřátko: 15.90;-1.38 -163° jump  výška 0.45
+2555 kuřátko: 15.42;-1.52 -163° jump  výška 0.10
+2557 ! landed 15.32;-1.55 0
+2558 ! jumped 15.32;-1.55 0
+2560 hra: web_meadow den 1 energie 0.88 srdíčka 3/3
+2560 kuřátko: 15.04;-1.55 -180° jump  výška 0.28
+2565 ! tone_6 16.87;0.06 14
+2565 kuřátko: 14.57;-1.55 -180° jump  výška 0.54
+2570 kuřátko: 14.11;-1.55 -180° jump  výška 0.55
+2571 ! mouse_squeaks 3.05;-6.75 11
+2575 hra: web_meadow den 1 energie 0.87 srdíčka 3/3
+2575 kuřátko: 14.28;-1.29 45° jump  výška 0.31
+2579 ! splashed 14.54;-1.02 0
+2580 kuřátko: 14.54;-1.02 45° refuse water
+2584 ! tone_3 15.16;1.42 14
+2595 kuřátko: 14.61;-1.07 -34° walk water
+2598 ! jumped 14.67;-1.11 0
+2600 hra: web_meadow den 1 energie 0.86 srdíčka 3/3
+2600 kuřátko: 14.96;-1.15 -8° jump water výška 0.28
+2603 ! tone_4 16.63;1.55 14
+2605 kuřátko: 15.44;-1.22 -8° jump water výška 0.55
+2610 kuřátko: 15.91;-1.30 -8° jump water výška 0.58
+2615 kuřátko: 16.39;-1.37 -8° jump  výška 0.35
+2619 ! landed 16.76;-1.42 0
+2620 kuřátko: 16.76;-1.42 -8° idle
+2623 ! tone_5 18.10;1.45 14
+2628 ! jumped 16.76;-1.42 0
+2630 hra: web_meadow den 1 energie 0.85 srdíčka 3/3
+2630 kuřátko: 16.95;-1.44 -5° jump  výška 0.29
+2635 kuřátko: 17.28;-1.46 -5° jump  výška 0.57
+2640 kuřátko: 17.60;-1.49 -5° jump  výška 0.60
+2642 ! tone_7 18.40;-0.08 14
+2645 kuřátko: 17.92;-1.52 -5° jump  výška 0.38
+2650 ! pad_sank 18.20;-1.54 14
+2650 ! splashed 18.20;-1.54 0
+2650 kuřátko: 18.20;-1.54 -5° refuse water
+2670 kuřátko: 17.80;-1.51 175° walk water
+2675 ! jumped 17.48;-1.48 0
+2675 hra: web_meadow den 1 energie 0.84 srdíčka 3/3
+2675 kuřátko: 17.45;-1.48 175° jump water výška 0.11
+2680 kuřátko: 17.29;-1.46 175° jump water výška 0.50
+2685 kuřátko: 17.13;-1.45 175° jump  výška 0.64
+2690 kuřátko: 16.97;-1.44 175° jump  výška 0.53
+2695 kuřátko: 16.81;-1.42 175° jump  výška 0.18
+2697 ! landed 16.76;-1.42 0
+2700 kuřátko: 16.76;-1.42 175° idle
+2704 ! tone_6 16.87;0.06 14
+2710 kuřátko: 16.76;-1.33 90° walk
+2715 kuřátko: 16.76;-0.86 90° walk
+2720 kuřátko: 16.76;-0.67 90° idle
+2723 ! tone_3 15.16;1.42 14
+2742 ! tone_4 16.63;1.55 14
+2752 ! mouse_squeaks 3.05;-6.75 11
+2753 ! jumped 16.76;-0.67 0
+2755 hra: web_meadow den 1 energie 0.83 srdíčka 3/3
+2755 kuřátko: 16.77;-0.58 81° jump  výška 0.30
+2760 kuřátko: 16.80;-0.42 81° jump  výška 0.60
+2762 ! tone_5 18.10;1.45 14
+2765 kuřátko: 16.82;-0.26 81° jump  výška 0.65
+2770 kuřátko: 16.85;-0.10 81° jump  výška 0.46
+2775 kuřátko: 16.87;0.06 81° jump  výška 0.01
+2776 ! tone_6 16.87;0.06 14
+2776 ! landed 16.87;0.06 0
+2780 kuřátko: 16.87;0.06 81° idle
+2781 ! jumped 16.87;0.06 0
+2781 ! tone_7 18.40;-0.08 14
+2785 hra: web_meadow den 1 energie 0.82 srdíčka 3/3
+2785 kuřátko: 16.82;0.38 99° jump  výška 0.46
+2790 kuřátko: 16.77;0.70 99° jump  výška 0.67
+2795 kuřátko: 16.72;1.01 99° jump  výška 0.63
+2800 kuřátko: 16.67;1.33 99° jump  výška 0.35
+2804 ! pad_sank 16.63;1.55 14
+2804 ! splashed 16.63;1.55 0
+2805 kuřátko: 16.63;1.55 99° refuse water
+2820 kuřátko: 16.58;1.49 -129° walk water
+2825 kuřátko: 16.33;1.18 -129° walk water
+2830 kuřátko: 16.08;0.87 -129° walk water
+2835 kuřátko: 15.82;0.56 -129° walk water
+2840 kuřátko: 16.09;0.23 -45° walk
+2845 kuřátko: 16.09;-0.10 -45° walk
+2850 hra: web_meadow den 1 energie 0.81 srdíčka 3/3
+2850 kuřátko: 16.09;-0.30 -45° idle
+2859 ! jumped 16.09;-0.30 0
+2860 hra: web_meadow den 1 energie 0.80 srdíčka 3/3
+2860 kuřátko: 16.14;-0.40 -59° jump  výška 0.22
+2865 ! tone_6 16.87;0.06 14
+2865 kuřátko: 16.29;-0.63 -59° jump  výška 0.59
+2870 kuřátko: 16.43;-0.86 -59° jump  výška 0.71
+2875 kuřátko: 16.57;-1.10 -59° jump  výška 0.58
+2880 kuřátko: 16.71;-1.33 -59° jump  výška 0.20
+2882 ! landed 16.76;-1.42 0
+2884 ! tone_3 15.16;1.42 14
+2885 ! jumped 16.76;-1.42 0
+2885 hra: web_meadow den 1 energie 0.79 srdíčka 3/3
+2885 kuřátko: 16.76;-1.51 -90° jump  výška 0.12
+2890 kuřátko: 16.76;-1.98 -90° jump  výška 0.55
+2895 kuřátko: 16.76;-2.45 -90° jump  výška 0.73
+2900 kuřátko: 16.76;-2.91 -90° jump  výška 0.66
+2903 ! tone_4 16.63;1.55 14
+2905 kuřátko: 16.76;-3.38 -90° jump  výška 0.34
+2909 ! splashed 16.76;-3.75 0
+2910 kuřátko: 16.76;-3.75 -90° refuse water
+2923 ! tone_5 18.10;1.45 14
+2925 kuřátko: 16.76;-3.67 90° walk water
+2930 kuřátko: 16.76;-3.27 90° walk water
+2933 ! mouse_squeaks 3.05;-6.75 11
+2935 kuřátko: 16.76;-2.87 90° walk water
+2940 kuřátko: 16.76;-2.47 90° walk water
+2942 ! tone_7 18.40;-0.08 14
+2945 ! jumped 16.76;-2.15 0
+2945 hra: web_meadow den 1 energie 0.78 srdíčka 3/3
+2945 kuřátko: 16.76;-2.06 87° jump  výška 0.12
+2950 kuřátko: 16.79;-1.61 87° jump  výška 0.56
+2955 kuřátko: 16.81;-1.16 87° jump  výška 0.75
+2960 kuřátko: 16.83;-0.71 87° jump  výška 0.69
+2965 kuřátko: 16.85;-0.26 87° jump  výška 0.38
+2969 ! tone_6 16.87;0.06 14
+2969 ! landed 16.87;0.06 0
+2970 kuřátko: 16.80;-0.01 -135° walk
+2975 kuřátko: 16.47;-0.34 -135° walk
+2980 hra: web_meadow den 1 energie 0.77 srdíčka 3/3
+2980 kuřátko: 16.28;-0.47 -135° idle
+2988 ! jumped 16.28;-0.47 0
+2990 hra: web_meadow den 1 energie 0.76 srdíčka 3/3
+2990 kuřátko: 16.16;-0.60 -131° jump  výška 0.33
+2995 kuřátko: 15.97;-0.82 -131° jump  výška 0.68
+3000 kuřátko: 15.78;-1.03 -131° jump  výška 0.78
+3005 kuřátko: 15.59;-1.25 -131° jump  výška 0.62
+3010 kuřátko: 15.39;-1.47 -131° jump  výška 0.22
+3012 ! landed 15.32;-1.55 0
+3015 kuřátko: 15.32;-1.55 -131° idle
+3024 ! jumped 15.32;-1.27 0
+3025 hra: web_meadow den 1 energie 0.75 srdíčka 3/3
+3025 kuřátko: 15.32;-1.17 89° jump  výška 0.23
+3030 kuřátko: 15.33;-0.93 89° jump  výška 0.64
+3035 kuřátko: 15.33;-0.69 89° jump  výška 0.80
+3040 kuřátko: 15.33;-0.44 89° jump  výška 0.71
+3045 kuřátko: 15.34;-0.20 89° jump  výška 0.36
+3049 ! landed 15.34;-0.04 0
+3050 kuřátko: 15.34;-0.04 89° idle
+3056 ! jumped 15.34;-0.04 0
+3060 hra: web_meadow den 1 energie 0.74 srdíčka 3/3
+3060 kuřátko: 15.30;0.24 97° jump  výška 0.52
+3065 kuřátko: 15.27;0.53 97° jump  výška 0.78
+3070 kuřátko: 15.23;0.81 97° jump  výška 0.80
+3075 kuřátko: 15.20;1.10 97° jump  výška 0.57
+3080 kuřátko: 15.16;1.38 97° jump  výška 0.08
+3081 ! tone_3 15.16;1.42 14
+3081 ! landed 15.16;1.42 0
+3085 kuřátko: 15.16;1.42 97° idle
+3090 kuřátko: 15.35;1.42 0° walk
+3094 ! way_shown 15.72;1.42 0
+3095 kuřátko: 15.81;1.42 0° walk cut
+3100 kuřátko: 15.91;1.42 0° show cut
+3114 ! mouse_squeaks 3.05;-6.75 11
+3131 ! jumped 15.91;1.42 0
+3135 hra: web_meadow den 1 energie 0.73 srdíčka 3/3
+3135 kuřátko: 16.05;1.44 10° jump cut výška 0.53
+3140 kuřátko: 16.18;1.47 10° jump cut výška 0.80
+3145 kuřátko: 16.32;1.49 10° jump cut výška 0.83
+3150 kuřátko: 16.46;1.52 10° jump cut výška 0.60
+3155 kuřátko: 16.60;1.54 10° jump cut výška 0.13
+3157 ! tone_4 16.63;1.55 14
+3157 ! landed 16.63;1.55 0
+3160 kuřátko: 16.63;1.55 10° show cut
+3166 ! jumped 16.63;1.55 0
+3170 hra: web_meadow den 1 energie 0.72 srdíčka 3/3
+3170 kuřátko: 16.91;1.53 -4° jump cut výška 0.53
+3175 kuřátko: 17.19;1.51 -4° jump cut výška 0.82
+3180 kuřátko: 17.47;1.49 -4° jump cut výška 0.85
+3185 kuřátko: 17.75;1.47 -4° jump cut výška 0.63
+3190 kuřátko: 18.03;1.46 -4° jump cut výška 0.17
+3192 ! tone_5 18.10;1.45 14
+3192 ! landed 18.10;1.45 0
+3195 kuřátko: 18.10;1.45 -4° show cut
+3196 ! jumped 18.10;1.45 0
+3200 hra: web_meadow den 1 energie 0.71 srdíčka 3/3
+3200 kuřátko: 18.43;1.78 45° jump  výška 0.54
+3204 ! song_done 18.69;2.04 14
+3205 kuřátko: 18.76;2.11 45° jump joy výška 0.83
+3210 kuřátko: 19.09;2.44 45° jump joy výška 0.88
+3215 kuřátko: 19.42;2.77 45° jump joy výška 0.67
+3220 kuřátko: 19.75;3.10 45° jump joy výška 0.21
+3222 ! landed 19.88;3.23 0
+3225 kuřátko: 19.88;3.23 45° enjoy joy
+3235 kuřátko: 19.98;3.23 0° walk joy
+3240 kuřátko: 20.44;3.23 0° walk joy
+3245 kuřátko: 20.91;3.23 0° walk joy
+3250 hra: web_meadow den 1 energie 0.70 srdíčka 3/3
+3250 kuřátko: 21.38;3.23 0° walk joy
+3255 kuřátko: 21.84;3.23 0° walk joy
+3258 ! jumped 22.03;3.23 0
+3260 hra: web_meadow den 1 energie 0.69 srdíčka 3/3
+3260 kuřátko: 22.31;3.23 0° jump joy výška 0.36
+3265 kuřátko: 22.78;3.23 0° jump joy výška 0.76
+3270 kuřátko: 22.94;3.19 0° jump joy výška 0.91
+3275 kuřátko: 22.97;3.13 0° jump  výška 0.81
+3280 kuřátko: 22.99;3.07 0° jump  výška 0.46
+3285 ! landed 23.01;3.01 0
+3285 kuřátko: 23.01;3.01 0° walk
+3287 ! jumped 23.01;3.01 0
+3290 hra: web_meadow den 1 energie 0.68 srdíčka 3/3
+3290 kuřátko: 23.03;2.97 0° jump  výška 0.47
+3295 ! mouse_squeaks 3.05;-6.75 11
+3295 kuřátko: 23.05;2.91 0° jump  výška 0.83
+3300 kuřátko: 23.07;2.85 0° jump  výška 0.93
+3305 hra: web_meadow den 1 energie 0.67 srdíčka 3/3
+3305 kuřátko: 23.09;2.80 0° jump  výška 0.79
+3310 kuřátko: 23.11;2.74 0° jump  výška 0.40
+3314 ! landed 23.13;2.70 0
+3315 kuřátko: 23.13;2.69 0° walk
+3320 kuřátko: 23.15;2.65 0° idle
+3340 kuřátko: 23.15;2.28 -90° walk
+3343 ! jumped 23.15;2.09 0
+3345 hra: web_meadow den 1 energie 0.66 srdíčka 3/3
+3345 kuřátko: 23.15;1.81 -90° jump  výška 0.37
+3350 kuřátko: 23.15;1.34 -90° jump  výška 0.79
+3355 kuřátko: 23.15;0.88 -90° jump  výška 0.95
+3360 kuřátko: 23.15;0.41 -90° jump  výška 0.87
+3365 kuřátko: 23.15;-0.06 -90° jump  výška 0.54
+3370 ! landed 23.15;-0.52 0
+3370 hra: wolf_forest den 1 energie 0.66 srdíčka 3/3
+3370 kuřátko: -17.40;0.30 -90° walk
+3370 vlk v pasti: 3.20;-1.50 143° trapped fish
+3371 ! wolf_whimpered 3.20;-1.50 12
+3372 ! jumped -17.40;0.30 0
+3375 hra: wolf_forest den 1 energie 0.64 srdíčka 3/3
+3375 kuřátko: -17.40;-0.07 -90° jump  výška 0.48
+3375 vlk v pasti: 3.20;-1.50 176° trapped fish
+3380 kuřátko: -17.40;-0.54 -90° jump  výška 0.86
+3380 vlk v pasti: 3.20;-1.50 177° trapped fish
+3385 kuřátko: -17.40;-1.01 -90° jump  výška 0.98
+3385 vlk v pasti: 3.20;-1.50 179° trapped fish
+3390 kuřátko: -17.40;-1.47 -90° jump  výška 0.86
+3390 vlk v pasti: 3.20;-1.50 180° trapped fish
+3395 kuřátko: -17.40;-1.94 -90° jump  výška 0.48
+3395 vlk v pasti: 3.20;-1.50 -179° trapped fish
+3400 ! landed -17.40;-2.41 0
+3400 kuřátko: -17.40;-2.41 -90° walk
+3400 vlk v pasti: 3.20;-1.50 -177° trapped fish
+3405 kuřátko: -17.40;-2.41 -90° idle
+3406 ! jumped -17.40;-2.41 0
+3410 hra: wolf_forest den 1 energie 0.63 srdíčka 3/3
+3410 kuřátko: -17.40;-1.94 90° jump  výška 0.58
+3410 vlk v pasti: 3.20;-1.50 -179° trapped fish
+3415 kuřátko: -17.40;-1.47 90° jump  výška 0.92
+3415 vlk v pasti: 3.20;-1.50 180° trapped fish
+3420 kuřátko: -17.40;-1.01 90° jump  výška 1.00
+3420 vlk v pasti: 3.20;-1.50 179° trapped fish
+3425 kuřátko: -17.40;-0.54 90° jump  výška 0.83
+3425 vlk v pasti: 3.20;-1.50 177° trapped fish
+3430 kuřátko: -17.40;-0.07 90° jump  výška 0.41
+3430 vlk v pasti: 3.20;-1.50 176° trapped fish
+3434 ! landed -17.40;0.30 0
+3435 hra: wolf_forest den 1 energie 0.62 srdíčka 3/3
+3435 kuřátko: -17.40;0.30 90° idle
+3435 vlk v pasti: 3.20;-1.50 175° trapped fish
+3445 kuřátko: -17.40;0.67 90° walk
+3445 vlk v pasti: 3.20;-1.50 174° trapped fish
+3450 kuřátko: -17.40;1.14 90° walk
+3450 vlk v pasti: 3.20;-1.50 173° trapped fish
+3455 kuřátko: -17.40;1.61 90° walk
+3455 vlk v pasti: 3.20;-1.50 171° trapped fish
+3460 kuřátko: -17.40;2.07 90° walk
+3460 vlk v pasti: 3.20;-1.50 170° trapped fish
+3465 kuřátko: -17.40;2.54 90° walk
+3465 vlk v pasti: 3.20;-1.50 169° trapped fish
+3470 kuřátko: -17.40;3.01 90° walk
+3470 vlk v pasti: 3.20;-1.50 168° trapped fish
+3475 kuřátko: -17.40;3.47 90° walk
+3475 vlk v pasti: 3.20;-1.50 166° trapped fish
+3480 kuřátko: -17.40;3.94 90° walk
+3480 vlk v pasti: 3.20;-1.50 165° trapped fish
+3485 ! took_off -17.40;4.31 0
+3485 hra: wolf_forest den 1 energie 0.59 srdíčka 3/3
+3485 kuřátko: -17.40;4.47 90° fly  výška 0.08
+3485 vlk v pasti: 3.20;-1.50 164° trapped fish
+3490 kuřátko: -17.40;5.27 90° fly  výška 0.37
+3490 vlk v pasti: 3.20;-1.50 162° trapped fish
+3495 hra: wolf_forest den 1 energie 0.58 srdíčka 3/3
+3495 kuřátko: -17.23;6.00 90° fly  výška 0.50
+3495 vlk v pasti: 3.20;-1.50 160° trapped fish
+3500 kuřátko: -16.70;6.59 90° fly  výška 0.44
+3500 vlk v pasti: 3.20;-1.50 158° trapped fish
+3505 kuřátko: -16.14;7.15 90° fly  výška 0.22
+3505 vlk v pasti: 3.20;-1.50 156° trapped fish
+3509 ! landed -15.67;7.57 0
+3510 kuřátko: -15.67;7.57 90° idle
+3510 vlk v pasti: 3.20;-1.50 154° trapped fish
+3515 kuřátko: -15.67;7.57 90° sleep sleep
+3620 hra: wolf_forest den 2 energie 0.30 srdíčka 3/3
+3620 kuřátko: -15.67;7.57 90° idle
+3658 ! wolf_whimpered 3.20;-1.50 12
+3665 ! jumped 19.70;0.10 0
+3665 hra: web_meadow den 1 energie 0.99 srdíčka 3/3
+3665 kuřátko: 19.79;0.10 0° jump  výška 0.08
+3670 kuřátko: 20.26;0.10 0° jump  výška 0.32
+3675 kuřátko: 20.73;0.10 0° jump  výška 0.32
+3680 kuřátko: 21.19;0.10 0° jump  výška 0.06
+3681 ! landed 21.29;0.10 0
+3682 ! jumped 21.29;0.10 0
+3685 hra: web_meadow den 1 energie 0.98 srdíčka 3/3
+3685 kuřátko: 21.66;0.10 0° jump  výška 0.27
+3690 kuřátko: 22.13;0.10 0° jump  výška 0.37
+3695 hra: web_meadow den 1 energie 0.97 srdíčka 3/3
+3695 kuřátko: 22.59;0.10 0° jump  výška 0.23
+3699 ! landed 22.97;0.10 0
+3700 ! jumped -17.40;0.30 0
+3700 ! wolf_whimpered 3.20;-1.50 12
+3700 hra: wolf_forest den 1 energie 0.96 srdíčka 3/3
+3700 kuřátko: -17.31;0.30 0° jump  výška 0.08
+3700 vlk v pasti: 3.20;-1.50 175° trapped fish
+3705 kuřátko: -16.84;0.30 0° jump  výška 0.35
+3710 kuřátko: -16.37;0.30 0° jump  výška 0.37
+3715 kuřátko: -16.84;0.30 -180° jump  výška 0.14
+3717 ! landed -17.03;0.30 0
+3720 kuřátko: -17.31;0.30 -180° walk
+3725 kuřátko: -16.84;0.30 0° walk
+3727 ! jumped -16.75;0.30 0
+3730 hra: wolf_forest den 1 energie 0.95 srdíčka 3/3
+3730 kuřátko: -16.37;0.30 0° jump  výška 0.29
+3735 kuřátko: -15.91;0.30 0° jump  výška 0.42
+3740 kuřátko: -15.44;0.30 0° jump  výška 0.30
+3740 vlk v pasti: 3.20;-1.50 174° trapped fish
+3745 ! landed -14.97;0.30 0
+3745 hra: wolf_forest den 1 energie 0.94 srdíčka 3/3
+3745 kuřátko: -14.97;0.30 0° walk
+3750 kuřátko: -14.97;0.30 0° idle
+3760 kuřátko: -14.64;0.63 45° walk
+3760 vlk v pasti: 3.20;-1.50 173° trapped fish
+3765 kuřátko: -14.31;0.96 45° walk
+3765 vlk v pasti: 3.20;-1.50 172° trapped fish
+3770 nabídka: push
+3770 kuřátko: -13.98;1.29 45° walk
+3770 vlk v pasti: 3.20;-1.50 171° trapped fish
+3775 kuřátko: -14.05;1.46 45° walk
+3775 vlk v pasti: 3.20;-1.50 170° trapped fish
+3780 kuřátko: -14.27;1.60 -180° walk
+3784 ! jumped -14.55;1.60 0
+3785 hra: wolf_forest den 1 energie 0.93 srdíčka 3/3
+3785 nabídka: 
+3785 kuřátko: -14.74;1.60 -180° jump  výška 0.17
+3790 kuřátko: -15.20;1.60 -180° jump  výška 0.41
+3795 kuřátko: -15.67;1.60 -180° jump  výška 0.41
+3795 vlk v pasti: 3.20;-1.50 171° trapped fish
+3800 kuřátko: -16.14;1.60 -180° jump  výška 0.15
+3802 ! landed -16.32;1.60 0
+3805 kuřátko: -16.32;1.60 -180° idle
+3810 kuřátko: -16.51;1.60 -180° walk
+3811 ! jumped -16.51;1.60 0
+3815 hra: wolf_forest den 1 energie 0.91 srdíčka 3/3
+3815 kuřátko: -16.98;1.60 -180° jump  výška 0.36
+3820 kuřátko: -17.44;1.60 -180° jump  výška 0.46
+3825 kuřátko: -17.91;1.60 -180° jump  výška 0.32
+3825 vlk v pasti: 3.20;-1.50 172° trapped fish
+3830 ! landed -18.38;1.60 0
+3830 kuřátko: -18.38;1.60 -180° walk
+3835 kuřátko: -18.38;1.60 -180° idle
+3840 kuřátko: -18.18;1.80 45° walk
+3840 vlk v pasti: 3.20;-1.50 171° trapped fish
+3843 ! jumped -18.05;1.93 0
+3845 hra: wolf_forest den 1 energie 0.90 srdíčka 3/3
+3845 kuřátko: -18.33;1.93 -180° jump  výška 0.25
+3850 kuřátko: -18.79;1.93 -180° jump  výška 0.47
+3855 kuřátko: -19.26;1.93 -180° jump  výška 0.44
+3860 kuřátko: -19.38;1.90 -180° jump  výška 0.15
+3862 ! landed -19.38;1.88 0
+3863 ! jumped -19.38;1.88 0
+3865 hra: wolf_forest den 1 energie 0.89 srdíčka 3/3
+3865 kuřátko: -19.39;1.86 -180° jump  výška 0.26
+3865 vlk v pasti: 3.20;-1.50 172° trapped fish
+3870 kuřátko: -19.40;1.81 -180° jump  výška 0.49
+3875 kuřátko: -19.41;1.77 -180° jump  výška 0.46
+3880 kuřátko: -19.41;1.39 -90° jump  výška 0.19
+3880 vlk v pasti: 3.20;-1.50 173° trapped fish
+3881 ! wolf_whimpered 3.20;-1.50 12
+3883 ! landed -19.41;1.11 0
+3885 kuřátko: -19.41;1.11 -90° idle
+3891 ! jumped -19.41;1.11 0
+3895 hra: wolf_forest den 1 energie 0.88 srdíčka 3/3
+3895 kuřátko: -19.41;1.58 90° jump  výška 0.39
+3895 vlk v pasti: 3.20;-1.50 172° trapped fish
+3900 kuřátko: -19.34;2.04 90° jump  výška 0.53
+3900 vlk v pasti: 3.20;-1.50 171° trapped fish
+3905 hra: wolf_forest den 1 energie 0.87 srdíčka 3/3
+3905 kuřátko: -19.21;2.49 90° jump  výška 0.42
+3905 vlk v pasti: 3.20;-1.50 170° trapped fish
+3910 kuřátko: -19.06;2.93 90° jump  výška 0.06
+3910 vlk v pasti: 3.20;-1.50 169° trapped fish
+3911 ! landed -19.03;3.02 0
+3915 kuřátko: -19.03;3.02 90° idle
+3920 kuřátko: -18.99;3.12 135° walk
+3920 vlk v pasti: 3.20;-1.50 168° trapped fish
+3925 ! jumped -18.90;3.33 0
+3925 hra: wolf_forest den 1 energie 0.86 srdíčka 3/3
+3925 kuřátko: -18.88;3.38 135° jump  výška 0.10
+3930 kuřátko: -18.77;3.63 135° jump  výška 0.45
+3930 vlk v pasti: 3.20;-1.50 167° trapped fish
+3935 kuřátko: -18.65;3.87 135° jump  výška 0.55
+3935 vlk v pasti: 3.20;-1.50 166° trapped fish
+3940 kuřátko: -18.53;4.10 135° jump  výška 0.40
+3945 kuřátko: -18.41;4.32 135° jump  výška 0.00
+3945 vlk v pasti: 3.20;-1.50 165° trapped fish
+3946 ! landed -18.38;4.37 0
+3950 kuřátko: -18.38;4.37 135° idle
+3960 kuřátko: -18.29;4.53 90° walk
+3960 vlk v pasti: 3.20;-1.50 164° trapped fish
+3962 ! jumped -18.24;4.61 0
+3965 hra: wolf_forest den 1 energie 0.85 srdíčka 3/3
+3965 kuřátko: -18.04;4.93 90° jump  výška 0.35
+3965 vlk v pasti: 3.20;-1.50 163° trapped fish
+3970 kuřátko: -17.77;5.32 90° jump  výška 0.56
+3970 vlk v pasti: 3.20;-1.50 162° trapped fish
+3975 hra: wolf_forest den 1 energie 0.84 srdíčka 3/3
+3975 kuřátko: -17.48;5.70 90° jump  výška 0.52
+3975 vlk v pasti: 3.20;-1.50 161° trapped fish
+3980 kuřátko: -17.18;6.06 90° jump  výška 0.23
+3980 vlk v pasti: 3.20;-1.50 160° trapped fish
+3983 ! landed -17.00;6.27 0
+3985 kuřátko: -17.00;6.27 90° idle
+3985 vlk v pasti: 3.20;-1.50 159° trapped fish
+3995 ! jumped -17.00;6.27 0
+3995 hra: wolf_forest den 1 energie 0.83 srdíčka 3/3
+3995 kuřátko: -17.00;6.18 -90° jump  výška 0.10
+4000 kuřátko: -17.00;5.71 -90° jump  výška 0.48
+4000 vlk v pasti: 3.20;-1.50 160° trapped fish
+4005 kuřátko: -17.00;5.25 -90° jump  výška 0.60
+4005 vlk v pasti: 3.20;-1.50 162° trapped fish
+4010 kuřátko: -17.00;4.78 -90° jump  výška 0.47
+4010 vlk v pasti: 3.20;-1.50 163° trapped fish
+4015 kuřátko: -17.00;4.31 -90° jump  výška 0.09
+4015 vlk v pasti: 3.20;-1.50 164° trapped fish
+4016 ! landed -17.00;4.22 0
+4020 kuřátko: -17.00;4.22 -90° idle
+4030 kuřátko: -16.53;4.22 0° walk
+4032 ! jumped -16.44;4.22 0
+4035 hra: wolf_forest den 1 energie 0.82 srdíčka 3/3
+4035 kuřátko: -16.06;4.22 0° jump  výška 0.37
+4035 vlk v pasti: 3.20;-1.50 163° trapped fish
+4040 kuřátko: -15.60;4.22 0° jump  výška 0.60
+4045 kuřátko: -15.13;4.22 0° jump  výška 0.58
+4050 hra: wolf_forest den 1 energie 0.81 srdíčka 3/3
+4050 kuřátko: -14.66;4.22 0° jump  výška 0.31
+4050 vlk v pasti: 3.20;-1.50 162° trapped fish
+4054 ! landed -14.29;4.22 0
+4055 kuřátko: -14.29;4.22 0° idle
+4062 ! wolf_whimpered 3.20;-1.50 12
+4065 nabídka: dig
+4065 kuřátko: -14.20;4.22 0° walk
+4070 kuřátko: -13.73;4.22 0° walk
+4070 vlk v pasti: 3.20;-1.50 161° trapped fish
+4075 kuřátko: -13.26;4.22 0° walk
+4080 kuřátko: -12.80;4.22 0° walk
+4080 vlk v pasti: 3.20;-1.50 160° trapped fish
+4085 kuřátko: -12.33;4.22 0° walk
+4090 nabídka: 
+4090 kuřátko: -11.86;4.22 0° walk
+4090 vlk v pasti: 3.20;-1.50 159° trapped fish
+4095 kuřátko: -11.40;4.22 0° walk
+4100 kuřátko: -10.93;4.22 0° walk
+4100 vlk v pasti: 3.20;-1.50 158° trapped fish
+4104 ! took_off -10.65;4.22 0
+4105 hra: wolf_forest den 1 energie 0.78 srdíčka 3/3
+4105 kuřátko: -10.33;4.22 0° fly  výška 0.15
+4105 vlk v pasti: 3.20;-1.50 157° trapped fish
+4110 hra: wolf_forest den 1 energie 0.77 srdíčka 3/3
+4110 kuřátko: -9.54;4.22 0° fly  výška 0.41
+4110 vlk v pasti: 3.20;-1.50 156° trapped fish
+4115 kuřátko: -8.75;4.22 0° fly  výška 0.50
+4115 vlk v pasti: 3.20;-1.50 154° trapped fish
+4120 kuřátko: -7.95;4.22 0° fly  výška 0.41
+4120 vlk v pasti: 3.20;-1.50 153° trapped fish
+4125 kuřátko: -7.16;4.22 0° fly  výška 0.15
+4125 vlk v pasti: 3.20;-1.50 151° trapped fish
+4128 ! landed -6.68;4.22 0
+4130 kuřátko: -6.59;4.22 0° walk
+4130 vlk v pasti: 3.20;-1.50 150° trapped fish
+4135 kuřátko: -6.12;4.22 0° walk
+4135 vlk v pasti: 3.20;-1.50 148° trapped fish
+4136 ! jumped -6.12;4.22 0
+4140 hra: wolf_forest den 1 energie 0.76 srdíčka 3/3
+4140 kuřátko: -5.66;4.22 0° jump  výška 0.44
+4140 vlk v pasti: 3.20;-1.50 147° trapped fish
+4145 kuřátko: -5.19;4.22 0° jump  výška 0.63
+4145 vlk v pasti: 3.20;-1.50 146° trapped fish
+4150 kuřátko: -4.72;4.22 0° jump  výška 0.58
+4150 vlk v pasti: 3.20;-1.50 144° trapped fish
+4155 kuřátko: -4.26;4.22 0° jump  výška 0.27
+4155 vlk v pasti: 3.20;-1.50 143° trapped fish
+4158 ! landed -3.98;4.22 0
+4160 kuřátko: -3.98;4.22 0° idle
+4160 vlk v pasti: 3.20;-1.50 141° trapped fish
+4165 ! jumped -3.98;4.22 0
+4165 hra: wolf_forest den 1 energie 0.75 srdíčka 3/3
+4165 kuřátko: -3.88;4.22 0° jump  výška 0.11
+4170 kuřátko: -3.42;4.22 0° jump  výška 0.51
+4170 vlk v pasti: 3.20;-1.50 139° trapped fish
+4175 hra: wolf_forest den 1 energie 0.74 srdíčka 3/3
+4175 kuřátko: -2.95;4.22 0° jump  výška 0.66
+4175 vlk v pasti: 3.20;-1.50 137° trapped fish
+4180 kuřátko: -2.48;4.22 0° jump  výška 0.57
+4180 vlk v pasti: 3.20;-1.50 135° trapped fish
+4185 kuřátko: -2.02;4.22 0° jump  výška 0.22
+4185 vlk v pasti: 3.20;-1.50 132° trapped fish
+4188 ! landed -1.74;4.22 0
+4190 kuřátko: -1.74;4.22 0° idle
+4190 vlk v pasti: 3.20;-1.50 131° trapped fish
+4197 ! jumped -1.83;4.22 0
+4200 hra: wolf_forest den 1 energie 0.73 srdíčka 3/3
+4200 kuřátko: -2.20;4.22 -180° jump  výška 0.39
+4200 vlk v pasti: 3.20;-1.50 133° trapped fish
+4205 kuřátko: -2.67;4.22 -180° jump  výška 0.65
+4205 vlk v pasti: 3.20;-1.50 136° trapped fish
+4210 kuřátko: -3.14;4.22 -180° jump  výška 0.66
+4210 vlk v pasti: 3.20;-1.50 138° trapped fish
+4215 kuřátko: -3.60;4.22 -180° jump  výška 0.42
+4215 vlk v pasti: 3.20;-1.50 140° trapped fish
+4220 ! landed -4.07;4.22 0
+4220 kuřátko: -4.07;4.22 -180° walk
+4220 vlk v pasti: 3.20;-1.50 142° trapped fish
+4225 kuřátko: -4.07;4.22 -180° idle
+4228 ! jumped -4.20;4.35 0
+4230 hra: wolf_forest den 1 energie 0.72 srdíčka 3/3
+4230 kuřátko: -4.40;4.55 135° jump  výška 0.31
+4230 vlk v pasti: 3.20;-1.50 141° trapped fish
+4235 kuřátko: -4.73;4.88 135° jump  výška 0.63
+4240 hra: wolf_forest den 1 energie 0.71 srdíčka 3/3
+4240 kuřátko: -5.06;5.21 135° jump  výška 0.70
+4243 ! wolf_whimpered 3.20;-1.50 12
+4245 kuřátko: -5.39;5.54 135° jump alert výška 0.52
+4250 kuřátko: -5.72;5.87 135° jump alert výška 0.10
+4250 vlk v pasti: 3.20;-1.50 140° trapped fish
+4251 ! splashed -5.79;5.94 0
+4255 kuřátko: -5.79;5.94 135° refuse water
+4266 ! jumped -5.79;5.94 0
+4270 hra: wolf_forest den 1 energie 0.70 srdíčka 3/3
+4270 kuřátko: -5.60;5.94 0° jump water výška 0.40
+4275 kuřátko: -5.13;5.94 0° jump water výška 0.68
+4275 vlk v pasti: 3.20;-1.50 138° trapped fish
+4280 kuřátko: -4.67;5.94 0° jump water výška 0.71
+4280 vlk v pasti: 3.20;-1.50 137° trapped fish
+4285 kuřátko: -4.20;5.94 0° jump  výška 0.49
+4285 vlk v pasti: 3.20;-1.50 135° trapped fish
+4290 kuřátko: -3.73;5.94 0° jump  výška 0.02
+4290 vlk v pasti: 3.20;-1.50 133° trapped fish
+4291 ! splashed -3.64;5.94 0
+4295 kuřátko: -3.64;5.94 0° refuse water
+4306 ! jumped -3.64;5.94 0
+4310 hra: wolf_forest den 1 energie 0.69 srdíčka 3/3
+4310 kuřátko: -3.64;6.31 90° jump water výška 0.41
+4310 vlk v pasti: 3.20;-1.50 131° trapped fish
+4315 kuřátko: -3.64;6.78 90° jump water výška 0.70
+4315 vlk v pasti: 3.20;-1.50 130° trapped fish
+4320 kuřátko: -3.64;7.24 90° jump water výška 0.74
+4320 vlk v pasti: 3.20;-1.50 128° trapped fish
+4325 hra: wolf_forest den 1 energie 0.68 srdíčka 3/3
+4325 kuřátko: -3.64;7.71 90° jump  výška 0.53
+4325 vlk v pasti: 3.20;-1.50 127° trapped fish
+4330 kuřátko: -3.64;8.18 90° jump  výška 0.07
+4330 vlk v pasti: 3.20;-1.50 125° trapped fish
+4331 ! splashed -3.64;8.27 0
+4335 kuřátko: -3.64;8.27 90° refuse water
+4346 ! jumped -3.64;8.27 0
+4350 hra: wolf_forest den 1 energie 0.67 srdíčka 3/3
+4350 kuřátko: -3.64;8.27 90° jump water výška 0.42
+4355 kuřátko: -3.64;8.08 -90° jump water výška 0.72
+4355 vlk v pasti: 3.20;-1.50 126° trapped fish
+4360 kuřátko: -3.64;7.62 -90° jump water výška 0.77
+4360 vlk v pasti: 3.20;-1.50 127° trapped fish
+4365 kuřátko: -3.64;7.15 -90° jump  výška 0.56
+4365 vlk v pasti: 3.20;-1.50 128° trapped fish
+4370 kuřátko: -3.64;6.68 -90° jump  výška 0.11
+4370 vlk v pasti: 3.20;-1.50 130° trapped fish
+4371 ! splashed -3.64;6.59 0
+4375 kuřátko: -3.64;6.59 -90° refuse water
+4386 ! jumped -3.64;6.59 0
+4390 hra: wolf_forest den 1 energie 0.66 srdíčka 3/3
+4390 kuřátko: -3.64;6.59 -90° jump water výška 0.43
+4395 kuřátko: -3.45;6.59 0° jump water výška 0.73
+4395 vlk v pasti: 3.20;-1.50 129° trapped fish
+4400 kuřátko: -2.99;6.59 0° jump water výška 0.79
+4400 vlk v pasti: 3.20;-1.50 127° trapped fish
+4405 kuřátko: -2.52;6.59 0° jump  výška 0.60
+4405 vlk v pasti: 3.20;-1.50 125° trapped fish
+4410 kuřátko: -2.05;6.59 0° jump  výška 0.16
+4410 vlk v pasti: 3.20;-1.50 123° trapped fish
+4412 ! splashed -1.87;6.59 0
+4415 kuřátko: -1.87;6.59 0° refuse water
+4415 vlk v pasti: 3.20;-1.50 122° trapped fish
+4424 ! wolf_whimpered 3.20;-1.50 12
+4427 ! jumped -1.87;6.59 0
+4430 hra: wolf_forest den 1 energie 0.65 srdíčka 3/3
+4430 kuřátko: -1.87;6.59 0° jump water výška 0.34
+4435 kuřátko: -1.87;6.59 0° jump water výška 0.71
+4440 kuřátko: -1.87;6.59 0° jump water výška 0.82
+4445 kuřátko: -1.87;6.59 0° jump  výška 0.69
+4450 kuřátko: -1.87;6.59 0° jump  výška 0.30
+4453 ! splashed -1.87;6.59 0
+4455 kuřátko: -1.87;6.59 0° refuse water
+4468 ! jumped -1.87;6.59 0
+4470 hra: wolf_forest den 1 energie 0.64 srdíčka 3/3
+4470 kuřátko: -1.87;6.40 -90° jump water výška 0.24
+4470 vlk v pasti: 3.20;-1.50 123° trapped fish
+4475 kuřátko: -1.87;5.94 -90° jump water výška 0.67
+4475 vlk v pasti: 3.20;-1.50 124° trapped fish
+4480 hra: wolf_forest den 1 energie 0.63 srdíčka 3/3
+4480 kuřátko: -1.87;5.47 -90° jump water výška 0.84
+4480 vlk v pasti: 3.20;-1.50 126° trapped fish
+4485 kuřátko: -1.87;5.00 -90° jump water výška 0.77
+4485 vlk v pasti: 3.20;-1.50 128° trapped fish
+4490 kuřátko: -1.87;4.54 -90° jump  výška 0.44
+4490 vlk v pasti: 3.20;-1.50 130° trapped fish
+4495 ! landed -1.87;4.07 0
+4495 kuřátko: -1.87;4.07 -90° walk
+4495 vlk v pasti: 3.20;-1.50 132° trapped fish
+4496 ! jumped -1.87;4.07 0
+4500 hra: wolf_forest den 1 energie 0.62 srdíčka 3/3
+4500 kuřátko: -2.20;4.40 135° jump  výška 0.53
+4505 kuřátko: -2.53;4.73 135° jump  výška 0.82
+4505 vlk v pasti: 3.20;-1.50 133° trapped fish
+4510 kuřátko: -2.86;5.06 135° jump  výška 0.85
+4515 kuřátko: -3.19;5.39 135° jump  výška 0.63
+4520 kuřátko: -3.52;5.72 135° jump  výška 0.17
+4522 ! splashed -3.65;5.85 0
+4525 kuřátko: -3.65;5.85 135° refuse water
+4537 ! jumped -3.65;5.85 0
+4540 hra: wolf_forest den 1 energie 0.61 srdíčka 3/3
+4540 kuřátko: -3.37;5.85 0° jump water výška 0.36
+4540 vlk v pasti: 3.20;-1.50 132° trapped fish
+4545 hra: wolf_forest den 1 energie 0.60 srdíčka 3/3
+4545 kuřátko: -2.90;5.85 0° jump water výška 0.75
+4545 vlk v pasti: 3.20;-1.50 130° trapped fish
+4550 kuřátko: -2.43;5.85 0° jump water výška 0.89
+4550 vlk v pasti: 3.20;-1.50 127° trapped fish
+4555 kuřátko: -1.97;5.85 0° jump  výška 0.78
+4555 vlk v pasti: 3.20;-1.50 125° trapped fish
+4560 kuřátko: -1.50;5.85 0° jump  výška 0.42
+4560 vlk v pasti: 3.20;-1.50 123° trapped fish
+4564 ! landed -1.13;5.85 0
+4565 kuřátko: -1.13;5.85 0° idle
+4565 vlk v pasti: 3.20;-1.50 120° trapped fish
+4575 kuřátko: -1.22;5.85 -180° walk
+4575 vlk v pasti: 3.20;-1.50 121° trapped fish
+4578 ! jumped -1.41;5.85 0
+4580 hra: wolf_forest den 1 energie 0.59 srdíčka 3/3
+4580 kuřátko: -1.69;5.85 -180° jump  výška 0.36
+4580 vlk v pasti: 3.20;-1.50 124° trapped fish
+4585 kuřátko: -2.15;5.85 -180° jump  výška 0.76
+4585 vlk v pasti: 3.20;-1.50 126° trapped fish
+4590 kuřátko: -2.62;5.85 -180° jump  výška 0.91
+4590 vlk v pasti: 3.20;-1.50 128° trapped fish
+4595 kuřátko: -3.09;5.85 -180° jump  výška 0.81
+4595 vlk v pasti: 3.20;-1.50 131° trapped fish
+4600 kuřátko: -3.55;5.85 -180° jump  výška 0.46
+4600 vlk v pasti: 3.20;-1.50 133° trapped fish
+4605 ! splashed -4.02;5.85 0
+4605 ! wolf_whimpered 3.20;-1.50 12
+4605 kuřátko: -4.02;5.85 -180° refuse water
+4605 vlk v pasti: 3.20;-1.50 134° trapped fish
+4615 kuřátko: -4.30;5.57 -180° sleep sleep
+4720 hra: wolf_forest den 2 energie 0.30 srdíčka 3/3
+4720 kuřátko: -4.30;5.57 -180° idle
+4720 vlk v pasti: 3.20;-1.50 137° trapped fish
+4765 hra: web_meadow den 1 energie 1.00 srdíčka 3/3
+4765 kuřátko: 9.66;0.36 45° walk
+4770 kuřátko: 10.04;0.44 0° walk
+4775 kuřátko: 10.05;0.48 0° walk
+4780 kuřátko: 10.05;0.54 0° walk
+4785 kuřátko: 10.06;0.59 0° walk
+4789 ! jumped 10.06;0.63 0
+4790 hra: web_meadow den 1 energie 0.99 srdíčka 3/3
+4790 kuřátko: 10.15;0.56 -40° jump  výška 0.15
+4792 ! tone_2 10.75;0.05 14
+4795 kuřátko: 10.35;0.39 -40° jump  výška 0.34
+4800 kuřátko: 10.56;0.21 -40° jump  výška 0.28
+4805 ! tone_2 10.75;0.05 14
+4805 ! landed 10.75;0.05 0
+4805 kuřátko: 10.75;0.05 -40° idle
+4806 ! mouse_squeaks 3.05;-6.75 11
+4810 kuřátko: 10.75;0.05 -139° point alert
+4811 ! tone_5 12.44;-1.58 14
+4818 ! jumped 10.75;0.05 0
+4820 hra: web_meadow den 1 energie 0.98 srdíčka 3/3
+4820 kuřátko: 10.75;0.05 -139° jump alert výška 0.15
+4825 hra: web_meadow den 1 energie 0.97 srdíčka 3/3
+4825 kuřátko: 10.75;-0.23 -90° jump alert výška 0.36
+4830 ! tone_4 13.81;0.08 14
+4830 kuřátko: 10.75;-0.70 -90° jump alert výška 0.32
+4835 kuřátko: 10.75;-1.16 -90° jump alert výška 0.02
+4836 ! pad_sank 11.00;-1.44 14
+4836 ! splashed 10.75;-1.26 0
+4840 kuřátko: 10.75;-1.26 -90° refuse water
+4855 kuřátko: 10.64;-0.96 110° walk water
+4860 kuřátko: 10.50;-0.58 110° walk water
+4865 kuřátko: 10.37;-0.20 110° walk water
+4870 kuřátko: 10.23;0.17 110° walk
+4875 kuřátko: 10.09;0.55 110° walk
+4877 ! jumped 10.07;0.62 0
+4880 hra: web_meadow den 1 energie 0.96 srdíčka 3/3
+4880 kuřátko: 10.33;0.36 -45° jump  výška 0.28
+4885 kuřátko: 10.66;0.03 -45° jump  výška 0.39
+4890 kuřátko: 10.99;-0.30 -45° jump  výška 0.26
+4894 ! tone_2 10.75;0.05 14
+4894 ! landed 11.26;-0.56 0
+4895 ! jumped 11.26;-0.56 0
+4895 hra: web_meadow den 1 energie 0.94 srdíčka 3/3
+4895 kuřátko: 11.32;-0.62 -41° jump  výška 0.09
+4900 kuřátko: 11.64;-0.90 -41° jump  výška 0.37
+4905 kuřátko: 11.97;-1.18 -41° jump  výška 0.40
+4906 ! tone_2 10.75;0.05 14
+4910 kuřátko: 12.29;-1.45 -41° jump  výška 0.18
+4913 ! tone_5 12.44;-1.58 14
+4913 ! landed 12.44;-1.58 0
+4914 ! jumped 12.44;-1.58 0
+4915 hra: web_meadow den 1 energie 0.93 srdíčka 3/3
+4915 kuřátko: 12.44;-1.71 -135° jump  výška 0.17
+4920 kuřátko: 12.11;-2.04 -135° jump  výška 0.41
+4925 ! tone_5 12.44;-1.58 14
+4925 kuřátko: 11.78;-2.37 -135° jump  výška 0.41
+4930 kuřátko: 11.45;-2.70 -135° jump  výška 0.15
+4932 ! splashed 11.32;-2.83 0
+4935 kuřátko: 11.32;-2.83 -135° refuse water
+4944 ! tone_4 13.81;0.08 14
+4950 kuřátko: 11.48;-2.66 48° walk water
+4955 kuřátko: 11.74;-2.36 48° walk water
+4960 kuřátko: 11.96;-2.12 48° refuse water
+4961 ! jumped 11.96;-2.12 0
+4965 hra: web_meadow den 1 energie 0.92 srdíčka 3/3
+4965 kuřátko: 12.44;-1.55 50° jump  výška 0.36
+4970 kuřátko: 12.92;-0.98 50° jump  výška 0.46
+4975 kuřátko: 13.40;-0.40 50° jump  výška 0.32
+4980 ! tone_4 13.81;0.08 14
+4980 ! verse_done 13.81;0.08 14
+4980 ! landed 13.81;0.08 0
+4980 kuřátko: 13.81;0.08 50° enjoy note
+4987 ! mouse_squeaks 3.05;-6.75 11
+5000 kuřátko: 13.81;0.27 90° walk note
+5005 kuřátko: 13.81;0.73 90° walk note
+5010 kuřátko: 13.81;0.83 90° enjoy note
+5014 ! jumped 13.81;0.83 0
+5015 hra: web_meadow den 1 energie 0.91 srdíčka 3/3
+5015 kuřátko: 13.80;0.90 99° jump  výška 0.18
+5020 kuřátko: 13.77;1.09 99° jump  výška 0.44
+5024 ! tone_2 13.69;1.56 14
+5025 kuřátko: 13.74;1.27 99° jump  výška 0.46
+5030 kuřátko: 13.71;1.46 99° jump  výška 0.23
+5033 ! tone_2 13.69;1.56 14
+5033 ! landed 13.69;1.56 0
+5035 kuřátko: 13.69;1.56 99° idle
+5038 ! jumped 13.69;1.56 0
+5040 hra: web_meadow den 1 energie 0.90 srdíčka 3/3
+5040 kuřátko: 13.69;1.56 99° jump  výška 0.26
+5044 ! tone_5 15.34;-0.04 14
+5045 kuřátko: 13.69;1.56 99° jump  výška 0.49
+5050 kuřátko: 13.69;1.56 99° jump  výška 0.46
+5055 kuřátko: 13.69;1.56 99° jump  výška 0.19
+5058 ! landed 13.69;1.56 0
+5060 kuřátko: 13.69;1.56 99° idle
+5063 ! tone_7 15.32;-1.55 14
+5073 ! jumped 13.69;1.56 0
+5075 hra: web_meadow den 1 energie 0.89 srdíčka 3/3
+5075 kuřátko: 13.49;1.76 135° jump  výška 0.26
+5080 kuřátko: 13.16;2.09 135° jump  výška 0.50
+5083 ! tone_8 16.76;-1.42 14
+5085 hra: web_meadow den 1 energie 0.88 srdíčka 3/3
+5085 kuřátko: 12.83;2.42 135° jump  výška 0.49
+5090 kuřátko: 12.50;2.75 135° jump  výška 0.23
+5093 ! splashed 12.30;2.95 0
+5095 kuřátko: 12.30;2.95 135° refuse water
+5110 kuřátko: 12.42;2.83 -45° walk water
+5115 kuřátko: 12.70;2.55 -45° walk water
+5120 kuřátko: 12.98;2.27 -45° walk water
+5125 kuřátko: 13.15;2.10 -45° refuse water
+5126 ! jumped 13.15;2.10 0
+5130 hra: web_meadow den 1 energie 0.87 srdíčka 3/3
+5130 kuřátko: 13.67;1.59 -44° jump  výška 0.40
+5135 kuřátko: 14.19;1.08 -44° jump  výška 0.55
+5140 kuřátko: 14.71;0.57 -44° jump  výška 0.45
+5145 kuřátko: 15.23;0.06 -44° jump  výška 0.10
+5147 ! tone_5 15.34;-0.04 14
+5147 ! landed 15.34;-0.04 0
+5150 kuřátko: 15.34;-0.23 -90° walk
+5153 ! jumped 15.34;-0.41 0
+5155 hra: web_meadow den 1 energie 0.86 srdíčka 3/3
+5155 kuřátko: 15.34;-0.57 -91° jump  výška 0.28
+5160 kuřátko: 15.33;-0.84 -91° jump  výška 0.54
+5165 kuřátko: 15.33;-1.10 -91° jump  výška 0.55
+5168 ! mouse_squeaks 3.05;-6.75 11
+5170 kuřátko: 15.32;-1.37 -91° jump  výška 0.31
+5174 ! tone_7 15.32;-1.55 14
+5174 ! landed 15.32;-1.55 0
+5175 kuřátko: 15.32;-1.55 -91° idle
+5205 kuřátko: 15.45;-1.42 45° walk
+5208 ! jumped 15.58;-1.29 0
+5210 hra: web_meadow den 1 energie 0.85 srdíčka 3/3
+5210 kuřátko: 15.76;-1.10 46° jump  výška 0.28
+5215 kuřátko: 16.05;-0.79 46° jump  výška 0.55
+5220 kuřátko: 16.35;-0.49 46° jump  výška 0.58
+5225 kuřátko: 16.64;-0.18 46° jump  výška 0.35
+5229 ! pad_sank 16.87;0.06 14
+5229 ! splashed 16.87;0.06 0
+5230 kuřátko: 16.87;0.06 46° refuse water
+5245 kuřátko: 16.79;0.06 180° walk water
+5250 kuřátko: 16.39;0.06 180° walk water
+5255 kuřátko: 15.99;0.07 180° walk water
+5260 kuřátko: 15.59;0.07 180° walk water
+5265 kuřátko: 15.19;0.07 180° walk
+5270 hra: web_meadow den 1 energie 0.84 srdíčka 3/3
+5270 kuřátko: 14.79;0.07 180° walk
+5274 ! jumped 14.55;0.08 0
+5275 hra: web_meadow den 1 energie 0.83 srdíčka 3/3
+5275 kuřátko: 14.35;0.06 -177° jump  výška 0.20
+5280 kuřátko: 13.84;0.04 -177° jump  výška 0.53
+5285 kuřátko: 13.33;0.01 -177° jump  výška 0.62
+5290 kuřátko: 12.82;-0.02 -177° jump  výška 0.45
+5295 kuřátko: 12.31;-0.05 -177° jump  výška 0.03
+5296 ! pad_sank 12.28;-0.05 14
+5296 ! splashed 12.28;-0.05 0
+5300 kuřátko: 12.28;-0.05 -177° refuse water
+5315 kuřátko: 11.96;-0.03 176° walk water
+5320 kuřátko: 11.56;-0.00 176° walk water
+5325 kuřátko: 11.48;0.00 176° refuse water
+5330 kuřátko: 11.55;0.07 45° idle
+5349 ! mouse_squeaks 3.05;-6.75 11
+5350 kuřátko: 11.55;0.07 -141° point alert
+5351 ! tone_2 13.69;1.56 14
+5361 ! jumped 11.55;0.07 0
+5365 hra: web_meadow den 1 energie 0.82 srdíčka 3/3
+5365 kuřátko: 11.41;0.06 -179° jump alert výška 0.37
+5370 ! tone_5 15.34;-0.04 14
+5370 kuřátko: 11.23;0.06 -179° jump alert výška 0.62
+5375 kuřátko: 11.06;0.06 -179° jump alert výška 0.61
+5380 kuřátko: 10.88;0.05 -179° jump alert výška 0.35
+5384 ! landed 10.75;0.05 0
+5385 kuřátko: 10.75;0.05 -179° point alert
+5389 ! tone_7 15.32;-1.55 14
+5390 kuřátko: 11.08;0.38 45° walk alert
+5395 kuřátko: 11.34;0.58 45° point alert
+5400 kuřátko: 11.34;0.58 45° idle
+5406 ! jumped 11.34;0.58 0
+5409 ! tone_8 16.76;-1.42 14
+5410 hra: web_meadow den 1 energie 0.81 srdíčka 3/3
+5410 kuřátko: 11.53;0.77 45° jump  výška 0.45
+5415 kuřátko: 11.72;0.96 45° jump  výška 0.65
+5420 kuřátko: 11.91;1.15 45° jump  výška 0.60
+5425 kuřátko: 12.10;1.34 45° jump  výška 0.31
+5429 ! pad_sank 12.22;1.46 14
+5429 ! splashed 12.22;1.46 0
+5430 kuřátko: 12.22;1.46 45° refuse water
+5445 kuřátko: 12.16;1.40 -136° walk water
+5450 kuřátko: 11.87;1.13 -136° walk water
+5455 kuřátko: 11.58;0.85 -136° walk water
+5460 kuřátko: 11.30;0.57 -136° walk water
+5465 kuřátko: 11.49;0.24 -45° walk
+5470 kuřátko: 11.49;-0.09 -45° walk
+5475 hra: web_meadow den 1 energie 0.80 srdíčka 3/3
+5475 kuřátko: 11.49;-0.22 -45° idle
+5490 ! tone_2 13.69;1.56 14
+5496 ! jumped 11.49;-0.22 0
+5500 hra: web_meadow den 1 energie 0.79 srdíčka 3/3
+5500 kuřátko: 11.70;-0.51 -55° jump  výška 0.46
+5505 kuřátko: 11.90;-0.80 -55° jump  výška 0.67
+5509 ! tone_5 15.34;-0.04 14
+5510 kuřátko: 12.10;-1.09 -55° jump  výška 0.63
+5515 kuřátko: 12.30;-1.38 -55° jump  výška 0.35
+5519 ! landed 12.44;-1.58 0
+5520 kuřátko: 12.37;-1.51 135° walk
+5525 kuřátko: 12.04;-1.18 135° walk
+5528 ! tone_7 15.32;-1.55 14
+5530 ! mouse_squeaks 3.05;-6.75 11
+5530 kuřátko: 11.85;-1.05 -147° point alert
+5545 kuřátko: 11.85;-1.05 135° point alert
+5547 ! jumped 11.85;-1.05 0
+5548 ! tone_8 16.76;-1.42 14
+5550 hra: web_meadow den 1 energie 0.78 srdíčka 3/3
+5550 kuřátko: 11.66;-0.87 135° jump alert výška 0.40
+5555 kuřátko: 11.43;-0.64 135° jump alert výška 0.67
+5560 kuřátko: 11.20;-0.40 135° jump alert výška 0.69
+5565 kuřátko: 10.97;-0.17 135° jump alert výška 0.46
+5570 ! landed 10.75;0.05 0
+5570 kuřátko: 10.75;0.05 135° point alert
+5573 ! jumped 10.75;0.05 0
+5575 hra: web_meadow den 1 energie 0.77 srdíčka 3/3
+5575 kuřátko: 10.75;0.24 90° jump alert výška 0.32
+5580 kuřátko: 10.75;0.56 90° jump  výška 0.65
+5585 kuřátko: 10.75;0.87 90° jump  výška 0.73
+5590 kuřátko: 10.75;1.19 90° jump  výška 0.56
+5595 kuřátko: 10.75;1.50 90° jump  výška 0.14
+5597 ! pad_sank 10.75;1.58 14
+5597 ! splashed 10.75;1.58 0
+5600 kuřátko: 10.75;1.58 90° refuse water
+5615 kuřátko: 10.61;1.38 -126° walk water
+5620 kuřátko: 10.38;1.06 -126° walk water
+5625 kuřátko: 10.15;0.73 -126° walk water
+5630 kuřátko: 10.05;0.60 -126° idle
+5635 ! jumped 10.07;0.65 0
+5635 hra: web_meadow den 1 energie 0.76 srdíčka 3/3
+5635 kuřátko: 10.10;0.63 -41° jump  výška 0.12
+5640 kuřátko: 10.23;0.51 -41° jump  výška 0.56
+5645 kuřátko: 10.37;0.38 -41° jump  výška 0.75
+5650 kuřátko: 10.51;0.26 -41° jump  výška 0.69
+5655 kuřátko: 10.65;0.14 -41° jump  výška 0.38
+5657 ! tone_2 13.69;1.56 14
+5659 ! landed 10.75;0.05 0
+5660 kuřátko: 10.75;0.05 -41° idle
+5664 ! jumped 10.55;-0.15 0
+5665 hra: web_meadow den 1 energie 0.75 srdíčka 3/3
+5665 kuřátko: 10.42;-0.28 -135° jump  výška 0.23
+5670 kuřátko: 10.09;-0.61 -135° jump  výška 0.63
+5675 kuřátko: 9.76;-0.94 -135° jump  výška 0.78
+5676 ! tone_5 15.34;-0.04 14
+5680 kuřátko: 9.43;-1.27 -135° jump  výška 0.67
+5685 hra: web_meadow den 1 energie 0.74 srdíčka 3/3
+5685 kuřátko: 9.10;-1.60 -135° jump  výška 0.32
+5688 ! landed 8.90;-1.80 0
+5690 kuřátko: 8.90;-1.80 -135° idle
+5691 ! way_shown 8.90;-1.80 0
+5695 ! tone_7 15.32;-1.55 14
+5695 kuřátko: 8.90;-1.80 -146° show cut
+5705 ! jumped 9.17;-2.06 0
+5705 hra: web_meadow den 1 energie 0.73 srdíčka 3/3
+5705 kuřátko: 9.23;-2.13 -45° jump  výška 0.12
+5710 kuřátko: 9.56;-2.46 -45° jump  výška 0.58
+5711 ! mouse_squeaks 3.05;-6.75 11
+5715 ! tone_8 16.76;-1.42 14
+5715 kuřátko: 9.89;-2.79 -45° jump alert výška 0.79
+5720 kuřátko: 10.22;-3.12 -45° jump alert výška 0.74
+5725 kuřátko: 10.55;-3.45 -45° jump alert výška 0.45
+5730 ! splashed 10.88;-3.78 0
+5730 kuřátko: 10.88;-3.78 -45° refuse water
+5750 kuřátko: 9.17;-2.06 135° sleep sleep
+5855 hra: web_meadow den 2 energie 0.30 srdíčka 3/3
+5855 kuřátko: 9.17;-2.06 135° idle
+5885 ! tone_2 13.69;1.56 14
+5900 hra: web_meadow den 1 energie 1.00 srdíčka 3/3
+5900 skutky: 2 saw_forest
+5900 kuřátko: 9.40;0.10 90° idle
+5920 skutky: 1 saw_forest
+5920 kuřátko: 9.53;-0.03 -45° walk
+5922 ! jumped 9.60;-0.10 0
+5925 hra: web_meadow den 1 energie 0.99 srdíčka 3/3
+5925 kuřátko: 9.93;-0.42 -44° jump  výška 0.25
+5930 ! tone_2 13.69;1.56 14
+5930 kuřátko: 10.35;-0.82 -44° jump  výška 0.35
+5935 kuřátko: 10.77;-1.22 -44° jump  výška 0.19
+5938 ! pad_sank 11.00;-1.44 14
+5938 ! splashed 11.00;-1.44 0
+5940 kuřátko: 11.00;-1.44 -44° refuse water
+5944 ! mouse_squeaks 3.05;-6.75 11
+5949 ! tone_5 15.34;-0.04 14
+5955 kuřátko: 11.16;-1.46 -6° walk water
+5960 kuřátko: 11.56;-1.49 -6° walk water
+5965 kuřátko: 11.72;-1.51 -6° refuse water
+5968 ! jumped 11.72;-1.51 0
+5968 ! tone_7 15.32;-1.55 14
+5970 hra: web_meadow den 1 energie 0.98 srdíčka 3/3
+5970 kuřátko: 11.84;-1.52 -6° jump water výška 0.21
+5975 kuřátko: 12.05;-1.54 -6° jump  výška 0.37
+5980 kuřátko: 12.26;-1.56 -6° jump  výška 0.28
+5985 ! landed 12.44;-1.58 0
+5985 kuřátko: 12.44;-1.58 -6° idle
+5988 ! tone_8 16.76;-1.42 14
+6004 ! jumped 12.44;-1.30 0
+6005 hra: web_meadow den 1 energie 0.97 srdíčka 3/3
+6005 kuřátko: 12.59;-1.14 45° jump  výška 0.16
+6010 kuřátko: 12.98;-0.76 45° jump  výška 0.38
+6015 kuřátko: 13.36;-0.37 45° jump  výška 0.35
+6020 kuřátko: 13.75;0.02 45° jump  výška 0.07
+6021 ! landed 13.81;0.08 0
+6025 kuřátko: 13.81;0.08 45° idle
+6035 kuřátko: 13.81;0.55 90° walk
+6038 ! tone_2 13.69;1.56 14
+6040 kuřátko: 13.81;0.83 90° idle
+6050 kuřátko: 13.74;0.83 135° walk
+6055 hra: web_meadow den 1 energie 0.96 srdíčka 3/3
+6055 kuřátko: 13.55;0.83 135° idle
+6057 ! tone_5 15.34;-0.04 14
+6071 ! jumped 13.55;0.83 0
+6075 hra: web_meadow den 1 energie 0.95 srdíčka 3/3
+6075 kuřátko: 13.59;1.03 79° jump  výška 0.33
+6076 ! tone_7 15.32;-1.55 14
+6080 kuřátko: 13.62;1.23 79° jump  výška 0.41
+6085 kuřátko: 13.66;1.43 79° jump  výška 0.25
+6089 ! tone_2 13.69;1.56 14
+6089 ! landed 13.69;1.56 0
+6090 kuřátko: 13.69;1.56 79° idle
+6096 ! tone_8 16.76;-1.42 14
+6099 ! jumped 13.69;1.56 0
+6100 hra: web_meadow den 1 energie 0.94 srdíčka 3/3
+6100 kuřátko: 13.69;1.56 79° jump  výška 0.17
+6105 kuřátko: 13.69;1.56 79° jump  výška 0.41
+6115 kuřátko: 13.69;1.56 79° jump  výška 0.15
+6117 ! landed 13.69;1.56 0
+6120 kuřátko: 13.76;1.49 -45° walk
+6121 ! jumped 13.76;1.49 0
+6125 ! mouse_squeaks 3.05;-6.75 11
+6125 hra: web_meadow den 1 energie 0.93 srdíčka 3/3
+6125 kuřátko: 14.17;1.10 -44° jump  výška 0.36
+6130 kuřátko: 14.58;0.70 -44° jump  výška 0.46
+6135 kuřátko: 14.99;0.30 -44° jump  výška 0.32
+6140 ! tone_5 15.34;-0.04 14
+6140 ! landed 15.34;-0.04 0
+6140 kuřátko: 15.34;-0.04 -44° idle
+6145 kuřátko: 15.34;-0.13 -90° walk
+6150 kuřátko: 15.34;-0.60 -90° walk
+6155 kuřátko: 15.34;-0.79 -90° idle
+6177 ! jumped 15.34;-0.79 0
+6180 hra: web_meadow den 1 energie 0.92 srdíčka 3/3
+6180 kuřátko: 15.34;-0.94 -92° jump  výška 0.31
+6185 kuřátko: 15.33;-1.14 -92° jump  výška 0.48
+6190 kuřátko: 15.33;-1.33 -92° jump  výška 0.40
+6195 kuřátko: 15.32;-1.52 -92° jump  výška 0.07
+6196 ! tone_7 15.32;-1.55 14
+6196 ! landed 15.32;-1.55 0
+6200 kuřátko: 15.32;-1.55 -92° idle
+6205 kuřátko: 15.25;-1.48 135° walk
+6210 kuřátko: 14.92;-1.15 135° walk
+6215 kuřátko: 14.73;-1.02 135° idle
+6220 kuřátko: 14.59;-1.35 -135° walk
+6222 ! jumped 14.59;-1.42 0
+6225 hra: web_meadow den 1 energie 0.91 srdíčka 3/3
+6225 kuřátko: 14.45;-1.42 -177° jump  výška 0.32
+6230 kuřátko: 14.28;-1.43 -177° jump  výška 0.50
+6235 kuřátko: 14.10;-1.44 -177° jump  výška 0.43
+6240 kuřátko: 13.92;-1.45 -177° jump  výška 0.11
+6242 ! pad_sank 13.88;-1.45 14
+6242 ! splashed 13.88;-1.45 0
+6245 kuřátko: 13.88;-1.45 -177° refuse water
+6260 kuřátko: 13.64;-1.47 -175° walk water
+6265 kuřátko: 13.24;-1.51 -175° walk water
+6267 ! jumped 13.16;-1.51 0
+6270 hra: web_meadow den 1 energie 0.90 srdíčka 3/3
+6270 kuřátko: 13.02;-1.53 -175° jump water výška 0.33
+6275 kuřátko: 12.85;-1.54 -175° jump  výška 0.52
+6280 kuřátko: 12.67;-1.56 -175° jump  výška 0.46
+6285 kuřátko: 12.50;-1.57 -175° jump  výška 0.15
+6287 ! landed 12.44;-1.58 0
+6290 kuřátko: 12.44;-1.58 -175° idle
+6296 ! tone_2 13.69;1.56 14
+6300 ! jumped 12.44;-1.58 0
+6300 hra: web_meadow den 1 energie 0.89 srdíčka 3/3
+6300 kuřátko: 12.44;-1.67 -90° jump  výška 0.10
+6305 kuřátko: 12.44;-2.14 -90° jump  výška 0.45
+6306 ! mouse_squeaks 3.05;-6.75 11
+6310 kuřátko: 12.44;-2.61 -90° jump alert výška 0.55
+6315 ! tone_5 15.34;-0.04 14
+6315 kuřátko: 12.44;-3.07 -90° jump alert výška 0.40
+6320 hra: web_meadow den 1 energie 0.88 srdíčka 3/3
+6320 kuřátko: 12.44;-3.54 -90° jump alert výška 0.00
+6321 ! splashed 12.44;-3.63 0
+6325 kuřátko: 12.44;-3.63 -90° refuse water
+6334 ! tone_7 15.32;-1.55 14
+6340 kuřátko: 12.44;-3.31 90° walk water
+6345 kuřátko: 12.44;-2.91 90° walk water
+6350 kuřátko: 12.44;-2.51 90° walk water
+6354 ! tone_8 16.76;-1.42 14
+6355 kuřátko: 12.44;-2.35 90° idle
+6358 ! jumped 12.31;-2.35 0
+6360 hra: web_meadow den 1 energie 0.87 srdíčka 3/3
+6360 kuřátko: 12.11;-2.55 -135° jump  výška 0.28
+6365 kuřátko: 11.78;-2.88 -135° jump  výška 0.54
+6370 kuřátko: 11.45;-3.21 -135° jump  výška 0.55
+6375 kuřátko: 11.12;-3.54 -135° jump  výška 0.31
+6379 ! splashed 10.86;-3.81 0
+6380 kuřátko: 10.86;-3.81 -135° refuse water
+6395 kuřátko: 10.90;-3.74 55° walk water
+6400 kuřátko: 11.13;-3.41 55° walk water
+6405 kuřátko: 11.37;-3.09 55° walk water
+6410 hra: web_meadow den 1 energie 0.86 srdíčka 3/3
+6410 kuřátko: 11.60;-2.76 55° walk water
+6415 kuřátko: 11.83;-2.44 55° walk
+6420 kuřátko: 12.08;-2.11 45° walk
+6425 kuřátko: 12.41;-1.78 45° walk
+6430 kuřátko: 12.48;-1.34 90° walk
+6432 ! jumped 12.48;-1.25 0
+6435 hra: web_meadow den 1 energie 0.85 srdíčka 3/3
+6435 kuřátko: 12.72;-1.00 45° jump  výška 0.36
+6440 kuřátko: 13.03;-0.70 45° jump  výška 0.58
+6445 kuřátko: 13.33;-0.40 45° jump  výška 0.55
+6450 kuřátko: 13.64;-0.09 45° jump  výška 0.27
+6453 ! landed 13.81;0.08 0
+6455 kuřátko: 13.81;0.08 45° idle
+6465 kuřátko: 13.81;0.27 90° walk
+6470 kuřátko: 13.81;0.73 90° walk
+6475 kuřátko: 13.81;0.83 90° idle
+6483 ! tone_2 13.69;1.56 14
+6484 ! jumped 13.68;0.69 0
+6485 hra: web_meadow den 1 energie 0.84 srdíčka 3/3
+6485 kuřátko: 13.57;0.49 -119° jump  výška 0.20
+6487 ! mouse_squeaks 3.05;-6.75 11
+6490 kuřátko: 13.29;-0.02 -119° jump  výška 0.53
+6495 kuřátko: 13.01;-0.53 -119° jump  výška 0.62
+6500 kuřátko: 12.73;-1.04 -119° jump  výška 0.45
+6502 ! tone_5 15.34;-0.04 14
+6505 kuřátko: 12.46;-1.55 -119° jump  výška 0.03
+6506 ! landed 12.44;-1.58 0
+6508 ! jumped 12.44;-1.58 0
+6510 hra: web_meadow den 1 energie 0.83 srdíčka 3/3
+6510 kuřátko: 12.72;-1.58 0° jump  výška 0.30
+6515 kuřátko: 13.19;-1.58 0° jump  výška 0.59
+6520 kuřátko: 13.65;-1.58 0° jump  výška 0.63
+6521 ! tone_7 15.32;-1.55 14
+6525 kuřátko: 14.12;-1.58 0° jump  výška 0.42
+6530 ! splashed 14.59;-1.58 0
+6530 hra: web_meadow den 1 energie 0.82 srdíčka 3/3
+6530 kuřátko: 14.59;-1.58 0° refuse water
+6541 ! tone_8 16.76;-1.42 14
+6550 kuřátko: 14.42;-1.22 115° walk water
+6555 kuřátko: 14.25;-0.86 115° walk water
+6560 ! jumped 14.15;-0.64 0
+6560 hra: web_meadow den 1 energie 0.81 srdíčka 3/3
+6560 kuřátko: 14.20;-0.61 27° jump water výška 0.11
+6565 kuřátko: 14.46;-0.48 27° jump  výška 0.51
+6570 kuřátko: 14.72;-0.35 27° jump  výška 0.66
+6575 kuřátko: 14.97;-0.22 27° jump  výška 0.57
+6580 kuřátko: 15.23;-0.09 27° jump  výška 0.22
+6583 ! pad_sank 15.34;-0.04 14
+6583 ! splashed 15.34;-0.04 0
+6585 kuřátko: 15.34;-0.04 27° refuse water
+6600 kuřátko: 15.18;-0.03 176° walk water
+6605 kuřátko: 14.78;0.00 176° walk water
+6610 kuřátko: 14.54;0.02 176° refuse water
+6620 kuřátko: 14.54;0.02 176° idle
+6621 ! jumped 14.54;0.02 0
+6625 hra: web_meadow den 1 energie 0.80 srdíčka 3/3
+6625 kuřátko: 14.06;0.01 -178° jump  výška 0.46
+6630 kuřátko: 13.58;-0.01 -178° jump  výška 0.67
+6635 kuřátko: 13.10;-0.02 -178° jump  výška 0.63
+6638 ! tone_2 13.69;1.56 14
+6640 kuřátko: 12.61;-0.04 -178° jump  výška 0.35
+6644 ! pad_sank 12.28;-0.05 14
+6644 ! splashed 12.28;-0.05 0
+6645 kuřátko: 12.28;-0.05 -178° refuse water
+6657 ! tone_5 15.34;-0.04 14
+6660 kuřátko: 12.20;-0.04 176° walk water
+6665 kuřátko: 11.80;-0.02 176° walk water
+6668 ! mouse_squeaks 3.05;-6.75 11
+6670 kuřátko: 11.48;0.00 176° refuse water
+6675 kuřátko: 11.55;0.07 45° refuse water
+6676 ! tone_7 15.32;-1.55 14
+6680 kuřátko: 11.55;0.07 45° idle
+6696 ! tone_8 16.76;-1.42 14
+6708 ! jumped 11.55;0.07 0
+6710 hra: web_meadow den 1 energie 0.79 srdíčka 3/3
+6710 kuřátko: 11.83;0.07 0° jump  výška 0.31
+6715 kuřátko: 12.31;0.07 0° jump  výška 0.63
+6720 kuřátko: 12.78;0.07 0° jump  výška 0.70
+6725 kuřátko: 13.26;0.08 0° jump  výška 0.52
+6730 kuřátko: 13.73;0.08 0° jump  výška 0.10
+6731 ! landed 13.81;0.08 0
+6735 kuřátko: 13.81;0.08 0° idle
+6745 kuřátko: 13.81;0.36 90° walk
+6746 ! tone_2 13.69;1.56 14
+6749 ! jumped 13.81;0.64 0
+6750 hra: web_meadow den 1 energie 0.78 srdíčka 3/3
+6750 kuřátko: 13.80;0.72 97° jump  výška 0.22
+6755 kuřátko: 13.78;0.91 97° jump  výška 0.60
+6760 kuřátko: 13.75;1.10 97° jump  výška 0.73
+6765 ! tone_5 15.34;-0.04 14
+6765 kuřátko: 13.73;1.29 97° jump  výška 0.61
+6770 kuřátko: 13.70;1.48 97° jump  výška 0.24
+6773 ! tone_2 13.69;1.56 14
+6773 ! landed 13.69;1.56 0
+6775 kuřátko: 13.69;1.56 97° sleep sleep
+6880 hra: web_meadow den 2 energie 0.30 srdíčka 3/3
+6880 kuřátko: 13.69;1.56 97° idle
+6910 ! tone_2 13.69;1.56 14
+6925 ! jumped 9.40;0.10 0
+6925 hra: web_meadow den 1 energie 0.99 srdíčka 3/3
+6925 skutky: 2 saw_forest
+6925 kuřátko: 9.48;0.19 48° jump  výška 0.08
+6930 kuřátko: 9.88;0.63 48° jump  výška 0.32
+6935 kuřátko: 10.29;1.07 48° jump  výška 0.32
+6940 kuřátko: 10.69;1.52 48° jump  výška 0.06
+6941 ! pad_sank 10.75;1.58 14
+6941 ! splashed 10.75;1.58 0
+6945 kuřátko: 10.75;1.58 48° refuse water
+6960 skutky: 1 saw_forest
+6960 kuřátko: 10.75;1.26 -90° walk water
+6965 kuřátko: 10.75;0.86 -90° walk water
+6969 ! mouse_squeaks 3.05;-6.75 11
+6970 kuřátko: 11.03;0.78 0° refuse water
+6975 kuřátko: 11.03;0.78 0° idle
+6991 ! jumped 11.03;0.78 0
+6995 hra: web_meadow den 1 energie 0.98 srdíčka 3/3
+6995 kuřátko: 11.44;0.10 -59° jump  výška 0.31
+6996 ! tone_6 16.87;0.06 14
+7000 kuřátko: 11.85;-0.59 -59° jump  výška 0.36
+7005 kuřátko: 12.26;-1.27 -59° jump  výška 0.17
+7008 ! landed 12.44;-1.58 0
+7010 kuřátko: 12.44;-1.58 -59° idle
+7015 ! tone_3 15.16;1.42 14
+7020 kuřátko: 12.81;-1.58 0° walk
+7025 kuřátko: 13.19;-1.58 0° idle
+7033 ! jumped 13.19;-1.58 0
+7034 ! tone_4 16.63;1.55 14
+7035 hra: web_meadow den 1 energie 0.97 srdíčka 3/3
+7035 kuřátko: 13.55;-1.57 1° jump  výška 0.22
+7040 kuřátko: 14.15;-1.57 1° jump  výška 0.39
+7045 kuřátko: 14.75;-1.56 1° jump  výška 0.31
+7050 ! landed 15.32;-1.55 0
+7050 kuřátko: 15.32;-1.55 1° idle
+7051 ! jumped 15.32;-1.55 0
+7054 ! tone_5 18.10;1.45 14
+7055 hra: web_meadow den 1 energie 0.96 srdíčka 3/3
+7055 kuřátko: 15.71;-1.51 5° jump  výška 0.33
+7060 kuřátko: 16.11;-1.48 5° jump  výška 0.41
+7065 kuřátko: 16.50;-1.44 5° jump  výška 0.25
+7069 ! landed 16.76;-1.42 0
+7070 kuřátko: 16.76;-1.42 5° idle
+7073 ! tone_7 18.40;-0.08 14
+7080 kuřátko: 16.63;-1.55 -135° walk
+7085 hra: web_meadow den 1 energie 0.95 srdíčka 3/3
+7085 kuřátko: 16.30;-1.88 -135° walk
+7090 kuřátko: 16.17;-1.95 -135° idle
+7100 ! jumped 16.17;-1.95 0
+7100 hra: web_meadow den 1 energie 0.94 srdíčka 3/3
+7100 kuřátko: 16.12;-1.93 155° jump  výška 0.09
+7105 kuřátko: 15.90;-1.82 155° jump  výška 0.38
+7110 kuřátko: 15.67;-1.71 155° jump  výška 0.43
+7115 kuřátko: 15.44;-1.61 155° jump  výška 0.22
+7118 ! landed 15.32;-1.55 0
+7120 kuřátko: 15.32;-1.55 155° idle
+7121 ! jumped 15.32;-1.55 0
+7125 hra: web_meadow den 1 energie 0.93 srdíčka 3/3
+7125 kuřátko: 14.95;-1.52 176° jump  výška 0.36
+7130 kuřátko: 14.57;-1.50 176° jump  výška 0.46
+7135 kuřátko: 14.20;-1.47 176° jump  výška 0.32
+7140 ! pad_sank 13.88;-1.45 14
+7140 ! splashed 13.88;-1.45 0
+7140 kuřátko: 13.88;-1.45 176° refuse water
+7150 ! mouse_squeaks 3.05;-6.75 11
+7160 kuřátko: 14.28;-1.48 -4° walk water
+7165 ! jumped 14.60;-1.50 0
+7165 hra: web_meadow den 1 energie 0.92 srdíčka 3/3
+7165 kuřátko: 14.63;-1.50 -4° jump water výška 0.09
+7170 kuřátko: 14.82;-1.52 -4° jump water výška 0.41
+7175 kuřátko: 15.00;-1.53 -4° jump  výška 0.48
+7180 kuřátko: 15.18;-1.54 -4° jump  výška 0.30
+7184 ! landed 15.32;-1.55 0
+7185 ! jumped 15.32;-1.55 0
+7185 hra: web_meadow den 1 energie 0.91 srdíčka 3/3
+7185 kuřátko: 15.39;-1.54 5° jump  výška 0.10
+7190 kuřátko: 15.75;-1.51 5° jump  výška 0.42
+7194 ! tone_6 16.87;0.06 14
+7195 kuřátko: 16.11;-1.48 5° jump  výška 0.50
+7200 kuřátko: 16.46;-1.45 5° jump  výška 0.33
+7205 ! landed 16.76;-1.42 0
+7205 kuřátko: 16.76;-1.42 5° idle
+7213 ! tone_3 15.16;1.42 14
+7220 kuřátko: 17.09;-1.09 45° walk
+7225 kuřátko: 17.35;-0.89 45° idle
+7232 ! tone_4 16.63;1.55 14
+7243 ! jumped 17.35;-0.89 0
+7245 hra: web_meadow den 1 energie 0.90 srdíčka 3/3
+7245 kuřátko: 17.51;-0.77 38° jump  výška 0.26
+7250 kuřátko: 17.76;-0.58 38° jump  výška 0.50
+7252 ! tone_5 18.10;1.45 14
+7255 kuřátko: 18.01;-0.38 38° jump  výška 0.49
+7260 kuřátko: 18.27;-0.18 38° jump  výška 0.23
+7263 ! pad_sank 18.40;-0.08 14
+7263 ! splashed 18.40;-0.08 0
+7265 kuřátko: 18.40;-0.08 38° refuse water
+7271 ! tone_7 18.40;-0.08 14
+7280 kuřátko: 18.28;-0.18 -141° walk water
+7285 kuřátko: 17.97;-0.43 -141° walk water
+7290 kuřátko: 17.66;-0.69 -141° walk water
+7295 kuřátko: 17.35;-0.94 -141° walk water
+7296 ! jumped 17.35;-0.94 0
+7300 hra: web_meadow den 1 energie 0.89 srdíčka 3/3
+7300 kuřátko: 16.86;-1.09 -163° jump  výška 0.40
+7305 kuřátko: 16.38;-1.23 -163° jump  výška 0.55
+7310 kuřátko: 15.90;-1.38 -163° jump  výška 0.45
+7315 kuřátko: 15.42;-1.52 -163° jump  výška 0.10
+7317 ! landed 15.32;-1.55 0
+7318 ! jumped 15.32;-1.55 0
+7320 hra: web_meadow den 1 energie 0.88 srdíčka 3/3
+7320 kuřátko: 15.04;-1.55 -180° jump  výška 0.28
+7325 ! tone_6 16.87;0.06 14
+7325 kuřátko: 14.57;-1.55 -180° jump  výška 0.54
+7330 kuřátko: 14.11;-1.55 -180° jump  výška 0.55
+7331 ! mouse_squeaks 3.05;-6.75 11
+7335 hra: web_meadow den 1 energie 0.87 srdíčka 3/3
+7335 kuřátko: 14.28;-1.29 45° jump  výška 0.31
+7339 ! splashed 14.54;-1.02 0
+7340 kuřátko: 14.54;-1.02 45° refuse water
+7344 ! tone_3 15.16;1.42 14
+7355 kuřátko: 14.61;-1.07 -34° walk water
+7358 ! jumped 14.67;-1.11 0
+7360 hra: web_meadow den 1 energie 0.86 srdíčka 3/3
+7360 kuřátko: 14.96;-1.15 -8° jump water výška 0.28
+7363 ! tone_4 16.63;1.55 14
+7365 kuřátko: 15.44;-1.22 -8° jump water výška 0.55
+7370 kuřátko: 15.91;-1.30 -8° jump water výška 0.58
+7375 kuřátko: 16.39;-1.37 -8° jump  výška 0.35
+7379 ! landed 16.76;-1.42 0
+7380 kuřátko: 16.76;-1.42 -8° idle
+7383 ! tone_5 18.10;1.45 14
+7388 ! jumped 16.76;-1.42 0
+7390 hra: web_meadow den 1 energie 0.85 srdíčka 3/3
+7390 kuřátko: 16.95;-1.44 -5° jump  výška 0.29
+7395 kuřátko: 17.28;-1.46 -5° jump  výška 0.57
+7400 kuřátko: 17.60;-1.49 -5° jump  výška 0.60
+7402 ! tone_7 18.40;-0.08 14
+7405 kuřátko: 17.92;-1.52 -5° jump  výška 0.38
+7410 ! pad_sank 18.20;-1.54 14
+7410 ! splashed 18.20;-1.54 0
+7410 kuřátko: 18.20;-1.54 -5° refuse water
+7430 kuřátko: 17.80;-1.51 175° walk water
+7435 ! jumped 17.48;-1.48 0
+7435 hra: web_meadow den 1 energie 0.84 srdíčka 3/3
+7435 kuřátko: 17.45;-1.48 175° jump water výška 0.11
+7440 kuřátko: 17.29;-1.46 175° jump water výška 0.50
+7445 kuřátko: 17.13;-1.45 175° jump  výška 0.64
+7450 kuřátko: 16.97;-1.44 175° jump  výška 0.53
+7455 kuřátko: 16.81;-1.42 175° jump  výška 0.18
+7457 ! landed 16.76;-1.42 0
+7460 kuřátko: 16.76;-1.42 175° idle
+7464 ! tone_6 16.87;0.06 14
+7470 kuřátko: 16.76;-1.33 90° walk
+7475 kuřátko: 16.76;-0.86 90° walk
+7480 kuřátko: 16.76;-0.67 90° idle
+7483 ! tone_3 15.16;1.42 14
+7502 ! tone_4 16.63;1.55 14
+7512 ! mouse_squeaks 3.05;-6.75 11
+7513 ! jumped 16.76;-0.67 0
+7515 hra: web_meadow den 1 energie 0.83 srdíčka 3/3
+7515 kuřátko: 16.77;-0.58 81° jump  výška 0.30
+7520 kuřátko: 16.80;-0.42 81° jump  výška 0.60
+7522 ! tone_5 18.10;1.45 14
+7525 kuřátko: 16.82;-0.26 81° jump  výška 0.65
+7530 kuřátko: 16.85;-0.10 81° jump  výška 0.46
+7535 kuřátko: 16.87;0.06 81° jump  výška 0.01
+7536 ! tone_6 16.87;0.06 14
+7536 ! landed 16.87;0.06 0
+7540 kuřátko: 16.87;0.06 81° idle
+7541 ! jumped 16.87;0.06 0
+7541 ! tone_7 18.40;-0.08 14
+7545 hra: web_meadow den 1 energie 0.82 srdíčka 3/3
+7545 kuřátko: 16.82;0.38 99° jump  výška 0.46
+7550 kuřátko: 16.77;0.70 99° jump  výška 0.67
+7555 kuřátko: 16.72;1.01 99° jump  výška 0.63
+7560 kuřátko: 16.67;1.33 99° jump  výška 0.35
+7564 ! pad_sank 16.63;1.55 14
+7564 ! splashed 16.63;1.55 0
+7565 kuřátko: 16.63;1.55 99° refuse water
+7580 kuřátko: 16.58;1.49 -129° walk water
+7585 kuřátko: 16.33;1.18 -129° walk water
+7590 kuřátko: 16.08;0.87 -129° walk water
+7595 kuřátko: 15.82;0.56 -129° walk water
+7600 kuřátko: 16.09;0.23 -45° walk
+7605 kuřátko: 16.09;-0.10 -45° walk
+7610 hra: web_meadow den 1 energie 0.81 srdíčka 3/3
+7610 kuřátko: 16.09;-0.30 -45° idle
+7619 ! jumped 16.09;-0.30 0
+7620 hra: web_meadow den 1 energie 0.80 srdíčka 3/3
+7620 kuřátko: 16.14;-0.40 -59° jump  výška 0.22
+7625 ! tone_6 16.87;0.06 14
+7625 kuřátko: 16.29;-0.63 -59° jump  výška 0.59
+7630 kuřátko: 16.43;-0.86 -59° jump  výška 0.71
+7635 kuřátko: 16.57;-1.10 -59° jump  výška 0.58
+7640 kuřátko: 16.71;-1.33 -59° jump  výška 0.20
+7642 ! landed 16.76;-1.42 0
+7644 ! tone_3 15.16;1.42 14
+7645 ! jumped 16.76;-1.42 0
+7645 hra: web_meadow den 1 energie 0.79 srdíčka 3/3
+7645 kuřátko: 16.76;-1.51 -90° jump  výška 0.12
+7650 kuřátko: 16.76;-1.98 -90° jump  výška 0.55
+7655 kuřátko: 16.76;-2.45 -90° jump  výška 0.73
+7660 kuřátko: 16.76;-2.91 -90° jump  výška 0.66
+7663 ! tone_4 16.63;1.55 14
+7665 kuřátko: 16.76;-3.38 -90° jump  výška 0.34
+7669 ! splashed 16.76;-3.75 0
+7670 kuřátko: 16.76;-3.75 -90° refuse water
+7683 ! tone_5 18.10;1.45 14
+7685 kuřátko: 16.76;-3.67 90° walk water
+7690 kuřátko: 16.76;-3.27 90° walk water
+7693 ! mouse_squeaks 3.05;-6.75 11
+7695 kuřátko: 16.76;-2.87 90° walk water
+7700 kuřátko: 16.76;-2.47 90° walk water
+7702 ! tone_7 18.40;-0.08 14
+7705 ! jumped 16.76;-2.15 0
+7705 hra: web_meadow den 1 energie 0.78 srdíčka 3/3
+7705 kuřátko: 16.76;-2.06 87° jump  výška 0.12
+7710 kuřátko: 16.79;-1.61 87° jump  výška 0.56
+7715 kuřátko: 16.81;-1.16 87° jump  výška 0.75
+7720 kuřátko: 16.83;-0.71 87° jump  výška 0.69
+7725 kuřátko: 16.85;-0.26 87° jump  výška 0.38
+7729 ! tone_6 16.87;0.06 14
+7729 ! landed 16.87;0.06 0
+7730 kuřátko: 16.80;-0.01 -135° walk
+7735 kuřátko: 16.47;-0.34 -135° walk
+7740 hra: web_meadow den 1 energie 0.77 srdíčka 3/3
+7740 kuřátko: 16.28;-0.47 -135° idle
+7748 ! jumped 16.28;-0.47 0
+7750 hra: web_meadow den 1 energie 0.76 srdíčka 3/3
+7750 kuřátko: 16.16;-0.60 -131° jump  výška 0.33
+7755 kuřátko: 15.97;-0.82 -131° jump  výška 0.68
+7760 kuřátko: 15.78;-1.03 -131° jump  výška 0.78
+7765 kuřátko: 15.59;-1.25 -131° jump  výška 0.62
+7770 kuřátko: 15.39;-1.47 -131° jump  výška 0.22
+7772 ! landed 15.32;-1.55 0
+7775 kuřátko: 15.32;-1.55 -131° idle
+7784 ! jumped 15.32;-1.27 0
+7785 hra: web_meadow den 1 energie 0.75 srdíčka 3/3
+7785 kuřátko: 15.32;-1.17 89° jump  výška 0.23
+7790 kuřátko: 15.33;-0.93 89° jump  výška 0.64
+7795 kuřátko: 15.33;-0.69 89° jump  výška 0.80
+7800 kuřátko: 15.33;-0.44 89° jump  výška 0.71
+7805 kuřátko: 15.34;-0.20 89° jump  výška 0.36
+7809 ! landed 15.34;-0.04 0
+7810 kuřátko: 15.34;-0.04 89° idle
+7816 ! jumped 15.34;-0.04 0
+7820 hra: web_meadow den 1 energie 0.74 srdíčka 3/3
+7820 kuřátko: 15.30;0.24 97° jump  výška 0.52
+7825 kuřátko: 15.27;0.53 97° jump  výška 0.78
+7830 kuřátko: 15.23;0.81 97° jump  výška 0.80
+7835 kuřátko: 15.20;1.10 97° jump  výška 0.57
+7840 kuřátko: 15.16;1.38 97° jump  výška 0.08
+7841 ! tone_3 15.16;1.42 14
+7841 ! landed 15.16;1.42 0
+7845 kuřátko: 15.16;1.42 97° idle
+7850 kuřátko: 15.35;1.42 0° walk
+7854 ! way_shown 15.72;1.42 0
+7855 kuřátko: 15.81;1.42 0° walk cut
+7860 kuřátko: 15.91;1.42 0° show cut
+7874 ! mouse_squeaks 3.05;-6.75 11
+7891 ! jumped 15.91;1.42 0
+7895 hra: web_meadow den 1 energie 0.73 srdíčka 3/3
+7895 kuřátko: 16.05;1.44 10° jump cut výška 0.53
+7900 kuřátko: 16.18;1.47 10° jump cut výška 0.80
+7905 kuřátko: 16.32;1.49 10° jump cut výška 0.83
+7910 kuřátko: 16.46;1.52 10° jump cut výška 0.60
+7915 kuřátko: 16.60;1.54 10° jump cut výška 0.13
+7917 ! tone_4 16.63;1.55 14
+7917 ! landed 16.63;1.55 0
+7920 kuřátko: 16.63;1.55 10° show cut
+7926 ! jumped 16.63;1.55 0
+7930 hra: web_meadow den 1 energie 0.72 srdíčka 3/3
+7930 kuřátko: 16.91;1.53 -4° jump cut výška 0.53
+7935 kuřátko: 17.19;1.51 -4° jump cut výška 0.82
+7940 kuřátko: 17.47;1.49 -4° jump cut výška 0.85
+7945 kuřátko: 17.75;1.47 -4° jump cut výška 0.63
+7950 kuřátko: 18.03;1.46 -4° jump cut výška 0.17
+7952 ! tone_5 18.10;1.45 14
+7952 ! landed 18.10;1.45 0
+7955 kuřátko: 18.10;1.45 -4° show cut
+7956 ! jumped 18.10;1.45 0
+7960 hra: web_meadow den 1 energie 0.71 srdíčka 3/3
+7960 kuřátko: 18.43;1.78 45° jump  výška 0.54
+7964 ! song_done 18.69;2.04 14
+7965 kuřátko: 18.76;2.11 45° jump joy výška 0.83
+7970 kuřátko: 19.09;2.44 45° jump joy výška 0.88
+7975 kuřátko: 19.42;2.77 45° jump joy výška 0.67
+7980 kuřátko: 19.75;3.10 45° jump joy výška 0.21
+7982 ! landed 19.88;3.23 0
+7985 kuřátko: 19.88;3.23 45° enjoy joy
+7995 kuřátko: 19.98;3.23 0° walk joy
+8000 kuřátko: 20.44;3.23 0° walk joy
+8005 kuřátko: 20.91;3.23 0° walk joy
+8010 hra: web_meadow den 1 energie 0.70 srdíčka 3/3
+8010 kuřátko: 21.38;3.23 0° walk joy
+8015 kuřátko: 21.84;3.23 0° walk joy
+8018 ! jumped 22.03;3.23 0
+8020 hra: web_meadow den 1 energie 0.69 srdíčka 3/3
+8020 kuřátko: 22.31;3.23 0° jump joy výška 0.36
+8025 kuřátko: 22.78;3.23 0° jump joy výška 0.76
+8030 kuřátko: 22.94;3.19 0° jump joy výška 0.91
+8035 kuřátko: 22.97;3.13 0° jump  výška 0.81
+8040 kuřátko: 22.99;3.07 0° jump  výška 0.46
+8045 ! landed 23.01;3.01 0
+8045 kuřátko: 23.01;3.01 0° walk
+8047 ! jumped 23.01;3.01 0
+8050 hra: web_meadow den 1 energie 0.68 srdíčka 3/3
+8050 kuřátko: 23.03;2.97 0° jump  výška 0.47
+8055 ! mouse_squeaks 3.05;-6.75 11
+8055 kuřátko: 23.05;2.91 0° jump  výška 0.83
+8060 kuřátko: 23.07;2.85 0° jump  výška 0.93
+8065 hra: web_meadow den 1 energie 0.67 srdíčka 3/3
+8065 kuřátko: 23.09;2.80 0° jump  výška 0.79
+8070 kuřátko: 23.11;2.74 0° jump  výška 0.40
+8074 ! landed 23.13;2.70 0
+8075 kuřátko: 23.13;2.69 0° walk
+8080 kuřátko: 23.15;2.65 0° idle
+8100 kuřátko: 23.15;2.28 -90° walk
+8103 ! jumped 23.15;2.09 0
+8105 hra: web_meadow den 1 energie 0.66 srdíčka 3/3
+8105 kuřátko: 23.15;1.81 -90° jump  výška 0.37
+8110 kuřátko: 23.15;1.34 -90° jump  výška 0.79
+8115 kuřátko: 23.15;0.88 -90° jump  výška 0.95
+8120 kuřátko: 23.15;0.41 -90° jump  výška 0.87
+8125 kuřátko: 23.15;-0.06 -90° jump  výška 0.54
+8130 ! landed 23.15;-0.52 0
+8130 hra: wolf_forest den 1 energie 0.66 srdíčka 3/3
+8130 kuřátko: -17.40;0.30 -90° walk
+8130 vlk v pasti: 3.20;-1.50 143° trapped fish
+8131 ! wolf_whimpered 3.20;-1.50 12
+8132 ! jumped -17.40;0.30 0
+8135 hra: wolf_forest den 1 energie 0.64 srdíčka 3/3
+8135 kuřátko: -17.40;-0.07 -90° jump  výška 0.48
+8135 vlk v pasti: 3.20;-1.50 176° trapped fish
+8140 kuřátko: -17.40;-0.54 -90° jump  výška 0.86
+8140 vlk v pasti: 3.20;-1.50 177° trapped fish
+8145 kuřátko: -17.40;-1.01 -90° jump  výška 0.98
+8145 vlk v pasti: 3.20;-1.50 179° trapped fish
+8150 kuřátko: -17.40;-1.47 -90° jump  výška 0.86
+8150 vlk v pasti: 3.20;-1.50 180° trapped fish
+8155 kuřátko: -17.40;-1.94 -90° jump  výška 0.48
+8155 vlk v pasti: 3.20;-1.50 -179° trapped fish
+8160 ! landed -17.40;-2.41 0
+8160 kuřátko: -17.40;-2.41 -90° walk
+8160 vlk v pasti: 3.20;-1.50 -177° trapped fish
+8165 kuřátko: -17.40;-2.41 -90° idle
+8166 ! jumped -17.40;-2.41 0
+8170 hra: wolf_forest den 1 energie 0.63 srdíčka 3/3
+8170 kuřátko: -17.40;-1.94 90° jump  výška 0.58
+8170 vlk v pasti: 3.20;-1.50 -179° trapped fish
+8175 kuřátko: -17.40;-1.47 90° jump  výška 0.92
+8175 vlk v pasti: 3.20;-1.50 180° trapped fish
+8180 kuřátko: -17.40;-1.01 90° jump  výška 1.00
+8180 vlk v pasti: 3.20;-1.50 179° trapped fish
+8185 kuřátko: -17.40;-0.54 90° jump  výška 0.83
+8185 vlk v pasti: 3.20;-1.50 177° trapped fish
+8190 kuřátko: -17.40;-0.07 90° jump  výška 0.41
+8190 vlk v pasti: 3.20;-1.50 176° trapped fish
+8194 ! landed -17.40;0.30 0
+8195 hra: wolf_forest den 1 energie 0.62 srdíčka 3/3
+8195 kuřátko: -17.40;0.30 90° idle
+8195 vlk v pasti: 3.20;-1.50 175° trapped fish
+8205 kuřátko: -17.40;0.67 90° walk
+8205 vlk v pasti: 3.20;-1.50 174° trapped fish
+8210 kuřátko: -17.40;1.14 90° walk
+8210 vlk v pasti: 3.20;-1.50 173° trapped fish
+8215 kuřátko: -17.40;1.61 90° walk
+8215 vlk v pasti: 3.20;-1.50 171° trapped fish
+8220 kuřátko: -17.40;2.07 90° walk
+8220 vlk v pasti: 3.20;-1.50 170° trapped fish
+8225 kuřátko: -17.40;2.54 90° walk
+8225 vlk v pasti: 3.20;-1.50 169° trapped fish
+8230 kuřátko: -17.40;3.01 90° walk
+8230 vlk v pasti: 3.20;-1.50 168° trapped fish
+8235 kuřátko: -17.40;3.47 90° walk
+8235 vlk v pasti: 3.20;-1.50 166° trapped fish
+8240 kuřátko: -17.40;3.94 90° walk
+8240 vlk v pasti: 3.20;-1.50 165° trapped fish
+8245 ! took_off -17.40;4.31 0
+8245 hra: wolf_forest den 1 energie 0.59 srdíčka 3/3
+8245 kuřátko: -17.40;4.47 90° fly  výška 0.08
+8245 vlk v pasti: 3.20;-1.50 164° trapped fish
+8250 kuřátko: -17.40;5.27 90° fly  výška 0.37
+8250 vlk v pasti: 3.20;-1.50 162° trapped fish
+8255 hra: wolf_forest den 1 energie 0.58 srdíčka 3/3
+8255 kuřátko: -17.23;6.00 90° fly  výška 0.50
+8255 vlk v pasti: 3.20;-1.50 160° trapped fish
+8260 kuřátko: -16.70;6.59 90° fly  výška 0.44
+8260 vlk v pasti: 3.20;-1.50 158° trapped fish
+8265 kuřátko: -16.14;7.15 90° fly  výška 0.22
+8265 vlk v pasti: 3.20;-1.50 156° trapped fish
+8269 ! landed -15.67;7.57 0
+8270 kuřátko: -15.67;7.57 90° idle
+8270 vlk v pasti: 3.20;-1.50 154° trapped fish
+8275 kuřátko: -15.67;7.57 90° sleep sleep
+8380 hra: wolf_forest den 2 energie 0.30 srdíčka 3/3
+8380 kuřátko: -15.67;7.57 90° idle
+8418 ! wolf_whimpered 3.20;-1.50 12
+8425 ! jumped 9.40;0.10 0
+8425 hra: web_meadow den 1 energie 0.99 srdíčka 3/3
+8425 kuřátko: 9.49;0.10 0° jump  výška 0.08
+8430 kuřátko: 9.96;0.10 0° jump  výška 0.32
+8435 kuřátko: 10.43;0.10 0° jump  výška 0.32
+8440 kuřátko: 10.89;0.10 0° jump  výška 0.06
+8441 ! landed 10.99;0.10 0
+8442 ! jumped 10.99;0.10 0
+8445 hra: web_meadow den 1 energie 0.98 srdíčka 3/3
+8445 kuřátko: 11.32;-0.29 -49° jump  výška 0.27
+8450 kuřátko: 11.74;-0.78 -49° jump  výška 0.37
+8455 kuřátko: 12.17;-1.26 -49° jump  výška 0.23
+8459 ! landed 12.44;-1.58 0
+8460 ! jumped 12.44;-1.58 0
+8460 hra: web_meadow den 1 energie 0.97 srdíčka 3/3
+8460 kuřátko: 12.53;-1.58 0° jump  výška 0.08
+8465 kuřátko: 13.00;-1.58 0° jump  výška 0.35
+8469 ! mouse_squeaks 3.05;-6.75 11
+8470 hra: web_meadow den 1 energie 0.96 srdíčka 3/3
+8470 kuřátko: 13.47;-1.58 0° jump  výška 0.37
+8475 kuřátko: 13.00;-1.58 -180° jump  výška 0.14
+8477 ! landed 12.81;-1.58 0
+8480 kuřátko: 12.53;-1.58 -180° walk
+8485 kuřátko: 13.00;-1.58 0° walk
+8487 ! jumped 13.09;-1.58 0
+8490 hra: web_meadow den 1 energie 0.95 srdíčka 3/3
+8490 kuřátko: 13.47;-1.58 0° jump  výška 0.29
+8495 kuřátko: 13.93;-1.58 0° jump  výška 0.42
+8500 kuřátko: 14.40;-1.58 0° jump  výška 0.30
+8505 ! splashed 14.87;-1.58 0
+8505 kuřátko: 14.87;-1.58 0° refuse water
+8525 kuřátko: 15.27;-1.58 0° walk water
+8530 kuřátko: 15.67;-1.58 0° walk water
+8535 kuřátko: 16.07;-1.58 0° walk water
+8540 hra: web_meadow den 1 energie 0.94 srdíčka 3/3
+8540 kuřátko: 16.47;-1.58 0° walk
+8545 kuřátko: 16.87;-1.58 0° walk
+8550 kuřátko: 17.27;-1.58 0° walk
+8555 kuřátko: 17.67;-1.58 0° walk
+8560 kuřátko: 18.07;-1.58 0° walk
+8565 kuřátko: 18.47;-1.58 0° walk
+8570 kuřátko: 18.87;-1.58 0° walk
+8572 ! jumped 18.95;-1.58 0
+8575 hra: web_meadow den 1 energie 0.93 srdíčka 3/3
+8575 kuřátko: 18.57;-1.58 -180° jump  výška 0.30
+8580 kuřátko: 18.11;-1.58 -180° jump  výška 0.44
+8585 kuřátko: 17.64;-1.58 -180° jump  výška 0.33
+8590 ! splashed 17.17;-1.58 0
+8590 kuřátko: 17.17;-1.58 -180° refuse water
+8610 hra: web_meadow den 1 energie 0.92 srdíčka 3/3
+8610 kuřátko: 17.57;-1.58 0° walk water
+8615 kuřátko: 17.97;-1.58 0° walk water
+8620 kuřátko: 18.37;-1.58 0° walk water
+8625 kuřátko: 18.77;-1.58 0° walk
+8630 kuřátko: 19.01;-1.58 0° idle
+8635 kuřátko: 19.01;-1.49 90° walk
+8638 ! jumped 19.01;-1.30 0
+8640 hra: web_meadow den 1 energie 0.91 srdíčka 3/3
+8640 kuřátko: 18.92;-1.11 117° jump  výška 0.24
+8645 kuřátko: 18.76;-0.79 117° jump  výška 0.45
+8650 ! mouse_squeaks 3.05;-6.75 11
+8650 kuřátko: 18.60;-0.48 117° jump  výška 0.41
+8655 kuřátko: 18.44;-0.16 117° jump  výška 0.11
+8657 ! landed 18.40;-0.08 0
+8660 kuřátko: 18.40;-0.08 117° idle
+8669 ! jumped 18.40;-0.08 0
+8670 hra: web_meadow den 1 energie 0.90 srdíčka 3/3
+8670 kuřátko: 18.40;-0.27 -90° jump  výška 0.18
+8675 kuřátko: 18.40;-0.73 -90° jump  výška 0.44
+8680 kuřátko: 18.40;-1.20 -90° jump  výška 0.46
+8685 kuřátko: 18.40;-1.67 -90° jump  výška 0.23
+8688 ! splashed 18.40;-1.95 0
+8690 kuřátko: 18.40;-1.95 -90° refuse water
+8705 kuřátko: 18.56;-1.95 0° walk water
+8710 kuřátko: 18.96;-1.95 0° walk water
+8715 hra: web_meadow den 1 energie 0.89 srdíčka 3/3
+8715 kuřátko: 19.21;-1.95 0° walk water
+8720 kuřátko: 19.68;-1.95 0° walk water
+8725 kuřátko: 20.15;-1.95 0° walk
+8730 kuřátko: 20.61;-1.95 0° walk
+8735 kuřátko: 21.08;-1.95 0° walk
+8740 kuřátko: 21.55;-1.95 0° walk
+8745 kuřátko: 22.01;-1.95 0° walk
+8750 kuřátko: 22.48;-1.95 0° walk
+8754 ! took_off 22.76;-1.95 0
+8755 hra: web_meadow den 1 energie 0.86 srdíčka 3/3
+8755 kuřátko: 23.08;-1.95 0° fly  výška 0.15
+8760 kuřátko: 23.37;-1.91 0° fly  výška 0.41
+8765 kuřátko: 23.38;-1.84 0° fly  výška 0.50
+8770 kuřátko: 23.40;-1.78 0° fly  výška 0.41
+8775 kuřátko: 23.41;-1.72 0° fly  výška 0.15
+8778 ! landed 23.42;-1.69 0
+8780 kuřátko: 23.42;-1.68 0° idle
+8785 kuřátko: 23.43;-1.65 0° idle
+8786 ! jumped 23.43;-1.65 0
+8790 hra: web_meadow den 1 energie 0.85 srdíčka 3/3
+8790 kuřátko: 23.43;-1.62 0° jump  výška 0.38
+8795 kuřátko: 23.44;-1.59 0° jump  výška 0.51
+8800 kuřátko: 23.44;-1.56 0° jump  výška 0.39
+8805 kuřátko: 23.45;-1.53 0° jump  výška 0.01
+8806 ! landed 23.45;-1.52 0
+8810 kuřátko: 23.45;-1.52 0° idle
+8813 ! jumped 23.45;-1.52 0
+8815 hra: web_meadow den 1 energie 0.84 srdíčka 3/3
+8815 kuřátko: 23.46;-1.50 0° jump  výška 0.26
+8820 kuřátko: 23.46;-1.47 0° jump  výška 0.50
+8825 kuřátko: 23.47;-1.45 0° jump  výška 0.49
+8830 kuřátko: 23.47;-1.42 0° jump  výška 0.23
+8831 ! mouse_squeaks 3.05;-6.75 11
+8833 ! landed 23.47;-1.40 0
+8835 kuřátko: 23.47;-1.40 0° idle
+8842 ! jumped 23.38;-1.40 0
+8845 hra: web_meadow den 1 energie 0.83 srdíčka 3/3
+8845 kuřátko: 23.01;-1.40 -180° jump  výška 0.34
+8850 hra: web_meadow den 1 energie 0.82 srdíčka 3/3
+8850 kuřátko: 22.54;-1.40 -180° jump  výška 0.54
+8855 kuřátko: 22.07;-1.40 -180° jump  výška 0.49
+8860 kuřátko: 21.61;-1.40 -180° jump  výška 0.19
+8863 ! landed 21.33;-1.40 0
+8865 kuřátko: 21.33;-1.40 -180° idle
+8870 kuřátko: 21.20;-1.27 135° walk
+8871 ! jumped 21.20;-1.27 0
+8875 hra: web_meadow den 1 energie 0.81 srdíčka 3/3
+8875 kuřátko: 20.87;-0.94 135° jump  výška 0.41
+8880 kuřátko: 20.54;-0.61 135° jump  výška 0.57
+8885 kuřátko: 20.21;-0.28 135° jump  výška 0.48
+8890 kuřátko: 19.88;0.05 135° jump  výška 0.14
+8892 ! landed 19.74;0.18 0
+8895 kuřátko: 19.74;0.18 135° idle
+8905 ! jumped 19.74;0.18 0
+8905 hra: web_meadow den 1 energie 0.80 srdíčka 3/3
+8905 kuřátko: 19.74;0.18 135° jump  výška 0.10
+8910 kuřátko: 19.74;0.18 135° jump  výška 0.48
+8915 kuřátko: 19.74;0.18 135° jump  výška 0.60
+8920 kuřátko: 19.74;0.18 135° jump  výška 0.47
+8925 kuřátko: 19.74;0.18 135° jump  výška 0.09
+8926 ! landed 19.74;0.18 0
+8930 kuřátko: 19.74;0.18 135° idle
+8935 kuřátko: 20.21;0.18 0° walk
+8940 kuřátko: 20.68;0.18 0° walk
+8944 ! jumped 20.96;0.18 0
+8945 hra: web_meadow den 1 energie 0.79 srdíčka 3/3
+8945 kuřátko: 21.14;0.18 0° jump  výška 0.20
+8950 hra: web_meadow den 1 energie 0.78 srdíčka 3/3
+8950 kuřátko: 21.61;0.18 0° jump  výška 0.53
+8955 kuřátko: 22.08;0.18 0° jump  výška 0.62
+8960 kuřátko: 22.54;0.18 0° jump  výška 0.45
+8965 kuřátko: 23.01;0.18 0° jump  výška 0.03
+8966 ! landed 23.10;0.18 0
+8967 ! wolf_whimpered 3.20;-1.50 12
+8970 hra: wolf_forest den 1 energie 0.78 srdíčka 3/3
+8970 kuřátko: -17.40;0.30 0° idle
+8970 vlk v pasti: 3.20;-1.50 175° trapped fish
+8975 kuřátko: -17.27;0.43 45° walk
+8977 ! jumped -17.20;0.50 0
+8980 hra: wolf_forest den 1 energie 0.77 srdíčka 3/3
+8980 kuřátko: -16.94;0.76 45° jump  výška 0.37
+8980 vlk v pasti: 3.20;-1.50 174° trapped fish
+8985 kuřátko: -16.61;1.09 45° jump  výška 0.62
+8985 vlk v pasti: 3.20;-1.50 173° trapped fish
+8990 kuřátko: -16.28;1.42 45° jump  výška 0.61
+8990 vlk v pasti: 3.20;-1.50 171° trapped fish
+8995 kuřátko: -15.95;1.75 45° jump  výška 0.35
+8995 vlk v pasti: 3.20;-1.50 170° trapped fish
+8999 ! landed -15.68;2.02 0
+9000 kuřátko: -15.68;2.02 45° idle
+9000 vlk v pasti: 3.20;-1.50 169° trapped fish
+9005 kuřátko: -15.68;2.20 90° walk
+9008 ! jumped -15.68;2.39 0
+9010 hra: wolf_forest den 1 energie 0.76 srdíčka 3/3
+9010 kuřátko: -15.68;2.67 90° jump  výška 0.30
+9010 vlk v pasti: 3.20;-1.50 168° trapped fish
+9015 hra: wolf_forest den 1 energie 0.75 srdíčka 3/3
+9015 kuřátko: -15.68;3.14 90° jump  výška 0.60
+9015 vlk v pasti: 3.20;-1.50 166° trapped fish
+9020 kuřátko: -15.68;3.60 90° jump  výška 0.65
+9020 vlk v pasti: 3.20;-1.50 165° trapped fish
+9025 kuřátko: -15.68;4.07 90° jump  výška 0.46
+9025 vlk v pasti: 3.20;-1.50 164° trapped fish
+9030 kuřátko: -15.68;4.54 90° jump  výška 0.01
+9030 vlk v pasti: 3.20;-1.50 162° trapped fish
+9031 ! landed -15.68;4.63 0
+9035 kuřátko: -15.68;4.63 90° idle
+9037 ! jumped -15.68;4.63 0
+9040 hra: wolf_forest den 1 energie 0.74 srdíčka 3/3
+9040 kuřátko: -15.68;4.63 90° jump  výška 0.39
+9045 kuřátko: -15.68;4.63 90° jump  výška 0.65
+9050 kuřátko: -15.68;4.63 90° jump  výška 0.66
+9055 kuřátko: -15.68;4.63 90° jump  výška 0.42
+9060 ! landed -15.68;4.63 0
+9060 kuřátko: -15.68;4.63 90° idle
+9080 kuřátko: -15.68;4.26 -90° walk
+9080 vlk v pasti: 3.20;-1.50 163° trapped fish
+9085 kuřátko: -15.68;3.79 -90° walk
+9085 vlk v pasti: 3.20;-1.50 164° trapped fish
+9090 kuřátko: -15.68;3.32 -90° walk
+9090 vlk v pasti: 3.20;-1.50 166° trapped fish
+9095 kuřátko: -15.68;2.86 -90° walk
+9095 vlk v pasti: 3.20;-1.50 167° trapped fish
+9100 kuřátko: -15.40;2.67 0° walk
+9103 ! jumped -15.22;2.67 0
+9105 hra: wolf_forest den 1 energie 0.73 srdíčka 3/3
+9105 kuřátko: -14.94;2.67 0° jump  výška 0.31
+9110 hra: wolf_forest den 1 energie 0.72 srdíčka 3/3
+9110 kuřátko: -14.47;2.67 0° jump  výška 0.63
+9115 nabídka: push
+9115 kuřátko: -14.00;2.67 0° jump  výška 0.70
+9115 vlk v pasti: 3.20;-1.50 166° trapped fish
+9120 kuřátko: -13.58;2.73 0° jump  výška 0.52
+9125 kuřátko: -13.17;2.89 0° jump  výška 0.10
+9125 vlk v pasti: 3.20;-1.50 165° trapped fish
+9126 ! landed -13.08;2.90 0
+9130 kuřátko: -13.08;2.90 0° idle
+9140 kuřátko: -12.98;2.90 0° walk
+9145 kuřátko: -12.52;2.90 0° walk
+9145 vlk v pasti: 3.20;-1.50 164° trapped fish
+9148 ! wolf_whimpered 3.20;-1.50 12
+9150 nabídka: 
+9150 kuřátko: -12.05;2.90 0° walk
+9155 kuřátko: -11.58;2.90 0° walk
+9155 vlk v pasti: 3.20;-1.50 163° trapped fish
+9160 kuřátko: -11.12;2.90 0° walk
+9163 ! jumped -10.93;2.90 0
+9165 hra: wolf_forest den 1 energie 0.71 srdíčka 3/3
+9165 kuřátko: -10.65;2.90 0° jump  výška 0.32
+9165 vlk v pasti: 3.20;-1.50 162° trapped fish
+9170 kuřátko: -10.18;2.90 0° jump  výška 0.65
+9175 kuřátko: -9.72;2.90 0° jump  výška 0.73
+9175 vlk v pasti: 3.20;-1.50 161° trapped fish
+9180 hra: wolf_forest den 1 energie 0.70 srdíčka 3/3
+9180 kuřátko: -9.25;2.90 0° jump  výška 0.56
+9185 kuřátko: -8.78;2.90 0° jump  výška 0.14
+9185 vlk v pasti: 3.20;-1.50 160° trapped fish
+9187 ! landed -8.60;2.90 0
+9190 kuřátko: -8.60;2.90 0° idle
+9226 ! jumped -8.60;2.90 0
+9230 hra: wolf_forest den 1 energie 0.69 srdíčka 3/3
+9230 kuřátko: -8.60;3.37 90° jump  výška 0.49
+9230 vlk v pasti: 3.20;-1.50 158° trapped fish
+9235 kuřátko: -8.60;3.83 90° jump  výška 0.73
+9235 vlk v pasti: 3.20;-1.50 156° trapped fish
+9240 kuřátko: -8.60;4.30 90° jump  výška 0.72
+9240 vlk v pasti: 3.20;-1.50 154° trapped fish
+9245 kuřátko: -8.60;4.77 90° jump  výška 0.46
+9245 vlk v pasti: 3.20;-1.50 152° trapped fish
+9250 ! landed -8.60;5.23 0
+9250 kuřátko: -8.60;5.23 90° walk
+9250 vlk v pasti: 3.20;-1.50 150° trapped fish
+9255 kuřátko: -8.60;5.23 90° idle
+9263 ! jumped -8.60;5.23 0
+9265 hra: wolf_forest den 1 energie 0.68 srdíčka 3/3
+9265 kuřátko: -8.60;4.95 -90° jump  výška 0.33
+9265 vlk v pasti: 3.20;-1.50 151° trapped fish
+9270 kuřátko: -8.60;4.49 -90° jump  výška 0.68
+9270 vlk v pasti: 3.20;-1.50 153° trapped fish
+9275 kuřátko: -8.60;4.02 -90° jump  výška 0.78
+9275 vlk v pasti: 3.20;-1.50 155° trapped fish
+9280 hra: wolf_forest den 1 energie 0.67 srdíčka 3/3
+9280 kuřátko: -8.60;3.55 -90° jump  výška 0.62
+9280 vlk v pasti: 3.20;-1.50 157° trapped fish
+9285 kuřátko: -8.60;3.09 -90° jump  výška 0.22
+9285 vlk v pasti: 3.20;-1.50 159° trapped fish
+9287 ! landed -8.60;2.90 0
+9288 ! jumped -8.60;2.90 0
+9290 hra: wolf_forest den 1 energie 0.66 srdíčka 3/3
+9290 kuřátko: -8.80;3.10 135° jump  výška 0.33
+9295 kuřátko: -9.13;3.43 135° jump  výška 0.69
+9295 vlk v pasti: 3.20;-1.50 158° trapped fish
+9300 kuřátko: -9.46;3.76 135° jump  výška 0.80
+9300 vlk v pasti: 3.20;-1.50 157° trapped fish
+9305 kuřátko: -9.79;4.09 135° jump  výška 0.66
+9310 kuřátko: -10.12;4.42 135° jump  výška 0.26
+9310 vlk v pasti: 3.20;-1.50 156° trapped fish
+9313 ! landed -10.31;4.62 0
+9314 ! jumped -10.31;4.62 0
+9315 hra: wolf_forest den 1 energie 0.65 srdíčka 3/3
+9315 kuřátko: -10.45;4.75 135° jump  výška 0.24
+9315 vlk v pasti: 3.20;-1.50 155° trapped fish
+9320 kuřátko: -10.46;4.95 0° jump  výška 0.65
+9325 kuřátko: -9.99;4.95 0° jump  výška 0.82
+9325 vlk v pasti: 3.20;-1.50 154° trapped fish
+9329 ! wolf_whimpered 3.20;-1.50 12
+9330 kuřátko: -9.52;4.95 0° jump  výška 0.74
+9330 vlk v pasti: 3.20;-1.50 153° trapped fish
+9335 hra: wolf_forest den 1 energie 0.64 srdíčka 3/3
+9335 kuřátko: -9.06;4.95 0° jump  výška 0.40
+9335 vlk v pasti: 3.20;-1.50 152° trapped fish
+9339 ! landed -8.68;4.95 0
+9340 ! jumped -8.68;4.95 0
+9340 hra: wolf_forest den 1 energie 0.63 srdíčka 3/3
+9340 kuřátko: -8.59;4.95 0° jump  výška 0.13
+9340 vlk v pasti: 3.20;-1.50 151° trapped fish
+9345 kuřátko: -8.12;4.95 0° jump  výška 0.60
+9345 vlk v pasti: 3.20;-1.50 150° trapped fish
+9350 kuřátko: -7.66;4.95 0° jump  výška 0.83
+9350 vlk v pasti: 3.20;-1.50 149° trapped fish
+9355 kuřátko: -7.19;4.95 0° jump  výška 0.80
+9355 vlk v pasti: 3.20;-1.50 148° trapped fish
+9360 kuřátko: -6.72;4.95 0° jump  výška 0.53
+9360 vlk v pasti: 3.20;-1.50 147° trapped fish
+9365 kuřátko: -6.26;4.95 0° jump  výška 0.00
+9365 vlk v pasti: 3.20;-1.50 146° trapped fish
+9366 ! landed -6.16;4.95 0
+9370 kuřátko: -6.16;4.95 0° idle
+9370 vlk v pasti: 3.20;-1.50 145° trapped fish
+9380 ! jumped -6.44;4.95 0
+9380 hra: wolf_forest den 1 energie 0.62 srdíčka 3/3
+9380 kuřátko: -6.54;4.95 -180° jump  výška 0.13
+9380 vlk v pasti: 3.20;-1.50 146° trapped fish
+9385 kuřátko: -7.00;4.95 -180° jump  výška 0.61
+9385 vlk v pasti: 3.20;-1.50 148° trapped fish
+9390 kuřátko: -7.47;4.95 -180° jump  výška 0.84
+9390 vlk v pasti: 3.20;-1.50 149° trapped fish
+9395 kuřátko: -7.94;4.95 -180° jump  výška 0.83
+9395 vlk v pasti: 3.20;-1.50 150° trapped fish
+9400 hra: wolf_forest den 1 energie 0.61 srdíčka 3/3
+9400 kuřátko: -8.40;4.95 -180° jump  výška 0.56
+9400 vlk v pasti: 3.20;-1.50 151° trapped fish
+9405 kuřátko: -8.87;4.95 -180° jump  výška 0.04
+9405 vlk v pasti: 3.20;-1.50 152° trapped fish
+9406 ! landed -8.96;4.95 0
+9410 kuřátko: -8.96;4.95 -180° idle
+9415 kuřátko: -8.96;4.95 -180° sleep sleep
+9520 hra: wolf_forest den 2 energie 0.30 srdíčka 3/3
+9520 kuřátko: -8.96;4.95 -180° idle

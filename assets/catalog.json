@@ -1047,6 +1047,16 @@
       0.34
     ]
   },
+  "sounds/animals/squirrel.wav": {
+    "description": "dočasné volání veverky",
+    "origin": "vlastní",
+    "tool": "tools/make_chirps.py",
+    "license": "vlastní",
+    "date": "2026-12-31",
+    "size": [
+      0.5
+    ]
+  },
   "ui/key.svg": {
     "description": "ikona: klíč od vlkovy pasti",
     "origin": "vyrobeno pro hru",
@@ -2619,6 +2629,105 @@
     "tool": "tools/make_icons.py",
     "license": "vlastní",
     "date": "2026-12-30",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/arrow.svg": {
+    "description": "ikona: šipka k tomu, kdo je mimo obrazovku",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-31",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/drag.svg": {
+    "description": "ikona: prst, který táhne po obrazovce",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-31",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/press_down.svg": {
+    "description": "ikona: klávesa se šipkou dolů",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-31",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/press_left.svg": {
+    "description": "ikona: klávesa se šipkou doleva",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-31",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/press_up.svg": {
+    "description": "ikona: klávesa se šipkou nahoru",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-31",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/press_right.svg": {
+    "description": "ikona: klávesa se šipkou doprava",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2026-12-31",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/flag_cs.svg": {
+    "description": "vlaječka: česká vlajka, hra česky",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_flags.py",
+    "license": "vlastní",
+    "date": "2026-12-31",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "ui/flag_en.svg": {
+    "description": "vlaječka: britská vlajka, hra anglicky",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_flags.py",
+    "license": "vlastní",
+    "date": "2026-12-31",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "scenery/footprint.png": {
+    "description": "zářící stopa kuřátka, ukazuje cestu",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_footprint.py",
+    "license": "vlastní",
+    "date": "2026-12-31",
     "size": [
       192,
       192

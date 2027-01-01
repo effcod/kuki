@@ -69,7 +69,7 @@ func test_buttons_work_while_another_finger_steers() -> void:
 	await await_idle_frame()
 	_touch(Vector2(300, 400), true)
 	_drag(Vector2(300, 480))
-	_touch(_controls().action_center(), true, 1)
+	_touch(_controls().main_center(), true, 1)
 	await await_millis(100)
 	assert_str(String(_main.game.chick.action())).is_equal("dig")
 	_main.game.chick.brain.stop()
@@ -77,19 +77,20 @@ func test_buttons_work_while_another_finger_steers() -> void:
 	assert_str(String(_main.game.chick.action())).is_equal("enjoy")
 
 
-func test_action_button_is_hidden_where_there_is_nothing_to_do() -> void:
+func test_main_button_jumps_where_there_is_nothing_to_do() -> void:
 	_main.game.chick.position = Vector2(-4, 1.2)
 	await await_idle_frame()
 	assert_str(String(_controls().action_icon)).is_empty()
-	_touch(_controls().action_center(), true)
-	assert_str(String(_main.game.chick.action())).is_equal("idle")
-	_main.game.chick.position = GameFixture.nest(_main.game)
+	_touch(_controls().main_center(), true)
+	assert_str(String(_main.game.chick.action())).is_equal("jump")
+	_main.game.chick.leap.land()
+	GameFixture.stand_by_nest(_main.game)
 	await await_idle_frame()
 	assert_str(String(_controls().action_icon)).is_equal("sleep")
 
 
 func test_jump_button_lifts_the_body() -> void:
-	_touch(_controls().jump_center(), true)
+	_touch(_controls().main_center(), true)
 	assert_str(String(_main.game.chick.action())).is_equal("jump")
 	await await_millis(120)
 	assert_float(_chick().above_head().y).is_greater(1.55)

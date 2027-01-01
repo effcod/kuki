@@ -2,6 +2,9 @@ class_name Intent
 extends RefCounted
 ## Co chce postava právě dělat.
 
+## Spánek a pláč po ztrátě posledního srdíčka. Nic důležitějšího není, žádná reakce je nepřeruší.
+const TOP_PRIORITY := 100
+
 var kind: StringName
 var priority: int
 var seconds_left: float

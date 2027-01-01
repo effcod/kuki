@@ -1,0 +1,106 @@
+extends GdUnitTestSuite
+## Celá hra v kuse za obě kuřátka a obě náročnosti (docs/specs/040-safety-net.md). Den je opravdu
+## dlouhý, nic se nepřeskakuje a hráč smí jen to, co dítě: chodit a mačkat tlačítka.
+
+const LONGEST := 1500.0
+## Co se musí stát, v tomhle pořadí. Po ztrátě srdíček se něco stane znovu, počítá se poprvé.
+const STORY: Array[StringName] = [
+	&"egg_opened",
+	&"thirst_gone",
+	&"stone_rolled",
+	&"stick_given",
+	&"board_placed",
+	&"sickle_found",
+	&"grass_opened",
+	&"mouse_freed",
+	&"key_given",
+	&"leaves_cleared",
+	&"song_done",
+	&"rod_made",
+	&"fish_caught",
+	&"fish_thrown",
+	&"trap_opened",
+	&"feather_found",
+	&"log_stuck",
+	&"hive_fell",
+	&"bear_left",
+	&"log_moved",
+	&"heart_gained",
+	&"family_met",
+	&"photo_flashed",
+	&"green_feather_found",
+	&"story_ended"
+]
+
+var _bot: StoryBot
+
+
+func before_test() -> void:
+	GameFixture.forget_save()
+	_bot = StoryBot.new()
+	_bot.limit = LONGEST
+
+
+func after() -> void:
+	GameFixture.forget_save()
+
+
+## Noc v domečku, porážka od medvěda, načtení po klíči.
+func test_red_chick_finishes_the_easy_game() -> void:
+	_bot.sleeps_on = &"meadow"
+	_bot.restarts_after = &"key_given"
+	_bot.loses_on = &"bear_forest"
+	_finish(&"red", DifficultyData.EASY)
+	_check(&"meadow", &"feather_found")
+
+
+## Noc v hnízdě, porážka od pavouka, načtení po srpu.
+func test_red_chick_finishes_the_hard_game() -> void:
+	_bot.restarts_after = &"sickle_found"
+	_bot.loses_on = &"web_meadow"
+	_bot.sleeps_on = &"web_meadow"
+	_finish(&"red", DifficultyData.HARD)
+	_check(&"web_meadow", &"mouse_freed")
+
+
+## Noc venku, porážka od vlka v pasti, načtení, než vlk stihne dát píšťalku.
+func test_rainbow_chick_finishes_the_easy_game() -> void:
+	_bot.loses_on = &"wolf_forest"
+	_bot.restarts_after = &"trap_opened"
+	_bot.sleeps_on = &"wolf_forest"
+	_finish(&"rainbow", DifficultyData.EASY)
+	_check(&"wolf_forest", &"rod_made")
+
+
+## Noc v medvědím lese, porážka od medvěda, načtení po pírku.
+func test_rainbow_chick_finishes_the_hard_game() -> void:
+	_bot.restarts_after = &"feather_found"
+	_bot.sleeps_on = &"bear_forest"
+	_bot.loses_on = &"bear_forest"
+	_finish(&"rainbow", DifficultyData.HARD)
+	_check(&"bear_forest", &"feather_found")
+
+
+func _finish(chick: StringName, difficulty: StringName) -> void:
+	_bot.open(chick, difficulty, GameFixture.save_path())
+	assert_float(_bot.game.clock.day_seconds).is_equal(360.0)
+	_bot.play(func() -> bool: return _bot.game.chick.deeds.has(Letter.ENDED))
+	assert_str(_bot.trouble).is_empty()
+
+
+## slept_on je mapa, na které kuřátko prospalo noc, again to, co po porážce muselo udělat znovu.
+func _check(slept_on: StringName, again: StringName) -> void:
+	var chick := _bot.game.chick
+	var happened := _bot.seen.keys().filter(func(kind: StringName) -> bool: return STORY.has(kind))
+	assert_array(happened).is_equal(STORY)
+	assert_int(_bot.nights.get(slept_on, 0)).is_greater_equal(1)
+	assert_int(_bot.game.clock.day).is_greater_equal(3)
+	assert_int(_bot.defeats.size()).is_equal(1)
+	assert_int(_bot.seen[again]).is_equal(2)
+	assert_bool(_bot.kept_after_restart).is_true()
+	assert_int(chick.hearts.value).is_equal(4)
+	assert_array(chick.things).contains_exactly_in_any_order([&"whistle", &"feather_green"])
+	# Kdo hru teď vypne, najde ji dohranou.
+	_bot.restart()
+	assert_array(_bot.game.chick.deeds).contains([Finale.SEEN, Letter.TAKEN, Letter.ENDED])
+	assert_object(_bot.game.finale).is_null()

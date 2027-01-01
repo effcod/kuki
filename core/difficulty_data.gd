@@ -28,6 +28,11 @@ const ALL: Array[StringName] = [EASY, HARD]
 @export var pad_help_after: int = 2
 ## Leknín, který do písničky nepatří, se po špatném skoku potopí nadobro. Jinak se zase vynoří.
 @export var is_wrong_pad_lost: bool = false
+## Špatný skok vrátí kuřátko na leknín, ze kterého skočilo, a kus sloky, který už zazpívalo, mu
+## zůstane. Na kraji leknínu se sveze k cestě dál. Jinak ho nese proud a sloka začne znovu.
+@export var are_pads_forgiving: bool = true
+## Po písničce zůstane rovná řada leknínů, jinak klikatá.
+@export var is_crossing_straight: bool = true
 ## Kolikrát dál než obvykle vlk v pasti vrčí, kouše, dosáhne a odhodí. Poměr mezi tím se nemění.
 @export var wolf_range: float = 1.0
 ## Nakrmený vlk v pasti ukazuje kromě klíče i myšku, která ho dá.
@@ -40,6 +45,9 @@ const ALL: Array[StringName] = [EASY, HARD]
 @export var bear_run_share: float = 0.8
 ## Pavouk v pelíšku nejdřív varuje a potom kousne. Jinak kuřátku sám ustoupí.
 @export var is_spider_strict: bool = false
+## Kolik vteřin bez jediného kroku příběhu se čeká na radu, kam dál, viz Advice. Nejmíň 30, nejvýš
+## tolik, aby přišla do 35 vteřin.
+@export var advice_after: float = 30.0
 
 
 ## Neznámé jméno, třeba z poškozené uložené hry, je lehčí hra.

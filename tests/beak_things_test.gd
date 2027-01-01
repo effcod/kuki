@@ -16,12 +16,12 @@ func _assert_hides_what_is_behind(body: Body, least: int) -> void:
 		assert_bool(thing.no_depth_test).is_false()
 
 
-## Dřívko, ryba, kapka, klíč a prut.
+## Dřívko, ryba, kapka, klíč, píšťalka, prut a věc v křídle.
 func test_things_of_both_chicks_are_never_covered_by_the_grass_behind() -> void:
 	for id: StringName in [&"red", &"rainbow"]:
 		var chick := ChickBody.new()
 		chick.build(id)
-		_assert_hides_what_is_behind(_start(chick), 5)
+		_assert_hides_what_is_behind(_start(chick), 7)
 
 
 ## Klíč myšky, píšťalka a ryba vlka.

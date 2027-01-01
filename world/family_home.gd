@@ -38,7 +38,8 @@ func refresh(delta: float) -> void:
 func bubbles() -> Array[Bubble]:
 	if not _level.letter.is_waiting():
 		return []
-	return [Bubble.new(&"alert", Vector3(_level.letter.at.x, 0, _level.letter.at.y) + ABOVE_BOX)]
+	var box := Vector3(_level.letter.at.x, 0, _level.letter.at.y)
+	return [Bubble.new(&"alert", box + ABOVE_BOX).asks(&"alert", box)]
 
 
 ## Pírko vyletí ze schránky ke kuřátku a chvíli je ho u něj vidět.

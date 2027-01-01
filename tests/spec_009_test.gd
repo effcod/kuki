@@ -148,7 +148,7 @@ func test_first_day_starts_with_full_energy_and_is_saved() -> void:
 	assert_float(_game.clock.time).is_less(0.01)
 	assert_float(_game.chick.energy.value).is_equal(Energy.FULL)
 	assert_bool(_game.map.is_in_home(_game.chick.position)).is_true()
-	assert_bool(_game.can_sleep_at_home()).is_false()
+	assert_bool(_game._night.is_offered(_game.level)).is_false()
 	assert_bool(GameFixture.load_game().is_new).is_false()
 
 

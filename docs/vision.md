@@ -1,81 +1,63 @@
 # Vize hry
 
-Jen to, co řekl zadavatel (naposledy 2026-12-29). Návrhy a otevřené otázky jsou v [decisions.md](decisions.md).
+Co řekl nebo schválil zadavatel (naposledy 2026-12-31). Směr z 31. 12. 2026 navrhla AI po rozboru hry a zadavatel ho schválil (H600).
+Návrhy a otevřené otázky jsou v [decisions.md](decisions.md), plán verzí v [roadmap.md](roadmap.md).
+
+Hra se k téhle vizi teprve přestavuje. Jak se chová dnes, popisuje [architecture.md](architecture.md) a zadání ve [specs/](specs/).
 
 ## Hra v jedné větě
 
-Osamělé kuřátko se vydá do světa najít svou rodinu, kterou zná jen z fotografie v domečku.
+Jsi kuřátko, které po volné louce hledá svou rodinu z fotografie. Každý, koho najdeš, tě něco naučí a nastěhuje se domů.
 
 ## Pro koho
 
-Děti 8–14 let, spíš do 12. Hra se dá hrát bez čtení: používá ikony (otazník, vykřičník), zvuky a krátké hlasy.
+Děti od 6 do 12 let (H601). Šestileté dítě hru zvládne samo, jedenáctileté až dvanáctileté v ní má skutečnou výzvu.
+Těžké věci jsou vždy dobrovolné a pomoc jde zapnout a vypnout kdykoli.
+
+Hra se dá hrát bez čtení: používá ikony (otazník, vykřičník), zvuky a krátké hlasy.
 Vykřičník upozorní, že máme něco sledovat. Zvuk může zaznít, když kolem něčeho projdeme.
+
+Nejdřív má být se hrou spokojený zadavatel a jeho děti. Veřejné vydání se zatím neplánuje (H602).
 
 ## Příběh
 
-1. Hráč si vybere kuřátko a to se vylíhne z vajíčka (animace).
-2. Rozhlíží se. Je v domečku samo, neví, kde je, pláče a usne.
-3. Druhý den se probudí a jde prozkoumávat okolí. Tady začíná hrát hráč.
-4. Cestou potkává hodná i zlá zvířátka a pomáhá jim.
-5. Najde druhé kuřátko.
-6. Cíl celé hry: najít všechny členy rodiny z fotografie.
+1. Hráč si vybere kuřátko a to se vylíhne z vajíčka.
+2. Je v domečku samo, vidí fotografii rodiny, pláče a hráč ho pohladí.
+3. Do pár minut je volné na louce a hledá rodinu v pořadí, jaké si samo zvolí.
+4. Cestou potkává hodná i zlá zvířátka. Pomoci jim může, ale nemusí: vlk, kterému pomůže, ho potom ubrání před medvědem.
+5. Kdo je nalezený, bydlí doma, na fotografii se vybarví a naučí kuřátko jeden kousek.
+6. Cíl celé hry: najít všechny členy rodiny z fotografie. Máma se najde asi ve dvou třetinách, táta poslední.
 
-## Verze
+## Jak se hraje
 
-Od 2026-12-30 platí nové rozdělení (H105 až H111): verze 1.0 obsahuje levely 1 až 4 včetně vlka, medvěda a nalezení mámy.
-Záchod a strach z dálky přijdou až ve verzi 2.0. Tabulka je původní představa.
+- **Pohyb je hračka.** Kuřátko skáče a létá a jde to umět líp. Každé nalezené pírko je jedno mávnutí navíc (H605).
+- **Volná louka.** Čtyři malé mapy vedle sebe, plné věcí. Kam kuřátko doletí, tam smí. Ke stejnému místu vede i pomalejší snadná cesta.
+- **Na všechno jde sáhnout a ono to odpoví.** Píp, pohlazení, lekníny s tóny, houba, která vyhodí.
+- **Hry s rodinou.** Kdo bydlí doma, zve ke hře, která je pokaždé trochu jiná. Hraje se pro radost, ne za odměnu.
+- **Den končí, když hráč chce.** Kuřátko jde spát do hnízda a ukáže se, koho dnes našlo.
 
-| Verze | Obsah |
-|---|---|
-| 1 | líhnutí, domeček a louka kolem něj, veverka, žížalky, voda, záchod, střídání dne a noci |
-| 2 nebo 3 | nalezení druhého kuřátka, přepínání mezi nimi podle úkolu |
-| 3 | vlk s nohou v pasti; když mu kuřátko pomůže, stane se spojencem |
-| 4 | medvěd; kuřátka bojují spolu a zachráněný vlk je ochrání |
-| někdy později | batůžek na svačinku a pár nalezených věcí |
+## Co ve hře není
 
-## Verze 1 podrobně
-
-- **Veverka** na stromě nosí oříšky do dutiny, ale padají jí dolů. Červené kuřátko vymyslí stupínek
-  nebo zábranu, duhové ji vykouzlí. Veverka je šťastná a hledá další oříšky.
-- **Veverka radí celou hru:** když si hráč neví rady, ukáže cestu nebo hodí oříšek tam, kde je něco zajímavého.
-- **Žížalky** kuřátko vyhrabe jen v kypré půdě. Na kamenech ani na cestě nejsou.
-  Výjimkou je duhová žížalka, ta bývá pod kamenem, který jde odvalit ([031](specs/031-rainbow-worm.md)).
-- **Voda:** kuřátko si ji musí najít.
-- **Začátek:** kuřátko je slabé, chodí pomalu, nelétá a skáče jen trochu. To vše se postupně zlepšuje.
-- **Konec:** šťastná veverka poradí cestu ven. Teprve potom kuřátko napadne vyšlapat si cestičku vysokou trávou.
+- hlad a energie jako hrozba, noc, která přijde sama, čekání (H603)
+- návrat na začátek levelu (H604)
+- denní odměny, série, upozornění, losování a cokoli, co ubývá, když se nehraje
+- zvířátko, které je smutné nebo vyčítá, když hráč odejde
+- reklamy, nákupy, účty a internet
+- meče a bití kamarádů. Zlobit se smí, ubližovat ne.
 
 ## Kuřátka
 
-Červené je chytré a přemýšlivé, duhové umí kouzlit. Obě se vyvíjejí a postupně zlepšují.
-
-| Vlastnost | Kdo | Co dělá |
-|---|---|---|
-| Energie | obě | je vidět na ukazateli; trochu ji dobije jídlo, hlavně spánek |
-| Zdraví | obě | ve verzi 1 není; dostane smysl až s vlkem a medvědem |
-| Odvaha | obě | když chybí, kuřátko se daleko od domečku bojí a jde pomalu; ještě dál uteče domů a schová se |
-| Síla a rychlost | obě | trénuje se kvůli delšímu létání, přeletu do jiné části mapy a útěku před medvědem |
-| Chytrost | červené | vymýšlí řešení |
-| Kouzlení | duhové | vykouzlí řešení |
-
-## Potřeby a nálada
-
-- **Noc:** po setmění je kuřátko unavené. Když nedojde domů, usne, kde je, a ráno má jen polovinu energie.
-- **Záchod:** když ho hráč zanedbá, kuřátko se rozzlobí a dojde si samo. Je mrzuté a neposlechne pokaždé.
-- **Zlepšení nálady:** správné jídlo, pití, odpočinek a hlavně pohlazení.
-- **Pohlazení** také zkrátí dobu, po kterou se vyděšené kuřátko schovává.
-
-## Ukládání
-
-Hra se ukládá sama: na začátku každého levelu, s každou důležitou věcí nebo krokem příběhu a po spánku.
-Když kuřátko zemře, musí hráč vynaložit úsilí, aby se dostal zpátky.
+Juli je červené a chytré, Maja duhové a umí kouzlit. Obě jsou holky. Hráč si jedno vybere a druhé je první sestra, kterou najde.
+Na fotografii je máma, táta a pět kuřátek.
 
 ## Zvířata
 
-Každé má vlastní „mozek“, dost animací a správně reaguje. Postavy vnímají události kolem sebe:
-kuřátko uvidí medvěda, začne se bát a nad hlavou se mu objeví ikona. Uslyší spadnout oříšek a ukáže tím směrem.
+Každé má vlastní „mozek“, dost animací a správně reaguje na to, co se kolem děje. Nejdůležitější je, že reaguje na hráče.
+Radši čtyři živá zvířata než deset, která jen stojí.
 
-Když kuřátka nemají vlka jako spojence, medvěd je sežere. Trochu drsně, ale bez zbytečné krve.
-Pokračuje se od posledního uloženého místa.
+## Ukládání
+
+Hra se ukládá sama: s každou důležitou věcí nebo krokem příběhu a po spánku.
 
 ## Co se nesmí opakovat z kuratka
 
@@ -84,5 +66,5 @@ pozadí, hudba a efekty.
 
 ## Rozsah
 
-Celá hra má několik hodin. Verze 1 se dá projít za 15 minut, když hráč ví, co má dělat.
-Hra bude zdarma, pro Android na Google Play.
+Hra je zdarma, bez reklam a nákupů. Hraje se na telefonu, tabletu i notebooku (H614), vychází pro Android a Linux.
+Jak velká bude verze 1.0, se rozhodne po vyhodnocení po 0.7.0 (H610).

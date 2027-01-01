@@ -161,7 +161,9 @@ func test_way_back_leads_to_the_forest_and_home() -> void:
 
 ## Přes velké lekníny zpátky na břeh, na kterém je domeček.
 func _cross_the_lake() -> void:
-	var pads := Array(_game.map.crossing).map(func(pad: int) -> Vector3: return _game.map.pads[pad])
+	var pads := Array(_game.level.song.crossing).map(
+		func(pad: int) -> Vector3: return _game.map.pads[pad]
+	)
 	pads.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.x > b.x)
 	_walk(Vector2(21.4, 0.2))
 	for _i in 900:

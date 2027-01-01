@@ -85,7 +85,7 @@ func test_game_closed_right_after_the_feather_ends_in_peace() -> void:
 		_open(id)
 		assert_array(_main.game.chick.things).contains([Letter.FEATHER])
 		_run(Letter.LOOKS_ROUND - 0.2)
-		assert_float(_main._travel_shade).is_equal(0.0)
+		assert_float(_main._passage.shade).is_equal(0.0)
 		assert_object(_main._end).is_null()
 		assert_str(String(_main.game.chick.icon())).is_not_equal("photo_father")
 		_run(0.5)
@@ -195,6 +195,26 @@ func test_play_on_by_keys() -> void:
 		assert_bool(_is_left()).is_false()
 		# Stejný stisk nesmí kuřátko zároveň poslat do vzduchu nebo hrabat.
 		assert_str(String(_main.game.chick.action())).is_equal("idle")
+		_main.free()
+
+
+## Dva prsty nebo mezerník s Enterem v jednom snímku: platí první stisk, druhý už nic nedělá.
+func test_two_presses_at_once_count_as_one() -> void:
+	for second: int in [EndScreen.PLAY, EndScreen.LEAVE]:
+		_take_feather(&"red")
+		_wait_for_buttons()
+		var places: Array[Vector2] = [
+			_main._end.button_place(EndScreen.PLAY), _main._end.button_place(second)
+		]
+		var counter := ErrorCounter.new()
+		OS.add_logger(counter)
+		for at in places:
+			_touch(at)
+		_key(KEY_ENTER)
+		OS.remove_logger(counter)
+		assert_int(counter.count).is_equal(0)
+		assert_object(_main._end).is_null()
+		assert_bool(_is_left()).is_false()
 		_main.free()
 
 

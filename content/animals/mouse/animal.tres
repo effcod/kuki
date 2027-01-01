@@ -26,6 +26,5 @@ script = ExtResource("1")
 id = &"mouse"
 name = "Tinka"
 kind = "myška"
-kind_in_english = "mouse"
 radius = 0.3
 reactions = Array[ExtResource("2")]([SubResource("r0"), SubResource("r1")])

@@ -38,6 +38,8 @@ func _ready() -> void:
 	_line.add_theme_constant_override("caret_width", 4)
 	_line.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_line.context_menu_enabled = false
+	# Jméno se nepřekládá, ani když je stejné jako nějaký text ve hře.
+	_line.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_line.emoji_menu_enabled = false
 	_line.text_submitted.connect(func(_text: String) -> void: confirm())
 	add_child(_line)

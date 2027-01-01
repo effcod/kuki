@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Dřívko, ryba, kapka a klíč v zobáčku kuřátka (H141).
+## Dřívko, ryba, kapka, klíč a píšťalka v zobáčku kuřátka (H141).
 
 const FACE_CELL := 0.1
 const SHAPE_STEPS := 24
@@ -14,7 +14,7 @@ func test_carried_things_do_not_go_through_the_head() -> void:
 		GameFixture.keep_assets()
 		var face := _face_of(body)
 		var shapes: Dictionary[Sprite3D, PackedVector2Array] = {}
-		for thing: Sprite3D in [body._stick, body._fish, body._drop, body._key]:
+		for thing: Sprite3D in [body._stick, body._fish, body._drop, body._key, body._whistle]:
 			shapes[thing] = _shape_of(thing)
 		for action: StringName in [
 			&"idle", &"walk", &"jump", &"fly", &"take", &"give", &"open", &"sneak", &"cry"

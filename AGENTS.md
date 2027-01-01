@@ -6,8 +6,9 @@ Než začneš pracovat, přečti si:
 
 1. [docs/decisions.md](docs/decisions.md): co je rozhodnuto, navrženo a otevřeno
 2. [docs/vision.md](docs/vision.md): jaká má hra být
-3. [docs/architecture.md](docs/architecture.md): jak je hra postavená
-4. zadání funkce, na které pracuješ, v [docs/specs/](docs/specs/)
+3. [docs/roadmap.md](docs/roadmap.md): plán verzí a co která ověřuje
+4. [docs/architecture.md](docs/architecture.md): jak je hra postavená
+5. zadání funkce, na které pracuješ, v [docs/specs/](docs/specs/)
 
 ## Pravidla
 

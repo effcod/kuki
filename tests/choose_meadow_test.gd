@@ -43,8 +43,8 @@ func test_nothing_covers_the_chicks_on_the_meadow() -> void:
 			assert_float(head.y).is_greater(Choose.TITLE_TOP + 124.0 * Choose.TITLE_SIZE)
 			assert_float(feet.y).is_less(choose.name_area(chick).get_center().y)
 			var at := Choose.SPOT + Vector2(Choose.PLACES[chick].x, 0)
-			for picture in choose._meadow._crowds:
-				for plant in choose._meadow._crowds[picture]:
+			for picture in choose._meadow._plants.crowds:
+				for plant in choose._meadow._plants.crowds[picture]:
 					var away := Vector2(plant.x, plant.y) - at
 					var is_before := away.y > 0.0 and away.y < 1.0
 					var what := "%s před %s: %s" % [picture, chick, away]

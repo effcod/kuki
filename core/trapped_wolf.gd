@@ -1,5 +1,5 @@
 class_name TrappedWolf
-extends RefCounted
+extends LedAnimal
 ## Vlk v pasti. Hladový kňučí a na každého, kdo jde bez ryby, vrčí a kouše.
 ## Když dostane rybu, je klidný a říká si o klíč.
 
@@ -8,7 +8,6 @@ const WOLF := "res://content/animals/wolf/animal.tres"
 ## posun po směru těla a poloměr.
 const FACING := Vector2(-0.8, 0.6)
 const PARTS: Array[Vector2] = [Vector2(0.75, 0.5), Vector2(0.0, 0.7), Vector2(-0.7, 0.5)]
-const PRIORITY := 10
 const FEEDS_AT := 4.5
 ## Odkud vrčí a kouše. V těžší hře dál, viz DifficultyData.wolf_range.
 const GROWLS_AT := 3.4
@@ -33,9 +32,7 @@ const SWALLOWS_AFTER := 2.0
 const EATEN_AFTER := 3.2
 const ASKS_FOR_EACH := 2.0
 
-var character: Character
 var obstacles: Array[ObstacleData] = []
-var _chick: Character
 var _rules: DifficultyData
 var _until_whine: float = 0.0
 var _until_growl: float = 0.0
@@ -72,10 +69,6 @@ func is_calm() -> bool:
 	return not is_hungry() and _meal >= EATEN_AFTER
 
 
-func distance() -> float:
-	return character.position.distance_to(_chick.position)
-
-
 ## Lehne si podle toho, jestli už jedl. Co dělal, na to zapomene.
 func settle() -> void:
 	character.brain.stop()
@@ -87,7 +80,7 @@ func settle() -> void:
 		_lie()
 	else:
 		character.wish = &"key"
-		_start(&"calm", INF)
+		_start(&"calm")
 
 
 ## Kuřátko usnulo. Čas do rána se nepočítá, vlk ho ve spánku nekousne.
@@ -156,7 +149,7 @@ func _whine(delta: float, events: Array[WorldEvent]) -> void:
 
 func _lie() -> void:
 	_until_whine = 0.0
-	_start(&"trapped", INF)
+	_start(&"trapped")
 
 
 func _eat(delta: float, events: Array[WorldEvent]) -> void:
@@ -169,7 +162,7 @@ func _eat(delta: float, events: Array[WorldEvent]) -> void:
 	elif _meal >= FISH_FLIES and not _does(&"eat"):
 		character.wish = &""
 		character.carrying = &"fish"
-		_start(&"eat", INF)
+		_start(&"eat")
 		events.append(WorldEvent.new(&"wolf_eats", character.position, HEARD_TO))
 
 
@@ -182,11 +175,3 @@ func _ask(delta: float) -> void:
 
 func _is_within(reach: float) -> bool:
 	return distance() <= reach * _rules.wolf_range
-
-
-func _does(what: StringName) -> bool:
-	return character.brain.current != null and character.brain.current.kind == what
-
-
-func _start(what: StringName, seconds: float) -> void:
-	character.brain.start(Intent.new(what, PRIORITY, seconds))

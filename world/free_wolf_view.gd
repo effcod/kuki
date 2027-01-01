@@ -36,7 +36,11 @@ func refresh(delta: float, meadow: Meadow) -> void:
 func bubble() -> Bubble:
 	if _body == null or not visible:
 		return Bubble.new(&"", Vector3.ZERO)
-	return Bubble.new(_game.wolf.character.icon(), _body.position + _body.above_head())
+	var shown := Bubble.of(_game.wolf.character, _body)
+	# S píšťalkou jde za kuřátkem. Když drží medvěda, ukazuje na úl, a tam vede bublina z HiveView.
+	if _game.wolf.phase != &"giving":
+		shown.wish = &""
+	return shown
 
 
 func _make_body() -> void:

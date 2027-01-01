@@ -26,7 +26,7 @@ příběh celého levelu je v [level-2.md](../level-2.md).
 | kuřátko spí ve hnízdě | hra se uloží a příště začne tady; kdo ten den nejedl, vstane unavený |
 | myška ještě není volná | pavouk není vidět |
 | od vysvobození uplyne 20 až 60 vteřin | pavouk se spustí shora, opraví pavučinu, lehne si vedle a spí |
-| kuřátko spadne do jezera | proud ho vrátí na břeh, ze kterého přišlo, po dozpívané písničce doplave na ten bližší ([010](010-frog-song.md)); z vody nejde vyskočit |
+| kuřátko spadne do jezera | proud ho vrátí na břeh, ze kterého přišlo, po dozpívané písničce doplave na ten bližší ([010](010-frog-song.md)), v lehčí hře na leknín ([048](048-easier-pads.md)); z vody nejde vyskočit |
 | kuřátko letí přes jezero | netrénované spadne do vody, dobře trénované přeletí |
 | hráč uloží doma nebo ve hnízdě a spustí hru znovu | postup v obou levelech zůstane |
 

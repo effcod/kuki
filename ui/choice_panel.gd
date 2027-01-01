@@ -13,13 +13,12 @@ const GOLD := Color("ffd98a")
 const DEAF_FOR := 0.45
 ## Místa svisle jako díl výšky obrazovky.
 const NAME_AT := 0.2
-const HEADING_AT := 0.31
-const BELOW_AT := 0.37
+const HEADING_AT := 0.325
 const BUTTONS_AT := 0.585
 const NOTE_AT := 0.93
 const NAME_SIZE := 56
 const HEADING_SIZE := 46
-const BELOW_SIZE := 28
+const NOTE_SIZE := 28
 const LABEL_SIZE := 40
 const RADIUS := 92.0
 const LABEL_DOWN := 146.0
@@ -32,9 +31,8 @@ var focused: int = 0
 var _name: String = ""
 var _name_color: Color = CREAM
 var _heading: String = ""
-var _below: String = ""
 var _note: String = ""
-## Tlačítka zleva: ikona a popisek.
+## Tlačítka zleva: ikona a popisek česky.
 var _buttons: Array[Array] = []
 ## Jak dlouho je panel otevřený nebo zavřený.
 var _seconds: float = DEAF_FOR
@@ -62,10 +60,9 @@ func open(who: String, color: Color, buttons: Array[Array]) -> void:
 	visible = true
 
 
-## Otázka česky, pod ní menším anglicky a úplně dole případná poznámka pro dospělého.
-func ask(heading: String, below: String, note: String = "") -> void:
+## Přeložená otázka a úplně dole případná poznámka pro dospělého.
+func ask(heading: String, note: String = "") -> void:
 	_heading = heading
-	_below = below
 	_note = note
 
 
@@ -126,14 +123,14 @@ func _pick(index: int) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), SHADE)
-	_write(_name, NAME_AT, NAME_SIZE, _name_color)
+	var name_at := Vector2(size.x / 2.0, size.y * NAME_AT)
+	Lettering.write_as_is(self, _name, name_at, NAME_SIZE, _name_color)
 	_write(_heading, HEADING_AT, HEADING_SIZE, GOLD)
-	_write(_below, BELOW_AT, BELOW_SIZE, CREAM)
-	_write(_note, NOTE_AT, BELOW_SIZE, CREAM)
+	_write(_note, NOTE_AT, NOTE_SIZE, CREAM)
 	for i in _buttons.size():
 		var at := button_place(i)
 		var icon: StringName = _buttons[i][0]
-		var label: String = _buttons[i][1]
+		var label := tr(str(_buttons[i][1]))
 		if i == focused:
 			draw_circle(at, RADIUS + 12.0, Color(GOLD, 0.55 + 0.2 * sin(_seconds * 4.0)))
 		Icons.draw(self, &"button", at, RADIUS * 1.1)

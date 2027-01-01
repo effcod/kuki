@@ -27,16 +27,10 @@ const GIFT_TRAIL := 5
 const RAINBOW_WIDTH := 6.0
 const RAINBOW_SPEED := 0.15
 const BADGE_RADIUS := 36.0
-## Mámino pírko z řady zmizí s malým zábleskem, ať si toho hráč všimne.
-const GIVEN := &"feather"
-const FLASH_SECONDS := 0.9
-const FLASH_RAYS := 8
 ## Kam až dolů sahá horní řada ukazatelů.
 const BADGE_BOTTOM := 81.0
 ## Barva zatmění při přechodu jinam, úvodní obrazovka se zatmívá do stejné.
 const TRAVEL_SHADE := Color(0.05, 0.12, 0.05)
-## Věci, které mají vlastní tlačítko, viz Controls. V řadě věcí by byly podruhé.
-const WITH_BUTTON: Array[StringName] = [&"whistle"]
 
 var energy: float = 1.0
 ## Energie dnes neubývá, kolem ukazatele proto běží duha.
@@ -49,8 +43,9 @@ var travel_shade: float = 0.0
 var is_shade_over: bool = false
 ## V úvodu ukazatele nejsou, nic by ještě neříkaly.
 var is_story: bool = false
-## Ikony věcí, které má kuřátko u sebe.
+## Ikony věcí, které má kuřátko u sebe, v pořadí, jak je dostalo.
 var things: Array[StringName] = []
+var column := ThingColumn.new()
 ## Srdíčka vedle energie. Dokud nic neznamenají, nejsou vidět.
 var shows_hearts: bool = false
 var hearts: int = 0
@@ -73,10 +68,6 @@ var _joy_left: float = 0.0
 var _lost_from: float = 0.0
 var _lost_left: float = 0.0
 var _time: float = 0.0
-## Kolikáté v řadě pírko je, -1 není. Kde zmizelo a jak dlouho se tam ještě bude blýskat.
-var _given_at: int = -1
-var _flash_place: Vector2
-var _flash_left: float = 0.0
 
 
 func _process(delta: float) -> void:
@@ -90,7 +81,10 @@ func _process(delta: float) -> void:
 		_lost_from = _last_energy
 		_lost_left = LOST_SECONDS
 	_last_energy = energy
-	_watch_given(delta)
+	if is_story:
+		column.hide()
+	else:
+		column.tick(things, travel_shade > 0.0, delta)
 	queue_redraw()
 
 
@@ -108,39 +102,11 @@ func _draw() -> void:
 		for i in most_hearts:
 			var icon := heart if i < hearts else &"heart_empty"
 			Icons.draw(self, icon, heart_place(i), HEART_SIZE)
-	var row := row_things()
-	for i in row.size():
-		_badge(row[i], thing_place(i))
-	_draw_flash()
+	column.draw(self)
 	_draw_gift()
 	_draw_friend_gift()
 	if is_shade_over:
 		_draw_travel_shade()
-
-
-## Ve tmě se nic neblýská, tam se vrací celý level na začátek.
-func _watch_given(delta: float) -> void:
-	_flash_left = maxf(0.0, _flash_left - delta)
-	var at := row_things().find(GIVEN)
-	if at < 0 and _given_at >= 0 and travel_shade <= 0.0:
-		_flash_place = thing_place(_given_at)
-		_flash_left = FLASH_SECONDS
-	_given_at = at
-
-
-## Pírko se zvedne a rozplyne, kolem se rozběhnou paprsky.
-func _draw_flash() -> void:
-	if _flash_left <= 0.0:
-		return
-	var passed := 1.0 - _flash_left / FLASH_SECONDS
-	var fades := 1.0 - smoothstep(0.2, 1.0, passed)
-	draw_circle(_flash_place, BADGE_RADIUS * (0.6 + 0.7 * passed), Color(1, 0.96, 0.8, 0.7 * fades))
-	for i in FLASH_RAYS:
-		var way := Vector2.from_angle(TAU * i / FLASH_RAYS)
-		var from := _flash_place + way * BADGE_RADIUS * (0.8 + 0.7 * passed)
-		draw_line(from, from + way * 16.0 * fades, Color(1, 0.88, 0.5, fades), 5.0, true)
-	var up := _flash_place - Vector2(0, 14.0 * passed)
-	Icons.draw(self, GIVEN, up, 20.0 * (1.0 + 0.5 * passed), Color(1, 1, 1, fades))
 
 
 func _draw_travel_shade() -> void:
@@ -212,19 +178,17 @@ func taken() -> Array[Rect2]:
 	var areas: Array[Rect2] = [Rect2(0, 0, right, BADGE_BOTTOM)]
 	var day := size.x - DAY_BAR_WIDTH - 60.0 - BADGE_RADIUS
 	areas.append(Rect2(day, 0, size.x - day, BADGE_BOTTOM))
-	var count := row_things().size()
-	if count > 0:
-		var end := thing_place(count - 1) + Vector2.ONE * BADGE_RADIUS
-		areas.append(Rect2(Vector2.ZERO, end))
+	return areas + ThingColumn.taken(things.size())
+
+
+## Volné místo pod věcmi v každém sloupci. Bublina by tam vypadala jako další věc, kterou
+## kuřátko má.
+func below_things() -> Array[Rect2]:
+	var areas: Array[Rect2] = []
+	if not is_story:
+		for area in ThingColumn.taken(things.size()):
+			areas.append(Rect2(0, area.end.y, area.end.x, size.y - area.end.y))
 	return areas
-
-
-func thing_place(index: int) -> Vector2:
-	return Vector2(56 + 84 * index, 122)
-
-
-func row_things() -> Array[StringName]:
-	return things.filter(func(thing: StringName) -> bool: return not WITH_BUTTON.has(thing))
 
 
 func _draw_energy() -> void:

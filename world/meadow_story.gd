@@ -101,8 +101,9 @@ func react(event: WorldEvent) -> void:
 
 
 func bubbles() -> Array[Bubble]:
-	var over_squirrel := squirrel.position + squirrel.above_head()
-	var shown: Array[Bubble] = [Bubble.new(_level.squirrel.icon(), over_squirrel)]
+	var over_squirrel := Bubble.of(_level.squirrel, squirrel)
+	over_squirrel.call_sound = &"squirrel_calls"
+	var shown: Array[Bubble] = [over_squirrel]
 	return shown + super() + _family.bubbles()
 
 

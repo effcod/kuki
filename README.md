@@ -1,15 +1,16 @@
 # Kuki
 
 Hra o kuřátku, které hledá svou rodinu. Má čtyři levely, od líhnutí z vajíčka po shledání s mámou.
-Pro každé kuřátko si vybereš, jestli má být hra lehčí, nebo těžší.
+Pro každé kuřátko si vybereš, jestli má být hra lehčí, nebo těžší. Hraje se bez čtení a hra umí česky i anglicky.
 
 ## Chci si zahrát
 
-Hra je ke stažení na stránce [Releases](https://github.com/effcod/kuki/releases), zatím jako zkušební verze 0.1.2.
+Hra je ke stažení na stránce [Releases](https://github.com/effcod/kuki/releases), zatím jako zkušební verze.
+Tenhle popis platí pro verzi 0.2.0.
 
 **Telefon nebo tablet s Androidem** (7 nebo novější):
 
-1. V telefonu na té stránce klepni na soubor `kuki-0.1.2-android.apk` a stáhni ho.
+1. V telefonu na té stránce klepni na soubor, který končí `-android.apk`, a stáhni ho.
 2. Otevři ho. Telefon se poprvé zeptá, jestli smí prohlížeč instalovat aplikace. Povol to a vrať se zpátky.
 3. Klepni na Instalovat. Když se ozve Play Protect, že aplikaci nezná, zvol, že ji chceš přesto nainstalovat.
 
@@ -19,15 +20,29 @@ Hra nechce žádná oprávnění a nepřipojuje se k internetu.
 
 **Počítač s Linuxem** (64bitový, s glibc 2.34 nebo novější, třeba Ubuntu 22.04, a grafikou s OpenGL 3.3):
 
-1. Stáhni `kuki-0.1.2-linux-x86_64.tar.gz` a rozbal ho.
+1. Stáhni soubor, který končí `-linux-x86_64.tar.gz`, a rozbal ho.
 2. Ve složce, která vznikne, spusť `kuki.x86_64`. Nic dalšího se neinstaluje.
 
 Potom si vyber kuřátko: ťukni na něj, nebo ho zvol šipkami (či A a D) a potvrď mezerníkem, Enterem nebo E.
 
 Kuřátko, za které ještě nehraješ, se zeptá, jak těžká hra to má být: nízký kopeček je lehčí, vysoká hora těžší.
 
-Hra se ukládá sama, každému kuřátku zvlášť: na začátku každého levelu, s každou důležitou věcí a po spánku doma.
+Hra se ukládá sama, každému kuřátku zvlášť: na začátku každého levelu, s každou důležitou věcí a po spánku
+v domečku, v hnízdě nebo v úkrytu. Po načtení je ráno a kuřátko stojí u vchodu do levelu,
+ve kterém bylo, ve druhém levelu v hnízdě, když už ho našlo.
 Kdo má rozehranou hru, má pod jménem tlačítko hrát. Vajíčko se šipkou vedle něj začne po potvrzení úplně znovu.
+
+## Jak se hraje
+
+- **Ťukni, kam má kuřátko jít.** Dojde tam samo a překážky obejde. Ťukni na věc nebo na zvířátko a kuřátko k nim dojde a udělá,
+  co se tam dá dělat. Na počítači je ťuknutí klik myší. Komu se to líbí víc, může táhnout prstem jako joystickem.
+- **Velké tlačítko udělá, co je na něm nakreslené:** hrabe, strká, seká, spí. Kde není co dělat, kuřátko skočí. Jediné místo,
+  kde ťukání nestačí, je strom s úlem ve čtvrtém levelu: tam je potřeba skákat.
+- **Věci, které kuřátko má,** jsou vlevo pod sebou. Ťuknutím si je vezme do křídla, píšťalka přitom zapíská.
+- **Nevíš, co dál?** Chvíli počkej, asi půl minuty. Kuřátko nebo veverka poradí a na zemi se rozzáří stopy, které ukazují směr.
+  Kdo od kuřátka něco chce a není vidět, má u okraje obrazu bublinu se šipkou.
+- **Spát** jde v domečku, v hnízdě ve druhém levelu a ve čtvrtém levelu v křoví s dírou, když medvěd leží daleko nebo už v lese není.
+  První ťuknutí tam kuřátko dovede, druhé po chvilce ho uspí.
 
 ## Ovládání
 
@@ -35,16 +50,18 @@ Kdo má rozehranou hru, má pod jménem tlačítko hrát. Vajíčko se šipkou v
 |---|---|---|
 | výběr kuřátka | ťukni na kuřátko | šipky nebo A a D, potom mezerník, Enter nebo E |
 | jak těžká hra bude | ťukni na kopeček, nebo na horu | šipky nebo A a D, potom mezerník, Enter nebo E; Esc se vrátí |
+| čeština, nebo angličtina | ťukni na vlaječku vpravo nahoře | šipka nahoru nebo W, potom šipky nebo mezerník |
 | začít znovu od vajíčka | malé tlačítko s vajíčkem pod jménem, potom Ano | šipka dolů nebo S, potom mezerník a totéž u otázky |
 | přejmenování kuřátka | ťukni na jméno s tužkou, napiš nové a potvrď fajfkou | klikni na jméno, Enter potvrdí, Esc nechá staré |
 | praskání vajíčka v úvodu, záběr při chytání ryby | ťukni kamkoli | mezerník, E nebo Enter |
 | přeskočení úvodu a závěru | dvojitá šipka vpravo nahoře | jen myší |
-| chůze | táhni prstem kdekoli | šipky nebo WASD |
-| skok, v běhu let | tlačítko se šipkou nebo křídly | mezerník |
-| hrabání, voda, kámen, dřívko, pařez, sekání, prut, ryba, past, kláda, spaní (podle místa) | tlačítko nad skokem | E nebo Enter |
+| chůze | ťukni, kam má dojít, nebo táhni prstem kdekoli | šipky nebo WASD |
+| co se hodí k místu: hrabání, voda, kámen, dřívko, pařez, sekání, prut, ryba, past, kláda, spaní | ťukni přímo na tu věc, nebo velké tlačítko, ikona ukazuje, co udělá | mezerník, E nebo Enter |
+| skok, v běhu let | velké tlačítko, když na něm je šipka nebo křídla, jinak malé nad ním | Shift, a kde není co dělat, i mezerník |
 | pohlazení | ruka na hlavičce kuřátka, nebo ťukni na kuřátko | H nebo Q |
 | pípnutí, kdo je blízko, odpoví | malé tlačítko se zobáčkem | C |
-| přivolání vlka, když už má kuřátko píšťalku | tlačítko s píšťalkou | P |
+| vzít věc do křídla a zase ji schovat | ťukni na ni vlevo na obrazovce | číslice 1 až 9, shora dolů |
+| přivolání vlka, když už má kuřátko píšťalku | ťukni vlevo na píšťalku | P, nebo její číslice |
 | posunutí stupínku | jdi do něj | jdi do něj |
 | do domečku a ven | zamiř tam, dojde samo | zamiř tam, dojde samo |
 | „Pokračování příště“ na konci příběhu | ťukni na hrát dál, nebo na konec | šipky nebo A a D, potom mezerník, Enter nebo E; Esc hraje dál |

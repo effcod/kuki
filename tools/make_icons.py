@@ -84,6 +84,17 @@ tap = (hand.split("</linearGradient>")[0].replace('y1="14"', 'y1="24"') + "</lin
        + shine("M36 35 l8 9", 4, 0.8)
        + f'<path d="M12 40 A27 27 0 0 1 40 12 M20 62 L10 68 M62 20 L68 10" fill="none" '
        + LINE.replace('"5"', '"7"') + "/>")
+# Tatáž ruka bez vlnek, prst leží na obrazovce a táhne. Špička je na stejném místě jako u ťuknutí.
+drag = tap.split('<path d="M12 40')[0]
+
+
+# Klávesa se šipkou. Zelená šipka nahoru je skok, tahle je proto hnědá. Je nakreslená dolů, ostatní směry jsou jen otočená šipka.
+def keycap(turn: int) -> str:
+    return (shape("M20 10 H100 C108 10 112 14 112 22 V98 C112 106 108 112 100 112 H20 C12 112 8 106 8 98 V22 C8 14 12 10 20 10 Z", "wood")
+            + shape("M26 10 H94 C100 10 103 13 103 19 V85 C103 91 100 94 94 94 H26 C20 94 17 91 17 85 V19 C17 13 20 10 26 10 Z", "cream", thin(3))
+            + f'<g transform="rotate({turn} 60 52)">' + shape("M60 82 L30 50 H48 V24 H72 V50 H90 Z", "soil") + "</g>")
+
+
 WORM = "M22 78 C30 44 48 44 54 66 S78 92 88 58"
 worm = (f'<path d="{WORM}" fill="none" stroke="{INK}" stroke-width="27" stroke-linecap="round"/>'
         f'<path d="{WORM}" fill="none" stroke="#ef9488" stroke-width="18" stroke-linecap="round"/>'
@@ -300,7 +311,8 @@ ICONS = {
     # Duhové srdíčko: pruhy pod stejným obrysem a leskem.
     "heart_rainbow": rainbow_heart,
     "pet": chick_face + hand,
-    "tap": tap,
+    "tap": tap, "drag": drag,
+    "press_down": keycap(0), "press_left": keycap(90), "press_up": keycap(180), "press_right": keycap(270),
     "sleep": shape("M74 12 A50 50 0 1 0 108 76 A40 40 0 0 1 74 12Z", "night") + shine("M30 52 q4 -18 20 -26", 5, 0.6)
     + shape("M94 18 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z", "gold", LINE.replace('"5"', '"3"')),
     "sun": rays + f'<circle cx="60" cy="60" r="29" fill="url(#gold)" {LINE}/>' + shine("M42 56 q3 -13 16 -15"),
@@ -336,6 +348,7 @@ ICONS = {
     "yes": shape("M12 62 L30 44 L50 64 L90 20 L108 38 L50 100 Z", "leaf") + shine("M30 54 L50 74 L88 32", 5, 0.5),
     "no": shape("M20 38 L38 20 L60 42 L82 20 L100 38 L78 60 L100 82 L82 100 L60 78 L38 100 L20 82 L42 60 Z", "red")
     + shine("M30 38 L38 30 M82 30 L90 38", 5, 0.6),
+    "arrow": shape("M24 12 L108 60 L24 108 L42 60 Z", "gold") + shine("M42 34 L78 55", 7, 0.6),
     # Podklad tlačítka a bublina nad hlavou.
     "button": f'<circle cx="60" cy="63" r="54" fill="{INK}" fill-opacity=".28"/>'
     f'<circle cx="60" cy="58" r="53" fill="url(#wood)" {LINE.replace(chr(34) + "5" + chr(34), chr(34) + "3" + chr(34))}/>'
@@ -346,13 +359,16 @@ ICONS = {
 }
 NAMES = {
     "push": "odvalit kámen", "sickle": "srp", "cut": "sekat", "key": "klíč od vlkovy pasti", "note": "písnička", "stick": "dřívko", "give": "položit dřívko", "knock": "zaťukat na pařez",
-    "energy": "energie", "heart": "život", "heart_rainbow": "život duhového kuřátka", "pet": "pohlazení", "tap": "ťuknutí na vajíčko", "sleep": "spánek a noc", "sun": "den", "dig": "hrabání",
+    "energy": "energie", "heart": "život", "heart_rainbow": "život duhového kuřátka", "pet": "pohlazení", "tap": "ťuknutí na vajíčko", "drag": "prst, který táhne po obrazovce",
+    "press_down": "klávesa se šipkou dolů", "press_left": "klávesa se šipkou doleva", "press_up": "klávesa se šipkou nahoru", "press_right": "klávesa se šipkou doprava",
+    "sleep": "spánek a noc", "sun": "den", "dig": "hrabání",
     "jump": "skok", "fly": "let", "drink": "nabrat vodu", "pour": "nalít vodu do korýtka", "water": "voda v zobáčku",
     "thirsty": "žízeň", "sad": "smutek, smutný smajlík se slzou", "skip": "přeskočit úvod", "play": "hrát dál", "leave": "odejít na úvodní obrazovku", "alert": "pozor, něco se děje", "eye": "medvěd má otevřené oko", "worm": "žížalka", "rainbow_worm": "duhová žížalka",
     "heart_empty": "ztracené srdíčko", "joy": "radost, usměvavé kuřátko", "fish": "ryba", "rod": "prut",
     "bite": "splávek se potápí, teď klepnout", "mouse": "myška", "whistle": "píšťalka", "feather": "béžové pírko od mámy",
     "feather_green": "zelené pírko z ocasu kohouta", "mailbox": "otevřít schránku", "photo": "fotografie s mámou", "photo_father": "fotografie s tátou",
     "hive": "úl s včelou", "leaf": "listí", "wolf": "vlk", "bear": "medvěd",
+    "arrow": "šipka k tomu, kdo je mimo obrazovku",
     "peep": "zapípat", "tune": "nota nad tím, kdo pípl", "pencil": "přejmenovat", "yes": "potvrdit jméno", "no": "nechat staré jméno",
     "easy": "lehčí hra, nízký kopeček", "hard": "těžší hra, vysoká hora", "again": "začít znovu od vajíčka", "erase": "smazat uloženou hru, koš s nalezenými věcmi",
     "nothing": "nic tu není", "button": "podklad tlačítka", "bubble": "bublina nad hlavou",

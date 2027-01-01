@@ -16,6 +16,8 @@ static var _assets: Array[Resource] = []
 
 ## Úvodní obrazovka v testech nikdy nečte ani nepřepisuje hráčovy soubory.
 static func _static_init() -> void:
+	Passage.is_instant = true
+	speak(Texts.CZECH)
 	Game.rocks_dice = func() -> int: return ROCKS_SEED
 	Main.folder = "user://test_%d" % OS.get_process_id()
 	DirAccess.make_dir_absolute(Main.folder)
@@ -45,7 +47,7 @@ static func difficulty_of(id: StringName) -> StringName:
 	return DifficultyData.HARD if id == &"red" else DifficultyData.EASY
 
 
-static func rules_of(id: StringName) -> DifficultyData:
+static func _rules_of(id: StringName) -> DifficultyData:
 	return DifficultyData.open(difficulty_of(id))
 
 
@@ -62,8 +64,17 @@ static func forget_everything() -> void:
 	Main._nicknames.clear()
 	Main.chosen = &"red"
 	Main.difficulty = DifficultyData.EASY
+	speak(Texts.CZECH)
 	for file in DirAccess.get_files_at(Main.folder):
 		DirAccess.remove_absolute(Main.folder.path_join(file))
+
+
+## Hra jako na zařízení s tímhle jazykem, na kterém si hráč ještě žádný nevybral. Na jazyku
+## počítače, kde testy běží, tak nezáleží.
+static func speak(device: String) -> void:
+	Language.device = device
+	Language._chosen = &""
+	TranslationServer.set_locale(Language.for_device(device))
 
 
 ## Podrží v paměti, co z assets/ používá právě otevřená scéna. Další se pak otevře hned.
@@ -81,6 +92,12 @@ static func keep_assets(folder: String = "res://assets") -> void:
 static func nest(game: Game) -> Vector2:
 	var circle := game.map.home_floor[-1]
 	return Vector2(circle.x, circle.y)
+
+
+## Postaví kuřátko k hnízdu a chvíli tam počká. Spánek se nabídne, až když klidně stojí (H442).
+static func stand_by_nest(game: Game) -> void:
+	game.chick.position = nest(game)
+	run(game, Night.STANDS + 0.1)
 
 
 static func chick() -> CharacterData:

@@ -87,13 +87,13 @@ func test_wolf_shows_the_whistle_and_drops_it_when_the_body_does() -> void:
 	_step(0.2)
 	assert_bool(_view()._body._whistle.visible).is_true()
 	assert_str(String(_main._company.bubbles()[1].icon)).is_equal("whistle")
-	assert_bool(_main._controls.has_whistle).is_false()
+	assert_bool(_main._controls.things.has(&"whistle")).is_false()
 	while not _main.game.chick.things.has(&"whistle"):
 		_step()
 	_step()
 	assert_bool(_view()._body._whistle.visible).is_false()
 	assert_str(String(_main._company.bubbles()[1].icon)).is_empty()
-	assert_bool(_main._controls.has_whistle).is_true()
+	assert_bool(_main._controls.things.has(&"whistle")).is_true()
 
 
 ## Nové tlačítko pulzuje, dokud ho hráč nezkusí.
@@ -101,7 +101,7 @@ func test_new_whistle_button_calls_for_the_first_press() -> void:
 	_main.game.chick.remember(&"trap_open")
 	_main.game.visit(&"meadow")
 	_step()
-	assert_bool(_main._controls.has_whistle and _main._controls.hints_whistle).is_true()
+	assert_bool(_main._hud.column.hinted == &"whistle").is_true()
 	_main.game.whistle()
 	_step()
 	assert_bool(_main._controls.hints_whistle).is_false()

@@ -25,6 +25,7 @@ const LABEL_SIZE := 34
 const RADIUS := 70.0
 ## Jak daleko od středu obrazovky tlačítka jsou.
 const APART := 150.0
+const TITLE := "Pokračování příště"
 ## Tlačítka zleva: ikona a popisek.
 const BUTTONS: Array[Array] = [[&"play", "Hrát dál"], [&"leave", "Konec"]]
 const PLAY := 0
@@ -84,8 +85,9 @@ func _key_down(key: Key) -> void:
 			_press(PLAY)
 
 
+## Platí první stisk. Zavřená obrazovka zmizí až na konci snímku a do té doby stisky pořád chytá.
 func _press(index: int) -> void:
-	if _seconds < DEAF_FOR:
+	if _seconds < DEAF_FOR or is_queued_for_deletion():
 		return
 	if index == PLAY:
 		play_pressed.emit()
@@ -99,9 +101,11 @@ func _draw_all() -> void:
 	_canvas.draw_rect(Rect2(Vector2.ZERO, area), SHADE)
 	_draw_feather(Vector2(middle, area.y * FEATHER_AT), area.y * FEATHER_HEIGHT)
 	var title := Vector2(middle, area.y * TITLE_AT)
-	Lettering.write(_canvas, "Pokračování příště", title, TITLE_SIZE, GOLD)
-	var below := Vector2(middle, area.y * SUBTITLE_AT)
-	Lettering.write(_canvas, "To be continued", below, SUBTITLE_SIZE, CREAM)
+	Lettering.write(_canvas, tr(TITLE), title, TITLE_SIZE, GOLD)
+	# Česky je pod tím menší i anglicky, tak to chtěl zadavatel (H286).
+	if not Texts.is_english():
+		var below := Vector2(middle, area.y * SUBTITLE_AT)
+		Lettering.write(_canvas, Texts.in_english(TITLE), below, SUBTITLE_SIZE, CREAM)
 	for i in BUTTONS.size():
 		_draw_button(i)
 
@@ -119,7 +123,7 @@ func _draw_feather(at: Vector2, height: float) -> void:
 func _draw_button(index: int) -> void:
 	var at := button_place(index)
 	var icon: StringName = BUTTONS[index][0]
-	var label: String = BUTTONS[index][1]
+	var label := tr(str(BUTTONS[index][1]))
 	var is_chosen := index == chosen
 	if is_chosen:
 		_canvas.draw_circle(at, RADIUS + 10.0, Color(GOLD, 0.55 + 0.2 * sin(_seconds * 4.0)))

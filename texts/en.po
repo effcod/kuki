@@ -1,0 +1,81 @@
+# Anglické texty hry. Vlevo (msgid) je česky přesně to, co je v kódu nebo v datech.
+# Jak přidat další: docs/architecture.md, oddíl Text. Úplnost hlídá tools/check_project.py.
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+# Úvodní obrazovka: jak těžká hra a začátek znovu
+
+msgid "Jak těžká hra to má být?"
+msgstr "How hard should the game be?"
+
+msgid "Lehčí"
+msgstr "Easy"
+
+msgid "Těžší"
+msgstr "Hard"
+
+msgid "Uloženou hru nejde přečíst. Nová ji nesmaže, odloží ji vedle."
+msgstr "Your saved game can't be opened. Starting a new one won't erase it."
+
+msgid "Začít znovu od vajíčka?"
+msgstr "Start over from the egg?"
+
+msgid "Uložená hra se smaže."
+msgstr "Your saved game will be erased."
+
+msgid "Ne"
+msgstr "No"
+
+msgid "Ano"
+msgstr "Yes"
+
+# Konec příběhu
+
+msgid "Pokračování příště"
+msgstr "To be continued"
+
+msgid "Hrát dál"
+msgstr "Keep playing"
+
+msgid "Konec"
+msgstr "Quit"
+
+# Jmenovky zvířat: jméno a druh (content/animals/)
+
+msgid "Zrzka"
+msgstr "Rusty"
+
+msgid "veverka"
+msgstr "squirrel"
+
+msgid "Tinka"
+msgstr "Tinka"
+
+msgid "myška"
+msgstr "mouse"
+
+msgid "Vilda"
+msgstr "Webster"
+
+msgid "pavouk"
+msgstr "spider"
+
+msgid "Kuňka"
+msgstr "Ribbit"
+
+msgid "žába"
+msgstr "frog"
+
+msgid "Tara"
+msgstr "Tara"
+
+msgid "vlk"
+msgstr "wolf"
+
+msgid "Bručoun"
+msgstr "Grumbles"
+
+msgid "medvěd"
+msgstr "bear"

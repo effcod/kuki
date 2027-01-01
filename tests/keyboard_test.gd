@@ -73,6 +73,7 @@ func test_arrows_and_wasd_steer_while_they_are_held() -> void:
 func test_every_key_does_its_own_thing() -> void:
 	var actions: Dictionary[Key, StringName] = {
 		KEY_SPACE: &"jump",
+		KEY_SHIFT: &"jump",
 		KEY_E: &"dig",
 		KEY_ENTER: &"dig",
 		KEY_KP_ENTER: &"dig",

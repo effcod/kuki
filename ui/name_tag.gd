@@ -1,6 +1,6 @@
 class_name NameTag
 extends Control
-## Jmenovka zvířete: jméno a pod ním menším písmem druh česky a anglicky.
+## Jmenovka zvířete: jméno a pod ním menším písmem druh.
 ## Na pár vteřin se ukáže u něj a vyhne se všemu, co by zakryla.
 
 const SECONDS := 3.5

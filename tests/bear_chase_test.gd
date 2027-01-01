@@ -60,7 +60,7 @@ func _meet_bear() -> void:
 func _place(at: Vector2) -> void:
 	_game.chick.brain.stop()
 	_game.chick.leap.land()
-	_game._hop = Vector2.INF
+	_game._walk.hop = Vector2.INF
 	_game.chick.hearts.refill()
 	_game.chick.energy.value = 1.0
 	_game._appear_at(at)
@@ -359,7 +359,7 @@ func test_chick_cannot_run_up_for_a_flight_on_tiptoe() -> void:
 		_bear.settle()
 		_game.tick(TICK, Vector2.RIGHT)
 	assert_bool(_game.chick.is_sneaking()).is_true()
-	assert_bool(_game.will_fly()).is_false()
+	assert_bool(_game.will_fly).is_false()
 
 
 func test_leaving_the_forest_and_coming_back_is_safe() -> void:

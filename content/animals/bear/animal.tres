@@ -7,7 +7,6 @@ script = ExtResource("1")
 id = &"bear"
 name = "Bručoun"
 kind = "medvěd"
-kind_in_english = "bear"
 radius = 1.1
 walk_speed = 1.7
 sneak_within = 7.0

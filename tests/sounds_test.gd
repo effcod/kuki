@@ -22,7 +22,7 @@ func test_moods_of_music_blend_and_only_one_stays() -> void:
 		for other in sounds._music:
 			assert_bool(sounds._music[other].playing).is_equal(other == mood)
 			assert_bool(sounds._music[other].stream.get("loop")).is_true()
-	assert_float(sounds._music[&"calm"].volume_db).is_equal_approx(-20.0, 0.01)
+	assert_float(sounds._music[&"calm"].loudness).is_equal_approx(-20.0, 0.01)
 
 
 func test_a_loop_rises_goes_round_and_fades_away() -> void:
@@ -32,7 +32,7 @@ func test_a_loop_rises_goes_round_and_fades_away() -> void:
 	sounds.refresh(_chick, 0.0, 1.0)
 	assert_bool(sounds._loops[&"snore"].playing).is_true()
 	var half := linear_to_db(db_to_linear(-10.0) * 0.5)
-	assert_float(sounds._loops[&"snore"].volume_db).is_equal_approx(half, 0.01)
+	assert_float(sounds._loops[&"snore"].loudness).is_equal_approx(half, 0.01)
 	for loop in sounds._loops:
 		var wav := sounds._loops[loop].stream as AudioStreamWAV
 		assert_int(wav.loop_mode).is_equal(AudioStreamWAV.LOOP_FORWARD)
@@ -49,12 +49,40 @@ func test_only_the_wind_is_heard_while_hatching() -> void:
 	var sounds := _open_sounds()
 	sounds.is_lonely = true
 	sounds.refresh(_chick, 0.0, 2.0)
-	assert_float(sounds._loops[&"wind"].volume_db).is_equal_approx(-14.0, 0.01)
-	assert_float(sounds._music[&"calm"].volume_db).is_less(-60.0)
+	assert_float(sounds._loops[&"wind"].loudness).is_equal_approx(-14.0, 0.01)
+	assert_float(sounds._music[&"calm"].loudness).is_less(-60.0)
 	sounds.is_lonely = false
 	sounds.refresh(_chick, 0.0, 4.0)
 	assert_bool(sounds._loops[&"wind"].playing).is_false()
-	assert_float(sounds._music[&"calm"].volume_db).is_equal_approx(-20.0, 0.01)
+	assert_float(sounds._music[&"calm"].loudness).is_equal_approx(-20.0, 0.01)
+
+
+## Hlasitost, která se za hraní mění přímo přehrávači, Godot 4.8 shodí: zvukové vlákno čte smazanou
+## paměť. Musí jít přes vlastní cestu každého přehrávače.
+func test_volume_changes_only_on_the_way_of_each_player() -> void:
+	_open_sounds()
+	var count := AudioServer.bus_count
+	var sounds := _open_sounds()
+	assert_int(AudioServer.bus_count).is_equal(count)
+	var ways: Array[StringName] = []
+	for darkness: float in [0.0, 0.5, 1.0]:
+		sounds.loops = {&"wind": darkness, &"snore": darkness, &"bees": darkness}
+		sounds.refresh(_chick, darkness, 5.0)
+		for player: LoopPlayer in [sounds._birds] + sounds._music.values() + sounds._loops.values():
+			assert_float(player.volume_db).is_equal(0.0)
+			var index := AudioServer.get_bus_index(player.bus)
+			assert_int(AudioServer.get_bus_effect_count(index)).is_equal(1)
+			var volume := AudioServer.get_bus_effect(index, 0) as AudioEffectAmplify
+			assert_bool(is_equal_approx(volume.volume_db, player.loudness)).is_true()
+			if darkness == 0.0:
+				ways.append(player.bus)
+	assert_float(sounds._birds.loudness).is_equal(-40.0)
+	assert_array(ways).has_size(7).not_contains([&"Master"])
+	for way in ways:
+		assert_int(ways.count(way)).is_equal(1)
+	# Jinam by hudbu posunul do strany hlas některého zvířete.
+	for index in range(1, AudioServer.bus_count):
+		assert_str(String(AudioServer.get_bus_send(index))).is_equal("Master")
 
 
 ## Za koncem hudby nesmí být dlouhé ticho, opakovalo by se s ní pořád dokola.

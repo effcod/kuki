@@ -177,7 +177,7 @@ func perceive(event: WorldEvent) -> void:
 
 
 ## Voda se do rána vylije, dřívko si kuřátko ohlídá i ve spánku.
-func before_sleep() -> void:
+func before_sleep(_at_home: bool) -> void:
 	if _chick.carrying == &"water":
 		_carry(&"")
 

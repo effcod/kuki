@@ -63,7 +63,7 @@ func test_house_walls_hold_from_outside_and_inside() -> void:
 
 
 func test_sleep_button_is_offered_inside_and_starts_next_day() -> void:
-	_game.chick.position = GameFixture.nest(_game)
+	GameFixture.stand_by_nest(_game)
 	assert_str(String(_game.context())).is_equal("sleep")
 	_game.act()
 	_run(Game.SLEEP_SECONDS + 0.2)
@@ -72,7 +72,7 @@ func test_sleep_button_is_offered_inside_and_starts_next_day() -> void:
 
 
 func _wake_up_at_home() -> void:
-	_game.chick.position = GameFixture.nest(_game)
+	GameFixture.stand_by_nest(_game)
 	_game.act()
 	_run(Game.SLEEP_SECONDS + 0.2)
 	assert_int(_game.clock.day).is_equal(2)
@@ -90,19 +90,22 @@ func test_sleep_is_offered_again_only_after_the_chick_goes_out() -> void:
 	var ramp := _game.map.home_ramp[0]
 	_game.chick.position = Vector2(ramp.x, ramp.y)
 	_run(0.1)
-	_game.chick.position = GameFixture.nest(_game)
+	GameFixture.stand_by_nest(_game)
 	_run(0.1)
 	assert_str(String(_game.context())).is_empty()
 	# Po hladovém ránu by mu cestou došly síly.
 	_game.chick.energy.value = Energy.FULL
 	assert_bool(GameFixture.walk_to(_game, _game.map.door)).is_true()
 	assert_bool(GameFixture.walk_to(_game, GameFixture.nest(_game))).is_true()
+	assert_str(String(_game.context())).is_empty()
+	_run(Night.STANDS + 0.1)
 	assert_str(String(_game.context())).is_equal("sleep")
 	_game.act()
 	assert_bool(_game.is_sleeping()).is_true()
 
 
-## Na prahu nabídka nebliká: kdo vyšel, má ji pokaždé hned za dveřmi, kdo ne, nemá ji nikde.
+## Přecházení přes práh nabídku nezmění: na prahu ani za dveřmi není (H435), u hnízda ji má
+## pokaždé, kdo už venku byl, a nikdy, kdo ještě nevyšel.
 func test_offer_of_sleep_does_not_flicker_on_the_threshold() -> void:
 	_wake_up_at_home()
 	var ramp := _game.map.home_ramp[-1]
@@ -111,19 +114,21 @@ func test_offer_of_sleep_does_not_flicker_on_the_threshold() -> void:
 		if has_been_out:
 			GameFixture.go_out(_game)
 		for _i in 3:
-			_game.chick.position = Vector2(ramp.x, ramp.y)
+			for place: Vector3 in [ramp, room]:
+				_game.chick.position = Vector2(place.x, place.y)
+				_game.tick(TICK)
+				assert_bool(_game._night.is_offered(_game.level)).is_false()
+			GameFixture.stand_by_nest(_game)
 			_game.tick(TICK)
-			_game.chick.position = Vector2(room.x, room.y)
-			_game.tick(TICK)
-			assert_bool(_game.can_sleep_at_home()).is_equal(has_been_out)
+			assert_bool(_game._night.is_offered(_game.level)).is_equal(has_been_out)
 
 
 func test_loaded_game_starts_outside_so_the_chick_can_come_in_and_sleep() -> void:
 	_wake_up_at_home()
 	_game = GameFixture.load_game()
 	assert_bool(_game.map.is_on_home(_game.chick.position)).is_false()
-	_game.chick.position = GameFixture.nest(_game)
-	assert_bool(_game.can_sleep_at_home()).is_true()
+	GameFixture.stand_by_nest(_game)
+	assert_bool(_game._night.is_offered(_game.level)).is_true()
 
 
 func test_chick_that_never_went_out_still_falls_asleep_at_home() -> void:
@@ -141,7 +146,7 @@ func test_chick_that_never_went_out_still_falls_asleep_at_home() -> void:
 		assert_int(_game.clock.day).is_equal(3)
 		assert_float(_game.chick.energy.value).is_greater(0.99)
 		assert_int(GameFixture.load_game().clock.day).is_equal(3)
-		assert_bool(_game.can_sleep_at_home()).is_false()
+		assert_bool(_game._night.is_offered(_game.level)).is_false()
 
 
 func test_night_inside_counts_as_sleep_at_home() -> void:
@@ -271,3 +276,18 @@ func test_own_tempo_speeds_up_only_that_character() -> void:
 		lengths.append(_game.chick.position.x + 4.0)
 		assert_float(_game.clock.time * _game.clock.day_seconds).is_equal_approx(1.0, 0.05)
 	assert_float(lengths[1]).is_equal_approx(lengths[0] * 2.0, 0.05)
+
+
+## Noc přijde uprostřed skoku. Kuřátko spí na zemi, ne ve vzduchu, a ve spánku už nedopadá.
+func test_sleep_ends_a_jump() -> void:
+	_game.clock.time = DayClock.NIGHT - 0.0005
+	_game.jump()
+	_game.tick(TICK)
+	assert_bool(_game.is_sleeping()).is_false()
+	assert_bool(_game.chick.leap.is_airborne()).is_true()
+	_run(0.2)
+	assert_bool(_game.is_sleeping()).is_true()
+	assert_float(_game.chick.leap.height).is_equal(0.0)
+	_run(Game.SLEEP_SECONDS)
+	assert_bool(_game.is_sleeping()).is_false()
+	assert_array(_seen).contains([&"jumped"]).not_contains([&"landed"])

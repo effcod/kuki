@@ -57,11 +57,19 @@ seconds = 1.2
 hold_seconds = 1.2
 icon = &"joy"
 
+[sub_resource type="Resource" id="r6"]
+script = ExtResource("2")
+event = &"acorn_led"
+intent = &"point"
+priority = 15
+seconds = 2.0
+hold_seconds = 2.0
+icon = &"alert"
+
 [resource]
 script = ExtResource("1")
 id = &"squirrel"
 name = "Zrzka"
 kind = "veverka"
-kind_in_english = "squirrel"
 radius = 0.3
-reactions = Array[ExtResource("2")]([SubResource("r0"), SubResource("r1"), SubResource("r2"), SubResource("r3"), SubResource("r4"), SubResource("r5")])
+reactions = Array[ExtResource("2")]([SubResource("r0"), SubResource("r1"), SubResource("r2"), SubResource("r3"), SubResource("r4"), SubResource("r5"), SubResource("r6")])

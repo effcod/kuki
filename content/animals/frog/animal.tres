@@ -24,7 +24,6 @@ script = ExtResource("1")
 id = &"frog"
 name = "Kuňka"
 kind = "žába"
-kind_in_english = "frog"
 radius = 0.4
 hearing = 1.0
 reactions = Array[ExtResource("2")]([SubResource("r0"), SubResource("r1")])

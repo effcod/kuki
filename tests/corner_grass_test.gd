@@ -9,7 +9,7 @@ func test_grass_reaches_the_bottom_corners_of_the_screen() -> void:
 		var map: MapData = load("res://content/maps/%s/map.tres" % id)
 		var meadow: Meadow = auto_free(Meadow.new())
 		meadow.build(map)
-		var grass: PackedVector3Array = meadow._crowds["plants/meadow_grass"]
+		var grass: PackedVector3Array = meadow._plants.crowds["plants/meadow_grass"]
 		var limit := map.half_size - FollowCamera.EDGE
 		for side: float in [-1.0, 1.0]:
 			# Dolní roh obrazovky 16 : 9 a 20 : 9, když kuřátko stojí v rohu louky.

@@ -9,9 +9,9 @@ Co se do této změny nevešlo, je v [backlog.md](../backlog.md).
 |---|---|
 | hra se spustí | okno je přes celou obrazovku a hráč si vybere kuřátko; co ještě není hotové, je vidět, ale nejde zvolit |
 | kuřátko jde po rampě | vejde do domečku; jinudy se do něj ani pod něj nedostane |
-| kuřátko je v domečku a hráč zmáčkne spaní | usne a probudí se další den |
+| kuřátko je v domečku u hnízda a hráč zmáčkne spaní | usne a probudí se další den |
 | kuřátko se probudí v domečku | spaní se nabídne, až když jednou vyjde ven a vrátí se; v noci nebo bez energie usne samo i tak (H136) |
-| kuřátko stojí na kypré půdě, u vody, u korýtka nebo v domečku | tlačítko se změní na to, co se tam dá dělat |
+| kuřátko stojí na kypré půdě, u vody, u korýtka nebo u hnízda v domečku | tlačítko se změní na to, co se tam dá dělat ([042](042-main-button.md)) |
 | veverka má žízeň | nad hlavou má korýtko s kapkou; kuřátko nabere u rybníka vodu do zobáčku a nalije ji do korýtka |
 | voda je v korýtku potřetí | veverka se raduje, první úkol je splněný a teprve potom začne nosit oříšky |
 | hráč zmáčkne skok | kuřátko vyskočí, nejdřív jen trochu, tréninkem výš |

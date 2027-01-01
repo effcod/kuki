@@ -12,6 +12,8 @@ const FEATHER_REACH := 1.8
 const PUSH_SPEED := 4.0
 ## Takhle blízko i u spícího medvěda má kuřátko jiné starosti než se protahovat.
 const BEAR_WORRIES_AT := 8.0
+## Takhle daleko od úkrytu musí medvěd ležet, aby se v něm dalo spát (H536).
+const SLEEPS_FROM_BEAR := 8.0
 ## Co se v příběhu stalo, než se les otevřel.
 const DONE_BEFORE: Array[StringName] = [
 	&"mouse_free", &"branch_cut", &"wolf_fed", &"trap_open", FreeWolf.FREE
@@ -31,6 +33,10 @@ var hive: Hive
 var reunion: Reunion
 ## Medvěd je pryč a vlk čeká u klády, až kuřátko přijde za ním.
 var is_wolf_waiting: bool = false
+## Kuřátko si lehlo do úkrytu, protože to hráč chtěl. Kdo usne sám, spí venku (H538).
+var sleeps_in_shelter: bool = false
+## Úkryty v křoví, místa před dírou.
+var _shelters: Array[Vector2] = []
 var _is_by_tree: bool = false
 var _until_cluck: float = 0.0
 ## Medvěda už jednou držel vlk, hráč tedy ví, k čemu píšťalka je.
@@ -45,6 +51,9 @@ func _init(map_data: MapData, chick: Character) -> void:
 	hive = Hive.new(map.places[&"hive"])
 	hits = {&"clawed": bear.data.throws}
 	restarts_in_the_morning = false
+	for place in map.places:
+		if place.begins_with(Bear.BURROW):
+			_shelters.append(map.places[place])
 	reunion = Reunion.new(chick, trunk, map)
 	milestones.append_array([FEATHER, &"bear_left", Reunion.DONE])
 
@@ -90,7 +99,29 @@ func tick_animals(delta: float) -> void:
 	_make_room(delta)
 
 
-func before_sleep() -> void:
+func _is_at_bed() -> bool:
+	return _chick.position.distance_to(_shelter()) <= WebLevel.NEST_REACH
+
+
+## Co se dá dělat hned vedle úkrytu, má přednost. Kdo strká do kamene, nechce prospat den.
+func _nest_place() -> Vector2:
+	var shelter := _shelter()
+	var is_far := bear.character.position.distance_to(shelter) >= SLEEPS_FROM_BEAR
+	var is_quiet := bear.is_gone() or (bear.is_lying() and is_far)
+	return shelter if is_quiet and not is_leading and offer().is_empty() else Vector2.INF
+
+
+## Nejbližší úkryt.
+func _shelter() -> Vector2:
+	var best := Vector2.INF
+	for place in _shelters:
+		if _chick.position.distance_to(place) < _chick.position.distance_to(best):
+			best = place
+	return best
+
+
+func before_sleep(at_home: bool) -> void:
+	sleeps_in_shelter = at_home
 	bear.calm_down()
 	hive.forget_jump()
 	hints.clear()
@@ -103,6 +134,20 @@ func _is_leading() -> bool:
 ## Spícího medvěda pípání nevzbudí, při honičce na něj není čas.
 func _allows_peep() -> bool:
 	return not is_leading and not bear.is_hunting() and bear.phase != &"searching"
+
+
+## Kolem medvěda, který se teprve vrací do pelíšku, nikoho nepošle. Kdo je u něj, ať se nehne ani
+## ve chvíli, kdy medvěd otevře oko. Zdálky na tom nezáleží.
+func _allows_advice() -> bool:
+	if bear.is_lying():
+		return bear.phase == &"sleeping" or bear.distance() > BEAR_WORRIES_AT
+	return bear.is_gone() or bear.phase == &"held"
+
+
+func _advice_shuns() -> ObstacleData:
+	if bear.is_gone() or bear.phase in [&"held", &"sleeping"]:
+		return null
+	return ObstacleData.create(NextStep.FOE, bear.character.position, BEAR_WORRIES_AT)
 
 
 func _is_by_danger() -> bool:
@@ -120,7 +165,11 @@ func help() -> bool:
 
 
 func offer() -> StringName:
-	return &"push" if trunk.is_by(_chick) else super()
+	if not trunk.is_by(_chick):
+		return super()
+	# Kdo už kládu zkusil, má zavolat vlka, další strčení nepomůže. Jinde hlavní tlačítko skáče.
+	var wants_wolf := hints.has(&"whistle") and _chick.things.has(&"whistle")
+	return ChickActions.WHISTLE if wants_wolf else &"push"
 
 
 func begin(what: StringName) -> Intent:
@@ -245,15 +294,16 @@ func _give_hints() -> void:
 		if not bear.is_lying():
 			hints.append(&"jump")
 			return
-	if is_wolf_here or not _needs_wolf():
+	if is_wolf_here or not needs_wolf():
 		return
 	hints.append(&"whistle")
 	if not bear.is_gone():
 		_chick.wish = &"whistle"
 
 
-## Kuřátko samo neodvalí kládu ani nezažene medvěda.
-func _needs_wolf() -> bool:
+## Kuřátko samo neodvalí kládu ani nezažene medvěda. Platí pro tlačítko i pro radu, hráč to ví,
+## když kládu zkusil nebo když mu už vlk medvěda jednou podržel.
+func needs_wolf() -> bool:
 	if bear.is_gone():
 		return trunk.is_there()
 	return _was_held or _chick.deeds.has(FallenLog.TRIED)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vyrobí dočasné pípání kuřátka, pískání myšky a kvákání žáby. Nahradí ho hlasy nahrané doma (viz Z1 v docs/decisions.md).
+"""Vyrobí dočasné pípání kuřátka, pískání myšky, volání veverky a kvákání žáby. Nahradí ho hlasy nahrané doma (viz Z1 v docs/decisions.md).
 
 Použití: .venv/bin/python tools/make_chirps.py
 """
@@ -13,6 +13,7 @@ OUT = Path(__file__).resolve().parent.parent / "assets/sounds"
 # Každé pípnutí: začátek a konec výšky v Hz, délka a mezera za ním v sekundách, hlasitost.
 CHIRPS = {
     "animals/squeak": [(5200, 6300, 0.05, 0.05, 0.7), (5400, 6600, 0.05, 0.07, 0.8), (5600, 4900, 0.12, 0.0, 0.9)],
+    "animals/squirrel": [(1900, 1500, 0.05, 0.07, 0.8), (1950, 1500, 0.05, 0.07, 0.9), (2000, 1500, 0.05, 0.12, 1.0), (2300, 1700, 0.09, 0.0, 0.9)],
     "chick/happy": [(2600, 3900, 0.09, 0.04, 0.8), (2900, 4200, 0.09, 0.04, 0.9), (3100, 4600, 0.13, 0.0, 1.0)],
     "chick/alert": [(3000, 4400, 0.07, 0.05, 1.0), (3400, 4900, 0.10, 0.0, 1.0)],
     "chick/sad": [(3300, 2500, 0.16, 0.08, 0.7), (2900, 2000, 0.24, 0.0, 0.6)],

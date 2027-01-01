@@ -18,6 +18,7 @@ rozehraná hra pod jménem a začátek znovu od vajíčka (H340, H341, H345 až 
 | hráč vybere kuřátko bez rozehrané hry | zeptá se ho, jak těžká hra má být: nízký kopeček, nebo vysoká hora ([030](030-difficulty.md)) |
 | hráč na otázku neodpoví a klepne vedle, dá Esc nebo zpět | otázka zmizí a nic se nestane |
 | hráč klepne dvakrát rychle za sebou | druhé klepnutí na otázku neodpoví, a když otázku zavřelo už první, nic nevybere (H371) |
+| je vidět úvodní obrazovka | vpravo nahoře jsou vlaječky, kterými se přepíná jazyk ([047](047-two-languages.md)) |
 | hráč vybírá šipkami | jméno kuřátka, které vybere mezerník, je větší a tepe |
 | hráč klepne na vajíčko se šipkou | zeptá se ho, jestli opravdu začít znovu, předem je zvolené ne; „ano“ má na sobě koš a je jinde než vajíčko (H373) |
 | hráč začátek znovu potvrdí | uložená hra toho kuřátka zmizí a příště začne líhnutím, poslední smazaná zůstane odložená vedle (H372); jméno mu zůstane a druhého kuřátka se to netýká |

@@ -226,7 +226,7 @@ func test_food_of_the_day_counts_after_loading() -> void:
 			assert_bool(_game.has_eaten).is_equal(has_eaten)
 			_game.visit(&"meadow")
 			_game.chick.position = GameFixture.nest(_game)
-			_game._fall_asleep(true)
+			_game._night.fall_asleep(_game.level, true)
 			GameFixture.run(_game, Game.SLEEP_SECONDS + 0.2)
 			assert_int(_game.clock.day).is_equal(2)
 			var energy := Energy.FULL if has_eaten else Energy.AFTER_BAD_NIGHT
@@ -242,7 +242,7 @@ func test_nights_outside_count_after_loading() -> void:
 	GameFixture.go_to_second_map(_game)
 	_reload()
 	_game.has_eaten = true
-	_game._fall_asleep(false)
+	_game._night.fall_asleep(_game.level, false)
 	GameFixture.run(_game, Game.SLEEP_SECONDS + 0.2)
 	assert_int(_game.nights_outside).is_equal(2)
 	assert_float(_game.chick.energy.value).is_equal_approx(Energy.AFTER_BAD_NIGHT, 0.01)
@@ -259,7 +259,7 @@ func test_rainbow_worm_works_until_the_morning_even_after_loading() -> void:
 		assert_bool(_game.chick.energy.is_rainbow).is_true()
 		_game.chick.energy.spend(0.5)
 		assert_float(_game.chick.energy.value).is_equal(Energy.FULL)
-		_game._fall_asleep(false)
+		_game._night.fall_asleep(_game.level, false)
 		GameFixture.run(_game, Game.SLEEP_SECONDS + 0.2)
 		assert_bool(_game.chick.energy.is_rainbow).is_false()
 		_game._save()
@@ -372,5 +372,5 @@ func test_first_whistle_is_remembered_and_nothing_else_is_saved() -> void:
 	assert_array(saved.deeds).contains([FreeWolf.CALLED]).not_contains([&"feather_found"])
 	assert_float(saved.energy).is_greater(0.9)
 	game.whistle()
-	assert_int(game._saved.deeds.count(FreeWolf.CALLED)).is_equal(1)
+	assert_int(game._progress.data.deeds.count(FreeWolf.CALLED)).is_equal(1)
 	assert_array(GameFixture.load_game().chick.deeds).contains([FreeWolf.CALLED])

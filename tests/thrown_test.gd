@@ -65,9 +65,9 @@ func _open(id: StringName, map: StringName) -> void:
 	_collect(_main._story)
 	for child in _main._meadow.get_children():
 		_collect(child)
-	var crowds: Array = [_main._meadow._crowds]
+	var crowds: Array = [_main._meadow._plants.crowds]
 	if _main._meadow._uncut.visible:
-		crowds.append(_main._meadow._uncut_crowds)
+		crowds.append(_main._meadow._plants.uncut_crowds)
 	for crowd: Dictionary in crowds:
 		for picture: String in crowd:
 			var texture := Picture.texture(picture)
@@ -97,7 +97,8 @@ func _collect(node: Node) -> void:
 
 func _add(texture: Texture2D, at: Vector2, width: float, height: float, sink: float) -> void:
 	if not _masks.has(texture):
-		var image := texture.get_image()
+		# Kopie, zmenšuje se. Bez obrazovky by se změnil obrázek, který si textura drží.
+		var image: Image = texture.get_image().duplicate()
 		if image.is_compressed():
 			image.decompress()
 		image.resize(GRID.x, GRID.y)
@@ -167,15 +168,15 @@ func _hit(kind: StringName, from: Vector2, danger: Vector2) -> Vector2:
 	game.chick.hearts.refill()
 	game.chick.brain.stop()
 	game.chick.leap.land()
-	game._defeat_left = 0.0
+	game._defeat._left = 0.0
 	game._announce(WorldEvent.new(kind, danger))
-	return game._hop
+	return game._walk.hop
 
 
 func _check(kind: StringName, from: Vector2, danger: Vector2, distance: float) -> void:
 	var game := _main.game
 	var walls := game.level.obstacles()
-	var to := game._walkable.thrown(from, danger, distance, game.chick.data.radius, walls)
+	var to := Walkable.new(game.map).thrown(from, danger, distance, game.chick.data.radius, walls)
 	var share := _seen_share(to) if to.is_finite() else 0.0
 	_short += int(to.distance_to(danger) < distance - Walkable.THROW_SPARE - 0.01)
 	if share < ENOUGH and _seen_share(from) < 0.01:

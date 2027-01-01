@@ -189,12 +189,11 @@ static func shadows(parent: Node3D, places: PackedVector3Array) -> void:
 	parent.add_child(node)
 
 
-## Světlý kruh na hladině kolem toho, kdo stojí ve vodě.
-static func ripple(parent: Node3D, radius: float) -> void:
+## Světlý kruh na hladině kolem toho, kdo stojí ve vodě. V jiné barvě označí místo na zemi.
+static func ripple(parent: Node3D, radius: float, foam: Color = Color(0.88, 0.97, 1.0)) -> void:
 	var ring := GradientTexture2D.new()
 	ring.gradient = Gradient.new()
 	ring.gradient.offsets = PackedFloat32Array([0.0, 0.6, 0.78, 0.9])
-	var foam := Color(0.88, 0.97, 1.0)
 	ring.gradient.colors = PackedColorArray(
 		[Color(foam, 0.35), Color(foam, 0.25), Color(foam, 0.75), Color(foam, 0.0)]
 	)

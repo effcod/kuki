@@ -72,7 +72,7 @@ func _step(seconds: float, way: Vector2 = Vector2.ZERO) -> void:
 func _put(at: Vector2) -> void:
 	_main.game.chick.brain.stop()
 	_main.game.chick.leap.land()
-	_main.game._hop = Vector2.INF
+	_main.game._walk.hop = Vector2.INF
 	_main.game._appear_at(at)
 	for _i in 2:
 		_main.game.tick(TICK)

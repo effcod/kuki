@@ -21,12 +21,6 @@ const SWINGS_FOR := 1.6
 const SWING := 0.28
 ## Kde v medvědovi má roj střed.
 const ON_BEAR := Vector3(0, 1.7, 0.4)
-## Kde je cíl ještě na obrazovce. Kdo je od něj dál, uvidí bublinu na té straně, kam má jít.
-const IN_SIGHT := Vector2(6.5, 4.0)
-const GUIDE_FROM := Vector2(-5.0, -3.2)
-const GUIDE_TO := Vector2(5.0, 3.6)
-const BUTTONS_FROM := Vector2(1.5, 1.6)
-const GUIDE_UP := 1.2
 const HIVE_BUBBLE := Vector3(0, 2.7, -1.6)
 const LOG_BUBBLE := Vector3(0, 1.5, 0)
 
@@ -107,17 +101,10 @@ func buzz() -> float:
 	return clampf(1.0 - _chick_at().distance_to(bees) / BUZZES_TO, 0.0, 1.0)
 
 
-## Bublina nad cílem. Když je daleko, aspoň na té straně obrazovky, kde cíl je.
+## Bublina nad cílem. Když není vidět, drží se u okraje obrazu a šipka ukazuje k němu.
 func _guide(icon: StringName, to: Vector2, above: Vector3) -> Bubble:
-	var way := to - _chick_at()
-	if absf(way.x) <= IN_SIGHT.x and absf(way.y) <= IN_SIGHT.y:
-		return Bubble.new(icon, Vector3(to.x, 0, to.y) + above)
-	var near := way.clamp(GUIDE_FROM, GUIDE_TO)
-	# Vpravo dole jsou tlačítka.
-	if near.x > BUTTONS_FROM.x:
-		near.y = minf(near.y, BUTTONS_FROM.y)
-	var at := _chick_at() + near
-	return Bubble.new(icon, Vector3(at.x, GUIDE_UP, at.y))
+	var target := Vector3(to.x, 0, to.y)
+	return Bubble.new(icon, target + above).asks(icon, target)
 
 
 func _chick_at() -> Vector2:

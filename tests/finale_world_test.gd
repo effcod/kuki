@@ -23,7 +23,7 @@ func test_mother_gets_her_tempo_once() -> void:
 ## Vlka kuřátko ještě jménem nezná a leží hned vedle. Jmenovka přijde až ráno.
 func test_no_name_tag_in_the_finale() -> void:
 	_begin()
-	_main._travel_shade = 0.0
+	_main._passage.shade = 0.0
 	for second: float in [5.0, 11.0, 14.0, 42.0, 60.0]:
 		_play_to(second)
 		_main._show_name(STEP)
@@ -32,7 +32,7 @@ func test_no_name_tag_in_the_finale() -> void:
 	_main._controls.skip_pressed.emit()
 	_step()
 	_step()
-	_main._travel_shade = 0.0
+	_main._passage.shade = 0.0
 	_main.game.chick.position = _main.game.wolf.character.position + Vector2(2.0, 0)
 	_step()
 	_main._camera.jump_to(_main.game.chick.position)
@@ -45,7 +45,7 @@ func test_no_name_tag_in_the_finale() -> void:
 ## Máma jméno nemá, jmenovku u ní kuřátko neuvidí.
 func test_mother_has_no_name_tag() -> void:
 	_finish()
-	_main._travel_shade = 0.0
+	_main._passage.shade = 0.0
 	_main.game.chick.remember(&"met_wolf")
 	_main.game.chick.remember(&"met_squirrel")
 	_main.game.chick.position = _main.game.meadow.mother.character.position + Vector2(0, 1.5)

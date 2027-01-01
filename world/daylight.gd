@@ -32,6 +32,11 @@ func refresh(darkness: float, gloom: float = 0.0, sunny: float = 0.0) -> void:
 	_shade.visible = darkness > 0.0 or gloom > 0.0
 
 
+## O kolik je teď louka tmavší než ve dne, od 0.0 do 1.0.
+func dims() -> float:
+	return 1.0 - minf(_shade.color.r, minf(_shade.color.g, _shade.color.b))
+
+
 ## Kolem lucerny je v noci teplé světlo. at a radius jsou v bodech obrazovky, strength 0.0 až 1.0.
 func light_up(at: Vector2, radius: float, strength: float) -> void:
 	_shade.material = _plain

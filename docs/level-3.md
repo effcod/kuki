@@ -15,7 +15,7 @@ V textu je druhé kuřátko **Maja**. Kdo hraje za Maju, najde Juli.
 
 Žába u jezera zakváká melodii a u každého tónu se rozsvítí jeden leknín. Kuřátko po nich přeskáče ve stejném
 pořadí: nejdřív 3 tóny, potom 4 a nakonec 5. Po poslední písničce zůstane
-jedna řada leknínů a jde po ní skákat tam i zpět.
+jedna řada leknínů a jde po ní skákat tam i zpět. V lehčí hře je rovná a jde i přejít ([048](specs/048-easier-pads.md)).
 Kdo má natrénovaný let, může jezero přeletět i bez písničky.
 
 ## Mapa

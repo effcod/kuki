@@ -167,7 +167,7 @@ func test_name_goes_with_the_game_and_its_save() -> void:
 	# Po novém spuštění hry ho úvodní obrazovka zná, i kdyby bylo jen v uložené hře.
 	Main._nicknames.clear()
 	assert_str(Main.nickname(&"red")).is_equal("Eva")
-	DirAccess.remove_absolute(Main._on_disk(Main.NAMES_FILE))
+	DirAccess.remove_absolute(Main.on_disk(Main.NAMES_FILE))
 	Main._nicknames.clear()
 	assert_str(Main.nickname(&"red")).is_equal("Eva")
 	Main._nicknames.clear()
@@ -186,7 +186,7 @@ func test_name_is_remembered_without_any_game() -> void:
 	assert_str(Main.nickname(&"red")).is_equal("Eva")
 	assert_str(Main.nickname(&"rainbow")).is_equal("Žofie")
 	for nonsense: String in ["", "[1]", '{"red": 5, "rainbow": "Eliška z dlouhé louky"}']:
-		var file := FileAccess.open(Main._on_disk(Main.NAMES_FILE), FileAccess.WRITE)
+		var file := FileAccess.open(Main.on_disk(Main.NAMES_FILE), FileAccess.WRITE)
 		file.store_string(nonsense)
 		file.close()
 		Main._nicknames.clear()
@@ -210,12 +210,12 @@ func test_every_animal_has_its_own_short_name() -> void:
 	for folder in ResourceLoader.list_directory("res://content/animals"):
 		var data: CharacterData = load("res://content/animals/%sanimal.tres" % folder)
 		if data.id == &"mother":
-			assert_str(data.name + data.kind + data.kind_in_english).is_empty()
+			assert_str(data.name + data.kind).is_empty()
 			continue
 		assert_int(data.name.length()).override_failure_message(folder).is_between(3, 12)
 		assert_array(names).not_contains([data.name])
 		names.append(data.name)
-		kinds["%s · %s" % [data.kind, data.kind_in_english]] = data.name
+		kinds["%s · %s" % [data.kind, Texts.in_english(data.kind)]] = data.name
 	var expected: Array[String] = ["veverka · squirrel", "myška · mouse", "pavouk · spider"]
 	expected.append_array(["žába · frog", "vlk · wolf", "medvěd · bear"])
 	assert_array(kinds.keys()).contains_exactly_in_any_order(expected)
@@ -333,5 +333,5 @@ func test_hidden_animals_and_sleep_show_no_name() -> void:
 	assert_float(_seconds_shown(main, 2.0)).is_equal(0.0)
 	main = _open_main(&"red")
 	main.game.chick.position = main.game.map.gift + Vector2(0, 1)
-	main.game._fall_asleep(false)
+	main.game._night.fall_asleep(main.game.level, false)
 	assert_float(_seconds_shown(main, 2.0)).is_equal(0.0)

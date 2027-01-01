@@ -161,7 +161,7 @@ func test_squirrel_drinks_again_every_day_and_water_stays() -> void:
 	_run(12.0)
 	for day: int in [2, 3]:
 		_seen.clear()
-		_game.chick.position = GameFixture.nest(_game)
+		GameFixture.stand_by_nest(_game)
 		_game.act()
 		_run(Game.SLEEP_SECONDS + 1.0)
 		assert_int(_game.clock.day).is_equal(day)

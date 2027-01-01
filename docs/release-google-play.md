@@ -70,7 +70,7 @@ Před veřejným vydáním ale zkontroluj, jestli se pravidla mezitím nezměnil
 - [ ] Stránka o ochraně soukromí s veřejným odkazem. Povinná je, i když hra nic nesbírá.
 - [ ] Dotazník o datech: hra nic nesbírá ani neposílá.
 - [ ] Dotazník k věkovému hodnocení. Znovu se vyplňuje, když se změní obsah, třeba přibude násilí.
-- [ ] Cílový věk. Skupiny jsou do 5, 6–8, 9–12, 13–15, 16–17 a 18+. Návrh: jen **9–12** (T21).
+- [ ] Cílový věk. Skupiny jsou do 5, 6–8, 9–12, 13–15, 16–17 a 18+. Vybrané jsou **6–8 a 9–12** (T50).
 - [ ] Obrázky: ikona 512 × 512, úvodní obrázek 1024 × 500, aspoň 2 snímky ze hry. Pro doporučování ve výběrech 3 snímky na šířku 1920 × 1080.
 - [ ] Název do 30 znaků, krátký popis do 80. Popisovat jen to, co ve hře je. Bez slov jako „nejlepší“, bez smajlíků a bez cen.
 - [ ] Projít licence (T18) a zveřejnit zdrojový kód přesně té verze, která vychází.

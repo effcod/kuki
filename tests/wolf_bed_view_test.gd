@@ -188,7 +188,7 @@ func test_wolf_never_disappears_from_a_bed_in_the_picture() -> void:
 
 
 func test_nothing_grows_through_the_bed() -> void:
-	for picture in _main._meadow._crowds:
-		for plant in _main._meadow._crowds[picture]:
+	for picture in _main._meadow._plants.crowds:
+		for plant in _main._meadow._plants.crowds[picture]:
 			var gap := Vector2(plant.x, plant.y).distance_to(BED)
 			assert_float(gap).override_failure_message(picture).is_greater(1.3)

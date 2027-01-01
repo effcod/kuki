@@ -9,11 +9,11 @@ Stav: **postavené, čeká na vyzkoušení zadavatelem** (2026-12-30). Zadání 
 | past se otevře | klíč zmizí, vlk vyskočí, raduje se a z houští vyběhne Maja (013) |
 | vlk po otevření pasti kuřátko zakrývá | poběží vedle něj, obě kuřátka i předání píšťalky jsou vidět (H322) |
 | kuřátka se přivítala | vlk dá kuřátku píšťalku, hra se uloží a vlk odběhne domů |
-| kuřátko má píšťalku | vpravo dole je tlačítko s píšťalkou, na klávesnici P |
+| kuřátko má píšťalku | píšťalka je vlevo mezi věcmi ([043](043-things-in-hand.md)), na klávesnici P |
 | hráč píšťalku zmáčkne na kterékoli mapě | ozve se pískot a vlk je do 5 vteřin u kuřátka, přiběhne z okraje obrazovky |
 | vlk přiběhl | zůstane asi 20 vteřin poblízku a pak odběhne domů |
 | hráč zapíská, když vlk u kuřátka je | vlk se jen zaraduje |
 | vlk už odběhl | dá se přivolat hned znovu |
 | kuřátko spí nebo běží animace | píšťalka nepíská |
 | hra se načte po vysvobození | vlk je volný, kuřátko má píšťalku i Maju |
-| hráč píšťalku zkusil a hra se načte | tlačítko už nepulzuje (H323) |
+| hráč píšťalku zkusil a hra se načte | píšťalka už nepulzuje (H323) |

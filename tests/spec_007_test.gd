@@ -2,7 +2,7 @@ extends GdUnitTestSuite
 ## Řádky tabulky ze zadání docs/specs/007-mouse-in-the-web.md.
 
 const BY_WEB := Vector2(3.05, -5.3)
-const BY_NEST := Vector2(-14.0, 8.9)
+const BY_NEST := Vector2(-11.8, 10.2)
 
 var _game: Game
 var _level: WebLevel
@@ -46,10 +46,13 @@ func _follow_mouse(seconds: float) -> void:
 		_game.tick(GameFixture.TICK, gap.normalized() if gap.length() > 1.6 else Vector2.ZERO)
 
 
-## Počká, až kuřátko dokouká na dárek, a dojde k pelíšku.
+## Počká, až kuřátko dokouká na dárek, odejde a vrátí se k pelíšku.
 func _go_to_nest() -> void:
 	GameFixture.run(_game, 3.5)
+	_game.chick.position = BY_NEST + Vector2(8, -4)
+	GameFixture.run(_game, 0.1)
 	_game.chick.position = BY_NEST
+	GameFixture.run(_game, Night.STANDS + 0.1)
 
 
 func test_caught_mouse_squeaks_and_the_chick_looks_there() -> void:
@@ -271,7 +274,7 @@ func _can_go_anywhere_from(place: Vector2) -> void:
 
 func test_nest_is_a_bed_only_after_the_mouse_shows_it() -> void:
 	_game.chick.position = BY_NEST
-	assert_bool(_game.can_sleep_at_home()).is_false()
+	assert_bool(_game._night.is_offered(_game.level)).is_false()
 	_free_mouse()
 	_follow_mouse(60.0)
 	_go_to_nest()
@@ -303,7 +306,7 @@ func test_progress_of_the_second_map_survives_saving_at_home() -> void:
 	for _i in 2:
 		_game.chick.position = _game.map.gates[0].place
 		GameFixture.run(_game, 0.1)
-		_game.chick.position = GameFixture.nest(_game)
+		GameFixture.stand_by_nest(_game)
 		_game.act()
 		GameFixture.run(_game, Game.SLEEP_SECONDS + 0.3)
 		_watch(GameFixture.load_game())
@@ -359,6 +362,8 @@ func test_squeak_during_the_flight_does_not_drop_the_chick_into_the_lake() -> vo
 		_game.chick.leap.flight_skill = 1.0
 		GameFixture.run(_game, 1.35, Vector2.RIGHT)
 		_game.jump()
+		# U kraje jezera ho poslední krok může stočit k leknínu.
+		_game.chick.facing = Vector2.RIGHT
 		assert_bool(_game.chick.leap.flying).is_true()
 		_seen.clear()
 		_level._until_squeak = 0.1

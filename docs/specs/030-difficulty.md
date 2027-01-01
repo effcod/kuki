@@ -3,7 +3,7 @@
 Stav: **zadáno zadavatelem** (2026-12-30, H220 až H223, H244, H245, H265, H288, H300 a H340), **postavené, čeká na vyzkoušení zadavatelem**. Čísla navrhla AI.
 
 Náročnost si hráč vybírá na začátku hry, pro kterékoli kuřátko (H340). Uloží se s hrou a druhé kuřátko ji nemění.
-Lehčí je pro 7 až 10 let, těžší pro 9 až 12 let. Obě jdou dohrát. Dřív byla lehčí hra Maja a těžší Juli,
+Hlavní hráč má 8 až 12 let a pro něj je těžší hra, lehčí zvládne dítě od 5 let (H422). Obě jdou dohrát. Dřív byla lehčí hra Maja a těžší Juli,
 starší rozhodnutí proto mluví o nich.
 
 | Když | Pak |
@@ -21,8 +21,10 @@ starší rozhodnutí proto mluví o nich.
 | první leknín sloky | dojde na něj | musí na něj skočit |
 | žába prozradí leknín | úplně první hned, další po 2 chybách v jedné sloce | žádný hned, až po 4 chybách v jedné sloce |
 | špatný leknín, který do písničky nepatří | potopí se a zase vynoří | zmizí do konce levelu |
+| špatný skok z leknínu | vyhoupne se zpátky na něj a sloka pokračuje, viz [048](048-easier-pads.md) | proud ho donese na nejbližší hotový leknín nebo na břeh a sloka začne znovu |
+| lekníny po písničce | rovná řada, jde i přejít | klikatá řada, musí se skákat |
 | připomínka hladu | pod 50, 30 a 10 % energie | pod 30 a 10 % |
-| únava z chůze | 0,7 % energie za vteřinu | 0,84 %, o pětinu víc |
+| únava z chůze | 0,47 % energie za vteřinu, viz [046](046-long-day-and-finger.md) | 0,56 %, o pětinu víc |
 | jedno strčení do kamene | 4 % energie | 8 % |
 | odvalit celý kámen, ve všech levelech | 20 % energie (pět strčení) | 48 % (šest strčení) |
 | duhová žížalka pod odvaleným kamenem | v 75 % | v 50 % |

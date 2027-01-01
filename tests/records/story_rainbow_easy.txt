@@ -1,0 +1,2761 @@
+5 hra: meadow den 1 energie 1.00 srdíčka 3/3
+5 skutky: 0 
+5 kuřátko: -10.85;-5.60 76° curl
+5 druhé: není
+5 vlk: není
+5 veverka: 6.00;-3.05 90° idle thirsty
+5 máma: není
+136 ! egg_peeped -10.85;-5.60 0
+137 ! shell_cracked_1 -10.85;-5.60 0
+162 ! shell_cracked_2 -10.85;-5.60 0
+187 ! shell_cracked_3 -10.85;-5.60 0
+187 ! egg_opened -10.85;-5.60 0
+264 ! head_popped -10.85;-5.60 0
+265 kuřátko: -10.85;-5.60 76° peek
+355 ! shell_broke -10.85;-5.60 0
+355 kuřátko: -10.85;-5.60 76° sit
+403 ! first_peep -10.85;-5.60 0
+405 kuřátko: -10.85;-5.60 76° shake_off
+445 kuřátko: -10.85;-5.60 76° idle
+450 kuřátko: -10.60;-5.36 43° walk
+455 kuřátko: -10.34;-5.12 43° walk
+460 kuřátko: -10.09;-4.88 43° walk
+462 ! called -9.98;-4.78 0
+465 kuřátko: -9.98;-4.78 153° call
+510 kuřátko: -9.98;-4.78 129° look_around sad
+560 kuřátko: -9.84;-4.78 2° walk
+565 kuřátko: -9.50;-4.77 2° walk
+570 kuřátko: -9.15;-4.76 2° walk
+575 ! called -8.80;-4.75 0
+575 kuřátko: -8.80;-4.75 22° call
+620 kuřátko: -8.80;-4.75 59° look_around sad
+680 kuřátko: -8.94;-4.60 135° walk
+683 ! photo_seen -9.09;-4.46 0
+685 kuřátko: -9.09;-4.46 -76° gaze
+835 kuřátko: -9.06;-4.40 60° walk
+840 kuřátko: -8.89;-4.09 60° walk
+845 kuřátko: -8.78;-3.91 51° gaze sad
+897 ! owl_hooted -8.78;-3.91 0
+900 kuřátko: -8.78;-3.91 51° startle alert
+930 kuřátko: -9.03;-4.11 -141° walk
+935 kuřátko: -9.64;-4.61 -141° walk
+940 kuřátko: -10.26;-5.11 -141° walk
+945 kuřátko: -10.85;-5.60 76° cry sad
+958 ! sobbed_1 -10.85;-5.60 0
+1011 ! sobbed_2 -10.85;-5.60 0
+1036 ! comforted -10.85;-5.60 0
+1040 kuřátko: -10.85;-5.60 76° enjoy pet
+1105 kuřátko: -10.85;-5.60 76° sleep sleep
+1255 kuřátko: -10.85;-5.60 76° sleep
+1325 kuřátko: -10.85;-5.60 76° stretch
+1385 ! photo_changed -10.85;-5.60 0
+1385 kuřátko: -10.85;-5.60 -35° gaze
+1435 kuřátko: -10.85;-5.60 17° startle alert
+1485 kuřátko: -10.65;-5.41 43° walk
+1490 kuřátko: -10.39;-5.17 43° walk
+1495 kuřátko: -10.14;-4.93 43° walk
+1500 kuřátko: -10.02;-4.91 -112° walk
+1505 kuřátko: -9.58;-4.74 22° walk
+1510 kuřátko: -9.22;-4.49 53° walk
+1515 kuřátko: -8.94;-4.11 53° walk
+1520 kuřátko: -8.65;-3.74 51° walk
+1525 kuřátko: -8.38;-3.40 51° walk
+1530 kuřátko: -8.13;-3.02 60° walk
+1535 hra: meadow den 1 energie 0.99 srdíčka 3/3
+1535 kuřátko: -7.89;-2.64 57° walk
+1540 kuřátko: -7.67;-2.24 63° walk
+1545 kuřátko: -7.37;-1.93 17° walk
+1550 kuřátko: -6.92;-1.80 17° walk
+1555 kuřátko: -6.47;-1.66 17° walk
+1560 kuřátko: -6.03;-1.52 17° walk
+1565 kuřátko: -5.58;-1.39 17° walk
+1570 kuřátko: -5.13;-1.25 17° walk
+1575 kuřátko: -4.69;-1.12 17° walk
+1580 kuřátko: -4.24;-0.98 17° walk
+1585 kuřátko: -3.79;-0.85 17° walk
+1590 kuřátko: -3.35;-0.71 17° walk
+1595 kuřátko: -2.90;-0.58 17° walk
+1600 hra: meadow den 1 energie 0.98 srdíčka 3/3
+1600 kuřátko: -2.45;-0.44 17° walk
+1605 kuřátko: -2.01;-0.30 17° walk
+1610 kuřátko: -1.56;-0.17 17° walk
+1615 kuřátko: -1.11;-0.03 17° walk
+1620 kuřátko: -0.67;0.10 17° walk
+1625 kuřátko: -0.22;0.24 17° walk
+1630 kuřátko: 0.23;0.37 17° walk
+1635 kuřátko: 0.67;0.51 17° walk
+1640 kuřátko: 1.12;0.64 17° walk
+1645 kuřátko: 1.57;0.78 17° walk
+1650 kuřátko: 2.01;0.92 17° walk
+1655 kuřátko: 2.46;1.05 17° walk
+1660 hra: meadow den 1 energie 0.97 srdíčka 3/3
+1660 kuřátko: 2.91;1.19 17° walk
+1665 kuřátko: 3.35;1.32 17° walk
+1670 kuřátko: 3.80;1.46 17° walk
+1675 kuřátko: 4.24;1.59 17° walk
+1680 kuřátko: 4.69;1.73 17° walk
+1685 kuřátko: 5.14;1.86 17° walk
+1690 kuřátko: 5.58;2.00 17° walk
+1695 kuřátko: 6.03;2.14 17° walk
+1700 kuřátko: 6.48;2.27 17° walk
+1705 nabídka: drink
+1705 kuřátko: 6.83;2.38 17° drink
+1726 ! water_taken 6.83;2.38 0
+1730 nabídka: 
+1730 kuřátko: 6.69;2.04 -113° walk water
+1735 kuřátko: 6.50;1.61 -113° walk water
+1740 kuřátko: 6.32;1.18 -113° walk water
+1745 kuřátko: 6.14;0.75 -113° walk water
+1750 hra: meadow den 1 energie 0.96 srdíčka 3/3
+1750 kuřátko: 5.95;0.32 -113° walk water
+1755 kuřátko: 5.77;-0.11 -113° walk water
+1760 kuřátko: 5.58;-0.54 -113° walk water
+1765 kuřátko: 5.40;-0.97 -113° walk water
+1770 kuřátko: 5.22;-1.39 -113° walk water
+1775 kuřátko: 5.03;-1.82 -113° walk water
+1780 kuřátko: 4.85;-2.25 -113° walk water
+1785 nabídka: pour
+1785 kuřátko: 4.78;-2.42 -131° pour water
+1807 ! water_poured 4.10;-3.20 9
+1810 nabídka: 
+1810 kuřátko: 4.89;-2.17 66° walk
+1810 veverka: 6.00;-3.05 -175° cheer joy
+1815 kuřátko: 5.08;-1.74 66° walk
+1820 kuřátko: 5.26;-1.31 66° walk
+1825 kuřátko: 5.45;-0.89 66° walk
+1830 kuřátko: 5.64;-0.46 66° walk
+1835 hra: meadow den 1 energie 0.95 srdíčka 3/3
+1835 kuřátko: 5.83;-0.03 66° walk
+1840 kuřátko: 6.02;0.39 66° walk
+1845 kuřátko: 6.21;0.82 66° walk
+1850 kuřátko: 6.39;1.25 66° walk
+1850 veverka: 6.00;-3.05 90° idle thirsty
+1855 kuřátko: 6.58;1.68 66° walk
+1860 kuřátko: 6.77;2.10 66° walk
+1865 nabídka: drink
+1865 kuřátko: 6.84;2.27 66° drink
+1884 ! water_taken 6.84;2.27 0
+1885 nabídka: 
+1885 kuřátko: 6.81;2.19 -114° walk water
+1890 kuřátko: 6.62;1.76 -114° walk water
+1895 kuřátko: 6.43;1.33 -114° walk water
+1900 kuřátko: 6.24;0.91 -114° walk water
+1905 kuřátko: 6.06;0.48 -114° walk water
+1910 kuřátko: 5.87;0.05 -114° walk water
+1915 kuřátko: 5.68;-0.37 -114° walk water
+1920 kuřátko: 5.49;-0.80 -114° walk water
+1925 hra: meadow den 1 energie 0.94 srdíčka 3/3
+1925 kuřátko: 5.30;-1.23 -114° walk water
+1930 kuřátko: 5.12;-1.66 -114° walk water
+1935 kuřátko: 4.93;-2.08 -114° walk water
+1940 nabídka: pour
+1940 kuřátko: 4.78;-2.42 -131° pour water
+1964 ! water_poured 4.10;-3.20 9
+1965 nabídka: 
+1965 kuřátko: 4.81;-2.34 66° walk
+1965 veverka: 6.00;-3.05 -175° cheer joy
+1970 kuřátko: 5.00;-1.91 66° walk
+1975 kuřátko: 5.19;-1.48 66° walk
+1980 kuřátko: 5.38;-1.06 66° walk
+1985 kuřátko: 5.57;-0.63 66° walk
+1990 kuřátko: 5.75;-0.20 66° walk
+1995 kuřátko: 5.94;0.22 66° walk
+2000 kuřátko: 6.13;0.65 66° walk
+2005 kuřátko: 6.32;1.08 66° walk
+2010 kuřátko: 6.51;1.51 66° walk
+2010 veverka: 6.00;-3.05 90° idle thirsty
+2015 hra: meadow den 1 energie 0.93 srdíčka 3/3
+2015 kuřátko: 6.69;1.93 66° walk
+2020 nabídka: drink
+2020 kuřátko: 6.84;2.27 66° drink
+2041 ! water_taken 6.84;2.27 0
+2045 nabídka: 
+2045 kuřátko: 6.69;1.93 -114° walk water
+2050 kuřátko: 6.51;1.51 -114° walk water
+2055 kuřátko: 6.32;1.08 -114° walk water
+2060 kuřátko: 6.13;0.65 -114° walk water
+2065 kuřátko: 5.94;0.22 -114° walk water
+2070 kuřátko: 5.75;-0.20 -114° walk water
+2075 kuřátko: 5.57;-0.63 -114° walk water
+2080 kuřátko: 5.38;-1.06 -114° walk water
+2085 kuřátko: 5.19;-1.48 -114° walk water
+2090 kuřátko: 5.00;-1.91 -114° walk water
+2095 kuřátko: 4.81;-2.34 -114° walk water
+2100 nabídka: pour
+2100 kuřátko: 4.78;-2.42 -131° pour water
+2121 ! thirst_gone 4.10;-3.20 9
+2125 nabídka: 
+2125 kuřátko: 4.78;-2.42 -131° enjoy joy
+2125 veverka: 6.00;-3.05 -175° cheer joy
+2145 hra: meadow den 1 energie 0.92 srdíčka 3/3
+2145 kuřátko: 4.32;-2.41 -180° walk joy
+2150 kuřátko: 3.85;-2.38 -179° walk joy
+2155 kuřátko: 3.39;-2.39 -179° walk joy
+2160 kuřátko: 2.92;-2.39 -179° walk joy
+2165 kuřátko: 2.45;-2.40 -179° walk joy
+2170 kuřátko: 1.99;-2.40 -179° walk
+2175 kuřátko: 1.52;-2.41 -179° walk
+2180 kuřátko: 1.05;-2.42 -179° walk
+2185 kuřátko: 0.59;-2.42 -179° walk
+2190 kuřátko: 0.12;-2.43 -179° walk
+2195 kuřátko: -0.35;-2.43 -179° walk
+2200 kuřátko: -0.81;-2.44 -179° walk
+2205 hra: meadow den 1 energie 0.91 srdíčka 3/3
+2205 kuřátko: -1.28;-2.44 -179° walk
+2210 nabídka: push
+2210 kuřátko: -1.75;-2.45 -179° walk
+2215 kuřátko: -1.84;-2.45 -98° push
+2215 veverka: 5.88;-3.07 -171° idle
+2220 veverka: 5.68;-3.10 -171° idle
+2225 veverka: 5.49;-3.13 -171° idle
+2230 veverka: 5.29;-3.16 -171° idle
+2235 veverka: 5.09;-3.19 -171° idle
+2237 ! squirrel_drinks 4.10;-3.20 9
+2240 veverka: 5.05;-3.20 180° drink
+2242 ! stone_shaken -2.00;-3.60 0
+2245 hra: meadow den 1 energie 0.87 srdíčka 3/3
+2273 ! stone_shaken -2.00;-3.60 0
+2275 hra: meadow den 1 energie 0.83 srdíčka 3/3
+2304 ! stone_shaken -2.00;-3.60 0
+2305 hra: meadow den 1 energie 0.79 srdíčka 3/3
+2330 veverka: 5.21;-3.17 9° idle
+2335 ! stone_shaken -2.00;-3.60 0
+2335 hra: meadow den 1 energie 0.75 srdíčka 3/3
+2335 kuřátko: -1.84;-2.45 -98° idle
+2335 veverka: 5.41;-3.14 9° idle
+2340 kuřátko: -1.84;-2.45 -98° push
+2340 veverka: 5.60;-3.11 9° idle
+2345 veverka: 5.80;-3.08 9° idle
+2350 veverka: 6.00;-3.05 9° idle
+2355 veverka: 6.00;-3.05 90° idle
+2366 ! stone_shaken -2.00;-3.60 0
+2370 hra: meadow den 1 energie 0.71 srdíčka 3/3
+2397 ! stone_shaken -2.00;-3.60 0
+2400 hra: meadow den 1 energie 0.67 srdíčka 3/3
+2411 ! acorn_fell 8.26;-2.38 7
+2415 veverka: 6.00;-3.05 16° sad sad
+2428 ! stone_shaken -2.00;-3.60 0
+2430 hra: meadow den 1 energie 0.63 srdíčka 3/3
+2459 ! stone_rolled -1.84;-2.45 0
+2460 hra: meadow den 1 energie 0.59 srdíčka 3/3
+2460 nabídka: 
+2460 kuřátko: -1.84;-2.45 -98° enjoy stick
+2470 veverka: 6.00;-3.05 90° idle stick
+2491 ! petted -1.84;-2.45 0
+2495 hra: meadow den 1 energie 0.64 srdíčka 3/3
+2520 kuřátko: -1.84;-2.45 -98° idle
+2540 nabídka: stick
+2540 kuřátko: -1.90;-2.91 -98° walk
+2545 kuřátko: -1.90;-2.91 -98° take
+2556 ! stick_taken -1.90;-2.91 0
+2560 nabídka: 
+2560 kuřátko: -1.54;-2.86 8° walk stick
+2565 kuřátko: -1.07;-2.79 8° walk stick
+2570 kuřátko: -0.61;-2.73 8° walk stick
+2575 kuřátko: -0.15;-2.66 8° walk stick
+2580 kuřátko: 0.31;-2.60 8° walk stick
+2585 kuřátko: 0.78;-2.53 8° walk stick
+2590 kuřátko: 1.24;-2.47 8° walk stick
+2595 kuřátko: 1.70;-2.40 8° walk stick
+2600 kuřátko: 2.16;-2.34 8° walk stick
+2605 kuřátko: 2.62;-2.27 8° walk stick
+2610 hra: meadow den 1 energie 0.63 srdíčka 3/3
+2610 kuřátko: 3.09;-2.21 8° walk stick
+2615 kuřátko: 3.55;-2.14 8° walk stick
+2620 kuřátko: 4.01;-2.08 8° walk stick
+2625 kuřátko: 4.47;-2.01 8° walk stick
+2630 nabídka: give
+2630 kuřátko: 4.93;-1.95 8° walk stick
+2635 kuřátko: 5.40;-1.88 8° walk stick
+2640 kuřátko: 5.77;-1.83 -68° give stick
+2658 ! stick_given 6.00;-2.40 9
+2660 nabídka: 
+2660 kuřátko: 5.94;-1.77 19° walk
+2660 veverka: 6.00;-3.05 90° cheer joy
+2665 kuřátko: 6.39;-1.62 19° walk
+2670 kuřátko: 6.83;-1.47 19° walk
+2675 kuřátko: 7.27;-1.32 19° walk
+2680 kuřátko: 7.71;-1.17 19° walk
+2685 kuřátko: 8.15;-1.02 19° walk
+2690 nabídka: knock
+2690 kuřátko: 8.59;-0.87 19° walk
+2695 hra: meadow den 1 energie 0.62 srdíčka 3/3
+2695 kuřátko: 9.04;-0.72 19° walk
+2695 veverka: 5.96;-3.02 146° idle
+2700 kuřátko: 9.21;-0.66 19° idle
+2700 veverka: 5.76;-2.89 146° idle
+2705 veverka: 5.56;-2.75 146° idle
+2710 veverka: 5.37;-2.62 146° idle
+2715 veverka: 5.17;-2.48 146° idle
+2720 veverka: 5.05;-2.40 0° fetch
+2745 veverka: 5.05;-2.40 -34° fetch
+2750 veverka: 5.25;-2.54 -34° idle
+2755 veverka: 5.45;-2.67 -34° idle
+2760 veverka: 5.64;-2.81 -34° idle
+2765 veverka: 5.84;-2.94 -34° idle
+2769 ! board_placed 6.00;-3.05 9
+2770 kuřátko: 9.21;-0.66 -143° enjoy joy
+2770 veverka: 6.00;-3.05 90° idle
+2814 ! acorn_stored 6.00;-3.05 7
+2815 veverka: 6.00;-3.05 90° cheer joy
+2820 kuřátko: 9.21;-0.66 -143° idle
+2905 veverka: 6.05;-3.04 12° idle
+2910 veverka: 6.32;-2.98 12° idle
+2915 veverka: 6.58;-2.92 12° idle
+2920 veverka: 6.85;-2.86 12° idle
+2925 veverka: 7.11;-2.81 12° idle
+2930 veverka: 7.47;-2.73 12° walk
+2935 veverka: 7.95;-2.62 12° walk
+2940 veverka: 8.44;-2.51 12° walk
+2943 ! stump_knocked 9.40;-1.90 9
+2945 kuřátko: 9.21;-0.66 -81° point alert
+2945 veverka: 8.64;-2.47 37° knock
+2988 ! stump_opened 9.40;-1.90 9
+2990 nabídka: sickle
+2990 veverka: 8.35;-2.53 -168° walk
+2995 veverka: 7.86;-2.64 -168° walk
+3000 veverka: 7.37;-2.75 -168° walk
+3005 kuřátko: 9.21;-0.66 -81° take
+3005 veverka: 7.06;-2.82 -168° idle
+3010 veverka: 6.80;-2.87 -168° idle
+3015 veverka: 6.53;-2.93 -168° idle
+3016 ! sickle_found 9.21;-0.66 0
+3020 věci: sickle
+3020 nabídka: 
+3020 kuřátko: 9.21;-0.66 -81° enjoy sickle
+3020 veverka: 6.27;-2.99 -168° idle
+3025 veverka: 6.00;-3.05 -168° idle
+3030 veverka: 6.00;-3.05 90° idle
+3065 kuřátko: 9.57;-0.55 17° walk sickle
+3070 kuřátko: 10.02;-0.42 17° walk sickle
+3075 kuřátko: 10.46;-0.28 17° walk sickle
+3080 kuřátko: 10.91;-0.15 17° walk sickle
+3085 kuřátko: 11.36;-0.01 17° walk sickle
+3090 kuřátko: 11.80;0.13 17° walk sickle
+3095 kuřátko: 12.25;0.26 17° walk sickle
+3100 nabídka: cut
+3100 kuřátko: 12.52;0.34 2° cut
+3117 ! grass_cut 12.52;0.34 0
+3123 ! place_shown 6.00;-3.05 9
+3125 veverka: 6.00;-3.05 27° point alert
+3136 ! grass_cut 12.52;0.34 0
+3155 ! grass_opened 12.52;0.34 0
+3155 nabídka: 
+3155 kuřátko: 12.52;0.34 2° idle
+3160 kuřátko: 12.98;0.36 2° walk
+3165 hra: web_meadow den 1 energie 0.62 srdíčka 3/3
+3165 kuřátko: -21.40;0.30 2° walk
+3165 myška: 3.05;-6.75 90° idle alert
+3165 pavouk: není
+3170 kuřátko: -20.94;0.20 -12° walk
+3175 kuřátko: -20.49;0.11 -12° walk
+3180 hra: web_meadow den 1 energie 0.61 srdíčka 3/3
+3180 kuřátko: -20.03;0.01 -12° walk
+3185 kuřátko: -19.57;-0.08 -12° walk
+3190 kuřátko: -19.12;-0.18 -12° walk
+3195 kuřátko: -18.66;-0.27 -12° walk
+3200 kuřátko: -18.20;-0.37 -12° walk
+3205 kuřátko: -17.75;-0.46 -12° walk
+3210 ! mouse_squeaks 3.05;-6.75 30
+3210 kuřátko: -17.29;-0.56 -17° point alert
+3225 kuřátko: -17.01;-0.61 -12° walk alert
+3230 kuřátko: -16.56;-0.71 -12° walk alert
+3235 kuřátko: -16.10;-0.80 -12° walk alert
+3240 kuřátko: -15.64;-0.90 -12° walk alert
+3245 kuřátko: -15.19;-0.99 -12° walk alert
+3250 kuřátko: -14.72;-0.99 0° walk alert
+3255 hra: web_meadow den 1 energie 0.60 srdíčka 3/3
+3255 kuřátko: -14.25;-1.00 0° walk alert
+3260 kuřátko: -13.79;-1.00 0° walk
+3265 kuřátko: -13.33;-1.10 -16° walk
+3270 kuřátko: -12.88;-1.22 -16° walk
+3275 kuřátko: -12.44;-1.35 -16° walk
+3280 kuřátko: -11.99;-1.48 -16° walk
+3285 kuřátko: -11.54;-1.60 -16° walk
+3290 kuřátko: -11.09;-1.73 -16° walk
+3295 kuřátko: -10.64;-1.85 -16° walk
+3300 kuřátko: -10.19;-1.98 -16° walk
+3305 kuřátko: -9.74;-2.11 -16° walk
+3310 kuřátko: -9.29;-2.23 -16° walk
+3315 kuřátko: -8.84;-2.36 -16° walk
+3320 hra: web_meadow den 1 energie 0.59 srdíčka 3/3
+3320 kuřátko: -8.39;-2.49 -16° walk
+3325 kuřátko: -7.94;-2.61 -16° walk
+3330 kuřátko: -7.49;-2.74 -16° walk
+3335 kuřátko: -7.04;-2.86 -16° walk
+3340 kuřátko: -6.59;-2.99 -16° walk
+3345 kuřátko: -6.15;-3.12 -16° walk
+3350 kuřátko: -5.70;-3.24 -16° walk
+3355 kuřátko: -5.25;-3.37 -16° walk
+3360 kuřátko: -4.80;-3.50 -16° walk
+3365 kuřátko: -4.35;-3.62 -16° walk
+3370 kuřátko: -3.90;-3.75 -16° walk
+3375 kuřátko: -3.45;-3.87 -16° walk
+3380 kuřátko: -3.00;-4.00 -16° walk
+3385 hra: web_meadow den 1 energie 0.58 srdíčka 3/3
+3385 kuřátko: -2.55;-4.13 -16° walk
+3390 kuřátko: -2.10;-4.25 -16° walk
+3391 ! mouse_squeaks 3.05;-6.75 11
+3395 kuřátko: -2.01;-4.28 -26° point alert
+3405 kuřátko: -1.83;-4.33 -16° walk alert
+3410 kuřátko: -1.38;-4.45 -16° walk alert
+3415 kuřátko: -0.93;-4.58 -16° walk alert
+3420 kuřátko: -0.48;-4.71 -16° walk alert
+3425 kuřátko: -0.04;-4.83 -16° walk alert
+3430 kuřátko: 0.41;-4.96 -16° walk alert
+3435 kuřátko: 0.86;-5.09 -16° walk alert
+3440 kuřátko: 1.31;-5.21 -16° walk
+3445 kuřátko: 1.76;-5.34 -16° walk
+3450 nabídka: cut
+3450 kuřátko: 2.21;-5.46 -16° walk
+3455 kuřátko: 2.66;-5.59 -16° walk
+3460 kuřátko: 2.84;-5.64 -82° cut
+3476 ! web_cut 2.84;-5.64 0
+3477 ! petted 2.84;-5.64 0
+3480 hra: web_meadow den 1 energie 0.63 srdíčka 3/3
+3480 kuřátko: 2.84;-5.64 -82° enjoy pet
+3525 kuřátko: 2.84;-5.64 -82° cut
+3540 ! web_cut 2.84;-5.64 0
+3540 kuřátko: 2.84;-5.64 -82° idle
+3545 kuřátko: 2.84;-5.64 -82° cut
+3559 ! mouse_freed 3.05;-7.20 11
+3560 skutky: 1 mouse_free
+3560 nabídka: 
+3560 kuřátko: 2.84;-5.64 -82° enjoy joy
+3560 myška: 2.96;-6.75 -90° cheer joy
+3565 myška: 2.53;-6.75 -90° cheer joy
+3570 myška: 2.10;-6.75 -90° cheer joy
+3575 myška: 1.69;-6.75 -90° cheer joy
+3604 ! leaves_rustled -2.10;8.30 9
+3635 kuřátko: 2.84;-5.64 -82° idle
+3635 myška: 2.09;-6.54 26° walk
+3640 myška: 2.18;-6.11 109° walk
+3645 myška: 1.99;-5.57 109° walk
+3650 myška: 1.81;-5.04 109° walk
+3655 myška: 1.62;-4.50 109° walk
+3660 myška: 1.44;-3.97 109° walk
+3665 hra: web_meadow den 1 energie 0.62 srdíčka 3/3
+3665 kuřátko: 2.75;-5.37 108° walk
+3665 myška: 1.25;-3.43 109° walk
+3670 kuřátko: 2.61;-4.93 108° walk
+3670 myška: 1.07;-2.90 109° walk
+3675 kuřátko: 2.46;-4.49 108° walk
+3675 myška: 0.88;-2.36 109° walk
+3680 kuřátko: 2.32;-4.04 108° walk
+3680 myška: 0.70;-1.82 109° walk
+3685 kuřátko: 2.17;-3.60 108° walk
+3685 myška: 0.51;-1.29 109° walk
+3690 kuřátko: 2.03;-3.16 109° walk
+3690 myška: 0.33;-0.75 109° walk
+3695 kuřátko: 1.87;-2.72 109° walk
+3695 myška: 0.14;-0.22 109° walk
+3700 kuřátko: 1.72;-2.27 109° walk
+3700 myška: -0.19;0.14 172° walk
+3705 kuřátko: 1.57;-1.83 109° walk
+3705 myška: -0.75;0.22 172° walk
+3710 kuřátko: 1.42;-1.39 109° walk
+3710 myška: -1.31;0.30 172° walk
+3715 kuřátko: 1.27;-0.95 109° walk
+3715 myška: -1.87;0.39 172° walk
+3720 kuřátko: 1.03;-0.58 145° walk
+3720 myška: -2.43;0.47 172° walk
+3725 kuřátko: 0.64;-0.31 145° walk
+3725 myška: -2.77;0.52 -14° idle alert
+3730 hra: web_meadow den 1 energie 0.61 srdíčka 3/3
+3730 kuřátko: 0.26;-0.05 145° walk
+3730 myška: -2.77;0.52 -11° idle alert
+3735 kuřátko: -0.13;0.22 145° walk
+3735 myška: -2.77;0.52 -7° idle alert
+3740 kuřátko: -0.51;0.48 145° walk
+3740 myška: -3.33;0.60 172° walk
+3745 kuřátko: -0.89;0.75 145° walk
+3745 myška: -3.89;0.69 172° walk
+3750 kuřátko: -1.29;0.98 167° walk
+3750 myška: -4.45;0.77 172° walk
+3755 ! leaves_rustled -2.10;8.30 9
+3755 kuřátko: -1.75;1.09 167° walk
+3755 myška: -5.01;0.85 172° walk
+3760 kuřátko: -2.20;1.19 167° walk
+3760 myška: -5.57;0.94 172° walk
+3765 kuřátko: -2.66;1.30 167° walk
+3765 myška: -6.13;0.93 -166° walk
+3770 kuřátko: -3.11;1.41 167° walk
+3770 myška: -6.68;0.80 -166° walk
+3775 kuřátko: -3.57;1.46 178° walk
+3775 myška: -7.23;0.66 -166° walk
+3780 ! mouse_squeaks -7.67;0.55 11
+3780 kuřátko: -4.04;1.47 -166° point alert
+3780 myška: -7.67;0.55 14° idle alert
+3795 kuřátko: -4.32;1.48 178° walk alert
+3795 myška: -7.67;0.55 16° idle alert
+3800 kuřátko: -4.78;1.49 178° walk alert
+3800 myška: -7.67;0.55 18° idle alert
+3805 hra: web_meadow den 1 energie 0.60 srdíčka 3/3
+3805 kuřátko: -5.25;1.51 178° walk alert
+3805 myška: -8.00;0.47 -166° walk
+3810 kuřátko: -5.72;1.51 -171° walk alert
+3810 myška: -8.55;0.33 -166° walk
+3815 kuřátko: -6.18;1.43 -171° walk alert
+3815 myška: -9.10;0.20 -166° walk
+3820 kuřátko: -6.64;1.35 -171° walk alert
+3820 myška: -9.65;0.06 -166° walk
+3825 kuřátko: -7.10;1.28 -171° walk alert
+3825 myška: -10.20;-0.08 -166° walk
+3830 kuřátko: -7.56;1.19 -167° walk
+3830 myška: -10.75;-0.21 -166° walk
+3835 kuřátko: -8.01;1.09 -167° walk
+3835 myška: -11.30;-0.35 -166° walk
+3840 kuřátko: -8.47;0.98 -167° walk
+3840 myška: -11.86;-0.43 -173° walk
+3845 kuřátko: -8.92;0.88 -167° walk
+3845 myška: -12.20;-0.48 22° idle alert
+3850 kuřátko: -9.37;0.77 -167° walk
+3850 myška: -12.20;-0.48 24° idle alert
+3852 ! petted -9.47;0.75 0
+3855 hra: web_meadow den 1 energie 0.65 srdíčka 3/3
+3855 kuřátko: -9.47;0.75 -167° enjoy pet
+3900 kuřátko: -9.83;0.68 -169° walk
+3900 myška: -12.31;-0.49 -173° walk
+3905 kuřátko: -10.29;0.58 -169° walk
+3905 myška: -12.87;-0.56 -173° walk
+3906 ! leaves_rustled -2.10;8.30 9
+3910 kuřátko: -10.75;0.49 -169° walk
+3910 myška: -13.05;-0.25 82° walk
+3915 hra: web_meadow den 1 energie 0.64 srdíčka 3/3
+3915 kuřátko: -11.11;0.42 -169° idle
+3915 myška: -12.97;0.31 82° walk
+3920 myška: -12.89;0.87 82° walk
+3925 kuřátko: -11.22;0.57 126° walk
+3925 myška: -12.82;1.43 82° walk
+3930 kuřátko: -11.49;0.95 126° walk
+3930 myška: -12.74;2.00 82° walk
+3935 kuřátko: -11.76;1.33 126° walk
+3935 myška: -12.66;2.56 82° walk
+3940 kuřátko: -11.98;1.64 126° idle
+3940 myška: -12.82;2.99 156° walk
+3945 myška: -13.34;3.22 156° walk
+3950 kuřátko: -12.15;1.71 157° walk
+3950 myška: -13.85;3.45 156° walk
+3955 kuřátko: -12.58;1.90 157° walk
+3955 myška: -14.37;3.69 156° walk
+3960 kuřátko: -13.01;2.08 157° walk
+3960 myška: -14.89;3.92 156° walk
+3965 kuřátko: -13.35;2.36 117° walk
+3965 myška: -15.20;4.06 -43° idle alert
+3970 kuřátko: -13.56;2.78 117° walk
+3970 myška: -15.51;4.20 156° walk
+3975 kuřátko: -13.77;3.19 117° walk
+3975 myška: -16.02;4.43 156° walk
+3980 kuřátko: -13.97;3.61 117° walk
+3980 myška: -16.43;4.78 114° walk
+3985 kuřátko: -14.18;4.03 117° walk
+3985 myška: -16.65;5.30 114° walk
+3990 kuřátko: -14.39;4.45 117° walk
+3990 myška: -16.88;5.82 114° walk
+3995 kuřátko: -14.70;4.80 131° walk
+3995 myška: -17.11;6.33 114° walk
+4000 hra: web_meadow den 1 energie 0.63 srdíčka 3/3
+4000 kuřátko: -15.01;5.15 131° walk
+4000 myška: -17.34;6.85 114° walk
+4005 kuřátko: -15.31;5.50 131° walk
+4005 myška: -17.01;7.22 35° walk
+4010 kuřátko: -15.62;5.85 131° walk
+4010 myška: -16.64;7.48 35° walk
+4015 kuřátko: -15.92;6.21 131° walk
+4015 myška: -16.18;7.80 35° walk
+4020 kuřátko: -15.99;6.28 131° idle
+4020 myška: -15.71;8.13 35° walk
+4025 myška: -15.34;8.39 -107° idle alert
+4030 kuřátko: -15.80;6.71 67° walk
+4030 myška: -15.16;8.52 35° walk
+4035 kuřátko: -15.62;7.14 67° walk
+4035 myška: -14.72;8.88 43° walk
+4040 kuřátko: -15.44;7.56 67° walk
+4040 myška: -14.31;9.27 43° walk
+4045 kuřátko: -15.25;7.99 67° walk
+4045 myška: -13.89;9.65 43° walk
+4050 kuřátko: -15.07;8.42 67° walk
+4050 myška: -13.47;10.04 43° walk
+4055 kuřátko: -14.85;8.83 41° walk
+4055 myška: -12.94;10.06 -6° walk
+4057 ! leaves_rustled -2.10;8.30 9
+4060 kuřátko: -14.50;9.13 41° walk
+4060 myška: -12.38;10.00 -6° walk
+4065 kuřátko: -14.14;9.43 41° walk
+4065 myška: -11.81;9.94 -6° walk
+4070 hra: web_meadow den 1 energie 0.62 srdíčka 3/3
+4070 kuřátko: -13.79;9.74 41° walk
+4070 myška: -11.25;9.87 -6° walk
+4075 kuřátko: -13.43;10.04 41° walk
+4075 myška: -10.69;9.81 -6° walk
+4080 kuřátko: -13.08;10.34 41° walk
+4080 myška: -10.13;9.75 -6° walk
+4083 ! nest_shown -9.79;9.71 11
+4085 kuřátko: -12.87;10.53 -68° point sleep
+4085 myška: -9.79;9.71 165° idle key
+4100 kuřátko: -12.40;10.48 -5° walk sleep
+4100 myška: -9.79;9.71 164° idle key
+4105 kuřátko: -11.94;10.44 -5° walk sleep
+4105 myška: -9.79;9.71 161° idle key
+4110 kuřátko: -11.47;10.39 -5° walk sleep
+4110 myška: -9.79;9.71 158° idle key
+4115 kuřátko: -11.01;10.35 -5° walk sleep
+4115 myška: -9.79;9.71 152° idle key
+4120 kuřátko: -11.01;10.35 -5° point sleep
+4146 ! key_given -9.79;9.71 11
+4150 věci: sickle key
+4150 kuřátko: -11.01;10.35 -28° enjoy key
+4150 myška: -9.79;9.71 152° cheer joy
+4185 kuřátko: -10.64;10.30 -7° walk key
+4185 myška: -10.12;9.63 152° cheer joy
+4190 kuřátko: -10.17;10.25 -7° walk key
+4190 myška: -10.54;9.56 152° cheer joy
+4195 kuřátko: -9.71;10.19 -7° walk key
+4195 myška: -10.89;9.56 152° cheer joy
+4200 kuřátko: -9.25;10.14 -7° walk key
+4205 kuřátko: -8.78;10.08 -7° walk key
+4208 ! leaves_rustled -2.10;8.30 9
+4210 kuřátko: -8.32;10.03 -7° walk key
+4215 hra: web_meadow den 1 energie 0.61 srdíčka 3/3
+4215 kuřátko: -7.86;9.97 -7° walk key
+4220 kuřátko: -7.39;9.91 -7° walk key
+4225 kuřátko: -6.93;9.86 -7° walk key
+4230 kuřátko: -6.47;9.80 -7° walk key
+4235 kuřátko: -6.00;9.75 -7° walk key
+4240 kuřátko: -5.54;9.69 -7° walk
+4240 myška: -10.89;9.56 152° idle
+4245 kuřátko: -5.08;9.63 -7° walk
+4250 kuřátko: -4.61;9.58 -7° walk
+4255 kuřátko: -4.15;9.52 -7° walk
+4260 kuřátko: -3.69;9.47 -7° walk
+4265 nabídka: dig
+4265 kuřátko: -3.22;9.41 -7° walk
+4270 kuřátko: -2.76;9.36 -7° walk
+4275 kuřátko: -2.48;9.32 -70° dig
+4285 myška: -10.64;9.55 -2° walk
+4290 myška: -10.32;9.54 -2° walk
+4295 myška: -10.00;9.53 -2° walk
+4300 myška: -9.69;9.52 -2° walk
+4301 ! leaves_raked -2.48;9.32 0
+4305 hra: web_meadow den 1 energie 0.59 srdíčka 3/3
+4305 myška: -9.37;9.52 -2° walk
+4310 myška: -9.05;9.51 -2° walk
+4315 myška: -8.93;9.50 -39° play
+4320 myška: -8.93;9.50 -101° play
+4325 myška: -8.93;9.50 -163° play
+4329 ! leaves_raked -2.48;9.32 0
+4330 hra: web_meadow den 1 energie 0.57 srdíčka 3/3
+4330 myška: -8.93;9.50 135° play
+4335 myška: -8.93;9.50 73° play
+4340 myška: -8.93;9.50 11° play
+4344 ! spider_came 3.05;-6.70 12
+4345 myška: -8.93;9.50 -51° play
+4345 pavouk: 3.05;-6.70 90° idle
+4350 myška: -8.93;9.50 -113° play
+4355 myška: -8.93;9.50 -175° play
+4357 ! leaves_raked -2.48;9.32 0
+4357 ! leaves_cleared -2.48;9.32 0
+4360 hra: web_meadow den 1 energie 0.55 srdíčka 3/3
+4360 skutky: 2 leaves_cleared
+4360 kuřátko: -2.48;9.32 -70° idle
+4360 myška: -8.93;9.50 123° play
+4365 myška: -8.93;9.50 61° play
+4370 myška: -8.93;9.50 -2° play
+4375 myška: -8.93;9.50 -64° play
+4379 ! worm_peeked -2.10;8.30 0
+4380 myška: -8.93;9.50 -126° play
+4385 myška: -8.93;9.50 172° play
+4390 myška: -8.93;9.50 110° play
+4435 myška: -8.73;9.48 -8° walk
+4440 myška: -8.23;9.41 -8° walk
+4445 myška: -7.74;9.35 -8° walk
+4450 myška: -7.24;9.28 -8° walk
+4455 myška: -6.75;9.22 -8° walk
+4460 myška: -6.25;9.15 -8° walk
+4465 myška: -5.76;9.09 -8° walk
+4470 myška: -5.56;9.06 -8° sniff
+4495 myška: -5.39;9.14 26° walk
+4500 myška: -5.10;9.28 26° walk
+4505 myška: -5.04;9.31 0° idle
+4550 myška: -5.44;9.33 177° walk
+4555 myška: -5.94;9.35 177° walk
+4560 myška: -6.44;9.38 177° walk
+4565 myška: -6.94;9.40 177° walk
+4570 myška: -7.44;9.43 177° walk
+4575 myška: -7.94;9.46 177° walk
+4580 myška: -8.44;9.48 177° walk
+4585 myška: -8.74;9.50 177° eat
+4706 ! web_mended 3.05;-6.70 12
+4710 pavouk: 3.25;-6.63 19° walk
+4715 pavouk: 3.50;-6.54 19° walk
+4720 pavouk: 3.76;-6.46 19° walk
+4725 pavouk: 4.01;-6.37 19° walk
+4730 pavouk: 4.26;-6.28 19° walk
+4735 pavouk: 4.51;-6.20 19° walk
+4740 pavouk: 4.77;-6.11 19° walk
+4745 pavouk: 5.02;-6.02 19° walk
+4750 pavouk: 5.27;-5.94 19° walk
+4755 myška: -8.44;9.46 -8° walk
+4755 pavouk: 5.52;-5.85 19° walk
+4760 myška: -7.95;9.39 -8° walk
+4760 pavouk: 5.77;-5.76 19° walk
+4765 myška: -7.45;9.32 -8° walk
+4765 pavouk: 6.03;-5.68 19° walk
+4770 myška: -6.96;9.25 -8° walk
+4770 pavouk: 6.28;-5.59 19° walk
+4775 myška: -6.46;9.18 -8° walk
+4775 pavouk: 6.53;-5.50 19° walk
+4780 myška: -6.26;9.15 -8° sniff
+4780 pavouk: 6.78;-5.42 19° walk
+4785 pavouk: 7.03;-5.33 19° walk
+4790 pavouk: 7.29;-5.24 19° walk
+4795 pavouk: 7.54;-5.16 19° walk
+4800 pavouk: 7.79;-5.07 19° walk
+4805 myška: -6.45;9.18 172° walk
+4805 pavouk: 8.00;-5.00 19° sleep
+4810 myška: -6.76;9.22 172° walk
+4815 myška: -7.08;9.27 172° walk
+4820 myška: -7.39;9.31 172° walk
+4825 myška: -7.71;9.35 172° walk
+4830 myška: -8.02;9.39 172° walk
+4835 myška: -8.33;9.44 172° walk
+4840 myška: -8.65;9.48 172° walk
+4845 myška: -8.71;9.49 172° eat
+5010 myška: -8.71;9.49 172° idle
+5015 myška: -9.00;9.61 156° walk
+5020 myška: -9.29;9.74 156° walk
+5025 myška: -9.58;9.87 156° walk
+5030 myška: -9.87;10.00 156° walk
+5035 myška: -10.16;10.12 156° walk
+5040 myška: -10.45;10.25 156° walk
+5045 myška: -10.74;10.38 156° walk
+5050 myška: -10.80;10.40 0° sniff
+5054 ! way_shown -2.48;9.32 0
+5055 kuřátko: -2.48;9.32 -70° show note
+5095 myška: -10.80;10.40 180° sniff
+5145 myška: -10.80;10.40 0° sniff
+5190 myška: -10.80;10.40 0° idle
+5205 kuřátko: -2.48;9.32 -70° idle
+5205 myška: -10.48;10.37 -6° walk
+5205 pavouk: 8.00;-5.00 19° laze
+5210 myška: -10.17;10.34 -6° walk
+5215 myška: -9.85;10.31 -6° walk
+5220 myška: -9.54;10.27 -6° walk
+5225 myška: -9.22;10.24 -6° walk
+5230 myška: -8.91;10.21 -6° walk
+5235 myška: -8.59;10.18 -6° walk
+5240 myška: -8.28;10.14 -6° walk
+5245 myška: -7.96;10.11 -6° walk
+5250 myška: -7.65;10.08 -6° walk
+5255 myška: -7.33;10.04 -6° walk
+5260 myška: -7.02;10.01 -6° walk
+5265 myška: -7.02;10.01 180° sniff
+5310 myška: -7.02;10.01 0° sniff
+5360 myška: -7.02;10.01 0° idle
+5385 myška: -6.84;9.84 -44° walk
+5390 myška: -6.61;9.61 -44° walk
+5395 myška: -6.38;9.39 -44° walk
+5400 myška: -6.16;9.17 -44° walk
+5405 myška: -5.93;8.95 -44° walk
+5410 myška: -5.75;8.77 -44° sniff
+5435 myška: -5.85;8.80 167° walk
+5440 myška: -6.33;8.91 167° walk
+5445 myška: -6.82;9.03 167° walk
+5450 myška: -7.30;9.14 167° walk
+5455 myška: -7.79;9.26 167° walk
+5460 myška: -8.28;9.38 167° walk
+5465 myška: -8.67;9.47 167° eat
+5545 pavouk: 8.00;-5.00 19° sleep
+5635 myška: -8.54;9.47 0° walk
+5640 myška: -8.22;9.47 0° walk
+5645 myška: -7.91;9.47 0° walk
+5650 myška: -7.59;9.48 0° walk
+5655 myška: -7.27;9.48 0° walk
+5660 myška: -6.96;9.48 0° walk
+5665 myška: -6.64;9.49 0° walk
+5670 myška: -6.32;9.49 0° walk
+5675 myška: -6.01;9.49 0° walk
+5680 myška: -5.69;9.49 0° walk
+5685 myška: -5.37;9.50 0° walk
+5690 myška: -5.12;9.50 180° sniff
+5740 myška: -5.12;9.50 0° sniff
+5785 myška: -5.12;9.50 0° idle
+5790 myška: -5.12;9.50 180° sniff
+5835 myška: -5.12;9.50 0° sniff
+5885 myška: -5.12;9.50 0° idle
+5925 myška: -5.02;9.53 -5° idle
+5954 ! way_shown -2.48;9.32 0
+5955 kuřátko: -2.48;9.32 -70° show note
+5970 myška: -5.21;9.56 171° walk
+5975 myška: -5.53;9.61 171° walk
+5980 myška: -5.84;9.66 171° walk
+5980 pavouk: 8.00;-5.00 19° laze
+5985 myška: -6.15;9.70 171° walk
+5990 myška: -6.46;9.75 171° walk
+5995 myška: -6.78;9.80 171° walk
+6000 myška: -7.09;9.85 171° walk
+6005 myška: -7.40;9.90 171° walk
+6010 myška: -7.71;9.95 171° walk
+6015 myška: -8.03;10.00 171° walk
+6020 myška: -8.34;10.05 171° walk
+6025 myška: -8.65;10.10 171° walk
+6030 myška: -8.97;10.15 171° walk
+6035 myška: -9.28;10.20 171° walk
+6040 myška: -9.59;10.24 171° walk
+6045 myška: -9.90;10.29 171° walk
+6050 myška: -10.22;10.34 171° walk
+6055 myška: -10.53;10.39 171° walk
+6060 myška: -10.78;10.43 159° play
+6065 myška: -10.78;10.43 97° play
+6070 myška: -10.78;10.43 35° play
+6075 myška: -10.78;10.43 -28° play
+6080 myška: -10.78;10.43 -90° play
+6085 myška: -10.78;10.43 -152° play
+6090 myška: -10.78;10.43 146° play
+6095 myška: -10.78;10.43 84° play
+6100 myška: -10.78;10.43 22° play
+6105 kuřátko: -2.48;9.32 -70° idle
+6105 myška: -10.78;10.43 -40° play
+6110 myška: -10.78;10.43 -102° play
+6115 myška: -10.78;10.43 -164° play
+6120 myška: -10.78;10.43 134° play
+6125 myška: -10.78;10.43 72° play
+6130 myška: -10.78;10.43 10° play
+6135 myška: -10.78;10.43 -52° play
+6140 myška: -10.78;10.43 -77° play
+6180 myška: -10.78;10.43 -77° idle
+6185 myška: -10.28;10.39 -4° walk
+6190 myška: -9.78;10.36 -4° walk
+6195 myška: -9.29;10.32 -4° walk
+6200 myška: -8.79;10.28 -4° walk
+6205 myška: -8.29;10.24 -4° walk
+6210 myška: -7.79;10.20 -4° walk
+6215 myška: -7.29;10.17 -4° walk
+6220 myška: -6.79;10.13 -4° walk
+6225 myška: -6.29;10.09 -4° walk
+6230 myška: -5.80;10.05 -4° walk
+6235 myška: -5.30;10.01 -4° walk
+6240 myška: -4.90;9.98 -15° idle
+6240 pavouk: 8.00;-5.00 19° sleep
+6285 myška: -4.96;9.97 -168° walk
+6290 myška: -5.27;9.90 -168° walk
+6295 myška: -5.58;9.83 -168° walk
+6300 myška: -5.89;9.76 -168° walk
+6305 myška: -6.20;9.70 -168° walk
+6310 myška: -6.51;9.63 -168° walk
+6315 myška: -6.81;9.56 -168° walk
+6320 myška: -7.06;9.51 -168° sniff
+6345 myška: -6.96;9.52 7° walk
+6350 myška: -6.47;9.58 7° walk
+6355 myška: -5.97;9.64 7° walk
+6360 myška: -5.47;9.70 7° walk
+6365 myška: -4.98;9.76 7° walk
+6370 myška: -4.98;9.76 -10° idle
+6415 myška: -5.29;9.80 173° walk
+6420 myška: -5.61;9.84 173° walk
+6425 myška: -5.92;9.88 173° walk
+6430 myška: -6.23;9.92 173° walk
+6435 myška: -6.55;9.96 173° walk
+6440 myška: -6.80;9.99 173° eat
+6610 myška: -6.92;9.96 -166° walk
+6615 myška: -7.23;9.88 -166° walk
+6620 myška: -7.54;9.81 -166° walk
+6625 myška: -7.85;9.73 -166° walk
+6625 pavouk: 8.00;-5.00 19° laze
+6630 myška: -8.15;9.66 -166° walk
+6635 myška: -8.46;9.58 -166° walk
+6640 myška: -8.71;9.52 0° sniff
+6690 myška: -8.71;9.52 180° sniff
+6735 myška: -8.71;9.52 180° idle
+6740 myška: -8.71;9.52 0° sniff
+6785 myška: -8.71;9.52 0° idle
+6835 myška: -8.21;9.52 0° walk
+6840 myška: -7.71;9.52 0° walk
+6845 myška: -7.21;9.51 0° walk
+6850 myška: -6.71;9.51 0° walk
+6854 ! way_shown -2.48;9.32 0
+6855 kuřátko: -2.48;9.32 -70° show note
+6855 myška: -6.21;9.51 0° walk
+6860 myška: -5.71;9.50 0° walk
+6865 myška: -5.21;9.50 0° walk
+6870 myška: -5.11;9.50 180° sniff
+6885 pavouk: 8.00;-5.00 19° sleep
+6915 myška: -5.11;9.50 0° sniff
+6965 myška: -5.11;9.50 0° idle
+6990 myška: -5.23;9.53 164° walk
+6995 myška: -5.53;9.62 164° walk
+7000 myška: -5.84;9.70 164° walk
+7005 kuřátko: -2.48;9.32 -70° idle
+7005 myška: -6.14;9.79 164° walk
+7010 myška: -6.45;9.87 164° walk
+7015 myška: -6.75;9.96 164° walk
+7020 myška: -6.82;9.98 0° sniff
+7065 myška: -6.82;9.98 180° sniff
+7115 myška: -6.82;9.98 0° sniff
+7160 myška: -6.82;9.98 0° idle
+7165 myška: -6.82;9.98 180° sniff
+7210 myška: -6.82;9.98 180° idle
+7215 myška: -6.76;9.68 -80° walk
+7220 myška: -6.76;9.68 -80° sniff
+7240 myška: -6.76;9.68 -80° idle
+7245 myška: -6.27;9.63 -6° walk
+7250 myška: -5.77;9.58 -6° walk
+7255 myška: -5.27;9.53 -6° walk
+7260 myška: -5.07;9.51 -4° idle
+7385 pavouk: 8.00;-5.00 19° laze
+7430 myška: -5.33;9.51 -180° walk
+7435 myška: -5.64;9.51 -180° walk
+7440 myška: -5.96;9.51 -180° walk
+7445 myška: -6.28;9.51 -180° walk
+7450 myška: -6.59;9.50 -180° walk
+7455 myška: -6.91;9.50 -180° walk
+7460 myška: -7.23;9.50 -180° walk
+7465 myška: -7.54;9.50 -180° walk
+7470 myška: -7.86;9.50 -180° walk
+7475 myška: -8.18;9.50 -180° walk
+7480 myška: -8.49;9.50 -180° walk
+7485 myška: -8.68;9.50 -180° eat
+7655 myška: -8.38;9.52 5° walk
+7660 myška: -7.89;9.57 5° walk
+7665 myška: -7.39;9.61 5° walk
+7670 myška: -6.89;9.65 5° walk
+7675 myška: -6.39;9.69 5° walk
+7680 myška: -5.89;9.73 5° walk
+7685 myška: -5.39;9.77 5° walk
+7690 myška: -4.99;9.80 -11° idle
+7690 pavouk: 8.00;-5.00 19° sleep
+7735 myška: -5.06;9.80 -175° walk
+7740 myška: -5.37;9.77 -175° walk
+7745 myška: -5.69;9.75 -175° walk
+7750 myška: -6.01;9.72 -175° walk
+7754 ! way_shown -2.48;9.32 0
+7755 kuřátko: -2.48;9.32 -70° show note
+7755 myška: -6.32;9.70 -175° walk
+7760 myška: -6.64;9.67 -175° walk
+7765 myška: -6.95;9.65 -175° walk
+7770 myška: -7.27;9.62 -175° walk
+7775 myška: -7.58;9.60 -175° walk
+7780 myška: -7.90;9.57 -175° walk
+7785 myška: -8.21;9.55 -175° walk
+7790 myška: -8.53;9.52 -175° walk
+7795 myška: -8.66;9.51 147° play
+7800 myška: -8.66;9.51 85° play
+7805 myška: -8.66;9.51 23° play
+7810 myška: -8.66;9.51 -39° play
+7815 myška: -8.66;9.51 -101° play
+7820 myška: -8.66;9.51 -163° play
+7825 myška: -8.66;9.51 135° play
+7830 myška: -8.66;9.51 73° play
+7835 myška: -8.66;9.51 11° play
+7840 myška: -8.66;9.51 -51° play
+7845 myška: -8.66;9.51 -113° play
+7850 myška: -8.66;9.51 -175° play
+7855 myška: -8.66;9.51 122° play
+7860 myška: -8.66;9.51 60° play
+7865 myška: -8.66;9.51 -2° play
+7870 myška: -8.66;9.51 -64° play
+7905 kuřátko: -2.48;9.32 -70° idle
+7915 myška: -8.53;9.48 -15° walk
+7920 myška: -8.23;9.40 -15° walk
+7925 myška: -7.92;9.32 -15° walk
+7930 myška: -7.62;9.23 -15° walk
+7935 myška: -7.31;9.15 -15° walk
+7940 myška: -7.00;9.07 -15° walk
+7945 myška: -6.70;8.99 -15° walk
+7950 myška: -6.39;8.91 -15° walk
+7955 myška: -6.15;8.84 -15° sniff
+7980 myška: -6.09;8.87 24° walk
+7985 myška: -5.80;9.00 24° walk
+7990 myška: -5.51;9.13 24° walk
+7995 myška: -5.22;9.26 24° walk
+8000 myška: -5.05;9.34 0° idle
+8045 myška: -5.25;9.35 177° walk
+8050 myška: -5.75;9.37 177° walk
+8055 myška: -6.25;9.39 177° walk
+8060 myška: -6.75;9.41 177° walk
+8065 myška: -7.25;9.43 177° walk
+8070 myška: -7.75;9.45 177° walk
+8075 myška: -8.25;9.48 177° walk
+8080 myška: -8.75;9.50 177° walk
+8085 myška: -8.75;9.50 177° eat
+8170 pavouk: 8.00;-5.00 19° laze
+8250 myška: -8.81;9.52 156° walk
+8255 myška: -9.09;9.65 156° walk
+8260 myška: -9.38;9.78 156° walk
+8265 myška: -9.67;9.91 156° walk
+8270 myška: -9.96;10.04 156° walk
+8275 myška: -10.25;10.16 156° walk
+8280 myška: -10.54;10.29 156° walk
+8285 myška: -10.77;10.39 0° sniff
+8335 myška: -10.77;10.39 180° sniff
+8380 myška: -10.77;10.39 180° idle
+8385 myška: -10.77;10.39 0° sniff
+8430 myška: -10.77;10.39 180° sniff
+8480 myška: -10.77;10.39 180° idle
+8490 pavouk: 8.00;-5.00 19° sleep
+8515 myška: -10.54;10.29 -24° walk
+8520 myška: -10.26;10.16 -24° walk
+8525 myška: -9.97;10.03 -24° walk
+8530 myška: -9.68;9.90 -24° walk
+8535 myška: -9.39;9.77 -24° walk
+8540 myška: -9.10;9.64 -24° walk
+8545 myška: -8.93;9.56 -24° nap
+8654 ! way_shown -2.48;9.32 0
+8655 kuřátko: -2.48;9.32 -70° show note
+8770 myška: -8.87;9.57 12° walk
+8775 myška: -8.56;9.64 12° walk
+8780 myška: -8.25;9.71 12° walk
+8785 myška: -7.94;9.77 12° walk
+8790 myška: -7.63;9.84 12° walk
+8795 myška: -7.32;9.91 12° walk
+8800 myška: -7.01;9.98 12° walk
+8805 kuřátko: -2.48;9.32 -70° idle
+8805 myška: -7.01;9.98 180° sniff
+8850 myška: -7.01;9.98 0° sniff
+8900 myška: -7.01;9.98 180° sniff
+8905 pavouk: 8.00;-5.00 19° laze
+8945 myška: -7.01;9.98 180° idle
+8950 myška: -6.84;9.79 -48° walk
+8955 myška: -6.63;9.55 -48° walk
+8960 myška: -6.41;9.32 -48° walk
+8965 myška: -6.20;9.08 -48° walk
+8970 myška: -6.03;8.90 -48° sniff
+8995 myška: -6.07;8.95 128° walk
+9000 myška: -6.27;9.20 128° walk
+9005 myška: -6.46;9.44 128° walk
+9010 myška: -6.66;9.69 128° walk
+9015 myška: -6.82;9.89 128° eat
+9070 hra: web_meadow den 1 energie 0.54 srdíčka 3/3
+9070 nabídka: 
+9070 kuřátko: -2.71;9.32 -180° walk
+9075 kuřátko: -3.08;9.32 -180° walk
+9080 kuřátko: -3.45;9.31 -180° walk
+9085 kuřátko: -3.83;9.31 -180° walk
+9090 kuřátko: -4.20;9.31 -180° walk
+9095 kuřátko: -4.57;9.30 -180° walk
+9095 myška: -6.82;9.89 -15° idle
+9100 kuřátko: -4.95;9.30 -180° walk
+9100 myška: -6.82;9.89 -18° idle
+9105 kuřátko: -5.32;9.30 -180° walk
+9105 myška: -6.82;9.89 -22° idle
+9110 kuřátko: -5.69;9.30 -180° walk
+9110 myška: -6.82;9.89 -28° idle
+9115 kuřátko: -6.07;9.29 -180° walk
+9115 myška: -6.82;9.89 -39° idle
+9120 kuřátko: -6.44;9.29 -180° walk
+9120 myška: -6.82;9.89 -58° idle
+9125 kuřátko: -6.81;9.29 -180° walk
+9125 myška: -6.85;10.01 -81° walk
+9125 pavouk: 8.00;-5.00 19° sleep
+9130 kuřátko: -7.19;9.28 -180° walk
+9130 myška: -6.85;10.01 -115° idle
+9135 hra: web_meadow den 1 energie 0.53 srdíčka 3/3
+9135 kuřátko: -7.56;9.27 -178° walk
+9135 myška: -6.85;10.01 -134° idle
+9140 kuřátko: -7.93;9.26 -178° walk
+9140 myška: -6.85;10.01 -145° idle
+9145 kuřátko: -8.30;9.24 -178° walk
+9145 myška: -6.85;10.01 -152° idle
+9150 kuřátko: -8.68;9.23 -178° walk
+9150 myška: -6.85;10.01 -157° idle
+9155 kuřátko: -9.05;9.21 -178° walk
+9155 myška: -6.85;10.01 -160° idle
+9160 kuřátko: -9.42;9.20 -178° walk
+9160 myška: -6.85;10.01 -163° idle
+9165 kuřátko: -9.80;9.18 -178° walk
+9165 myška: -6.85;10.01 -164° idle
+9170 kuřátko: -10.17;9.17 -178° walk
+9170 myška: -6.85;10.01 -166° idle
+9175 kuřátko: -10.54;9.15 -178° walk
+9175 myška: -7.16;9.93 -165° walk
+9180 kuřátko: -10.92;9.14 -178° walk
+9180 myška: -7.47;9.85 -165° walk
+9185 kuřátko: -11.29;9.12 -178° walk
+9185 myška: -7.77;9.77 -165° walk
+9190 kuřátko: -11.66;9.11 -178° walk
+9190 myška: -8.08;9.69 -165° walk
+9195 kuřátko: -11.66;9.11 -178° idle
+9195 myška: -8.39;9.61 -165° walk
+9200 myška: -8.69;9.53 -165° walk
+9205 myška: -8.69;9.53 -165° sleep
+9210 kuřátko: -11.68;9.10 -178° jump sleep výška 0.36
+9215 kuřátko: -11.70;9.10 -178° jump sleep výška 0.75
+9220 kuřátko: -11.73;9.10 -178° jump sleep výška 0.90
+9225 kuřátko: -11.75;9.10 -178° jump sleep výška 0.79
+9230 kuřátko: -11.78;9.10 -178° jump sleep výška 0.44
+9234 ! landed -11.80;9.10 0
+9235 kuřátko: -11.80;9.10 -178° sleep sleep
+9315 hra: web_meadow den 2 energie 0.30 srdíčka 3/3
+9315 kuřátko: -11.63;9.13 11° walk worm
+9320 kuřátko: -11.20;9.21 11° walk worm
+9325 kuřátko: -10.77;9.23 0° walk worm
+9330 kuřátko: -10.34;9.23 0° walk
+9335 kuřátko: -9.91;9.23 0° walk
+9340 kuřátko: -9.48;9.21 -4° walk
+9345 kuřátko: -9.05;9.19 -4° walk worm
+9345 myška: -8.51;9.66 -165° walk
+9350 hra: web_meadow den 2 energie 0.29 srdíčka 3/3
+9350 kuřátko: -8.62;9.16 -4° walk worm
+9350 myška: -8.39;9.84 -165° walk
+9355 kuřátko: -8.19;9.12 -7° walk worm
+9355 myška: -8.38;9.86 -76° idle
+9360 kuřátko: -7.77;9.07 -7° walk
+9360 myška: -8.38;9.86 -52° idle
+9365 kuřátko: -7.34;9.02 -7° walk
+9365 myška: -8.38;9.86 -39° idle
+9370 kuřátko: -6.92;8.97 -7° walk
+9370 myška: -8.38;9.86 -31° idle
+9375 kuřátko: -6.49;8.92 -7° walk worm
+9375 myška: -8.38;9.86 -26° idle
+9380 kuřátko: -6.07;8.87 -7° walk worm
+9380 myška: -8.38;9.86 -23° idle
+9385 kuřátko: -5.65;8.82 -7° walk worm
+9385 myška: -8.38;9.86 -21° idle
+9390 kuřátko: -5.22;8.77 -7° walk
+9390 myška: -8.38;9.86 -19° idle
+9395 kuřátko: -4.80;8.72 -7° walk
+9395 myška: -8.38;9.86 -18° idle
+9400 kuřátko: -4.38;8.67 -7° walk
+9400 myška: -8.53;9.74 -139° walk
+9405 kuřátko: -3.96;8.62 -7° walk worm
+9405 myška: -8.72;9.57 -139° sleep
+9410 hra: web_meadow den 2 energie 0.28 srdíčka 3/3
+9410 kuřátko: -3.54;8.57 -7° walk worm
+9415 nabídka: dig
+9415 kuřátko: -3.12;8.52 -7° walk worm
+9420 kuřátko: -2.70;8.47 -7° walk
+9425 kuřátko: -2.53;8.45 -7° dig
+9435 kuřátko: -2.53;8.45 -7° dig worm
+9450 ! worm_found -2.53;8.45 0
+9450 hra: web_meadow den 2 energie 0.59 srdíčka 3/3
+9450 kuřátko: -2.53;8.45 -7° eat
+9455 kuřátko: -2.53;8.45 -7° eat worm
+9476 ! petted -2.53;8.45 0
+9480 hra: web_meadow den 2 energie 0.64 srdíčka 3/3
+9490 kuřátko: -2.53;8.45 -7° idle
+9525 kuřátko: -2.06;8.47 2° walk
+9530 kuřátko: -1.60;8.48 2° walk
+9530 myška: -8.72;9.57 -139° idle
+9535 nabídka: 
+9535 kuřátko: -1.13;8.50 2° walk
+9540 kuřátko: -0.67;8.40 -12° walk
+9545 kuřátko: -0.22;8.31 -12° walk
+9550 kuřátko: 0.24;8.21 -12° walk
+9555 kuřátko: 0.70;8.12 -12° walk
+9560 kuřátko: 1.15;8.02 -12° walk
+9565 kuřátko: 1.50;7.71 -42° walk
+9570 kuřátko: 1.84;7.39 -42° walk
+9575 hra: web_meadow den 2 energie 0.63 srdíčka 3/3
+9575 kuřátko: 2.19;7.08 -42° walk
+9580 kuřátko: 2.54;6.77 -42° walk
+9580 myška: -9.01;9.69 158° walk
+9585 kuřátko: 2.88;6.45 -42° walk
+9585 myška: -9.31;9.81 158° walk
+9590 kuřátko: 3.23;6.14 -42° walk
+9590 myška: -9.60;9.93 158° walk
+9595 kuřátko: 3.57;5.83 -42° walk
+9595 myška: -9.89;10.04 158° walk
+9600 kuřátko: 3.92;5.51 -42° walk
+9600 myška: -10.19;10.16 158° walk
+9605 kuřátko: 4.27;5.20 -42° walk
+9605 myška: -10.48;10.28 158° walk
+9610 kuřátko: 4.61;4.89 -42° walk
+9610 myška: -10.77;10.40 158° walk
+9615 kuřátko: 4.96;4.57 -42° walk
+9615 myška: -10.77;10.40 0° sniff
+9620 kuřátko: 5.30;4.26 -42° walk
+9625 kuřátko: 5.65;3.95 -42° walk
+9630 kuřátko: 5.99;3.63 -42° walk
+9630 pavouk: 8.00;-5.00 19° laze
+9635 kuřátko: 6.34;3.32 -42° walk
+9640 hra: web_meadow den 2 energie 0.62 srdíčka 3/3
+9640 kuřátko: 6.69;3.01 -42° walk
+9645 kuřátko: 7.03;2.69 -42° walk
+9650 kuřátko: 7.38;2.38 -42° walk
+9655 kuřátko: 7.72;2.07 -42° walk
+9660 kuřátko: 8.07;1.75 -42° walk
+9660 myška: -10.77;10.40 180° sniff
+9665 kuřátko: 8.42;1.44 -42° walk
+9670 ! tone_2 10.75;0.05 14
+9670 kuřátko: 8.76;1.13 -42° walk
+9675 kuřátko: 9.11;0.81 -42° walk
+9680 kuřátko: 9.45;0.50 -42° walk
+9685 kuřátko: 9.84;0.27 -14° walk
+9689 ! tone_5 12.44;-1.58 14
+9690 kuřátko: 9.84;0.27 -14° idle
+9708 ! tone_4 13.81;0.08 14
+9710 myška: -10.77;10.40 0° sniff
+9730 kuřátko: 10.02;0.23 -14° walk
+9731 ! jumped 10.02;0.23 0
+9735 hra: web_meadow den 2 energie 0.61 srdíčka 3/3
+9735 kuřátko: 10.24;0.17 -14° jump  výška 0.29
+9740 kuřátko: 10.46;0.12 -14° jump  výška 0.34
+9745 kuřátko: 10.67;0.07 -14° jump  výška 0.13
+9747 ! tone_2 10.75;0.05 14
+9747 ! landed 10.75;0.05 0
+9750 kuřátko: 10.75;0.05 -14° idle
+9755 myška: -10.77;10.40 0° idle
+9790 myška: -10.53;9.96 -60° walk
+9795 myška: -10.28;9.53 -60° walk
+9800 myška: -10.04;9.09 -60° walk
+9805 myška: -9.79;8.66 -60° walk
+9810 myška: -9.64;8.40 -60° sniff
+9835 myška: -9.52;8.43 14° walk
+9840 myška: -9.21;8.51 14° walk
+9845 myška: -8.90;8.59 14° walk
+9850 myška: -8.60;8.67 14° walk
+9855 myška: -8.29;8.75 14° walk
+9860 myška: -7.98;8.82 14° walk
+9865 myška: -7.68;8.90 14° walk
+9870 myška: -7.37;8.98 14° walk
+9875 myška: -7.06;9.06 14° walk
+9880 myška: -6.76;9.14 14° walk
+9885 myška: -6.45;9.22 14° walk
+9890 myška: -6.14;9.30 14° walk
+9895 myška: -5.84;9.38 14° walk
+9897 ! tone_5 12.44;-1.58 14
+9900 myška: -5.53;9.45 14° walk
+9905 myška: -5.22;9.53 14° walk
+9905 pavouk: 8.00;-5.00 19° sleep
+9910 myška: -4.92;9.61 14° walk
+9915 myška: -4.61;9.69 14° walk
+9916 ! tone_4 13.81;0.08 14
+9920 myška: -4.30;9.77 14° walk
+9925 myška: -4.00;9.85 14° walk
+9930 myška: -3.94;9.86 14° eat
+9939 ! jumped 10.88;-0.08 0
+9940 hra: web_meadow den 2 energie 0.60 srdíčka 3/3
+9940 kuřátko: 11.06;-0.25 -44° jump  výška 0.15
+9945 kuřátko: 11.52;-0.69 -44° jump  výška 0.36
+9950 kuřátko: 11.97;-1.12 -44° jump  výška 0.32
+9955 kuřátko: 12.42;-1.56 -44° jump  výška 0.02
+9956 ! tone_5 12.44;-1.58 14
+9956 ! landed 12.44;-1.58 0
+9960 kuřátko: 12.44;-1.58 -44° idle
+9962 ! petted 12.44;-1.58 0
+9965 hra: web_meadow den 2 energie 0.65 srdíčka 3/3
+9965 kuřátko: 12.44;-1.58 -44° enjoy pet
+10010 kuřátko: 12.44;-1.58 -44° idle
+10095 myška: -3.94;9.86 14° idle
+10100 myška: -4.41;9.70 -161° walk
+10105 myška: -4.88;9.54 -161° walk
+10106 ! tone_4 13.81;0.08 14
+10110 myška: -4.88;9.54 137° play
+10115 myška: -4.88;9.54 75° play
+10120 myška: -4.88;9.54 13° play
+10125 myška: -4.88;9.54 -49° play
+10128 ! jumped 12.56;-1.44 0
+10130 hra: web_meadow den 2 energie 0.64 srdíčka 3/3
+10130 kuřátko: 12.77;-1.18 50° jump  výška 0.22
+10130 myška: -4.88;9.54 -111° play
+10135 kuřátko: 13.12;-0.75 50° jump  výška 0.39
+10135 myška: -4.88;9.54 -173° play
+10140 kuřátko: 13.47;-0.33 50° jump  výška 0.31
+10140 myška: -4.88;9.54 124° play
+10145 ! tone_4 13.81;0.08 14
+10145 ! verse_done 13.81;0.08 14
+10145 ! landed 13.81;0.08 0
+10145 kuřátko: 13.81;0.08 50° enjoy note
+10145 myška: -4.88;9.54 62° play
+10150 myška: -4.88;9.54 0° play
+10155 myška: -4.88;9.54 -62° play
+10160 myška: -4.88;9.54 -124° play
+10165 myška: -4.88;9.54 174° play
+10170 myška: -4.88;9.54 112° play
+10175 myška: -4.88;9.54 50° play
+10180 kuřátko: 13.81;0.08 50° idle
+10180 myška: -4.88;9.54 -12° play
+10185 myška: -4.88;9.54 -49° play
+10189 ! tone_2 13.69;1.56 14
+10209 ! tone_5 15.34;-0.04 14
+10225 myška: -4.88;9.54 -49° idle
+10228 ! tone_7 15.32;-1.55 14
+10230 myška: -5.03;9.34 -126° walk
+10235 myška: -5.22;9.08 -126° walk
+10240 myška: -5.40;8.82 -126° walk
+10245 myška: -5.40;8.82 -126° sniff
+10248 ! tone_8 16.76;-1.42 14
+10265 myška: -5.40;8.82 -126° idle
+10270 ! jumped 13.79;0.27 0
+10270 hra: web_meadow den 2 energie 0.63 srdíčka 3/3
+10270 kuřátko: 13.79;0.34 95° jump  výška 0.09
+10270 myška: -5.65;9.02 142° walk
+10275 kuřátko: 13.76;0.69 95° jump  výška 0.37
+10275 myška: -5.90;9.21 142° walk
+10280 kuřátko: 13.73;1.04 95° jump  výška 0.40
+10280 myška: -6.15;9.41 142° walk
+10285 kuřátko: 13.70;1.40 95° jump  výška 0.18
+10285 myška: -6.40;9.61 142° walk
+10288 ! tone_2 13.69;1.56 14
+10288 ! landed 13.69;1.56 0
+10290 kuřátko: 13.69;1.56 95° idle
+10290 myška: -6.65;9.80 142° walk
+10295 myška: -6.80;9.92 142° eat
+10315 pavouk: 8.00;-5.00 19° laze
+10438 ! tone_5 15.34;-0.04 14
+10457 ! tone_7 15.32;-1.55 14
+10465 myška: -6.99;9.94 173° walk
+10470 myška: -7.30;9.98 173° walk
+10475 myška: -7.61;10.02 173° walk
+10477 ! tone_8 16.76;-1.42 14
+10480 myška: -7.93;10.07 173° walk
+10485 myška: -8.24;10.11 173° walk
+10490 myška: -8.56;10.15 173° walk
+10495 myška: -8.87;10.19 173° walk
+10499 ! jumped 13.82;1.43 0
+10500 hra: web_meadow den 2 energie 0.62 srdíčka 3/3
+10500 kuřátko: 13.99;1.27 -44° jump  výška 0.17
+10500 myška: -9.18;10.23 173° walk
+10505 kuřátko: 14.39;0.88 -44° jump  výška 0.41
+10505 myška: -9.50;10.27 173° walk
+10510 kuřátko: 14.79;0.49 -44° jump  výška 0.41
+10510 myška: -9.81;10.31 173° walk
+10515 kuřátko: 15.20;0.10 -44° jump  výška 0.15
+10515 myška: -10.13;10.35 173° walk
+10517 ! tone_5 15.34;-0.04 14
+10517 ! landed 15.34;-0.04 0
+10520 kuřátko: 15.34;-0.04 -44° idle
+10520 myška: -10.44;10.39 173° walk
+10525 myška: -10.75;10.43 173° walk
+10530 myška: -10.75;10.43 0° sniff
+10545 pavouk: 8.00;-5.00 19° sleep
+10575 myška: -10.75;10.43 180° sniff
+10625 myška: -10.75;10.43 0° sniff
+10667 ! tone_7 15.32;-1.55 14
+10670 myška: -10.75;10.43 0° idle
+10686 ! tone_8 16.76;-1.42 14
+10695 myška: -10.44;10.41 -4° walk
+10700 myška: -10.12;10.38 -4° walk
+10705 myška: -9.81;10.36 -4° walk
+10709 ! jumped 15.34;-0.23 0
+10710 hra: web_meadow den 2 energie 0.61 srdíčka 3/3
+10710 kuřátko: 15.34;-0.36 -91° jump  výška 0.17
+10710 myška: -9.49;10.33 -4° walk
+10715 kuřátko: 15.33;-0.71 -91° jump  výška 0.43
+10715 myška: -9.18;10.31 -4° walk
+10720 kuřátko: 15.33;-1.05 -91° jump  výška 0.43
+10720 myška: -8.86;10.29 -4° walk
+10725 kuřátko: 15.32;-1.40 -91° jump  výška 0.19
+10725 myška: -8.54;10.26 -4° walk
+10728 ! tone_7 15.32;-1.55 14
+10728 ! landed 15.32;-1.55 0
+10730 kuřátko: 15.32;-1.55 -91° idle
+10730 myška: -8.23;10.24 -4° walk
+10735 myška: -7.91;10.21 -4° walk
+10740 myška: -7.60;10.19 -4° walk
+10745 myška: -7.28;10.17 -4° walk
+10750 myška: -6.96;10.14 -4° walk
+10755 myška: -6.65;10.12 -4° walk
+10760 myška: -6.33;10.09 -4° walk
+10765 myška: -6.02;10.07 -4° walk
+10770 myška: -5.70;10.05 -4° walk
+10775 myška: -5.39;10.02 -4° walk
+10780 myška: -5.07;10.00 -4° walk
+10785 myška: -4.75;9.97 -4° walk
+10790 myška: -4.44;9.95 -4° walk
+10795 myška: -4.12;9.92 -4° walk
+10800 myška: -3.93;9.91 -4° nap
+10878 ! tone_8 16.76;-1.42 14
+10900 ! jumped 15.51;-1.53 0
+10900 hra: web_meadow den 2 energie 0.60 srdíčka 3/3
+10900 kuřátko: 15.57;-1.53 5° jump  výška 0.09
+10905 kuřátko: 15.89;-1.50 5° jump  výška 0.41
+10910 kuřátko: 16.21;-1.47 5° jump  výška 0.48
+10915 kuřátko: 16.52;-1.44 5° jump  výška 0.30
+10919 ! tone_8 16.76;-1.42 14
+10919 ! verse_done 16.76;-1.42 14
+10919 ! landed 16.76;-1.42 0
+10920 kuřátko: 16.76;-1.42 5° enjoy note
+10955 kuřátko: 16.76;-1.42 5° idle
+10955 pavouk: 8.00;-5.00 19° laze
+10963 ! tone_6 16.87;0.06 14
+10983 ! tone_3 15.16;1.42 14
+11002 ! tone_4 16.63;1.55 14
+11022 ! tone_5 18.10;1.45 14
+11025 myška: -3.99;9.88 -152° walk
+11030 myška: -4.27;9.73 -152° walk
+11035 myška: -4.55;9.58 -152° walk
+11040 myška: -4.83;9.44 -152° walk
+11041 ! tone_7 18.40;-0.08 14
+11045 myška: -5.11;9.29 -152° walk
+11050 myška: -5.39;9.14 -152° walk
+11055 myška: -5.56;9.05 -152° sniff
+11064 ! jumped 16.77;-1.23 0
+11065 hra: web_meadow den 2 energie 0.58 srdíčka 3/3
+11065 kuřátko: 16.78;-1.11 86° jump  výška 0.18
+11070 kuřátko: 16.81;-0.78 86° jump  výška 0.46
+11075 kuřátko: 16.83;-0.46 86° jump  výška 0.49
+11080 kuřátko: 16.85;-0.14 86° jump  výška 0.27
+11080 myška: -5.44;9.11 26° walk
+11084 ! tone_6 16.87;0.06 14
+11084 ! landed 16.87;0.06 0
+11085 kuřátko: 16.87;0.06 86° idle
+11085 myška: -5.16;9.24 26° walk
+11090 ! petted 16.87;0.06 0
+11090 hra: web_meadow den 2 energie 0.63 srdíčka 3/3
+11090 kuřátko: 16.87;0.06 86° enjoy pet
+11090 myška: -4.87;9.38 26° walk
+11095 myška: -4.59;9.52 26° walk
+11100 myška: -4.30;9.66 26° walk
+11105 myška: -4.02;9.79 26° walk
+11110 myška: -3.90;9.85 26° eat
+11140 kuřátko: 16.87;0.06 86° idle
+11234 ! tone_3 15.16;1.42 14
+11253 ! tone_4 16.63;1.55 14
+11273 ! tone_5 18.10;1.45 14
+11275 myška: -3.90;9.85 26° idle
+11280 myška: -4.16;9.84 -177° walk
+11285 myška: -4.47;9.82 -177° walk
+11290 myška: -4.79;9.80 -177° walk
+11292 ! tone_7 18.40;-0.08 14
+11295 myška: -5.10;9.79 -177° walk
+11300 myška: -5.42;9.77 -177° walk
+11300 pavouk: 8.00;-5.00 19° sleep
+11305 myška: -5.74;9.75 -177° walk
+11310 myška: -6.05;9.73 -177° walk
+11315 ! jumped 16.72;0.18 0
+11315 hra: web_meadow den 2 energie 0.62 srdíčka 3/3
+11315 kuřátko: 16.65;0.24 142° jump  výška 0.10
+11315 myška: -6.37;9.72 -177° walk
+11320 kuřátko: 16.27;0.54 142° jump  výška 0.44
+11320 myška: -6.62;9.70 -177° sniff
+11325 kuřátko: 15.89;0.84 142° jump  výška 0.53
+11330 kuřátko: 15.51;1.14 142° jump  výška 0.37
+11335 ! tone_3 15.16;1.42 14
+11335 ! landed 15.16;1.42 0
+11335 kuřátko: 15.16;1.42 142° idle
+11345 myška: -6.56;9.71 4° walk
+11350 myška: -6.24;9.73 4° walk
+11355 myška: -5.93;9.75 4° walk
+11360 myška: -5.61;9.77 4° walk
+11365 myška: -5.30;9.80 4° walk
+11370 myška: -4.98;9.82 4° walk
+11375 myška: -4.66;9.84 4° walk
+11380 myška: -4.35;9.86 4° walk
+11385 myška: -4.03;9.88 4° walk
+11390 myška: -3.91;9.89 4° eat
+11485 ! tone_4 16.63;1.55 14
+11504 ! tone_5 18.10;1.45 14
+11524 ! tone_7 18.40;-0.08 14
+11545 kuřátko: 15.35;1.44 5° walk
+11546 ! jumped 15.35;1.44 0
+11550 hra: web_meadow den 2 energie 0.61 srdíčka 3/3
+11550 kuřátko: 15.65;1.46 5° jump  výška 0.40
+11555 kuřátko: 15.96;1.49 5° jump  výška 0.55
+11555 myška: -3.91;9.89 4° idle
+11560 kuřátko: 16.26;1.52 5° jump  výška 0.45
+11560 myška: -4.16;9.90 178° walk
+11565 kuřátko: 16.57;1.54 5° jump  výška 0.10
+11565 myška: -4.48;9.91 178° walk
+11567 ! tone_4 16.63;1.55 14
+11567 ! landed 16.63;1.55 0
+11570 kuřátko: 16.63;1.55 5° idle
+11570 myška: -4.79;9.92 178° walk
+11575 myška: -5.11;9.94 178° walk
+11580 myška: -5.42;9.95 178° walk
+11585 myška: -5.74;9.96 178° walk
+11590 myška: -6.06;9.97 178° walk
+11595 myška: -6.37;9.98 178° walk
+11600 myška: -6.69;9.99 178° walk
+11605 myška: -6.75;9.99 0° sniff
+11650 myška: -6.75;9.99 180° sniff
+11700 myška: -6.75;9.99 0° sniff
+11717 ! tone_5 18.10;1.45 14
+11736 ! tone_7 18.40;-0.08 14
+11745 myška: -6.75;9.99 0° idle
+11759 ! jumped 16.82;1.54 0
+11760 hra: web_meadow den 2 energie 0.60 srdíčka 3/3
+11760 kuřátko: 16.94;1.53 -4° jump  výška 0.19
+11765 kuřátko: 17.24;1.51 -4° jump  výška 0.51
+11770 kuřátko: 17.53;1.49 -4° jump  výška 0.57
+11775 kuřátko: 17.83;1.47 -4° jump  výška 0.38
+11775 myška: -6.88;9.85 -131° walk
+11780 ! tone_5 18.10;1.45 14
+11780 ! landed 18.10;1.45 0
+11780 kuřátko: 18.10;1.45 -4° idle
+11780 myška: -7.09;9.61 -131° walk
+11780 pavouk: 8.00;-5.00 19° laze
+11785 myška: -7.29;9.37 -131° walk
+11790 myška: -7.50;9.13 -131° walk
+11795 myška: -7.71;8.89 -131° walk
+11800 myška: -7.92;8.65 -131° walk
+11805 myška: -8.08;8.46 -131° sniff
+11830 myška: -8.02;8.48 19° walk
+11835 myška: -7.72;8.58 19° walk
+11840 myška: -7.42;8.68 19° walk
+11845 myška: -7.12;8.79 19° walk
+11850 myška: -6.82;8.89 19° walk
+11855 myška: -6.52;8.99 19° walk
+11860 myška: -6.22;9.09 19° walk
+11865 myška: -5.92;9.19 19° walk
+11870 myška: -5.62;9.29 19° walk
+11875 myška: -5.32;9.39 19° walk
+11880 myška: -5.02;9.49 19° walk
+11885 myška: -4.72;9.59 19° walk
+11890 myška: -4.42;9.69 19° walk
+11895 myška: -4.12;9.79 19° walk
+11900 myška: -3.94;9.85 19° eat
+11930 ! tone_7 18.40;-0.08 14
+11950 kuřátko: 18.12;1.36 -79° walk
+11952 ! jumped 18.14;1.27 0
+11955 hra: web_meadow den 2 energie 0.59 srdíčka 3/3
+11955 kuřátko: 18.18;1.02 -79° jump  výška 0.36
+11960 kuřátko: 18.24;0.71 -79° jump  výška 0.58
+11965 kuřátko: 18.31;0.40 -79° jump  výška 0.55
+11970 kuřátko: 18.37;0.10 -79° jump  výška 0.27
+11973 ! tone_7 18.40;-0.08 14
+11973 ! song_done 18.40;-0.08 14
+11973 ! landed 18.40;-0.08 0
+11975 kuřátko: 18.40;-0.08 -79° enjoy joy
+12005 kuřátko: 18.59;-0.08 1° walk joy
+12010 kuřátko: 19.05;-0.07 1° walk joy
+12015 kuřátko: 19.52;-0.06 1° walk joy
+12020 kuřátko: 19.99;-0.05 1° walk joy
+12025 kuřátko: 20.45;-0.05 1° walk joy
+12030 kuřátko: 20.92;-0.04 1° walk joy
+12035 kuřátko: 21.39;-0.03 1° walk joy
+12040 kuřátko: 21.85;-0.02 1° walk joy
+12045 kuřátko: 22.32;-0.02 1° walk
+12048 ! wolf_whimpered 3.20;-1.50 12
+12050 hra: wolf_forest den 2 energie 0.59 srdíčka 3/3
+12050 skutky: 3 saw_forest
+12050 kuřátko: -17.18;0.12 -40° walk
+12050 vlk v pasti: 3.20;-1.50 175° trapped fish
+12055 kuřátko: -16.82;-0.18 -40° walk
+12055 vlk v pasti: 3.20;-1.50 176° trapped fish
+12060 hra: wolf_forest den 2 energie 0.58 srdíčka 3/3
+12060 kuřátko: -16.46;-0.47 -40° walk
+12060 vlk v pasti: 3.20;-1.50 177° trapped fish
+12065 kuřátko: -16.11;-0.77 -40° walk
+12065 vlk v pasti: 3.20;-1.50 178° trapped fish
+12070 kuřátko: -15.75;-1.07 -40° walk
+12070 vlk v pasti: 3.20;-1.50 179° trapped fish
+12075 kuřátko: -15.39;-1.36 -40° walk
+12075 vlk v pasti: 3.20;-1.50 180° trapped fish
+12080 kuřátko: -15.03;-1.66 -40° walk
+12080 vlk v pasti: 3.20;-1.50 -179° trapped fish
+12085 kuřátko: -14.67;-1.96 -40° walk
+12090 kuřátko: -14.31;-2.26 -40° walk
+12090 vlk v pasti: 3.20;-1.50 -178° trapped fish
+12095 kuřátko: -13.95;-2.55 -40° walk
+12095 vlk v pasti: 3.20;-1.50 -176° trapped fish
+12100 kuřátko: -13.59;-2.85 -40° walk
+12100 vlk v pasti: 3.20;-1.50 -175° trapped fish
+12105 kuřátko: -13.23;-3.15 -40° walk
+12105 vlk v pasti: 3.20;-1.50 -174° trapped fish
+12107 ! bush_rustled -8.50;-6.20 8
+12110 nabídka: push
+12110 kuřátko: -12.87;-3.45 -40° walk
+12110 vlk v pasti: 3.20;-1.50 -173° trapped fish
+12115 kuřátko: -12.43;-3.60 -14° walk
+12115 vlk v pasti: 3.20;-1.50 -172° trapped fish
+12120 kuřátko: -11.98;-3.71 -14° walk
+12125 hra: wolf_forest den 2 energie 0.57 srdíčka 3/3
+12125 kuřátko: -11.53;-3.83 -14° walk
+12125 vlk v pasti: 3.20;-1.50 -171° trapped fish
+12130 nabídka: 
+12130 kuřátko: -11.08;-3.94 -14° walk
+12130 vlk v pasti: 3.20;-1.50 -170° trapped fish
+12135 kuřátko: -10.63;-4.06 -14° walk
+12140 kuřátko: -10.17;-4.17 -14° walk
+12140 vlk v pasti: 3.20;-1.50 -169° trapped fish
+12145 kuřátko: -9.72;-4.29 -14° walk
+12145 vlk v pasti: 3.20;-1.50 -168° trapped fish
+12150 nabídka: cut
+12150 kuřátko: -9.27;-4.40 -14° walk
+12150 vlk v pasti: 3.20;-1.50 -167° trapped fish
+12155 kuřátko: -8.82;-4.52 -14° walk
+12155 vlk v pasti: 3.20;-1.50 -166° trapped fish
+12160 kuřátko: -8.73;-4.54 -82° cut
+12175 ! branch_cut -8.73;-4.54 0
+12175 ! rod_made -8.73;-4.54 0
+12175 ! sickle_broke -8.73;-4.54 0
+12175 věci: key rod
+12175 skutky: 4 branch_cut
+12175 nabídka: 
+12175 kuřátko: -8.73;-4.54 90° enjoy rod
+12215 kuřátko: -8.42;-4.33 35° walk rod
+12220 kuřátko: -7.99;-4.15 23° walk rod
+12220 vlk v pasti: 3.20;-1.50 -167° trapped fish
+12225 kuřátko: -7.56;-3.97 23° walk rod
+12229 ! wolf_whimpered 3.20;-1.50 12
+12230 kuřátko: -7.14;-3.76 31° walk rod
+12230 vlk v pasti: 3.20;-1.50 -168° trapped fish
+12235 kuřátko: -6.74;-3.53 28° walk rod
+12240 kuřátko: -6.32;-3.33 22° walk rod
+12240 vlk v pasti: 3.20;-1.50 -169° trapped fish
+12245 hra: wolf_forest den 2 energie 0.56 srdíčka 3/3
+12245 kuřátko: -5.89;-3.15 22° walk rod
+12245 vlk v pasti: 3.20;-1.50 -170° trapped fish
+12250 kuřátko: -5.45;-2.98 22° walk rod
+12255 kuřátko: -5.02;-2.81 23° walk
+12255 vlk v pasti: 3.20;-1.50 -171° trapped fish
+12260 kuřátko: -4.59;-2.63 22° walk
+12260 vlk v pasti: 3.20;-1.50 -172° trapped fish
+12265 kuřátko: -4.15;-2.46 22° walk
+12265 vlk v pasti: 3.20;-1.50 -173° trapped fish
+12270 kuřátko: -3.72;-2.28 22° walk
+12270 vlk v pasti: 3.20;-1.50 -174° trapped fish
+12275 kuřátko: -3.29;-2.11 22° walk
+12275 vlk v pasti: 3.20;-1.50 -175° trapped fish
+12280 kuřátko: -2.85;-1.94 22° walk
+12280 vlk v pasti: 3.20;-1.50 -176° trapped fish
+12285 kuřátko: -2.42;-1.76 22° walk
+12285 vlk v pasti: 3.20;-1.50 -177° trapped fish
+12290 kuřátko: -1.99;-1.59 22° walk
+12290 vlk v pasti: 3.20;-1.50 -179° trapped fish
+12295 kuřátko: -1.55;-1.42 22° walk
+12295 vlk v pasti: 3.20;-1.50 179° trapped fish
+12300 kuřátko: -1.12;-1.25 22° walk
+12300 vlk v pasti: 3.20;-1.50 177° trapped fish
+12305 kuřátko: -0.69;-1.07 22° walk
+12305 vlk v pasti: 3.20;-1.50 174° trapped fish
+12310 hra: wolf_forest den 2 energie 0.55 srdíčka 3/3
+12310 kuřátko: -0.25;-0.90 22° walk
+12310 vlk v pasti: 3.20;-1.50 170° trapped fish
+12312 ! wolf_growled 3.20;-1.50 6
+12315 kuřátko: -0.08;-0.83 -12° startle alert
+12315 vlk v pasti: 3.20;-1.50 168° growl fish
+12330 kuřátko: 0.35;-0.66 22° walk alert
+12330 vlk v pasti: 3.20;-1.50 164° growl fish
+12335 kuřátko: 0.79;-0.50 12° walk alert
+12335 vlk v pasti: 3.20;-1.50 157° growl fish
+12340 kuřátko: 1.25;-0.41 12° walk alert
+12340 vlk v pasti: 3.20;-1.50 151° growl fish
+12345 kuřátko: 1.68;-0.25 8° walk
+12345 vlk v pasti: 3.20;-1.50 141° growl fish
+12350 kuřátko: 2.14;-0.18 9° walk
+12350 vlk v pasti: 3.20;-1.50 129° bite fish
+12355 kuřátko: 2.23;-0.17 9° idle
+12355 vlk v pasti: 3.20;-1.50 126° bite fish
+12356 ! bitten 3.20;-1.50 6
+12356 ! heart_lost 2.23;-0.17 0
+12360 hra: wolf_forest den 2 energie 0.55 srdíčka 2/3
+12360 kuřátko: 2.13;-0.02 90° cry  výška 0.46
+12365 kuřátko: 2.00;0.16 90° cry  výška 0.80
+12370 kuřátko: 1.87;0.34 90° cry  výška 0.90
+12370 vlk v pasti: 3.20;-1.50 126° growl fish
+12375 kuřátko: 1.74;0.52 90° cry  výška 0.74
+12380 kuřátko: 1.60;0.70 90° cry  výška 0.34
+12383 ! landed 1.53;0.81 0
+12385 kuřátko: 1.53;0.81 90° cry
+12390 kuřátko: 1.61;0.76 -30° walk
+12390 vlk v pasti: 3.20;-1.50 125° growl fish
+12395 kuřátko: 2.01;0.52 -30° walk
+12395 vlk v pasti: 3.20;-1.50 120° growl fish
+12400 kuřátko: 2.42;0.29 -30° walk
+12400 vlk v pasti: 3.20;-1.50 114° growl fish
+12405 kuřátko: 2.82;0.05 -30° walk
+12405 vlk v pasti: 3.20;-1.50 104° growl fish
+12410 kuřátko: 2.82;0.05 -30° cry
+12415 kuřátko: 2.82;0.05 -30° idle
+12420 vlk v pasti: 3.20;-1.50 104° bite fish
+12424 ! bitten 3.20;-1.50 6
+12424 ! heart_lost 2.82;0.05 0
+12425 hra: wolf_forest den 2 energie 0.55 srdíčka 1/3
+12425 kuřátko: 2.81;0.10 90° cry  výška 0.13
+12430 kuřátko: 2.75;0.33 90° cry  výška 0.62
+12435 kuřátko: 2.69;0.57 90° cry  výška 0.87
+12440 kuřátko: 2.63;0.80 90° cry  výška 0.87
+12440 vlk v pasti: 3.20;-1.50 104° growl fish
+12445 kuřátko: 2.57;1.04 90° cry  výška 0.61
+12450 kuřátko: 2.52;1.27 90° cry  výška 0.11
+12451 ! landed 2.51;1.31 0
+12455 kuřátko: 2.51;1.31 90° cry
+12460 kuřátko: 2.66;1.08 -56° walk
+12460 vlk v pasti: 3.20;-1.50 102° growl fish
+12465 kuřátko: 2.93;0.70 -56° walk
+12465 vlk v pasti: 3.20;-1.50 97° growl fish
+12470 kuřátko: 3.19;0.31 -56° walk
+12470 vlk v pasti: 3.20;-1.50 90° growl fish
+12475 kuřátko: 3.35;0.08 -56° cry
+12475 vlk v pasti: 3.20;-1.50 85° growl fish
+12480 kuřátko: 3.35;0.08 -56° idle
+12485 vlk v pasti: 3.20;-1.50 85° bite fish
+12492 ! bitten 3.20;-1.50 6
+12492 ! heart_lost 3.35;0.08 0
+12495 hra: wolf_forest den 2 energie 0.55 srdíčka 0/3
+12495 kuřátko: 3.37;0.23 90° cry  výška 0.36
+12500 kuřátko: 3.39;0.47 90° cry  výška 0.75
+12505 kuřátko: 3.41;0.71 90° cry  výška 0.90
+12505 vlk v pasti: 3.20;-1.50 85° idle fish
+12510 kuřátko: 3.43;0.95 90° cry  výška 0.79
+12515 kuřátko: 3.46;1.19 90° cry  výška 0.44
+12520 kuřátko: 3.48;1.37 90° cry
+12570 hra: wolf_forest den 3 energie 1.00 srdíčka 3/3
+12570 věci: key sickle
+12570 skutky: 3 saw_forest
+12570 kuřátko: -17.40;0.30 90° idle
+12570 vlk v pasti: 3.20;-1.50 143° trapped fish
+12571 ! wolf_whimpered 3.20;-1.50 12
+12575 kuřátko: -17.04;0.00 -40° walk
+12575 vlk v pasti: 3.20;-1.50 176° trapped fish
+12580 kuřátko: -16.68;-0.29 -40° walk
+12580 vlk v pasti: 3.20;-1.50 177° trapped fish
+12585 kuřátko: -16.32;-0.59 -40° walk
+12590 kuřátko: -15.96;-0.89 -40° walk
+12590 vlk v pasti: 3.20;-1.50 178° trapped fish
+12595 kuřátko: -15.60;-1.19 -40° walk
+12595 vlk v pasti: 3.20;-1.50 179° trapped fish
+12600 kuřátko: -15.24;-1.48 -40° walk
+12600 vlk v pasti: 3.20;-1.50 180° trapped fish
+12605 hra: wolf_forest den 3 energie 0.99 srdíčka 3/3
+12605 kuřátko: -14.88;-1.78 -40° walk
+12605 vlk v pasti: 3.20;-1.50 -179° trapped fish
+12610 kuřátko: -14.52;-2.08 -40° walk
+12610 vlk v pasti: 3.20;-1.50 -178° trapped fish
+12615 kuřátko: -14.16;-2.38 -40° walk
+12615 vlk v pasti: 3.20;-1.50 -177° trapped fish
+12620 kuřátko: -13.80;-2.67 -40° walk
+12620 vlk v pasti: 3.20;-1.50 -176° trapped fish
+12625 kuřátko: -13.44;-2.97 -40° walk
+12625 vlk v pasti: 3.20;-1.50 -175° trapped fish
+12630 ! bush_rustled -8.50;-6.20 8
+12630 kuřátko: -13.08;-3.27 -40° walk
+12630 vlk v pasti: 3.20;-1.50 -174° trapped fish
+12635 nabídka: push
+12635 kuřátko: -12.71;-3.53 -14° walk
+12635 vlk v pasti: 3.20;-1.50 -173° trapped fish
+12640 kuřátko: -12.25;-3.64 -14° walk
+12640 vlk v pasti: 3.20;-1.50 -172° trapped fish
+12645 kuřátko: -11.80;-3.76 -14° walk
+12645 vlk v pasti: 3.20;-1.50 -171° trapped fish
+12650 kuřátko: -11.35;-3.87 -14° walk
+12655 nabídka: 
+12655 kuřátko: -10.90;-3.99 -14° walk
+12655 vlk v pasti: 3.20;-1.50 -170° trapped fish
+12660 kuřátko: -10.44;-4.10 -14° walk
+12660 vlk v pasti: 3.20;-1.50 -169° trapped fish
+12665 kuřátko: -9.99;-4.22 -14° walk
+12665 vlk v pasti: 3.20;-1.50 -168° trapped fish
+12670 hra: wolf_forest den 3 energie 0.98 srdíčka 3/3
+12670 nabídka: cut
+12670 kuřátko: -9.54;-4.34 -14° walk
+12670 vlk v pasti: 3.20;-1.50 -167° trapped fish
+12675 kuřátko: -9.09;-4.45 -14° walk
+12675 vlk v pasti: 3.20;-1.50 -166° trapped fish
+12680 kuřátko: -8.73;-4.54 -82° cut
+12698 ! branch_cut -8.73;-4.54 0
+12698 ! rod_made -8.73;-4.54 0
+12698 ! sickle_broke -8.73;-4.54 0
+12700 věci: key rod
+12700 skutky: 4 branch_cut
+12700 nabídka: 
+12700 kuřátko: -8.73;-4.54 90° enjoy rod
+12735 kuřátko: -8.69;-4.46 67° walk rod
+12740 kuřátko: -8.51;-4.03 67° walk rod
+12740 vlk v pasti: 3.20;-1.50 -168° trapped fish
+12745 kuřátko: -8.33;-3.59 67° walk rod
+12745 vlk v pasti: 3.20;-1.50 -170° trapped fish
+12750 kuřátko: -8.15;-3.16 67° walk rod
+12750 vlk v pasti: 3.20;-1.50 -172° trapped fish
+12752 ! wolf_whimpered 3.20;-1.50 12
+12755 kuřátko: -7.97;-2.73 67° walk rod
+12755 vlk v pasti: 3.20;-1.50 -174° trapped fish
+12760 kuřátko: -7.80;-2.30 67° walk rod
+12760 vlk v pasti: 3.20;-1.50 -176° trapped fish
+12765 kuřátko: -7.62;-1.87 67° walk rod
+12765 vlk v pasti: 3.20;-1.50 -178° trapped fish
+12770 kuřátko: -7.44;-1.44 67° walk rod
+12770 vlk v pasti: 3.20;-1.50 180° trapped fish
+12775 kuřátko: -7.26;-1.01 67° walk rod
+12775 vlk v pasti: 3.20;-1.50 177° trapped fish
+12780 kuřátko: -7.08;-0.58 67° walk
+12780 vlk v pasti: 3.20;-1.50 175° trapped fish
+12785 kuřátko: -6.90;-0.15 67° walk
+12785 vlk v pasti: 3.20;-1.50 172° trapped fish
+12790 hra: wolf_forest den 3 energie 0.97 srdíčka 3/3
+12790 kuřátko: -6.72;0.29 67° walk
+12790 vlk v pasti: 3.20;-1.50 170° trapped fish
+12795 kuřátko: -6.54;0.72 67° walk
+12795 vlk v pasti: 3.20;-1.50 167° trapped fish
+12800 kuřátko: -6.36;1.15 67° walk
+12800 vlk v pasti: 3.20;-1.50 165° trapped fish
+12805 kuřátko: -6.19;1.58 67° walk
+12805 vlk v pasti: 3.20;-1.50 162° trapped fish
+12810 kuřátko: -6.01;2.01 67° walk
+12810 vlk v pasti: 3.20;-1.50 159° trapped fish
+12815 kuřátko: -5.83;2.44 67° walk
+12815 vlk v pasti: 3.20;-1.50 156° trapped fish
+12820 kuřátko: -5.65;2.87 67° walk
+12820 vlk v pasti: 3.20;-1.50 154° trapped fish
+12825 kuřátko: -5.47;3.30 67° walk
+12825 vlk v pasti: 3.20;-1.50 151° trapped fish
+12830 kuřátko: -5.29;3.73 67° walk
+12830 vlk v pasti: 3.20;-1.50 148° trapped fish
+12835 kuřátko: -5.11;4.16 67° walk
+12835 vlk v pasti: 3.20;-1.50 146° trapped fish
+12840 kuřátko: -4.93;4.60 67° walk
+12840 vlk v pasti: 3.20;-1.50 143° trapped fish
+12845 nabídka: rod
+12845 kuřátko: -4.76;5.03 67° walk
+12845 vlk v pasti: 3.20;-1.50 141° trapped fish
+12849 ! line_cast -4.65;5.28 0
+12850 nabídka: 
+12850 kuřátko: -4.65;5.28 58° fish
+12850 vlk v pasti: 3.20;-1.50 139° trapped fish
+12912 ! fish_bites -3.65;6.88 0
+12915 nabídka: bite
+12922 ! fish_tugged -3.65;6.88 0
+12925 nabídka: 
+12933 ! wolf_whimpered 3.20;-1.50 12
+12997 ! fish_bites -3.65;6.88 0
+13000 nabídka: bite
+13007 ! fish_tugged -3.65;6.88 0
+13010 nabídka: 
+13048 ! fish_bites -3.65;6.88 0
+13050 nabídka: bite
+13058 ! fish_caught -3.65;6.88 0
+13060 věci: key rod fish
+13060 nabídka: 
+13060 kuřátko: -4.65;5.28 90° enjoy fish
+13095 hra: wolf_forest den 3 energie 0.96 srdíčka 3/3
+13095 kuřátko: -4.50;5.17 -37° walk fish
+13100 kuřátko: -4.12;4.90 -37° walk fish
+13105 kuřátko: -3.75;4.62 -37° walk fish
+13110 kuřátko: -3.37;4.34 -37° walk fish
+13110 vlk v pasti: 3.20;-1.50 138° trapped fish
+13114 ! wolf_whimpered 3.20;-1.50 12
+13115 kuřátko: -3.00;4.06 -37° walk fish
+13120 kuřátko: -2.62;3.79 -37° walk fish
+13125 kuřátko: -2.25;3.51 -37° walk fish
+13125 vlk v pasti: 3.20;-1.50 137° trapped fish
+13130 kuřátko: -1.87;3.23 -37° walk fish
+13135 kuřátko: -1.50;2.95 -37° walk fish
+13140 kuřátko: -1.12;2.67 -37° walk fish
+13140 vlk v pasti: 3.20;-1.50 136° trapped fish
+13145 kuřátko: -0.75;2.40 -37° walk fish
+13145 vlk v pasti: 3.20;-1.50 135° trapped fish
+13150 kuřátko: -0.37;2.12 -37° walk
+13155 kuřátko: 0.00;1.84 -37° walk
+13155 vlk v pasti: 3.20;-1.50 134° trapped fish
+13160 hra: wolf_forest den 3 energie 0.95 srdíčka 3/3
+13160 nabídka: fish
+13160 kuřátko: 0.38;1.56 -37° walk
+13160 vlk v pasti: 3.20;-1.50 133° trapped fish
+13165 kuřátko: 0.45;1.51 -48° throw
+13165 vlk v pasti: 3.20;-1.50 132° trapped fish
+13175 ! fish_thrown 0.45;1.51 0
+13175 věci: key
+13175 skutky: 5 wolf_fed
+13175 nabídka: 
+13175 kuřátko: 0.45;1.51 -48° idle
+13193 ! wolf_eats 3.20;-1.50 6
+13195 vlk v pasti: 3.20;-1.50 132° eat
+13272 ! wolf_calmed 3.20;-1.50 12
+13275 kuřátko: 0.45;1.51 -48° enjoy joy
+13275 vlk v pasti: 3.20;-1.50 132° calm key
+13295 kuřátko: 0.85;1.26 -32° walk joy
+13295 vlk v pasti: 3.20;-1.50 130° calm key
+13300 kuřátko: 1.25;1.02 -32° walk joy
+13300 vlk v pasti: 3.20;-1.50 128° calm key
+13305 kuřátko: 1.64;0.77 -32° walk joy
+13305 vlk v pasti: 3.20;-1.50 124° calm key
+13310 kuřátko: 2.04;0.52 -32° walk joy
+13310 vlk v pasti: 3.20;-1.50 120° calm key
+13315 nabídka: key
+13315 kuřátko: 2.43;0.28 -32° walk joy
+13315 vlk v pasti: 3.20;-1.50 113° calm key
+13320 kuřátko: 2.83;0.03 -32° walk joy
+13320 vlk v pasti: 3.20;-1.50 104° calm key
+13325 kuřátko: 3.23;-0.22 -32° walk joy
+13325 vlk v pasti: 3.20;-1.50 89° calm key
+13330 kuřátko: 3.62;-0.46 -32° walk joy
+13330 vlk v pasti: 3.20;-1.50 68° calm key
+13335 ! key_turned 3.94;-0.66 0
+13335 kuřátko: 3.94;-0.66 -131° open
+13335 vlk v pasti: 3.20;-1.50 49° calm key
+13365 ! trap_opened 3.20;-1.50 8
+13365 věci: 
+13365 skutky: 6 trap_open
+13365 nabídka: 
+13365 kuřátko: 3.94;-0.66 -131° enjoy joy
+13365 vlk: 3.20;-1.50 143° cheer
+13365 vlk v pasti: není
+13366 ! friend_came_out 9.60;-7.70 16
+13370 druhé: 9.66;-7.47 74° jump  výška 0.46
+13370 vlk: 2.42;-0.88 142° run
+13375 druhé: 9.74;-7.19 74° jump  výška 0.80
+13375 vlk: 2.14;-0.66 0° cheer
+13380 druhé: 9.82;-6.90 74° jump  výška 0.90
+13385 druhé: 9.90;-6.62 74° jump  výška 0.74
+13390 druhé: 9.98;-6.34 74° jump  výška 0.34
+13391 ! wolf_cheered 2.14;-0.66 14
+13395 druhé: 9.58;-5.77 138° walk
+13400 druhé: 8.47;-4.77 138° walk
+13405 druhé: 7.36;-3.76 138° walk
+13410 druhé: 6.30;-2.80 138° walk
+13414 ! friend_met 5.80;-2.35 8
+13415 ! wolf_cheered 2.14;-0.66 14
+13415 kuřátko: 3.94;-0.66 -42° enjoy joy
+13415 druhé: 5.71;-2.27 138° enjoy joy
+13420 druhé: 5.42;-2.00 138° enjoy joy
+13425 druhé: 5.35;-1.94 138° enjoy joy
+13450 druhé: 5.32;-1.91 138° walk joy
+13455 druhé: 5.21;-1.81 138° walk joy
+13460 druhé: 5.11;-1.72 138° walk joy
+13465 druhé: 5.07;-1.69 138° enjoy joy
+13495 kuřátko: 3.94;-0.66 -42° idle
+13495 druhé: 5.07;-1.69 138° idle
+13525 vlk: 2.14;-0.66 0° calm whistle
+13550 vlk: 2.14;-0.66 0° give whistle
+13571 ! whistle_given 3.94;-0.66 14
+13575 věci: whistle
+13575 skutky: 7 wolf_free
+13575 kuřátko: 3.94;-0.66 -180° enjoy whistle
+13575 druhé: 5.07;-1.69 161° enjoy
+13575 vlk: 2.14;-0.66 0° give
+13595 vlk: 2.14;-0.66 0° cheer
+13610 kuřátko: 4.31;-0.63 5° walk whistle
+13610 vlk: 2.14;-0.66 1° cheer
+13615 kuřátko: 4.78;-0.59 5° walk whistle
+13615 druhé: 5.07;-1.67 85° walk
+13620 kuřátko: 5.24;-0.56 5° walk whistle
+13620 druhé: 5.07;-1.67 85° enjoy
+13620 vlk: 2.14;-0.66 2° cheer
+13625 hra: wolf_forest den 3 energie 0.94 srdíčka 3/3
+13625 kuřátko: 5.71;-0.52 5° walk whistle
+13630 kuřátko: 6.17;-0.48 5° walk whistle
+13630 vlk: 2.14;-0.66 3° cheer
+13635 kuřátko: 6.64;-0.44 5° walk whistle
+13635 druhé: 5.16;-1.60 38° walk
+13640 kuřátko: 7.10;-0.40 5° walk whistle
+13640 druhé: 5.43;-1.42 31° walk
+13640 vlk: 1.54;-0.60 174° run
+13645 kuřátko: 7.57;-0.37 5° walk whistle
+13645 druhé: 5.76;-1.24 26° walk
+13645 vlk: 0.55;-0.50 174° run
+13650 kuřátko: 8.03;-0.33 5° walk whistle
+13650 druhé: 6.14;-1.08 22° walk
+13650 vlk: -0.45;-0.40 174° run
+13655 kuřátko: 8.50;-0.29 5° walk whistle
+13655 druhé: 6.54;-0.94 18° walk
+13655 vlk: -1.44;-0.30 174° run
+13660 kuřátko: 8.96;-0.25 5° walk whistle
+13660 druhé: 6.96;-0.81 16° walk
+13660 vlk: -2.44;-0.21 174° run
+13665 nabídka: push
+13665 kuřátko: 9.43;-0.22 5° walk
+13665 druhé: 7.40;-0.70 13° walk
+13665 vlk: -3.43;-0.11 174° run
+13670 kuřátko: 9.89;-0.18 5° walk
+13670 druhé: 7.84;-0.60 12° walk
+13670 vlk: -4.43;-0.01 174° run
+13675 nabídka: 
+13675 kuřátko: 10.36;-0.14 5° walk
+13675 druhé: 8.29;-0.52 10° walk
+13675 vlk: není
+13680 kuřátko: 10.82;-0.10 5° walk
+13680 druhé: 8.75;-0.44 9° walk
+13685 kuřátko: 11.29;-0.06 5° walk
+13685 druhé: 9.21;-0.37 8° walk
+13690 hra: wolf_forest den 3 energie 0.93 srdíčka 3/3
+13690 kuřátko: 11.75;-0.03 5° walk
+13690 druhé: 9.67;-0.31 8° walk
+13695 kuřátko: 12.22;0.01 5° walk
+13695 druhé: 10.13;-0.25 7° walk
+13700 kuřátko: 12.68;0.05 5° walk
+13700 druhé: 10.59;-0.19 7° walk
+13705 kuřátko: 13.15;0.09 5° walk
+13705 druhé: 11.06;-0.14 6° walk
+13710 kuřátko: 13.61;0.12 5° walk
+13710 druhé: 11.52;-0.09 6° walk
+13715 kuřátko: 14.08;0.16 5° walk
+13715 druhé: 11.98;-0.05 6° walk
+13720 kuřátko: 14.54;0.20 5° walk
+13720 druhé: 12.45;-0.00 5° walk
+13725 kuřátko: 15.01;0.24 5° walk
+13725 druhé: 12.91;0.04 5° walk
+13730 kuřátko: 15.47;0.28 5° walk
+13730 druhé: 13.38;0.09 5° walk
+13735 kuřátko: 15.94;0.31 5° walk
+13735 druhé: 13.84;0.13 5° walk
+13740 hra: bear_forest den 3 energie 0.93 srdíčka 3/3
+13740 kuřátko: -18.86;0.18 -40° walk
+13740 druhé: -20.20;-0.20 5° idle
+13740 medvěd: 0.00;-1.30 180° sleep sleep
+13745 kuřátko: -18.50;-0.12 -40° walk
+13750 kuřátko: -18.15;-0.43 -40° walk
+13750 druhé: -20.03;-0.21 -6° walk
+13755 hra: bear_forest den 3 energie 0.92 srdíčka 3/3
+13755 kuřátko: -17.79;-0.73 -40° walk
+13755 druhé: -19.70;-0.28 -13° walk
+13760 kuřátko: -17.44;-1.03 -40° walk
+13760 druhé: -19.34;-0.38 -19° walk
+13765 kuřátko: -17.08;-1.33 -40° walk
+13765 druhé: -18.96;-0.53 -23° walk
+13769 ! feather_found -16.80;-1.57 8
+13770 věci: whistle feather
+13770 skutky: 8 feather_found
+13770 kuřátko: -16.80;-1.57 90° gaze photo
+13770 druhé: -18.58;-0.71 -26° gaze
+13775 druhé: -18.47;-0.76 -26° gaze
+13820 kuřátko: -16.58;-1.88 -55° walk photo
+13820 druhé: -18.22;-0.90 -31° walk
+13825 kuřátko: -16.31;-2.26 -55° walk photo
+13825 druhé: -17.93;-1.10 -36° walk
+13830 kuřátko: -16.04;-2.64 -55° walk photo
+13830 druhé: -17.61;-1.34 -36° walk
+13835 kuřátko: -16.04;-2.64 -55° gaze photo
+13835 druhé: -17.38;-1.50 -36° walk
+13840 druhé: -17.26;-1.58 -36° walk
+13845 druhé: -17.20;-1.63 -36° gaze
+13845 načteno: {"chick_name":"","day":3.0,"deeds":["mouse_free","leaves_cleared","saw_forest","branch_cut","wolf_fed","trap_open","wolf_free","feather_found"],"difficulty":"easy","energy":0.92,"flight_skill":0.0,"frog_verses":3.0,"has_eaten":false,"has_stick":false,"hearts":3.0,"is_rainbow":false,"jump_skill":0.36,"key_given":true,"map":"bear_forest","meadow_cuts":3.0,"most_hearts":3.0,"nest_shown":true,"nights_outside":0.0,"quest_solved":true,"rocks_seed":1.0,"sickle_taken":true,"spider_home":true,"stick_given":true,"stick_x":6.0,"stick_y":-2.4,"stone_tries":8.0,"stump_open":true,"things":["whistle","feather"],"water_cups":3.0,"web_cuts":3.0}
+13850 kuřátko: -18.59;0.08 -28° walk
+13850 druhé: -17.59;0.86 79° idle
+13855 kuřátko: -18.17;-0.13 -28° walk
+13860 kuřátko: -17.76;-0.35 -28° walk
+13865 kuřátko: -17.34;-0.54 -23° walk
+13870 kuřátko: -16.91;-0.73 -23° walk
+13875 kuřátko: -16.48;-0.91 -23° walk
+13875 druhé: -17.50;0.70 -58° walk
+13880 kuřátko: -16.05;-1.09 -22° walk
+13880 druhé: -17.29;0.43 -51° walk
+13885 kuřátko: -15.61;-1.26 -22° walk
+13885 druhé: -17.04;0.15 -45° walk
+13890 kuřátko: -15.18;-1.44 -22° walk
+13890 druhé: -16.73;-0.12 -40° walk
+13895 hra: bear_forest den 3 energie 0.91 srdíčka 3/3
+13895 kuřátko: -14.74;-1.59 -13° walk
+13895 druhé: -16.40;-0.38 -36° walk
+13900 kuřátko: -14.29;-1.69 -13° walk
+13900 druhé: -16.04;-0.61 -32° walk
+13905 kuřátko: -13.83;-1.80 -13° walk
+13905 druhé: -15.66;-0.83 -28° walk
+13910 kuřátko: -13.38;-1.92 -23° walk
+13910 druhé: -15.26;-1.03 -26° walk
+13915 kuřátko: -12.95;-2.11 -23° walk
+13915 druhé: -14.85;-1.22 -25° walk
+13920 kuřátko: -12.52;-2.29 -23° walk
+13920 druhé: -14.43;-1.41 -25° walk
+13925 kuřátko: -12.09;-2.47 -23° walk
+13925 druhé: -14.01;-1.60 -24° walk
+13930 kuřátko: -11.64;-2.57 -12° walk
+13930 druhé: -13.59;-1.78 -22° walk
+13935 kuřátko: -11.18;-2.66 -12° walk
+13935 druhé: -13.15;-1.95 -20° walk
+13940 kuřátko: -10.72;-2.76 -12° walk
+13940 druhé: -12.72;-2.10 -18° walk
+13945 kuřátko: -10.27;-2.86 -12° walk
+13945 druhé: -12.28;-2.24 -17° walk
+13950 kuřátko: -9.81;-2.95 -12° walk
+13950 druhé: -11.83;-2.37 -16° walk
+13955 kuřátko: -9.35;-3.05 -12° walk
+13955 druhé: -11.38;-2.49 -15° walk
+13959 ! bear_stirred 0.00;-1.30 9
+13960 hra: bear_forest den 3 energie 0.90 srdíčka 3/3
+13960 kuřátko: -8.90;-3.15 -13° walk
+13960 druhé: -10.93;-2.61 -15° walk
+13960 medvěd: 0.00;-1.30 180° stir alert
+13965 kuřátko: -8.44;-3.25 -13° walk
+13965 druhé: -10.48;-2.73 -14° walk
+13970 kuřátko: -7.99;-3.36 -13° walk
+13970 druhé: -10.03;-2.84 -14° walk
+13975 kuřátko: -7.53;-3.46 -12° walk
+13975 druhé: -9.58;-2.96 -14° walk
+13980 kuřátko: -7.08;-3.55 -12° walk
+13980 druhé: -9.13;-3.07 -13° walk
+13985 kuřátko: -6.89;-3.59 -12° idle
+13985 druhé: -8.74;-3.16 -13° walk
+13985 medvěd: 0.00;-1.30 180° one_eye eye
+13990 druhé: -8.54;-3.20 -13° walk
+13995 druhé: -8.41;-3.23 -13° walk
+14000 druhé: -8.39;-3.24 -13° idle
+14035 kuřátko: -6.80;-3.61 -12° walk
+14035 medvěd: 0.00;-1.30 180° sleep sleep
+14040 kuřátko: -6.44;-3.69 -12° sneak
+14040 druhé: -8.30;-3.26 -13° sneak
+14045 kuřátko: -6.21;-3.73 -12° sneak
+14045 druhé: -8.14;-3.30 -13° sneak
+14050 kuřátko: -5.98;-3.78 -12° sneak
+14050 druhé: -7.96;-3.34 -13° sneak
+14055 kuřátko: -5.75;-3.83 -12° sneak
+14055 druhé: -7.77;-3.38 -12° sneak
+14060 kuřátko: -5.52;-3.87 -12° sneak
+14060 druhé: -7.57;-3.42 -12° sneak
+14065 kuřátko: -5.29;-3.92 -12° sneak
+14065 druhé: -7.36;-3.47 -12° sneak
+14070 kuřátko: -5.07;-3.97 -12° sneak
+14070 druhé: -7.14;-3.52 -12° sneak
+14075 hra: bear_forest den 3 energie 0.89 srdíčka 3/3
+14075 kuřátko: -4.84;-4.01 -12° sneak
+14075 druhé: -6.92;-3.56 -12° sneak
+14080 kuřátko: -4.61;-4.06 -12° sneak
+14080 druhé: -6.70;-3.61 -12° sneak
+14085 kuřátko: -4.38;-4.11 -12° sneak
+14085 druhé: -6.47;-3.66 -12° sneak
+14090 kuřátko: -4.15;-4.15 -12° sneak
+14090 druhé: -6.25;-3.71 -12° sneak
+14095 kuřátko: -3.92;-4.20 -12° sneak
+14095 druhé: -6.02;-3.76 -12° sneak
+14100 kuřátko: -3.69;-4.25 -12° sneak
+14100 druhé: -5.80;-3.80 -12° sneak
+14105 kuřátko: -3.47;-4.30 -12° sneak
+14105 druhé: -5.57;-3.85 -12° sneak
+14110 kuřátko: -3.24;-4.34 -12° sneak
+14110 druhé: -5.34;-3.90 -12° sneak
+14115 kuřátko: -3.01;-4.39 -12° sneak
+14115 druhé: -5.11;-3.95 -12° sneak
+14120 kuřátko: -2.78;-4.44 -12° sneak
+14120 druhé: -4.89;-4.00 -12° sneak
+14124 ! bear_stirred 0.00;-1.30 9
+14125 kuřátko: -2.60;-4.47 51° point alert
+14125 druhé: -4.66;-4.04 -12° sneak
+14125 medvěd: 0.00;-1.30 180° stir alert
+14130 druhé: -4.49;-4.08 -12° sneak
+14135 druhé: -4.36;-4.10 -12° sneak
+14140 druhé: -4.28;-4.12 -12° sneak
+14145 druhé: -4.21;-4.14 -12° sneak
+14150 druhé: -4.15;-4.15 -12° sneak
+14150 medvěd: 0.00;-1.30 180° one_eye eye
+14155 druhé: -4.11;-4.16 -12° point
+14160 kuřátko: -2.60;-4.47 51° idle
+14160 druhé: -4.11;-4.16 -12° idle
+14200 kuřátko: -2.41;-4.51 -12° sneak
+14200 medvěd: 0.00;-1.30 180° sleep sleep
+14205 kuřátko: -2.19;-4.56 -12° sneak
+14205 druhé: -4.05;-4.17 -12° sneak
+14210 hra: bear_forest den 3 energie 0.88 srdíčka 3/3
+14210 kuřátko: -1.96;-4.60 -12° sneak
+14210 druhé: -3.89;-4.20 -12° sneak
+14215 kuřátko: -1.73;-4.65 -12° sneak
+14215 druhé: -3.71;-4.24 -12° sneak
+14220 kuřátko: -1.50;-4.70 -12° sneak
+14220 druhé: -3.52;-4.28 -12° sneak
+14225 kuřátko: -1.27;-4.72 0° sneak
+14225 druhé: -3.32;-4.32 -11° sneak
+14230 kuřátko: -1.03;-4.72 0° sneak
+14230 druhé: -3.11;-4.36 -10° sneak
+14235 kuřátko: -0.80;-4.72 0° sneak
+14235 druhé: -2.89;-4.39 -9° sneak
+14240 kuřátko: -0.57;-4.72 0° sneak
+14240 druhé: -2.67;-4.43 -8° sneak
+14245 kuřátko: -0.33;-4.72 0° sneak
+14245 druhé: -2.45;-4.46 -7° sneak
+14250 kuřátko: -0.10;-4.72 0° sneak
+14250 druhé: -2.22;-4.48 -7° sneak
+14255 kuřátko: 0.13;-4.73 0° sneak
+14255 druhé: -2.00;-4.51 -6° sneak
+14260 kuřátko: 0.37;-4.73 0° sneak
+14260 druhé: -1.77;-4.53 -5° sneak
+14265 kuřátko: 0.60;-4.73 0° sneak
+14265 druhé: -1.54;-4.55 -5° sneak
+14270 kuřátko: 0.83;-4.73 0° sneak
+14270 druhé: -1.31;-4.57 -4° sneak
+14275 hra: bear_forest den 3 energie 0.87 srdíčka 3/3
+14275 kuřátko: 1.06;-4.70 8° sneak
+14275 druhé: -1.08;-4.58 -3° sneak
+14280 kuřátko: 1.29;-4.66 8° sneak
+14280 druhé: -0.85;-4.59 -2° sneak
+14285 kuřátko: 1.52;-4.63 8° sneak
+14285 druhé: -0.62;-4.60 -1° sneak
+14286 ! bear_stirred 0.00;-1.30 9
+14290 kuřátko: 1.57;-4.62 115° point alert
+14290 druhé: -0.42;-4.60 -1° sneak
+14290 medvěd: 0.00;-1.30 180° stir alert
+14295 druhé: -0.28;-4.60 -1° sneak
+14300 druhé: -0.17;-4.60 -1° sneak
+14305 druhé: -0.10;-4.60 -1° sneak
+14310 druhé: -0.03;-4.60 -1° sneak
+14315 druhé: 0.03;-4.60 -1° sneak
+14315 medvěd: 0.00;-1.30 180° one_eye eye
+14320 druhé: 0.03;-4.60 -1° point
+14325 kuřátko: 1.57;-4.62 115° idle
+14325 druhé: 0.03;-4.60 -1° idle
+14365 medvěd: 0.00;-1.30 180° sleep sleep
+14370 kuřátko: 1.80;-4.59 8° sneak
+14375 kuřátko: 2.03;-4.56 8° sneak
+14375 druhé: 0.12;-4.60 1° sneak
+14380 kuřátko: 2.26;-4.53 8° sneak
+14380 druhé: 0.28;-4.60 2° sneak
+14385 kuřátko: 2.50;-4.49 8° sneak
+14385 druhé: 0.46;-4.59 3° sneak
+14390 kuřátko: 2.73;-4.46 8° sneak
+14390 druhé: 0.66;-4.58 3° sneak
+14395 kuřátko: 2.96;-4.43 8° sneak
+14395 druhé: 0.87;-4.57 4° sneak
+14400 kuřátko: 3.19;-4.39 8° sneak
+14400 druhé: 1.08;-4.55 4° sneak
+14405 kuřátko: 3.42;-4.36 8° sneak
+14405 druhé: 1.30;-4.53 5° sneak
+14410 kuřátko: 3.65;-4.33 8° sneak
+14410 druhé: 1.53;-4.51 5° sneak
+14415 kuřátko: 3.88;-4.30 8° sneak
+14415 druhé: 1.75;-4.49 5° sneak
+14420 hra: bear_forest den 3 energie 0.86 srdíčka 3/3
+14420 kuřátko: 4.11;-4.26 8° sneak
+14420 druhé: 1.98;-4.47 6° sneak
+14425 kuřátko: 4.34;-4.23 8° sneak
+14425 druhé: 2.21;-4.45 6° sneak
+14430 kuřátko: 4.57;-4.20 8° sneak
+14430 druhé: 2.44;-4.42 6° sneak
+14435 kuřátko: 4.81;-4.16 8° sneak
+14435 druhé: 2.67;-4.40 6° sneak
+14440 kuřátko: 5.04;-4.13 8° sneak
+14440 druhé: 2.90;-4.37 6° sneak
+14445 kuřátko: 5.27;-4.10 8° sneak
+14445 druhé: 3.13;-4.35 7° sneak
+14446 ! mother_heard 13.20;-5.20 12
+14450 kuřátko: 5.31;-4.09 -8° peek alert
+14450 druhé: 3.33;-4.32 7° peek
+14455 druhé: 3.45;-4.31 7° peek
+14465 kuřátko: 5.36;-4.09 8° sneak alert
+14465 druhé: 3.50;-4.30 7° sneak
+14469 ! bear_stirred 0.00;-1.30 9
+14470 kuřátko: 5.54;-4.06 8° peek alert
+14470 druhé: 3.65;-4.29 7° sneak
+14470 medvěd: 0.00;-1.30 180° stir alert
+14475 druhé: 3.77;-4.27 7° sneak
+14480 druhé: 3.85;-4.26 7° sneak
+14485 druhé: 3.92;-4.25 7° sneak
+14490 druhé: 3.98;-4.25 7° sneak
+14495 druhé: 4.01;-4.24 7° peek
+14495 medvěd: 0.00;-1.30 180° one_eye eye
+14505 kuřátko: 5.54;-4.06 8° idle
+14505 druhé: 4.01;-4.24 7° idle
+14550 kuřátko: 5.68;-4.04 8° sneak
+14550 medvěd: 0.00;-1.30 180° sleep sleep
+14555 kuřátko: 5.91;-4.01 8° sneak
+14555 druhé: 4.04;-4.24 7° sneak
+14560 kuřátko: 6.15;-3.97 8° sneak
+14560 druhé: 4.19;-4.22 7° sneak
+14565 kuřátko: 6.38;-3.94 8° sneak
+14565 druhé: 4.37;-4.20 7° sneak
+14570 kuřátko: 6.70;-3.90 8° walk
+14570 druhé: 4.68;-4.16 7° walk
+14575 kuřátko: 7.16;-3.83 8° walk
+14575 druhé: 5.11;-4.10 8° walk
+14580 hra: bear_forest den 3 energie 0.85 srdíčka 3/3
+14580 kuřátko: 7.62;-3.76 8° walk
+14580 druhé: 5.55;-4.04 8° walk
+14585 kuřátko: 8.09;-3.70 8° walk
+14585 druhé: 6.01;-3.98 8° walk
+14590 kuřátko: 8.55;-3.63 8° walk
+14590 druhé: 6.46;-3.92 8° walk
+14595 kuřátko: 9.01;-3.57 8° walk
+14595 druhé: 6.92;-3.85 8° walk
+14600 kuřátko: 9.47;-3.50 8° walk
+14600 druhé: 7.39;-3.79 8° walk
+14605 kuřátko: 9.93;-3.44 8° walk
+14605 druhé: 7.85;-3.73 8° walk
+14610 kuřátko: 10.40;-3.37 8° walk
+14610 druhé: 8.31;-3.66 8° walk
+14615 kuřátko: 10.86;-3.30 8° walk
+14615 druhé: 8.77;-3.60 8° walk
+14620 nabídka: push
+14620 kuřátko: 11.32;-3.25 3° walk
+14620 druhé: 9.23;-3.53 8° walk
+14625 kuřátko: 11.79;-3.22 3° walk
+14625 druhé: 9.70;-3.47 7° walk
+14630 kuřátko: 12.25;-3.19 3° walk
+14630 druhé: 10.16;-3.42 6° walk
+14635 kuřátko: 12.72;-3.17 3° walk
+14635 druhé: 10.62;-3.37 6° walk
+14638 ! log_heaved 12.90;-3.16 0
+14640 kuřátko: 12.90;-3.16 -90° push
+14640 druhé: 11.41;-3.33 2° walk
+14645 druhé: 12.38;-3.20 0° walk
+14650 druhé: 13.38;-3.20 0° walk
+14655 ! bear_stirred 0.00;-1.30 9
+14655 druhé: 14.38;-3.20 0° walk
+14655 medvěd: 0.00;-1.30 180° stir alert
+14660 druhé: 14.70;-3.20 -90° push
+14680 medvěd: 0.00;-1.30 180° one_eye eye
+14685 ! log_stuck 12.90;-3.16 8
+14685 skutky: 9 log_tried
+14685 kuřátko: 12.90;-3.16 -74° refuse whistle
+14690 nabídka: whistle
+14690 druhé: 14.54;-3.20 180° walk
+14695 druhé: 14.44;-3.20 180° idle
+14705 kuřátko: 12.92;-3.06 78° walk whistle
+14710 hra: bear_forest den 3 energie 0.84 srdíčka 3/3
+14710 nabídka: 
+14710 kuřátko: 13.02;-2.61 78° walk whistle
+14715 kuřátko: 13.11;-2.15 78° walk whistle
+14717 ! mother_called 13.20;-5.20 12
+14720 kuřátko: 13.21;-1.69 78° walk whistle
+14720 druhé: 14.40;-3.15 129° walk
+14725 kuřátko: 13.30;-1.24 78° walk whistle
+14725 druhé: 14.23;-2.90 119° walk
+14730 kuřátko: 13.40;-0.78 78° walk whistle
+14730 druhé: 14.10;-2.60 111° walk
+14730 medvěd: 0.00;-1.30 180° sleep sleep
+14735 kuřátko: 13.49;-0.32 78° walk whistle
+14735 druhé: 13.99;-2.25 104° walk
+14740 kuřátko: 13.59;0.13 78° walk whistle
+14740 druhé: 13.92;-1.86 99° walk
+14745 kuřátko: 13.69;0.59 78° walk whistle
+14745 druhé: 13.87;-1.45 95° walk
+14750 kuřátko: 13.78;1.05 78° walk whistle
+14750 druhé: 13.85;-1.02 92° walk
+14755 kuřátko: 13.88;1.50 78° walk whistle
+14755 druhé: 13.84;-0.58 89° walk
+14760 kuřátko: 13.97;1.96 78° walk whistle
+14760 druhé: 13.86;-0.13 87° walk
+14765 kuřátko: 14.07;2.42 78° walk whistle
+14765 druhé: 13.89;0.33 85° walk
+14770 kuřátko: 14.16;2.87 78° walk whistle
+14770 druhé: 13.94;0.79 84° walk
+14775 hra: bear_forest den 3 energie 0.83 srdíčka 3/3
+14775 kuřátko: 14.26;3.33 78° walk whistle
+14775 druhé: 13.99;1.25 83° walk
+14780 kuřátko: 14.35;3.79 78° walk whistle
+14780 druhé: 14.06;1.71 82° walk
+14785 kuřátko: 14.48;4.23 56° walk whistle
+14785 druhé: 14.13;2.16 80° walk
+14790 kuřátko: 14.74;4.62 56° walk whistle
+14790 druhé: 14.22;2.60 76° walk
+14795 kuřátko: 15.04;4.93 3° walk whistle
+14795 druhé: 14.32;3.03 78° walk
+14800 kuřátko: 15.51;4.95 3° walk whistle
+14800 druhé: 14.40;3.37 78° walk
+14805 kuřátko: 15.98;4.98 3° walk whistle
+14805 druhé: 14.48;3.74 78° walk
+14807 ! bear_stirred 0.00;-1.30 9
+14810 kuřátko: 16.43;4.95 -29° walk whistle
+14810 druhé: 14.58;4.21 78° walk
+14810 medvěd: 0.00;-1.30 180° stir alert
+14815 kuřátko: 16.84;4.72 -29° walk whistle
+14815 druhé: 14.77;4.64 62° walk
+14819 ! whistled 17.08;4.58 0
+14819 ! bear_woke 0.00;-1.30 30
+14820 skutky: 10 wolf_called
+14820 kuřátko: 17.08;4.58 -161° startle alert
+14820 druhé: 15.08;4.87 11° walk
+14820 vlk: 4.90;4.47 -5° run
+14820 medvěd: 0.00;-1.30 19° wake
+14825 druhé: 15.30;4.91 11° walk
+14825 vlk: 5.90;4.39 -5° run
+14827 ! bear_roared 0.00;-1.30 30
+14830 druhé: 15.44;4.93 5° walk
+14830 vlk: 6.89;4.31 -5° run
+14830 medvěd: 0.00;-1.30 19° roar
+14835 kuřátko: 16.93;4.69 144° walk alert
+14835 druhé: 15.17;4.75 -152° walk
+14835 vlk: 7.89;4.23 -5° run
+14840 kuřátko: 16.54;4.95 153° walk alert
+14840 druhé: 14.87;4.59 -152° startle
+14840 vlk: 8.89;4.15 -5° run
+14840 medvěd: 0.00;-1.30 21° roar
+14845 kuřátko: 16.13;5.16 153° walk alert
+14845 vlk: 9.88;4.08 -5° run
+14845 medvěd: 0.00;-1.30 22° roar
+14850 kuřátko: 15.71;5.37 153° walk alert
+14850 druhé: 14.69;4.51 -154° walk
+14850 vlk: 10.88;4.00 -5° run
+14850 medvěd: 0.00;-1.30 23° roar
+14855 ! bear_stomped 0.06;-1.26 9
+14855 hra: bear_forest den 3 energie 0.82 srdíčka 3/3
+14855 kuřátko: 15.30;5.59 153° walk alert
+14855 druhé: 14.38;4.35 -154° startle
+14855 vlk: 11.88;3.92 -5° run
+14855 medvěd: 0.06;-1.26 33° run
+14860 kuřátko: 14.85;5.72 163° walk
+14860 druhé: 14.38;4.35 -154° idle
+14860 vlk: 12.87;3.84 -5° run
+14860 medvěd: 0.38;-1.06 33° run
+14865 ! wolf_came 13.87;3.76 14
+14865 kuřátko: 14.40;5.85 -104° walk joy
+14865 druhé: 14.38;4.35 -130° enjoy
+14865 vlk: 13.87;3.76 76° cheer
+14865 medvěd: 0.69;-0.86 33° run
+14870 kuřátko: 13.95;5.99 163° walk joy
+14870 vlk: 12.44;3.32 -163° run
+14870 medvěd: 1.00;-0.65 33° run
+14871 ! bear_stomped 1.07;-0.61 9
+14875 kuřátko: 13.51;6.12 163° walk joy
+14875 druhé: 14.39;4.46 82° walk
+14875 vlk: 11.00;2.89 -163° run
+14875 medvěd: 1.32;-0.45 33° run
+14880 kuřátko: 13.06;6.25 163° walk joy
+14880 druhé: 14.47;5.01 82° walk
+14880 vlk: 9.55;2.52 -166° run
+14880 medvěd: 1.63;-0.25 33° run
+14885 kuřátko: 12.61;6.39 163° walk joy
+14885 druhé: 14.54;5.54 82° walk
+14885 vlk: 8.09;2.15 -166° run
+14885 medvěd: 1.95;-0.05 32° run
+14887 ! bear_stomped 2.07;0.03 9
+14889 ! jumped 12.34;6.47 0
+14890 ! bear_held 6.90;2.01 60
+14890 ! wolf_defended 6.60;2.00 14
+14890 hra: bear_forest den 3 energie 0.81 srdíčka 3/3
+14890 kuřátko: 12.33;6.43 -107° jump hive výška 0.20
+14890 druhé: 14.31;5.84 176° walk
+14890 vlk: 6.60;2.00 -178° run hive
+14890 medvěd: 2.26;0.15 23° held
+14895 kuřátko: 12.30;6.32 -107° jump hive výška 0.53
+14895 druhé: 14.08;5.93 159° walk
+14895 vlk: 5.15;1.95 -178° run hive
+14895 medvěd: 2.26;0.15 32° held
+14900 ! hive_shaken 12.20;6.00 14
+14900 kuřátko: 12.27;6.22 -107° jump hive výška 0.62
+14900 druhé: 13.94;5.98 162° walk
+14900 vlk: 5.15;1.95 -148° hold hive
+14905 kuřátko: 12.23;6.11 -107° jump hive výška 0.45
+14905 druhé: 13.81;5.99 176° walk
+14910 kuřátko: 12.20;6.01 -107° jump hive výška 0.03
+14910 druhé: 13.76;6.00 177° point
+14911 ! landed 12.20;6.00 0
+14915 kuřátko: 12.20;6.00 -107° point hive
+14921 ! jumped 12.20;6.00 0
+14925 hra: bear_forest den 3 energie 0.80 srdíčka 3/3
+14925 kuřátko: 12.20;6.00 -107° jump hive výška 0.44
+14930 kuřátko: 12.20;6.00 -107° jump hive výška 0.63
+14932 ! hive_shaken 12.20;6.00 14
+14935 kuřátko: 12.20;6.00 -107° jump hive výška 0.58
+14940 kuřátko: 12.20;6.00 -107° jump hive výška 0.27
+14943 ! landed 12.20;6.00 0
+14945 kuřátko: 12.20;6.00 -107° point hive
+14953 ! jumped 12.20;6.00 0
+14955 hra: bear_forest den 3 energie 0.79 srdíčka 3/3
+14955 kuřátko: 12.20;6.00 -107° jump hive výška 0.30
+14960 kuřátko: 12.20;6.00 -107° jump hive výška 0.60
+14964 ! hive_fell 12.20;6.00 60
+14965 kuřátko: 12.20;6.00 -107° jump joy výška 0.65
+14965 druhé: 13.76;6.00 -153° enjoy
+14965 vlk: 5.15;1.95 30° cheer
+14965 medvěd: 2.26;0.15 30° idle
+14970 kuřátko: 12.20;6.00 -107° jump joy výška 0.46
+14975 kuřátko: 12.20;6.00 -107° jump joy výška 0.01
+14976 ! landed 12.20;6.00 0
+14980 kuřátko: 12.20;6.00 -107° enjoy joy
+15010 vlk: 5.47;2.19 38° run
+15015 vlk: 6.26;2.80 38° run
+15018 ! bear_stung 2.26;0.15 30
+15020 vlk: 7.05;3.41 38° run
+15020 medvěd: 2.81;0.16 1° stung
+15025 kuřátko: 12.20;6.00 -107° idle
+15025 druhé: 13.76;6.00 -153° idle
+15025 vlk: 7.78;3.98 38° walk
+15025 medvěd: 3.73;0.17 1° stung
+15030 ! bear_stomped 4.64;0.12 9
+15030 vlk: 8.25;4.34 38° walk
+15030 medvěd: 4.64;0.12 -6° stung
+15035 vlk: 8.73;4.71 38° walk
+15035 medvěd: 5.55;0.02 -6° stung
+15040 vlk: 9.20;5.08 38° walk
+15040 medvěd: 6.47;-0.08 -6° stung
+15045 vlk: 9.68;5.44 38° walk
+15045 medvěd: 7.38;-0.18 -6° stung
+15046 ! bear_stomped 7.56;-0.20 9
+15050 vlk: 10.15;5.81 38° walk
+15050 medvěd: 8.29;-0.28 -6° stung
+15055 vlk: 10.40;6.00 0° calm
+15055 medvěd: 9.20;-0.38 -6° stung
+15060 medvěd: 10.11;-0.48 -6° stung
+15062 ! bear_stomped 10.47;-0.53 9
+15065 medvěd: 11.02;-0.59 -6° stung
+15070 medvěd: 11.93;-0.69 -6° stung
+15075 medvěd: 12.84;-0.79 -6° stung
+15078 ! bear_stomped 13.39;-0.85 9
+15080 medvěd: 13.75;-0.89 -6° stung
+15085 medvěd: 14.67;-0.99 -6° stung
+15090 medvěd: 15.58;-1.09 -6° stung
+15094 ! bear_stomped 16.31;-1.17 9
+15095 medvěd: 16.49;-1.19 -6° stung
+15100 medvěd: 17.40;-1.29 -6° stung
+15105 medvěd: 18.31;-1.39 -6° stung
+15110 ! bear_stomped 19.22;-1.49 9
+15110 medvěd: 19.22;-1.49 -6° stung
+15115 medvěd: 20.13;-1.59 -6° stung
+15120 medvěd: 21.05;-1.59 0° stung
+15125 medvěd: 21.97;-1.59 0° stung
+15126 ! bear_stomped 22.15;-1.59 9
+15130 medvěd: 22.88;-1.59 0° stung
+15135 medvěd: 23.80;-1.59 0° stung
+15140 medvěd: 24.72;-1.59 0° stung
+15142 ! bear_stomped 25.08;-1.59 9
+15145 medvěd: 25.63;-1.59 0° stung
+15150 medvěd: 26.55;-1.59 0° stung
+15155 medvěd: 27.47;-1.59 0° stung
+15158 ! bear_stomped 28.02;-1.59 9
+15160 medvěd: 28.38;-1.59 0° stung
+15165 ! bear_left 12.20;6.00 0
+15165 kuřátko: 12.20;6.00 -107° enjoy joy
+15165 vlk: 10.40;5.73 -89° run
+15165 medvěd: není
+15170 kuřátko: 12.10;5.54 -103° walk joy
+15170 vlk: 10.41;4.40 -89° run
+15175 kuřátko: 12.00;5.09 -103° walk joy
+15175 vlk: 10.43;3.07 -89° run
+15180 kuřátko: 11.89;4.63 -103° walk joy
+15180 druhé: 13.24;6.08 173° walk
+15180 vlk: 10.44;1.73 -89° run
+15185 kuřátko: 11.79;4.18 -103° walk joy
+15185 druhé: 12.61;6.15 173° walk
+15185 vlk: 10.45;0.40 -89° run
+15190 kuřátko: 11.69;3.72 -103° walk joy
+15190 druhé: 12.35;5.78 -108° walk
+15190 vlk: 10.46;-0.93 -89° run
+15195 hra: bear_forest den 3 energie 0.78 srdíčka 3/3
+15195 kuřátko: 11.59;3.27 -103° walk joy
+15195 druhé: 12.21;5.31 -107° walk
+15195 vlk: 10.47;-2.27 -89° run
+15199 ! log_gripped 10.48;-2.85 60
+15200 kuřátko: 11.53;2.79 -80° walk
+15200 druhé: 12.14;4.83 -67° walk
+15200 vlk: 10.48;-2.85 -26° idle
+15200 máma: 13.20;-5.85 90° hide
+15205 kuřátko: 11.62;2.23 -80° walk
+15205 druhé: 12.36;4.31 -67° walk
+15210 kuřátko: 11.72;1.67 -80° walk
+15210 druhé: 12.58;3.79 -67° walk
+15215 kuřátko: 11.81;1.12 -80° walk
+15215 druhé: 12.80;3.27 -67° walk
+15220 kuřátko: 11.91;0.56 -80° walk
+15220 druhé: 13.02;2.75 -67° walk
+15225 kuřátko: 12.01;-0.00 -80° walk
+15225 druhé: 13.24;2.22 -67° walk
+15230 kuřátko: 12.10;-0.56 -80° walk
+15230 druhé: 13.46;1.70 -67° walk
+15235 kuřátko: 12.20;-1.12 -80° walk
+15235 druhé: 13.68;1.18 -67° walk
+15240 kuřátko: 12.30;-1.68 -80° walk
+15240 druhé: 13.91;0.66 -67° walk
+15245 kuřátko: 12.30;-1.70 -148° gaze
+15245 druhé: 14.13;0.14 -67° walk
+15250 druhé: 14.35;-0.39 -67° walk
+15255 druhé: 14.57;-0.91 -67° walk
+15260 druhé: 14.79;-1.43 -67° walk
+15265 ! log_heaved 13.20;-4.20 60
+15265 druhé: 14.90;-1.70 -165° gaze
+15265 vlk: 10.48;-2.85 -26° pull
+15306 ! log_dragged 13.20;-4.20 60
+15310 kuřátko: 12.30;-1.70 -149° gaze
+15310 druhé: 14.90;-1.70 -166° gaze
+15310 vlk: 10.41;-2.82 -26° pull
+15315 kuřátko: 12.30;-1.70 -154° gaze
+15315 druhé: 14.90;-1.70 -168° gaze
+15315 vlk: 10.17;-2.71 -26° pull
+15320 kuřátko: 12.30;-1.70 -158° gaze
+15320 druhé: 14.90;-1.70 -169° gaze
+15320 vlk: 9.99;-2.62 -26° pull
+15325 ! log_slid 12.68;-3.96 60
+15325 kuřátko: 12.30;-1.70 -159° gaze
+15325 druhé: 14.90;-1.70 -170° gaze
+15325 vlk: 9.96;-2.61 -26° pull
+15330 kuřátko: 12.30;-1.70 -160° gaze
+15330 vlk: 9.89;-2.58 -26° pull
+15335 kuřátko: 12.30;-1.70 -163° gaze
+15335 druhé: 14.90;-1.70 -171° gaze
+15335 vlk: 9.66;-2.47 -26° pull
+15340 kuřátko: 12.30;-1.70 -166° gaze
+15340 druhé: 14.90;-1.70 -173° gaze
+15340 vlk: 9.47;-2.38 -26° pull
+15345 ! log_slid 12.16;-3.72 60
+15345 kuřátko: 12.30;-1.70 -167° gaze
+15345 vlk: 9.44;-2.37 -26° pull
+15350 vlk: 9.37;-2.34 -26° pull
+15355 kuřátko: 12.30;-1.70 -170° gaze
+15355 druhé: 14.90;-1.70 -174° gaze
+15355 vlk: 9.14;-2.23 -26° pull
+15360 kuřátko: 12.30;-1.70 -172° gaze
+15360 druhé: 14.90;-1.70 -176° gaze
+15360 vlk: 8.95;-2.14 -26° pull
+15365 ! log_dragged 11.64;-3.48 60
+15365 kuřátko: 12.30;-1.70 -173° gaze
+15365 vlk: 8.92;-2.13 -26° pull
+15370 vlk: 8.85;-2.10 -26° pull
+15375 kuřátko: 12.30;-1.70 -175° gaze
+15375 druhé: 14.90;-1.70 -177° gaze
+15375 vlk: 8.62;-1.99 -26° pull
+15380 kuřátko: 12.30;-1.70 -177° gaze
+15380 druhé: 14.90;-1.70 -178° gaze
+15380 vlk: 8.43;-1.90 -26° pull
+15385 ! log_slid 11.12;-3.24 60
+15385 vlk: 8.40;-1.89 -26° pull
+15390 kuřátko: 12.30;-1.70 -178° gaze
+15390 druhé: 14.90;-1.70 -179° gaze
+15390 vlk: 8.33;-1.86 -26° pull
+15395 kuřátko: 12.30;-1.70 -179° gaze
+15395 vlk: 8.10;-1.75 -26° pull
+15400 kuřátko: 12.30;-1.70 180° gaze
+15400 druhé: 14.90;-1.70 180° gaze
+15400 vlk: 7.91;-1.66 -26° pull
+15405 kuřátko: 12.30;-1.70 179° gaze
+15405 vlk: 7.88;-1.65 -26° pull
+15408 ! log_moved 10.60;-3.00 60
+15410 kuřátko: 12.30;-1.70 -78° enjoy
+15410 druhé: 14.90;-1.70 -112° enjoy
+15410 vlk: 7.88;-1.65 -26° cheer
+15445 kuřátko: 12.30;-1.70 -78° gaze
+15445 druhé: 14.90;-1.70 -112° gaze
+15445 vlk: 8.02;-1.61 15° run
+15450 vlk: 8.75;-1.42 15° run
+15455 vlk: 9.47;-1.23 15° run
+15460 vlk: 10.20;-1.03 15° run
+15465 vlk: 10.70;-0.90 -63° calm
+15525 máma: 13.20;-5.85 90° peek
+15537 ! mother_peeked 10.60;-3.00 60
+15610 kuřátko: 12.30;-1.70 -78° enjoy
+15610 druhé: 14.90;-1.70 -112° enjoy
+15612 ! mother_seen 10.60;-3.00 60
+15655 ! mother_ran 10.60;-3.00 60
+15655 máma: 13.22;-5.74 82° run
+15660 kuřátko: 12.30;-1.70 -75° enjoy
+15660 druhé: 14.90;-1.70 -114° enjoy
+15660 vlk: 10.70;-0.90 -59° calm
+15660 máma: 13.29;-5.18 82° run
+15665 kuřátko: 12.30;-1.70 -71° enjoy
+15665 druhé: 14.90;-1.70 -117° enjoy
+15665 vlk: 10.70;-0.90 -54° calm
+15665 máma: 13.37;-4.61 82° run
+15670 kuřátko: 12.30;-1.70 -65° enjoy
+15670 druhé: 14.90;-1.70 -121° enjoy
+15670 vlk: 10.70;-0.90 -49° calm
+15670 máma: 13.45;-4.05 82° run
+15675 kuřátko: 12.30;-1.70 -58° enjoy
+15675 druhé: 14.90;-1.70 -126° enjoy
+15675 vlk: 10.70;-0.90 -43° calm
+15675 máma: 13.52;-3.49 82° run
+15680 kuřátko: 12.30;-1.70 -46° enjoy
+15680 druhé: 14.90;-1.70 -134° enjoy
+15680 vlk: 10.70;-0.90 -35° calm
+15680 máma: 13.60;-2.93 82° run
+15685 kuřátko: 12.30;-1.70 -30° enjoy
+15685 druhé: 14.90;-1.70 -148° enjoy
+15685 vlk: 10.70;-0.90 -26° calm
+15685 máma: 13.68;-2.37 82° run
+15690 kuřátko: 12.37;-1.92 -73° walk
+15690 druhé: 14.88;-1.93 -96° walk
+15690 vlk: 10.70;-0.90 -23° calm
+15690 máma: 13.70;-2.20 90° hug
+15695 kuřátko: 12.54;-2.46 -73° walk
+15695 druhé: 14.82;-2.49 -96° walk
+15700 kuřátko: 12.60;-2.66 63° curl
+15700 druhé: 14.80;-2.66 117° curl
+15722 ! family_peeped 10.60;-3.00 60
+15784 ! mother_cooed 10.60;-3.00 60
+15785 věci: whistle
+15864 ! friend_heart_came 10.60;-3.00 60
+15899 ! friend_loved 10.60;-3.00 60
+15900 druhé: 14.80;-2.66 117° glad
+15920 hra: bear_forest den 3 energie 0.78 srdíčka 3/4
+15921 ! heart_came 10.60;-3.00 60
+15950 druhé: 14.80;-2.66 117° curl
+15986 ! heart_gained 10.60;-3.00 60
+15990 hra: bear_forest den 3 energie 0.78 srdíčka 4/4
+15990 kuřátko: 12.60;-2.66 63° glad
+16035 kuřátko: 12.60;-2.66 63° curl
+16070 ! family_met 12.60;-2.66 0
+16070 skutky: 11 mother_free
+16070 máma: není
+16075 veverka: 6.00;-3.05 90° idle
+16075 máma: -3.90;-2.30 127° idle
+16075 máma: není
+16080 máma: -3.90;-2.30 127° idle
+16080 máma: není
+16085 máma: -3.90;-2.30 127° idle
+16085 máma: není
+16090 máma: -3.90;-2.30 127° idle
+16090 máma: není
+16095 máma: -3.90;-2.30 127° idle
+16095 máma: není
+16100 máma: -3.90;-2.30 127° idle
+16100 máma: není
+16105 máma: -3.90;-2.30 127° idle
+16105 máma: není
+16106 ! mother_happy -8.20;1.85 0
+16110 hra: meadow den 3 energie 0.78 srdíčka 4/4
+16110 kuřátko: -8.20;1.85 6° enjoy
+16110 druhé: -5.30;1.20 174° enjoy
+16110 vlk: -10.20;0.30 14° doze
+16110 máma: -7.20;0.30 81° cluck
+16180 kuřátko: -8.21;1.65 -93° walk
+16180 druhé: -5.40;1.03 -120° walk
+16180 máma: -7.20;0.30 81° hug
+16185 kuřátko: -8.23;1.16 -93° walk
+16185 druhé: -5.65;0.61 -120° walk
+16190 kuřátko: -8.26;0.68 -93° walk
+16190 druhé: -5.90;0.19 -120° walk
+16195 kuřátko: -8.28;0.19 -93° walk
+16195 druhé: -6.10;-0.16 117° curl
+16200 kuřátko: -8.30;-0.16 63° curl
+16256 ! family_peeped -8.30;-0.16 0
+16370 ! wolf_sniffed -8.30;-0.16 0
+16370 vlk: -10.20;0.30 14° nosy
+16467 ! photo_flashed -8.30;-0.16 0
+16590 kuřátko: -8.97;-3.97 -137° walk
+16590 druhé: -8.08;-2.99 -113° walk
+16590 vlk: -10.20;0.30 14° sleep
+16590 máma: -11.25;-4.84 31° idle
+16595 kuřátko: -9.33;-4.31 -137° walk
+16595 druhé: -8.27;-3.44 -113° walk
+16600 kuřátko: -9.69;-4.64 -137° walk
+16600 druhé: -8.47;-3.89 -113° walk
+16605 kuřátko: -9.80;-4.75 -84° idle
+16605 druhé: -8.60;-4.20 -139° idle
+16675 kuřátko: -9.80;-4.75 -84° gaze
+16675 druhé: -8.60;-4.20 -139° gaze
+16675 máma: -11.25;-4.84 17° idle
+16705 ! photo_hung -9.80;-4.75 0
+16719 ! photo_hung -9.80;-4.75 0
+16749 ! photo_seen -9.80;-4.75 0
+16750 kuřátko: -9.80;-4.75 66° gaze
+16750 druhé: -8.60;-4.20 127° gaze
+16887 ! face_lit_1 -9.80;-4.75 0
+16890 kuřátko: -9.80;-4.75 -29° enjoy
+16890 druhé: -8.60;-4.20 -101° gaze
+16890 máma: -11.25;-4.84 6° idle
+16995 ! face_lit_2 -9.80;-4.75 0
+16995 kuřátko: -9.80;-4.75 -29° gaze
+16995 druhé: -8.60;-4.20 -101° enjoy
+17103 ! face_lit_3 -9.80;-4.75 0
+17105 druhé: -8.60;-4.20 -101° gaze
+17105 máma: -11.25;-4.84 6° cluck
+17247 ! family_yawned -11.10;-5.21 0
+17250 kuřátko: -11.10;-5.21 63° curl
+17250 druhé: -8.90;-5.21 117° curl
+17250 máma: -10.00;-4.75 6° hug
+17350 kuřátko: -11.10;-5.21 63° doze
+17350 druhé: -8.90;-5.21 117° doze
+17350 máma: -10.00;-4.75 6° sleep
+17367 ! family_breathed -11.10;-5.21 0
+17445 ! family_breathed -11.10;-5.21 0
+17457 ! owl_hooted -11.10;-5.21 0
+17480 kuřátko: -11.10;-5.21 63° curl
+17540 kuřátko: -11.10;-5.21 63° doze
+18150 hra: meadow den 4 energie 1.00 srdíčka 4/4
+18150 skutky: 12 finale_seen
+18150 kuřátko: -7.17;-1.99 -52° walk
+18150 druhé: -8.60;-2.20 63° idle
+18150 vlk: -10.20;0.30 143° sleep
+18150 máma: -3.90;-2.30 175° idle
+18155 nabídka: mailbox
+18155 kuřátko: -6.88;-2.36 -52° walk
+18155 máma: -3.90;-2.30 -179° idle
+18160 kuřátko: -6.60;-2.73 -52° walk
+18160 druhé: -8.43;-2.24 -15° walk
+18160 máma: -3.90;-2.30 -171° idle
+18165 kuřátko: -6.31;-3.10 -52° walk
+18165 druhé: -8.12;-2.35 -23° walk
+18165 máma: -3.90;-2.30 -162° idle
+18170 ! mother_greeted -3.90;-2.30 9
+18170 kuřátko: -5.99;-3.38 8° walk
+18170 druhé: -7.78;-2.51 -26° walk
+18170 máma: -3.90;-2.30 -153° cluck
+18175 kuřátko: -5.53;-3.32 8° walk
+18175 druhé: -7.43;-2.67 -26° walk
+18175 máma: -3.90;-2.30 -148° cluck
+18180 hra: meadow den 4 energie 0.99 srdíčka 4/4
+18180 kuřátko: -5.11;-3.19 60° walk
+18180 druhé: -7.07;-2.85 -26° walk
+18180 máma: -3.90;-2.30 -144° cluck
+18185 kuřátko: -5.02;-3.03 144° take
+18185 druhé: -6.81;-2.98 -26° walk
+18185 máma: -3.90;-2.30 -147° cluck
+18190 druhé: -6.67;-3.05 -26° walk
+18195 druhé: -6.55;-3.11 -26° walk
+18198 ! green_feather_found -5.02;-3.03 0
+18200 věci: whistle feather_green
+18200 skutky: 13 green_feather
+18200 nabídka: 
+18200 kuřátko: -5.02;-3.03 144° enjoy photo_father
+18200 druhé: -6.55;-3.11 -26° idle
+18230 máma: -3.90;-2.30 -147° idle
+18297 ! acorn_stored 6.00;-3.05 7
+18300 veverka: 6.00;-3.05 90° cheer joy
+18350 ! story_ended -5.02;-3.03 0
+18350 skutky: 14 story_ended
+18350 kuřátko: -5.02;-3.03 144° idle

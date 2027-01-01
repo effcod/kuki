@@ -26,6 +26,33 @@ const ROD_TIP := Vector2(226, 8)
 const ROD_PULLED := -0.1
 ## Konec křídla v osách modelu, na druhé straně zrcadlově.
 const WING_TIP := Vector3(0.52, -0.3, 0.12)
+## Při čem je vidět věc, kterou drží v křídle. Při ostatních činnostech ji na chvíli schová, křídla
+## i zobáček potřebuje na něco jiného.
+const HANDS_FREE: Array[StringName] = [
+	&"idle",
+	&"walk",
+	&"sneak",
+	&"jump",
+	&"fly",
+	&"call",
+	&"point",
+	Advice.POSE,
+	&"refuse",
+	&"enjoy",
+	&"startle",
+	&"gaze",
+	&"peek",
+	&"look_around",
+	&"stretch",
+	&"shake_off"
+]
+## O kolik radiánů křídlo s věcí zvedne.
+const HOLDS_UP := 1.25
+## O kolik musí být druhé křídlo blíž ke kameře, aby si do něj věc přendalo.
+const CHANGES_AT := 0.15
+## Píšťalka v zobáčku. Dívá se náustkem k němu.
+const WHISTLE_PLACE := Vector3(0.05, 0.02, 0.95)
+const BLOWS := 0.8
 ## Jak dlouho letí chycená ryba z vody do zobáčku.
 const FISH_FLIES := 0.5
 const DROP := "res://assets/ui/water.svg"
@@ -51,8 +78,16 @@ var _drop: Sprite3D
 var _stick: Sprite3D
 var _fish: Sprite3D
 var _key: Sprite3D
+var _whistle: Sprite3D
+var _blows_left: float = 0.0
 var _rod: Sprite3D
 var _wings: Array[BoneAttachment3D] = []
+## Jak moc je které křídlo zvednuté kvůli věci, od 0.0 do 1.0.
+var _raised: Array[float] = [0.0, 0.0]
+## Ve kterém křídle věc drží.
+var _hand: int = 0
+var _held_thing := HeldThing.new()
+var _in_wing: StringName = &""
 var _things: Array[StringName] = []
 var _icon: StringName = &""
 var _head: BoneAttachment3D
@@ -86,6 +121,7 @@ func build(chick: StringName) -> void:
 
 func refresh(character: Character, delta: float, place: Vector3) -> void:
 	_things = character.things
+	_in_wing = character.in_wing
 	_icon = character.icon()
 	super(character, delta, hiding.place if hiding else place)
 
@@ -117,6 +153,11 @@ func weep() -> void:
 		tween.tween_callback(_weep_once)
 
 
+## Zapíská, píšťalku má na chvíli v zobáčku.
+func blow() -> void:
+	_blows_left = BLOWS
+
+
 func drop_tears() -> void:
 	for eye: float in [-1.0, 1.0]:
 		var picture := load(DROP) as Texture2D
@@ -144,6 +185,8 @@ func _fill_beak() -> void:
 	_stick.flip_h = true
 	_fish = _held(_head, Picture.texture("scenery/fish"), 0.95, FISH_PLACE)
 	_key = _held(_head, load("res://assets/ui/key.svg") as Texture2D, 0.6, DROP_PLACE)
+	var whistle := load("res://assets/ui/whistle.svg") as Texture2D
+	_whistle = _held(_head, whistle, 0.55, WHISTLE_PLACE)
 	for thing: Sprite3D in [_stick, _fish]:
 		thing.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 
@@ -163,6 +206,37 @@ func _take_rod() -> void:
 		_wings.append(_attach(bone))
 	_rod = Picture.stand(self, "scenery/rod", Vector2.ZERO, ROD_WIDTH, 0.0)
 	_rod.visible = false
+	add_child(_held_thing)
+
+
+## Konec křídla.
+func _wing_tip(wing: BoneAttachment3D) -> Vector3:
+	var rest := _rest(wing.bone_name)
+	var tip := Vector3(WING_TIP.x * signf(rest.origin.x), WING_TIP.y, WING_TIP.z)
+	return wing.global_transform * (rest.affine_inverse() * tip)
+
+
+## Křídlo na té straně, kam se kuřátko dívá.
+func _outer_wing() -> int:
+	return 0 if _wing_tip(_wings[0]).x * side > _wing_tip(_wings[1]).x * side else 1
+
+
+## Věc drží v křídle, které je blíž ke kameře, tělo ji jinak zakryje. Míří od těla ven, a když jde
+## kuřátko přímo do strany, dozadu přes rameno.
+func _show_held(thing: StringName) -> void:
+	var tips: Array[Vector3] = [_wing_tip(_wings[0]), _wing_tip(_wings[1])]
+	if tips[1 - _hand].z > tips[_hand].z + CHANGES_AT:
+		_hand = 1 - _hand
+	var out := tips[_hand].x - global_position.x
+	var way := signf(out) if absf(out) > CHANGES_AT else -side
+	_held_thing.hold(thing, tips[_hand], way, _delta)
+
+
+## Věc, která je v křídle právě vidět.
+func shown_in_wing() -> StringName:
+	var is_busy := hiding != null or not _action in HANDS_FREE or _blows_left > 0.0
+	is_busy = is_busy or (_action == &"enjoy" and _icon == &"rod")
+	return &"" if is_busy else _in_wing
 
 
 func _hold_rod() -> void:
@@ -170,14 +244,7 @@ func _hold_rod() -> void:
 	if not _rod.visible:
 		rod_turn = 0.0
 		return
-	var hand := Vector3(-INF * side, 0, 0)
-	for wing in _wings:
-		var rest := _rest(wing.bone_name)
-		var tip := Vector3(WING_TIP.x * signf(rest.origin.x), WING_TIP.y, WING_TIP.z)
-		var place := wing.global_transform * (rest.affine_inverse() * tip)
-		if place.x * side > hand.x * side:
-			hand = place
-	_rod.global_position = hand
+	_rod.global_position = _wing_tip(_wings[_outer_wing()])
 	_rod.flip_h = side < 0.0
 	var size := _rod.texture.get_size()
 	_rod.offset.x = ROD_GRIP.x - size.x if _rod.flip_h else -ROD_GRIP.x
@@ -193,11 +260,17 @@ func _animate(blend: float) -> void:
 	var closed: Array[StringName] = [&"eat", &"enjoy", &"sleep", &"doze", &"cry", &"stretch"]
 	var blinks := _action in closed or fmod(_since, 3.2) > 3.05
 	_blink(blinks)
-	_drop.visible = _carrying == &"water"
-	_stick.visible = _carrying == &"stick"
+	_blows_left = maxf(0.0, _blows_left - _delta)
+	_whistle.visible = _blows_left > 0.0
+	_drop.visible = _carrying == &"water" and not _whistle.visible
+	_whistle.flip_h = side > 0.0
+	var in_wing := shown_in_wing()
+	# Dřívko i rybu nosí v zobáčku. Dokud je má v křídle, v zobáčku nejsou.
+	_stick.visible = _carrying == &"stick" and in_wing != &"stick" and not _whistle.visible
 	_key.visible = _action == &"open"
 	var is_landing := _icon == &"fish" and _since < FISH_FLIES
 	_fish.visible = _things.has(&"fish") and _carrying.is_empty() and not is_landing
+	_fish.visible = _fish.visible and in_wing != &"fish" and not _whistle.visible
 	_turn(blend)
 	_sunk = lerpf(_sunk, depth, minf(1.0, blend * PLUNGE_SPEED / BLEND_SPEED))
 	_shadow.visible = _sunk < 0.05
@@ -211,14 +284,18 @@ func _animate(blend: float) -> void:
 	_tilted.position.y = Picture.LIFT + _height + _pose[&"lift"] - _sunk
 	var peep := absf(sin(TAU * _reply_left / REPLY_SECONDS))
 	_bend(&"head", Vector3(_pose[&"nod"] - PEEPS_UP * peep, _pose[&"shake"], 0))
-	_bend(&"wing_l", Vector3(0, 0, -_pose[&"flap"]))
-	_bend(&"wing_r", Vector3(0, 0, _pose[&"flap"]))
+	var holder := -1 if in_wing.is_empty() else _hand
+	for i in _raised.size():
+		_raised[i] = lerpf(_raised[i], 1.0 if i == holder else 0.0, blend)
+		var flap := lerpf(_pose[&"flap"], maxf(_pose[&"flap"], HOLDS_UP), _raised[i])
+		_bend(_wings[i].bone_name, Vector3(0, 0, flap * (-1.0 if i == 0 else 1.0)))
 	_bend(&"leg_l", Vector3(_pose[&"stride"], 0, 0))
 	_bend(&"leg_r", Vector3(-_pose[&"stride"], 0, 0))
 	_bend(&"tail", Vector3(_pose[&"perk"], _pose[&"wag"], 0))
 	_lay_across(_stick, STICK_SLOPE)
 	_lay_across(_fish)
 	_hold_rod()
+	_show_held(in_wing)
 
 
 ## Stojící kuřátko se může bavit samo. Jakmile dělá něco jiného, je vidět zase to.
@@ -300,6 +377,15 @@ func _wanted_pose(t: float) -> Dictionary[StringName, float]:
 				&"lean": 0.14,
 				&"nod": -0.1,
 				&"lift": 0.12 * absf(sin(t * 9.0)) * maxf(0.0, 1.0 - t)
+			}
+		Advice.POSE:
+			# Natáhne se za cílem celé, křídla dozadu, a poskakuje, aby si toho hráč všiml.
+			pose = {
+				&"lean": 0.3 + 0.08 * sin(t * 7.0),
+				&"nod": -0.2,
+				&"flap": 0.7 + 0.25 * sin(t * 14.0),
+				&"perk": 0.35,
+				&"lift": 0.22 * absf(sin(t * 7.0)) * maxf(0.0, 1.0 - t * 0.6)
 			}
 		&"dig":
 			pose = {

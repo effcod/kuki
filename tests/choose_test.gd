@@ -207,7 +207,7 @@ func test_night_at_home_is_saved() -> void:
 	var main := _open_main(&"red")
 	var game := main.game
 	assert_object(SaveFile.new(main.save_path).read()).is_null()
-	game.chick.position = GameFixture.nest(game)
+	GameFixture.stand_by_nest(game)
 	game.act()
 	GameFixture.run(game, Game.SLEEP_SECONDS + 0.2)
 	assert_int(SaveFile.new(main.save_path).read().day).is_equal(2)

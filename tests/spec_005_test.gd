@@ -36,7 +36,7 @@ func _wait_for(kind: StringName, seconds: float = 20.0) -> void:
 
 
 func _sleep_at_home() -> void:
-	_game.chick.position = GameFixture.nest(_game)
+	GameFixture.stand_by_nest(_game)
 	_game.act()
 	_run(Game.SLEEP_SECONDS + 0.2)
 
@@ -91,7 +91,7 @@ func test_stick_is_out_of_reach_until_the_stone_rolls_away() -> void:
 func test_stick_stays_in_the_beak_when_jumping_sleeping_and_after_loading() -> void:
 	_take_stick()
 	_game.jump()
-	_run(1.0)
+	_run(1.0 + Night.AFTER_JUMP)
 	assert_str(String(_game.chick.carrying)).is_equal("stick")
 	_sleep_at_home()
 	assert_str(String(_game.chick.carrying)).is_equal("stick")

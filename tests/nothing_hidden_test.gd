@@ -54,7 +54,7 @@ func _step(way: Vector2 = Vector2.ZERO) -> void:
 
 ## Stromy, které postavu můžou zakrýt: x, y a šířka, záporná je zrcadlově.
 func _spruces(with_gate: bool) -> PackedVector3Array:
-	var trees: PackedVector3Array = _main._meadow._crowds[SPRUCE]
+	var trees: PackedVector3Array = _main._meadow._plants.crowds[SPRUCE]
 	for gate in _main.game.map.gates:
 		for tree in gate.trees if with_gate else PackedVector2Array():
 			trees.append(Vector3(tree.x, tree.y, WIDEST))
@@ -117,7 +117,8 @@ func test_everybody_is_seen_in_front_of_the_closed_passage() -> void:
 				assert_float(share).override_failure_message("Vlk na %s" % place).is_greater(0.75)
 	assert_int(tried).is_greater(100)
 	# Širší zábrana u smrku nesmí posunout kytky, ty rostou až ke kmeni.
-	assert_bool(_main._meadow._is_near_obstacle(Vector2(15.78, -4.0), 0.05)).is_false()
+	var grass := _main._meadow._plants._grass
+	assert_bool(grass.is_near_obstacle(Vector2(15.78, -4.0), 0.05)).is_false()
 	# Kdo jde po stopách dál, zastaví se před větvemi, ale tak, aby na ně viděl.
 	for y: float in [-1.0, 0.3, 2.0]:
 		_main.game._appear_at(Vector2(11, y))
@@ -275,7 +276,6 @@ func _taken_on(screen: Vector2) -> Array[Rect2]:
 	hud.things = [&"sickle", &"key", &"whistle"]
 	var controls: Controls = auto_free(Controls.new())
 	controls.size = screen
-	controls.has_whistle = true
 	controls.action_icon = &"dig"
 	return hud.taken() + controls.taken()
 
@@ -288,13 +288,12 @@ func test_bubbles_keep_clear_of_the_hud_and_the_buttons() -> void:
 			Vector2(56, 43),
 			Vector2(330, 43),
 			Vector2(468, 43),
-			Vector2(140, 122),
+			Vector2(56, 212),
 			Vector2(screen.x - 290, 43),
 			Vector2(screen.x - 60, 43),
 			screen - Vector2(100, 100),
-			screen - Vector2(115, 250),
-			screen - Vector2(230, 80),
-			screen - Vector2(345, 80)
+			screen - Vector2(100, 230),
+			screen - Vector2(230, 80)
 		]:
 			var place := HeadIcon.beside(busy, taken, screen)
 			var message := "%s na %s skončí na %s" % [busy, screen, place]
@@ -304,8 +303,8 @@ func test_bubbles_keep_clear_of_the_hud_and_the_buttons() -> void:
 				var bubble := Rect2(place, Vector2.ZERO).grow(43.0)
 				assert_bool(area.intersects(bubble)).override_failure_message(message).is_false()
 			assert_bool(Rect2(Vector2.ZERO, screen).has_point(place)).is_true()
-		# Nahoře uhne jen dolů, dál tak ukazuje směr ke zvířeti.
-		for x: float in [60.0, 300.0, 470.0, screen.x - 200.0]:
+		# Nahoře uhne jen dolů, dál tak ukazuje směr ke zvířeti. Vlevo jsou pod energií věci.
+		for x: float in [150.0, 300.0, 470.0, screen.x - 200.0]:
 			var place := HeadIcon.beside(Vector2(x, HeadIcon.TOP), taken, screen)
 			assert_float(place.x).is_equal(x)
 			assert_float(place.y).is_between(120.0, 210.0)

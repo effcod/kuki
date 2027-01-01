@@ -2,6 +2,7 @@ class_name BurrowView
 extends Story
 ## Křoví na schování v medvědím lese. Když medvěd honí a kuřátko je u křoví, vleze do něj
 ## a kouká ven z tmavé díry. Druhé kuřátko, které je poblízku, se schová s ním.
+## Stejnou cestou si tam obě vlezou, když se v křoví dá spát.
 ## Jestli medvěd kuřátko ztratil, rozhoduje jen Bear, tady je k tomu obraz.
 
 const WIDTH := 5.4
@@ -32,6 +33,8 @@ var _walls: Array[ObstacleData] = []
 ## Křoví, ve kterém kuřátko je, -1 v žádném.
 var _bush: int = -1
 var _left_for: float = 0.0
+## Kuřátko v křoví spí, nebo se tam vyspalo a hráč ho ještě neposlal dál.
+var _is_in_bed: bool = false
 
 
 func _init(level: BearLevel) -> void:
@@ -60,12 +63,13 @@ func refresh(_darkness: float, delta: float) -> void:
 	if chick == null or chick.who == null:
 		return
 	_left_for = _left_for + delta if _level.bear.phase == &"returning" else 0.0
-	var bush := _bush_by(chick.who)
+	_watch_bed()
+	var bush := _nearest(chick.who.position) if _is_in_bed else _bush_by(chick.who)
 	if _bush < 0:
-		if bush >= 0 and _is_hunted() and _can_hide(bush):
+		if _is_in_bed or (bush >= 0 and _is_hunted() and _can_hide(bush)):
 			_bush = bush
 			_rustle()
-	elif bush != _bush or not _can_hide(bush) or (_is_bear_gone() and not _waits_for_player()):
+	elif bush != _bush or not (_is_in_bed or _stays_hidden()):
 		_rustle()
 		_bush = -1
 	_move(chick, INSIDE, _bush >= 0, delta)
@@ -91,8 +95,22 @@ func _move(body: ChickBody, inside: Vector3, hides: bool, delta: float) -> void:
 			return
 		body.hiding = Hiding.new(at, _bushes[_bush], inside)
 	body.hiding.is_wanted = hides
+	body.hiding.inside_action = &"doze" if body.who.action() == &"sleep" else &"peek"
 	if not body.hiding.move(at, delta):
 		body.hiding = null
+
+
+## Kdo si do křoví lehl spát, kouká z něj ráno, dokud ho hráč nepošle dál.
+func _watch_bed() -> void:
+	if _level.sleeps_in_shelter and chick.who.action() == &"sleep":
+		_is_in_bed = true
+	elif _is_in_bed:
+		var is_disturbed := _level.is_leading or _is_hunted()
+		_is_in_bed = not (is_disturbed or chick.who.walking) and _is_calm()
+
+
+func _stays_hidden() -> bool:
+	return _can_hide(_bush) and (not _is_bear_gone() or _waits_for_player())
 
 
 ## Křoví, u kterého kuřátko stojí, stejně daleko, jak to počítá Bear.is_chick_safe().
@@ -133,10 +151,16 @@ func _waits_for_player() -> bool:
 	return away.y < CENTER.y and absf(away.x) < COVERS and not chick.who.walking
 
 
-func _can_hide(bush: int) -> bool:
+## Neskáče, nepláče a nedělá nic, co by mělo být vidět venku.
+func _is_calm() -> bool:
 	var who := chick.who
 	var is_busy := who.brain.is_holding() and not QUIET.has(who.action())
-	if who.leap.is_airborne() or who.is_crying() or is_busy:
+	return not (who.leap.is_airborne() or who.is_crying() or is_busy)
+
+
+func _can_hide(bush: int) -> bool:
+	var who := chick.who
+	if not _is_calm():
 		return false
 	var way := who.position.direction_to(_level.map.places[_name_of(bush)] + CENTER)
 	return not who.walking or who.facing.dot(way) >= TOWARD

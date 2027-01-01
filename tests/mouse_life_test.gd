@@ -212,7 +212,7 @@ func test_after_loading_the_mouse_gets_up_at_home() -> void:
 	for id in CHICKS:
 		_start(id)
 		_game.chick.position = BED
-		_game.tick(TICK)
+		GameFixture.run(_game, Night.STANDS + 0.1)
 		_game.act()
 		GameFixture.run(_game, 3.8)
 		assert_int(_game.clock.day).is_equal(2)

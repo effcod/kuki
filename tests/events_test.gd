@@ -133,7 +133,7 @@ func _pictures(main: Main) -> PackedVector3Array:
 						foot -= Picture.along() * (foot.y / Picture.along().y)
 					pictures.append(Vector3(foot.x, foot.z, width / 2.0))
 	for crowd: String in ["plants/tall_grass", "scenery/spruce_dark"]:
-		for place: Vector3 in main._meadow._crowds.get(crowd, PackedVector3Array()):
+		for place: Vector3 in main._meadow._plants.crowds.get(crowd, PackedVector3Array()):
 			pictures.append(Vector3(place.x, place.y, absf(place.z) / 2.0))
 	pictures.append_array(_gate_trees(main))
 	return pictures

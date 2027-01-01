@@ -134,8 +134,8 @@ func test_sleep_at_home_restores_energy_and_saves() -> void:
 	_game.chick.energy.value = 0.2
 	_game.has_eaten = true
 	_game.clock.time = 0.75
-	_game.chick.position = GameFixture.nest(_game)
-	assert_bool(_game.can_sleep_at_home()).is_true()
+	GameFixture.stand_by_nest(_game)
+	assert_bool(_game._night.is_offered(_game.level)).is_true()
 	_game.act()
 	_run(Game.SLEEP_SECONDS + 0.2)
 	assert_int(_game.clock.day).is_equal(2)
@@ -163,7 +163,7 @@ func test_night_outside_gives_half_energy_and_does_not_save() -> void:
 
 func test_cannot_sleep_outside_by_choice() -> void:
 	_game.clock.time = 0.8
-	assert_bool(_game.can_sleep_at_home()).is_false()
+	assert_bool(_game._night.is_offered(_game.level)).is_false()
 	_game.act()
 	assert_bool(_game.is_sleeping()).is_false()
 
@@ -181,6 +181,7 @@ func test_whole_day_can_be_played_without_a_window() -> void:
 	_run(1.0)
 	assert_bool(_game.has_eaten).is_true()
 	assert_bool(GameFixture.walk_to(_game, GameFixture.nest(_game))).is_true()
+	_run(Night.STANDS + 0.1)
 	assert_int(_game.clock.day).is_equal(1)
 	_game.act()
 	_run(Game.SLEEP_SECONDS + 0.2)

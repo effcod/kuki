@@ -16,6 +16,8 @@ const JUMPED := 1.0
 ## Kde ve 3D tělo je, co předvádí a kam se dívá.
 var place: Vector3
 var action: StringName = &"walk"
+## Co dělá v díře: kouká ven, nebo spí.
+var inside_action: StringName = &"peek"
 var facing: Vector2 = Vector2.DOWN
 ## Jaký díl cesty do díry už má za sebou.
 var share: float = 0.0
@@ -64,7 +66,7 @@ func move(at: Vector2, delta: float) -> bool:
 	place = _along(way, _passed)
 	place.y = _inside.y * smoothstep(SINKS_WITHIN, 0.0, length - _passed)
 	var step := Vector2(place.x - before.x, place.z - before.z)
-	action = &"peek" if is_inside() else &"walk"
+	action = inside_action if is_inside() else &"walk"
 	if is_inside():
 		facing = Vector2.DOWN
 	elif step.length() > 0.001:

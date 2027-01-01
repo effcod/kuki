@@ -110,7 +110,7 @@ func test_wolf_wades_to_a_chick_on_a_lily_pad() -> void:
 	for id in CHICKS:
 		_have_whistle(id, &"web_meadow")
 		_game.level.song.finish()
-		for i in _game.map.crossing:
+		for i in _game.level.song.crossing:
 			var pad := _game.map.pads[i]
 			_wolf()._vanish()
 			_stand(Vector2(pad.x, pad.y))

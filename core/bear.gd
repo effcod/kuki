@@ -1,10 +1,9 @@
 class_name Bear
-extends RefCounted
+extends LedAnimal
 ## Medvěd, který hlídá les. Spí, občas se zavrtí a otevře oko, a kdo se u toho hýbe, toho honí.
 ## Z honičky se vrací na své místo a zase usne. Jak je přísný, určuje BearData a DifficultyData.
 
 const BEAR := "res://content/animals/bear/animal.tres"
-const PRIORITY := 10
 ## Spí hlavou k příchodu, aby na něj bylo od začátku vidět.
 const FACING := Vector2.LEFT
 ## Kruhy, které vleže zabírá: o kolik jsou před středem a za ním.
@@ -33,16 +32,15 @@ const OUT_BEHIND_EXIT := 9.0
 const FLEES_FOR := 20.0
 const TURNS_FOR := 0.7
 
-var character: Character
 var data: BearData
 ## Co právě dělá: sleeping, stirring, watching, roaring, chasing, swiping, standing, searching,
 ## returning, held, když ho drží vlk, stung, když utíká před včelami, nebo gone, když je pryč.
 var phase: StringName = &"sleeping"
-var _chick: Character
 var _rules: DifficultyData
 var _map: MapData
 var _den: Vector2
 var _walk: PathWalk
+var _walkable: Walkable
 var _random := RandomNumberGenerator.new()
 var _since: float = 0.0
 ## Jak dlouho ještě bude spát, vrtět se, koukat nebo se na svém místě otáčet.
@@ -72,6 +70,7 @@ func _init(chick: Character, map: MapData) -> void:
 	data = load(BEAR) as BearData
 	character = Character.new(data, _den)
 	_walk = PathWalk.new(character, map, data.radius)
+	_walkable = Walkable.new(map, false)
 	_random.randomize()
 	settle()
 
@@ -113,7 +112,7 @@ func hear_whistle() -> void:
 func hold() -> void:
 	_is_called = false
 	_enter(&"held")
-	_start(&"held", INF)
+	_start(&"held")
 
 
 ## Vlk ho pustil. Zařve, a kuřátko má proto zase náskok.
@@ -147,13 +146,14 @@ func is_lying() -> bool:
 	return phase in [&"sleeping", &"stirring", &"watching"]
 
 
+## Má otevřené oko a kuřátko je tak blízko, že se nesmí hýbat.
+func is_watching_chick() -> bool:
+	return phase == &"watching" and _is_chick_near()
+
+
 ## Jde po kuřátku.
 func is_hunting() -> bool:
 	return phase in [&"roaring", &"chasing", &"swiping", &"standing"]
-
-
-func distance() -> float:
-	return offset().length()
 
 
 ## Kde je proti kuřátku.
@@ -238,11 +238,7 @@ func walk_home(delta: float, walls: Array[ObstacleData]) -> void:
 		if _until_change <= 0.0:
 			_fall_asleep()
 		return
-	_until_look -= delta
-	if _until_look <= 0.0:
-		_until_look = LOOKS_EVERY
-		_go(_den, walls)
-	_walk.tick(delta, data.walk_speed)
+	_walk_to(_den, data.walk_speed, delta, walls)
 
 
 func _sleep(events: Array[WorldEvent]) -> void:
@@ -284,15 +280,11 @@ func _flee(delta: float, walls: Array[ObstacleData], events: Array[WorldEvent]) 
 		character.look_at(_map.places[&"hive"])
 		return
 	if not _does(&"stung"):
-		_start(&"stung", INF)
+		_start(&"stung")
 		events.append(WorldEvent.new(&"bear_stung", character.position, ROARS_TO))
 	var exit := _map.places[EXIT]
 	if character.position.x < exit.x - 0.1:
-		_until_look -= delta
-		if _until_look <= 0.0:
-			_until_look = LOOKS_EVERY
-			_go(exit, walls)
-		_walk.tick(delta, data.flees_speed)
+		_walk_to(exit, data.flees_speed, delta, walls)
 	else:
 		character.position.x += data.flees_speed * delta
 		character.facing = Vector2.RIGHT
@@ -305,14 +297,14 @@ func _flee(delta: float, walls: Array[ObstacleData], events: Array[WorldEvent]) 
 
 func _wake(events: Array[WorldEvent]) -> void:
 	_enter(&"roaring")
-	_start(&"wake", INF)
+	_start(&"wake")
 	events.append(WorldEvent.new(&"bear_woke", character.position, ROARS_TO))
 
 
 func _roar(events: Array[WorldEvent]) -> void:
 	character.look_at(_chick.position)
 	if _since >= GETS_UP_FOR and not _does(&"roar"):
-		_start(&"roar", INF)
+		_start(&"roar")
 		events.append(WorldEvent.new(&"bear_roared", character.position, ROARS_TO))
 	if _since >= data.head_start:
 		_chased_for = 0.0
@@ -341,18 +333,14 @@ func _chase(delta: float, walls: Array[ObstacleData], events: Array[WorldEvent])
 		_start(&"swipe", SWIPE_SECONDS)
 		events.append(WorldEvent.new(&"bear_swung", character.position, HEARD_TO))
 		return
-	_until_look -= delta
-	if _until_look <= 0.0:
-		_until_look = LOOKS_EVERY
-		_go(_chick.position, walls)
-	_walk.tick(delta, _rules.bear_run_share * _chick.top_speed)
+	_walk_to(_chick.position, _rules.bear_run_share * _chick.top_speed, delta, walls)
 	if not character.walking:
 		# Mezi stromy, kam se nevejde, za kuřátkem jen kouká.
 		character.brain.stop()
 		character.look_at(_chick.position)
 		return
 	if not _does(&"run"):
-		_start(&"run", INF)
+		_start(&"run")
 	_stomp(delta, events)
 
 
@@ -399,13 +387,7 @@ func _hits(walls: Array[ObstacleData]) -> bool:
 
 ## Mezi ním a kuřátkem nic nestojí. Přes křoví ani přes kládu tlapou nedosáhne.
 func _sees_chick(walls: Array[ObstacleData]) -> bool:
-	for wall: ObstacleData in _map.obstacles + walls:
-		var nearest := Geometry2D.get_closest_point_to_segment(
-			wall.position, character.position, _chick.position
-		)
-		if nearest.distance_to(wall.position) < wall.radius:
-			return false
-	return true
+	return _walkable.is_line_clear(character.position, _chick.position, walls)
 
 
 func _is_chick_near() -> bool:
@@ -431,19 +413,18 @@ func _enter(next: StringName, stops: bool = true) -> void:
 		character.brain.stop()
 
 
-## Jde co nejblíž k místu to. Když mu cestu zahradil vlk, jde tudy taky, vlk mu uhne sám.
+## Popojde k místu to. Cestu si každou chvíli najde znovu.
+func _walk_to(to: Vector2, speed: float, delta: float, walls: Array[ObstacleData]) -> void:
+	_until_look -= delta
+	if _until_look <= 0.0:
+		_until_look = LOOKS_EVERY
+		_go(to, walls)
+	_walk.tick(delta, speed)
+
+
+## Vydá se co nejblíž k místu to. Když mu cestu zahradil vlk, jde tudy taky, vlk mu uhne sám.
 func _go(to: Vector2, walls: Array[ObstacleData]) -> void:
 	_walk.go(to, walls, true)
 	if _walk.goal().distance_to(to) > data.swipes_from:
 		var still := walls.filter(func(wall: ObstacleData) -> bool: return wall.kind != WOLF)
 		_walk.go(to, still, true)
-
-
-func _does(what: StringName) -> bool:
-	return character.brain.current != null and character.brain.current.kind == what
-
-
-func _start(what: StringName, seconds: float, icon: StringName = &"") -> void:
-	var intent := Intent.new(what, PRIORITY, seconds)
-	intent.icon = icon
-	character.brain.start(intent)

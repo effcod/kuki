@@ -27,6 +27,9 @@ mono_crash.*.json
 # Pokusy na zahozeni, nikdy do gitu
 /temp/
 
+# Místní poznámky, do veřejného repa nepatří
+/docs/local/
+
 # Nastroje a vysledky kontrol
 /.venv/
 /build/

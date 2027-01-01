@@ -34,17 +34,15 @@ func _step() -> void:
 	_main._show_world(GameFixture.TICK)
 
 
-## Jen rostliny, které přidala jedna z nových výsadeb.
+## Jen rostliny, které přidala jedna z nových výsadeb, ať má v louce kroků, kolik chce.
 func _planted(map: MapData, plant: StringName) -> Dictionary[String, PackedVector3Array]:
-	var meadow: Meadow = auto_free(Meadow.new())
-	meadow.add_child(meadow._uncut)
-	meadow.add_child(meadow._mown)
-	meadow._map = map
-	meadow._bed = Vector2.INF
-	meadow._nest = Vector2.INF
-	meadow._find_clear_places()
-	meadow.call(plant)
-	return meadow._crowds
+	var plants := MeadowPlants.new(map, RandomNumberGenerator.new())
+	plants._bed = Vector2.INF
+	plants._nest = Vector2.INF
+	for step in plants.steps(null, null, null):
+		if step.get_method() == plant:
+			step.call()
+	return plants.crowds
 
 
 func test_strays_leave_quests_and_paths_free() -> void:
@@ -103,7 +101,9 @@ func _check_nothing_covers(
 	meadow.build(map)
 	var at := map.places[place] + Vector2(0, corner)
 	var lair := _only_inside(_image("scenery/" + picture), _image("scenery/" + front))
-	for crowds: Dictionary[String, PackedVector3Array] in [meadow._crowds, meadow._uncut_crowds]:
+	for crowds: Dictionary[String, PackedVector3Array] in [
+		meadow._plants.crowds, meadow._plants.uncut_crowds
+	]:
 		for plant in crowds:
 			if plant == "plants/tall_grass":
 				continue
@@ -117,8 +117,9 @@ func _check_nothing_covers(
 					assert_int(covered).override_failure_message(message).is_equal(0)
 
 
+## Bez obrazovky vrací Godot obrázek, který si textura drží, a testy do něj kreslí. Proto kopie.
 func _image(picture: String) -> Image:
-	var image := Picture.texture(picture).get_image()
+	var image: Image = Picture.texture(picture).get_image().duplicate()
 	if image.is_compressed():
 		image.decompress()
 	return image

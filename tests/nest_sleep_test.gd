@@ -5,7 +5,7 @@ const CHICKS: Array[StringName] = [&"red", &"rainbow"]
 const BED := Vector2(-11.8, 9.1)
 ## Odkud všude se jde spát: zleva, zprava, zepředu a z místa na spaní.
 const AROUND: Array[Vector2] = [
-	Vector2(-14.0, 8.9), Vector2(-10.0, 9.4), Vector2(-11.8, 10.9), Vector2(-11.8, 9.1)
+	Vector2(-12.6, 10.0), Vector2(-11.0, 10.0), Vector2(-11.8, 10.3), Vector2(-11.8, 9.1)
 ]
 
 var _game: Game
@@ -38,7 +38,8 @@ func _start(id: StringName, with_friend: bool) -> void:
 func _stand(place: Vector2) -> void:
 	_game.chick.position = place
 	_game.friend.arrive()
-	_game.tick(GameFixture.TICK)
+	# Spánek se nabídne, až když tu chvíli klidně stojí (H442).
+	GameFixture.run(_game, Night.STANDS + 0.1)
 
 
 func _is_asleep(who: Character) -> bool:
@@ -78,7 +79,7 @@ func test_both_chicks_sleep_inside_side_by_side() -> void:
 ## I kdo usne únavou, vleze si dovnitř, když je hned u domečku.
 func test_an_exhausted_chick_falls_asleep_inside() -> void:
 	_start(&"red", false)
-	_stand(AROUND[0])
+	_stand(Vector2(-14.0, 8.9))
 	_game.chick.energy.value = 0.0
 	GameFixture.run(_game, 1.2)
 	assert_vector(_game.chick.position).is_equal_approx(BED, Vector2(0.05, 0.05))
@@ -98,7 +99,8 @@ func test_in_the_morning_sleep_is_offered_only_after_going_out() -> void:
 		assert_str(String(_game.context())).is_empty()
 		GameFixture.run(_game, 1.2, Vector2.DOWN)
 		assert_float(_game.chick.position.y).is_greater(11.0)
-		GameFixture.run(_game, 0.5, Vector2.UP)
+		GameFixture.run(_game, 0.8, Vector2.UP)
+		GameFixture.run(_game, Night.STANDS + 0.1)
 		assert_str(String(_game.context())).is_equal("sleep")
 
 

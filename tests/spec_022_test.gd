@@ -143,7 +143,7 @@ func test_bees_chase_the_bear_out_and_it_never_comes_back() -> void:
 		_game.whistle()
 		GameFixture.run(_game, 5.0)
 		_check_no_bear()
-		_game._fall_asleep(false)
+		_game._night.fall_asleep(_game.level, false)
 		_wait_until(func() -> bool: return not _game.is_sleeping())
 		_check_no_bear()
 		_game.chick.hearts.value = 1

@@ -117,11 +117,12 @@ func test_fallen_acorns_are_not_hidden_by_plants() -> void:
 		meadow.planting = 11 + planting
 		meadow.build(_level.map)
 		var plants := PackedVector3Array()
-		for picture in meadow._crowds:
-			for plant in meadow._crowds[picture]:
+		for picture in meadow._plants.crowds:
+			for plant in meadow._plants.crowds[picture]:
 				if Vector2(plant.x, plant.y).distance_to(OAK) < 4.0:
 					# Kolik země za sebou na výšku zakryje.
-					var hides := meadow._height(picture, absf(plant.z)) * Meadow.DEPTH_PER_HEIGHT
+					var height := meadow._plants._grass.height(picture, absf(plant.z))
+					var hides := height * Meadow.DEPTH_PER_HEIGHT
 					plants.append(Vector3(plant.x, plant.y, hides))
 		assert_int(plants.size()).is_greater(10)
 		acorns._random.seed = planting

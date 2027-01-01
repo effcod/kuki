@@ -8,5 +8,4 @@ script = ExtResource("1")
 id = &"spider"
 name = "Vilda"
 kind = "pavouk"
-kind_in_english = "spider"
 radius = 0.8

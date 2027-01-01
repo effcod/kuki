@@ -35,7 +35,9 @@ const PAD_RADIUS := 0.8
 @export var pads: PackedVector3Array
 @export var songs: Array[PackedInt32Array] = []
 ## Lekníny, které zůstanou po písničce, v pořadí od vchodu. Každý další je na jeden skok.
+## Která řada platí, ví FrogSong.crossing. V té rovné se sousední lekníny překrývají.
 @export var crossing: PackedInt32Array
+@export var straight_crossing: PackedInt32Array
 ## Voda s proudem vrátí kuřátko na břeh, ze kterého do ní spadlo, po písničce na ten bližší.
 ## Přebrodit nejde.
 @export var has_current: bool = false
@@ -106,14 +108,7 @@ func is_on_home(point: Vector2) -> bool:
 
 
 func nearest_on_home(point: Vector2) -> Vector2:
-	var best := Vector2.INF
-	for circle in home_ramp + home_floor:
-		# O chlup dovnitř, aby místo na okraji kvůli zaokrouhlení nevypadlo ven.
-		var center := Vector2(circle.x, circle.y)
-		var place := center + (point - center).limit_length(circle.z * 0.999)
-		if place.distance_to(point) < best.distance_to(point):
-			best = place
-	return best
+	return _nearest_in(point, home_ramp + home_floor)
 
 
 ## Vzdálenost k nejbližšímu břehu, ve vodě záporná.
@@ -140,6 +135,11 @@ func soil_at(point: Vector2) -> int:
 		if point.distance_to(soil_center(i)) <= soils[i].z:
 			return i
 	return -1
+
+
+## Nejbližší místo na kypré půdě, INF, když na mapě žádná není.
+func nearest_soil(point: Vector2) -> Vector2:
+	return _nearest_in(point, soils)
 
 
 func soil_center(index: int) -> Vector2:
@@ -174,6 +174,17 @@ func border_bushes(spacing: float = 0.9) -> PackedVector2Array:
 			bushes.append(point)
 			last = point
 	return bushes
+
+
+static func _nearest_in(point: Vector2, circles: PackedVector3Array) -> Vector2:
+	var best := Vector2.INF
+	for circle in circles:
+		# O chlup dovnitř, aby místo na okraji kvůli zaokrouhlení nevypadlo ven.
+		var center := Vector2(circle.x, circle.y)
+		var place := center + (point - center).limit_length(circle.z * 0.999)
+		if place.distance_to(point) < best.distance_to(point):
+			best = place
+	return best
 
 
 static func _is_in_circles(point: Vector2, circles: PackedVector3Array) -> bool:

@@ -1,0 +1,728 @@
+5 hra: bear_forest den 1 energie 1.00 srdíčka 3/3
+5 věci: sickle whistle
+5 skutky: 6 wolf_free
+5 kuřátko: -18.63;0.34 6° walk
+5 druhé: -17.86;-0.48 -101° walk
+5 vlk: není
+5 medvěd: 0.00;-1.30 180° sleep sleep
+5 máma: není
+10 kuřátko: -18.16;0.38 6° walk
+10 druhé: -18.03;-0.83 -133° walk
+15 kuřátko: -17.70;0.43 6° walk
+15 druhé: -18.17;-0.97 -133° idle
+20 kuřátko: -17.23;0.47 6° walk
+25 kuřátko: -16.77;0.52 6° walk
+25 druhé: -18.06;-0.85 47° walk
+30 hra: bear_forest den 1 energie 0.99 srdíčka 3/3
+30 kuřátko: -16.31;0.56 6° walk
+30 druhé: -17.82;-0.64 38° walk
+35 kuřátko: -15.84;0.60 6° walk
+35 druhé: -17.53;-0.44 32° walk
+40 kuřátko: -15.38;0.65 6° walk
+40 druhé: -17.19;-0.25 26° walk
+45 kuřátko: -14.91;0.69 6° walk
+45 druhé: -16.81;-0.08 22° walk
+50 kuřátko: -14.45;0.74 6° walk
+50 druhé: -16.40;0.07 19° walk
+55 kuřátko: -13.98;0.78 6° walk
+55 druhé: -15.98;0.20 16° walk
+60 kuřátko: -13.52;0.83 6° walk
+60 druhé: -15.54;0.31 14° walk
+65 kuřátko: -13.05;0.87 6° walk
+65 druhé: -15.10;0.42 13° walk
+70 kuřátko: -12.59;0.92 6° walk
+70 druhé: -14.65;0.51 11° walk
+75 kuřátko: -12.13;0.96 6° walk
+75 druhé: -14.19;0.60 10° walk
+80 kuřátko: -11.66;1.01 6° walk
+80 druhé: -13.74;0.67 9° walk
+85 hra: bear_forest den 1 energie 0.98 srdíčka 3/3
+85 kuřátko: -11.20;1.05 6° walk
+85 druhé: -13.28;0.74 8° walk
+90 kuřátko: -10.73;1.10 6° walk
+90 druhé: -12.82;0.81 8° walk
+95 kuřátko: -10.27;1.14 6° walk
+95 druhé: -12.36;0.87 7° walk
+100 kuřátko: -9.80;1.19 6° walk
+100 druhé: -11.89;0.93 7° walk
+105 kuřátko: -9.34;1.23 6° walk
+105 druhé: -11.43;0.99 7° walk
+110 kuřátko: -8.87;1.28 6° walk
+110 druhé: -10.97;1.04 7° walk
+115 ! bear_stirred 0.00;-1.30 9
+115 kuřátko: -8.41;1.32 -17° walk alert
+115 druhé: -10.50;1.09 6° walk
+115 medvěd: 0.00;-1.30 180° stir alert
+120 kuřátko: -7.94;1.37 6° walk alert
+120 druhé: -10.04;1.14 6° walk
+125 kuřátko: -7.48;1.41 6° walk alert
+125 druhé: -9.58;1.19 6° walk
+130 kuřátko: -7.02;1.46 6° walk alert
+130 druhé: -9.11;1.24 6° walk
+135 kuřátko: -6.74;1.48 6° point alert
+135 druhé: -8.68;1.28 6° walk
+140 druhé: -8.45;1.31 6° walk
+140 medvěd: 0.00;-1.30 180° one_eye eye
+145 druhé: -8.32;1.32 6° walk
+150 kuřátko: -6.74;1.48 6° idle
+150 druhé: -8.26;1.33 6° idle
+190 medvěd: 0.00;-1.30 180° sleep sleep
+195 hra: bear_forest den 1 energie 0.97 srdíčka 3/3
+195 kuřátko: -6.32;1.52 6° sneak
+195 druhé: -8.21;1.33 6° sneak
+200 kuřátko: -6.09;1.55 6° sneak
+200 druhé: -8.05;1.35 6° sneak
+205 kuřátko: -5.85;1.57 6° sneak
+205 druhé: -7.87;1.37 6° sneak
+210 kuřátko: -5.62;1.59 6° sneak
+210 druhé: -7.67;1.39 6° sneak
+215 kuřátko: -5.39;1.61 6° sneak
+215 druhé: -7.47;1.41 6° sneak
+220 kuřátko: -5.16;1.64 6° sneak
+220 druhé: -7.26;1.43 6° sneak
+225 kuřátko: -4.93;1.66 6° sneak
+225 druhé: -7.04;1.45 6° sneak
+229 ! jumped -4.79;1.67 0
+230 hra: bear_forest den 1 energie 0.96 srdíčka 3/3
+230 kuřátko: -4.79;1.67 6° jump  výška 0.15
+230 druhé: -6.82;1.47 6° sneak
+230 medvěd: 0.00;-1.30 180° one_eye eye
+235 kuřátko: -4.79;1.67 6° jump  výška 0.34
+235 druhé: -6.66;1.49 6° sneak
+240 kuřátko: -4.79;1.67 6° jump  výška 0.28
+240 druhé: -6.55;1.50 6° sneak
+245 ! landed -4.79;1.67 0
+245 kuřátko: -4.79;1.67 6° idle
+245 druhé: -6.47;1.51 6° sneak
+246 ! jumped -4.79;1.67 0
+250 hra: bear_forest den 1 energie 0.95 srdíčka 3/3
+250 kuřátko: -4.79;1.67 6° jump  výška 0.31
+250 druhé: -6.41;1.51 6° sneak
+254 ! bear_woke 0.00;-1.30 30
+255 kuřátko: -4.79;1.67 6° jump alert výška 0.36
+255 druhé: -6.31;1.52 6° walk
+255 medvěd: 0.00;-1.30 148° wake
+260 kuřátko: -4.79;1.67 6° jump alert výška 0.17
+260 druhé: -6.31;1.52 6° startle
+263 ! landed -4.79;1.67 0
+263 ! bear_roared 0.00;-1.30 30
+265 kuřátko: -4.78;1.86 90° walk alert
+265 medvěd: 0.00;-1.30 147° roar
+270 kuřátko: -4.78;2.33 90° walk alert
+270 medvěd: 0.00;-1.30 143° roar
+275 kuřátko: -4.78;2.79 90° walk alert
+275 druhé: -6.22;1.59 40° walk
+275 medvěd: 0.00;-1.30 139° roar
+280 kuřátko: -4.78;3.26 90° walk alert
+280 druhé: -6.01;1.81 50° walk
+280 medvěd: 0.00;-1.30 136° roar
+285 hra: bear_forest den 1 energie 0.94 srdíčka 3/3
+285 kuřátko: -4.77;3.73 90° walk alert
+285 druhé: -5.82;2.08 58° walk
+285 medvěd: 0.00;-1.30 134° roar
+290 kuřátko: -4.77;4.19 90° walk alert
+290 druhé: -5.65;2.40 64° walk
+290 medvěd: 0.00;-1.30 131° idle
+291 ! bear_stomped -0.05;-1.24 9
+295 kuřátko: -4.77;4.66 90° walk
+295 druhé: -5.49;2.77 69° walk
+295 medvěd: -0.27;-0.98 130° run
+300 kuřátko: -4.76;5.13 90° walk
+300 druhé: -5.36;3.16 73° walk
+300 medvěd: -0.55;-0.66 130° run
+305 ! bear_gave_up -0.74;-0.39 30
+305 kuřátko: -4.76;5.59 90° walk joy
+305 druhé: -5.25;3.58 76° walk
+305 medvěd: -0.74;-0.39 126° idle sleep
+310 kuřátko: -4.76;6.06 90° walk joy
+310 druhé: -5.16;4.02 79° walk
+315 kuřátko: -4.75;6.53 90° walk joy
+315 druhé: -5.08;4.46 81° walk
+320 kuřátko: -4.75;6.99 90° walk joy
+320 druhé: -5.02;4.91 83° walk
+325 kuřátko: -4.99;7.37 129° walk joy
+325 druhé: -4.97;5.34 82° walk
+330 kuřátko: -5.28;7.74 129° walk joy
+330 druhé: -4.92;5.74 82° walk
+335 hra: bear_forest den 1 energie 0.93 srdíčka 3/3
+335 kuřátko: -5.68;7.90 176° walk joy
+335 druhé: -4.87;6.12 82° walk
+340 kuřátko: -6.15;7.94 176° walk joy
+340 druhé: -4.80;6.60 82° walk
+345 kuřátko: -6.61;7.97 176° walk joy
+345 druhé: -4.83;7.03 109° walk
+350 kuřátko: -7.05;7.89 -147° walk joy
+350 druhé: -5.05;7.43 125° walk
+350 medvěd: -0.63;-0.52 -51° walk sleep
+355 kuřátko: -7.44;7.64 -147° walk joy
+355 druhé: -5.32;7.78 128° walk
+355 medvěd: -0.46;-0.74 -51° walk sleep
+360 kuřátko: -7.59;7.53 -147° idle
+360 druhé: -5.71;7.88 173° walk
+360 medvěd: -0.28;-0.96 -51° walk sleep
+365 druhé: -5.93;7.91 173° walk
+365 medvěd: -0.10;-1.18 -51° walk sleep
+370 druhé: -6.07;7.92 175° walk
+370 medvěd: 0.00;-1.30 180° idle sleep
+375 druhé: -6.12;7.93 175° idle
+390 kuřátko: -7.52;7.59 38° walk
+390 druhé: -5.92;7.95 5° walk
+390 medvěd: 0.00;-1.30 180° sleep sleep
+395 kuřátko: -7.15;7.88 38° walk
+395 druhé: -5.21;8.01 -176° walk
+400 kuřátko: -6.71;7.95 2° walk
+400 druhé: -5.10;8.58 72° walk
+405 kuřátko: -6.24;7.97 2° walk
+405 druhé: -4.92;9.15 72° idle
+410 kuřátko: -5.78;7.99 2° walk
+410 druhé: -5.10;9.22 160° idle
+415 kuřátko: -5.38;7.81 -42° walk
+420 hra: bear_forest den 1 energie 0.92 srdíčka 3/3
+420 kuřátko: -5.03;7.50 -42° walk
+425 kuřátko: -4.81;7.13 -87° walk
+425 druhé: -5.08;9.04 -82° walk
+430 kuřátko: -4.78;6.66 -87° walk
+430 druhé: -5.03;8.67 -83° walk
+435 kuřátko: -4.76;6.20 -87° walk
+435 druhé: -4.98;8.25 -84° walk
+440 kuřátko: -4.73;5.73 -87° walk
+440 druhé: -4.94;7.80 -84° walk
+445 kuřátko: -4.70;5.26 -87° walk
+445 druhé: -4.89;7.35 -85° walk
+450 kuřátko: -4.68;4.80 -87° walk
+450 druhé: -4.85;6.89 -85° walk
+455 kuřátko: -4.65;4.33 -87° walk
+455 druhé: -4.82;6.43 -85° walk
+460 kuřátko: -4.62;3.87 -87° sneak
+460 druhé: -4.78;6.01 -86° sneak
+465 kuřátko: -4.61;3.63 -87° sneak
+465 druhé: -4.77;5.78 -86° sneak
+470 kuřátko: -4.60;3.40 -87° sneak
+470 druhé: -4.75;5.55 -86° sneak
+475 hra: bear_forest den 1 energie 0.91 srdíčka 3/3
+475 kuřátko: -4.58;3.17 -87° sneak
+475 druhé: -4.73;5.31 -86° sneak
+479 ! bear_stirred 0.00;-1.30 9
+480 kuřátko: -4.57;2.93 -87° sneak alert
+480 druhé: -4.72;5.08 -86° sneak
+480 medvěd: 0.00;-1.30 180° stir alert
+485 kuřátko: -4.56;2.70 -87° sneak alert
+485 druhé: -4.70;4.85 -86° sneak
+490 kuřátko: -4.54;2.47 -87° sneak alert
+490 druhé: -4.69;4.62 -86° sneak
+495 kuřátko: -4.53;2.24 -87° sneak alert
+495 druhé: -4.67;4.38 -86° sneak
+500 kuřátko: -4.52;2.00 -87° sneak alert
+500 druhé: -4.66;4.15 -86° sneak
+502 ! jumped -4.51;1.96 0
+505 hra: bear_forest den 1 energie 0.90 srdíčka 3/3
+505 kuřátko: -4.51;1.96 -87° jump alert výška 0.28
+505 druhé: -4.64;3.95 -86° sneak
+505 medvěd: 0.00;-1.30 180° one_eye eye
+510 kuřátko: -4.51;1.96 -87° jump alert výška 0.39
+510 druhé: -4.63;3.80 -86° sneak
+515 kuřátko: -4.51;1.96 -87° jump  výška 0.26
+515 druhé: -4.63;3.70 -86° sneak
+519 ! landed -4.51;1.96 0
+520 ! jumped -4.51;1.96 0
+520 hra: bear_forest den 1 energie 0.89 srdíčka 3/3
+520 kuřátko: -4.51;1.96 -87° jump  výška 0.09
+520 druhé: -4.62;3.63 -86° sneak
+525 kuřátko: -4.51;1.96 -87° jump  výška 0.37
+525 druhé: -4.62;3.56 -86° sneak
+528 ! bear_woke 0.00;-1.30 30
+530 kuřátko: -4.51;1.96 -87° jump alert výška 0.40
+530 druhé: -4.61;3.48 -86° startle
+530 medvěd: 0.00;-1.30 144° wake
+535 kuřátko: -4.51;1.96 -87° jump alert výška 0.18
+537 ! bear_roared 0.00;-1.30 30
+538 ! landed -4.51;1.96 0
+540 kuřátko: -4.51;1.96 -87° startle alert
+540 medvěd: 0.00;-1.30 144° roar
+560 druhé: -5.34;2.80 -137° walk
+565 druhé: -5.72;2.45 -137° startle
+565 medvěd: -0.07;-1.25 144° run
+567 ! bear_stomped -0.20;-1.15 9
+570 kuřátko: -4.51;1.96 -87° idle
+570 druhé: -5.72;2.45 -137° idle
+570 medvěd: -0.41;-1.01 144° run
+575 medvěd: -0.75;-0.76 144° run
+580 medvěd: -1.09;-0.51 144° run
+583 ! bear_stomped -1.29;-0.37 9
+585 medvěd: -1.43;-0.27 144° run
+590 medvěd: -1.77;-0.02 144° run
+595 medvěd: -2.11;0.22 144° run
+599 ! bear_stomped -2.38;0.42 9
+600 medvěd: -2.45;0.47 144° run
+604 ! bear_swung -2.66;0.62 9
+605 medvěd: -2.66;0.62 144° swipe
+620 ! clawed -2.66;0.62 9
+620 ! heart_lost -4.51;1.96 0
+620 hra: bear_forest den 1 energie 0.89 srdíčka 2/3
+620 kuřátko: -4.51;1.96 90° cry  výška 0.00
+625 kuřátko: -5.16;1.85 90° cry  výška 0.55
+630 kuřátko: -5.80;1.75 90° cry  výška 0.84
+635 kuřátko: -6.45;1.64 90° cry  výška 0.89
+640 kuřátko: -7.09;1.54 90° cry  výška 0.68
+640 medvěd: -2.66;0.62 144° idle
+645 kuřátko: -7.73;1.43 90° cry  výška 0.23
+645 druhé: -5.92;2.35 -153° walk
+647 ! landed -7.97;1.40 0
+650 kuřátko: -7.97;1.40 90° cry
+650 druhé: -6.26;2.19 -155° walk
+655 kuřátko: -8.07;1.55 123° walk
+655 druhé: -6.45;2.11 -161° walk
+660 kuřátko: -8.32;1.95 123° walk
+660 druhé: -6.61;2.08 -176° walk
+665 kuřátko: -8.57;2.34 123° walk
+665 druhé: -6.80;2.09 172° walk
+670 kuřátko: -8.83;2.73 125° walk
+670 druhé: -7.05;2.15 162° walk
+675 kuřátko: -9.10;3.11 125° walk
+675 druhé: -7.34;2.28 154° walk
+680 hra: bear_forest den 1 energie 0.88 srdíčka 2/3
+680 kuřátko: -9.36;3.50 125° walk
+680 druhé: -7.66;2.46 148° walk
+685 kuřátko: -9.62;3.88 121° walk
+685 druhé: -7.99;2.68 144° walk
+685 medvěd: -3.04;0.78 156° run
+690 kuřátko: -9.86;4.28 121° walk
+690 druhé: -8.31;2.94 139° walk
+690 medvěd: -3.43;0.95 156° run
+692 ! bear_stomped -3.58;1.03 9
+695 kuřátko: -10.10;4.68 121° walk
+695 druhé: -8.63;3.24 136° walk
+695 medvěd: -3.80;1.15 152° run
+700 ! bear_gave_up -4.10;1.30 30
+700 kuřátko: -10.35;5.08 121° walk joy
+700 druhé: -8.93;3.56 133° walk
+700 medvěd: -4.10;1.30 152° idle sleep
+705 kuřátko: -10.67;5.42 134° walk joy
+705 druhé: -9.24;3.89 133° walk
+710 kuřátko: -10.69;5.88 92° walk joy
+710 druhé: -9.51;4.22 125° walk
+715 kuřátko: -10.71;6.35 92° walk joy
+715 druhé: -9.72;4.57 119° walk
+720 kuřátko: -10.72;6.82 92° walk joy
+720 druhé: -9.95;4.92 123° walk
+725 kuřátko: -10.58;7.25 66° walk joy
+725 druhé: -10.17;5.26 123° walk
+730 kuřátko: -10.39;7.68 66° walk joy
+730 druhé: -10.42;5.65 123° walk
+735 hra: bear_forest den 1 energie 0.87 srdíčka 2/3
+735 kuřátko: -10.04;7.88 5° walk joy
+735 druhé: -10.63;6.01 101° walk
+740 kuřátko: -9.57;7.92 5° walk joy
+740 druhé: -10.69;6.37 95° walk
+745 kuřátko: -9.11;7.97 5° walk joy
+745 druhé: -10.69;6.80 78° walk
+745 medvěd: -3.95;1.21 -32° walk sleep
+750 kuřátko: -8.67;7.85 -27° walk joy
+750 druhé: -10.56;7.27 68° walk
+750 medvěd: -3.71;1.06 -32° walk sleep
+755 kuřátko: -8.26;7.64 -27° walk
+755 druhé: -10.38;7.70 67° walk
+755 medvěd: -3.47;0.91 -32° walk sleep
+760 kuřátko: -8.01;7.51 -27° idle
+760 druhé: -10.04;7.86 13° walk
+760 medvěd: -3.24;0.76 -32° walk sleep
+765 druhé: -9.80;7.89 7° walk
+765 medvěd: -3.00;0.61 -32° walk sleep
+770 druhé: -9.65;7.91 6° walk
+770 medvěd: -2.76;0.45 -32° walk sleep
+775 druhé: -9.52;7.92 6° walk
+775 medvěd: -2.52;0.30 -32° walk sleep
+780 druhé: -9.50;7.93 6° idle
+780 medvěd: -2.28;0.15 -32° walk sleep
+785 medvěd: -2.04;-0.00 -32° walk sleep
+790 medvěd: -1.80;-0.15 -32° walk sleep
+795 medvěd: -1.56;-0.31 -32° walk sleep
+800 medvěd: -1.32;-0.46 -32° walk sleep
+805 medvěd: -1.08;-0.61 -32° walk sleep
+810 medvěd: -0.84;-0.76 -32° walk sleep
+815 medvěd: -0.61;-0.92 -32° walk sleep
+820 medvěd: -0.37;-1.07 -32° walk sleep
+825 medvěd: -0.13;-1.22 -32° walk sleep
+830 medvěd: 0.00;-1.30 180° idle sleep
+850 kuřátko: -7.93;7.55 26° walk
+850 medvěd: 0.00;-1.30 180° sleep sleep
+855 kuřátko: -7.51;7.75 26° walk
+855 druhé: -9.40;7.93 -5° walk
+860 kuřátko: -7.09;7.96 26° walk
+860 druhé: -9.06;7.92 1° walk
+865 kuřátko: -6.62;7.97 2° walk
+865 druhé: -8.66;7.93 1° walk
+870 kuřátko: -6.15;7.98 2° walk
+870 druhé: -8.23;7.94 1° walk
+875 kuřátko: -5.69;7.99 2° walk
+875 druhé: -7.78;7.95 1° walk
+880 hra: bear_forest den 1 energie 0.86 srdíčka 2/3
+880 kuřátko: -5.31;7.75 -42° walk
+880 druhé: -7.35;7.95 2° walk
+885 kuřátko: -4.97;7.44 -42° walk
+885 druhé: -6.94;7.96 2° walk
+890 kuřátko: -4.81;7.04 -87° walk
+890 druhé: -6.55;7.97 2° walk
+895 kuřátko: -4.78;6.57 -87° walk
+895 druhé: -6.07;7.98 2° walk
+900 kuřátko: -4.76;6.11 -87° walk
+900 druhé: -5.65;7.92 -22° walk
+905 kuřátko: -4.73;5.64 -87° walk
+905 druhé: -5.26;7.69 -37° walk
+910 kuřátko: -4.70;5.17 -87° walk
+910 druhé: -4.90;7.38 -41° walk
+915 kuřátko: -4.67;4.71 -87° walk
+915 druhé: -4.85;6.86 -85° walk
+920 kuřátko: -4.65;4.24 -87° walk
+920 druhé: -4.81;6.37 -86° walk
+925 kuřátko: -4.62;3.82 -87° sneak
+925 druhé: -4.78;5.98 -86° sneak
+930 kuřátko: -4.61;3.59 -87° sneak
+930 druhé: -4.77;5.75 -86° sneak
+931 ! way_shown -4.61;3.54 0
+935 hra: bear_forest den 1 energie 0.85 srdíčka 2/3
+935 kuřátko: -4.60;3.36 -87° sneak feather
+935 druhé: -4.75;5.51 -86° sneak
+940 kuřátko: -4.58;3.12 -87° sneak feather
+940 druhé: -4.73;5.28 -86° sneak
+945 kuřátko: -4.57;2.89 -87° sneak feather
+945 druhé: -4.72;5.04 -86° sneak
+950 kuřátko: -4.56;2.66 -87° sneak feather
+950 druhé: -4.70;4.81 -86° sneak
+953 ! bear_stirred 0.00;-1.30 9
+955 kuřátko: -4.55;2.52 -40° point alert
+955 druhé: -4.69;4.58 -86° sneak
+955 medvěd: 0.00;-1.30 180° stir alert
+960 druhé: -4.67;4.42 -86° sneak
+965 druhé: -4.67;4.30 -86° sneak
+970 druhé: -4.66;4.22 -86° sneak
+975 druhé: -4.93;3.91 -132° sneak
+980 druhé: -5.27;3.54 -132° sneak
+980 medvěd: 0.00;-1.30 180° one_eye eye
+985 druhé: -5.61;3.17 -132° sneak
+990 kuřátko: -4.55;2.52 -40° idle
+990 druhé: -5.74;3.02 -132° idle
+1031 ! way_shown -4.55;2.52 0
+1035 kuřátko: -4.54;2.33 -87° sneak
+1035 medvěd: 0.00;-1.30 180° sleep sleep
+1040 kuřátko: -4.52;2.10 -87° sneak
+1044 ! whistled -4.52;1.96 0
+1044 ! bear_woke 0.00;-1.30 30
+1045 skutky: 7 wolf_called
+1045 kuřátko: -4.52;1.96 -36° startle alert
+1045 druhé: -5.74;3.02 -37° startle
+1045 vlk: -15.90;1.46 -3° run
+1045 medvěd: 0.00;-1.30 144° wake
+1050 vlk: -14.40;1.38 -3° run
+1052 ! bear_roared 0.00;-1.30 30
+1055 vlk: -12.91;1.29 -3° run
+1055 medvěd: 0.00;-1.30 144° roar
+1060 vlk: -11.41;1.20 -3° run
+1065 vlk: -9.91;1.11 -3° run
+1070 vlk: -8.41;1.02 -3° run
+1075 vlk: -6.92;0.94 -3° run
+1080 vlk: -5.42;0.85 -3° run
+1080 medvěd: -0.07;-1.25 144° run
+1083 ! wolf_came -4.82;0.81 60
+1083 ! bear_held -4.82;0.81 60
+1083 ! wolf_defended -4.52;0.82 14
+1085 kuřátko: -4.52;1.96 14° point hive
+1085 druhé: -5.74;3.02 9° point
+1085 vlk: -3.92;0.85 2° run hive
+1085 medvěd: -0.27;-1.10 152° held
+1090 vlk: -3.03;0.89 -36° hold hive
+1090 medvěd: -0.27;-1.10 144° held
+1160 kuřátko: -4.52;1.96 14° idle
+1160 druhé: -5.74;3.02 9° idle
+1175 kuřátko: -4.52;2.15 93° walk
+1180 ! wolf_defended -3.03;0.89 14
+1180 kuřátko: -4.54;2.61 93° walk
+1185 kuřátko: -4.56;3.08 93° walk
+1190 kuřátko: -4.59;3.54 93° walk
+1195 hra: bear_forest den 1 energie 0.84 srdíčka 2/3
+1195 kuřátko: -4.61;4.01 93° walk
+1200 kuřátko: -4.63;4.48 93° walk
+1205 kuřátko: -4.65;4.94 93° walk
+1205 druhé: -5.58;3.27 61° walk
+1210 kuřátko: -4.67;5.41 93° walk
+1210 druhé: -5.44;3.59 67° walk
+1215 kuřátko: -4.69;5.88 93° walk
+1215 druhé: -5.31;3.95 72° walk
+1220 kuřátko: -4.71;6.34 93° walk
+1220 druhé: -5.20;4.35 76° walk
+1225 kuřátko: -4.73;6.81 93° walk
+1225 druhé: -5.11;4.77 79° walk
+1230 kuřátko: -4.86;7.23 130° walk
+1230 druhé: -5.05;5.20 85° walk
+1235 kuřátko: -5.16;7.59 130° walk
+1235 druhé: -5.01;5.59 82° walk
+1240 kuřátko: -5.49;7.88 176° walk
+1240 druhé: -4.96;5.98 82° walk
+1245 kuřátko: -5.96;7.92 176° walk
+1245 druhé: -4.91;6.36 82° walk
+1250 hra: bear_forest den 1 energie 0.83 srdíčka 2/3
+1250 kuřátko: -6.33;7.95 176° idle
+1250 druhé: -4.84;6.84 82° walk
+1255 druhé: -4.87;7.15 120° walk
+1260 druhé: -4.96;7.30 120° walk
+1265 druhé: -4.97;7.33 120° idle
+1277 ! wolf_defended -3.03;0.89 14
+1374 ! wolf_defended -3.03;0.89 14
+1471 ! wolf_defended -3.03;0.89 14
+1568 ! wolf_defended -3.03;0.89 14
+1665 ! wolf_defended -3.03;0.89 14
+1685 vlk: -3.17;0.51 -111° run
+1685 medvěd: -0.27;-1.10 124° idle
+1690 vlk: -3.52;-0.42 -111° run
+1692 ! bear_roared -0.27;-1.10 30
+1695 vlk: -3.88;-1.36 -111° run
+1695 medvěd: -0.27;-1.10 124° roar
+1700 vlk: -4.23;-2.29 -111° run
+1705 vlk: není
+1710 kuřátko: -6.33;7.95 176° idle whistle
+1720 ! bear_gave_up -0.27;-1.10 30
+1720 kuřátko: -6.33;7.95 176° enjoy joy
+1720 druhé: -4.97;7.33 155° enjoy
+1720 medvěd: -0.27;-1.10 124° idle sleep
+1765 medvěd: -0.13;-1.20 -36° walk sleep
+1770 medvěd: 0.00;-1.30 180° idle sleep
+1775 kuřátko: -6.33;7.95 176° idle whistle
+1775 druhé: -4.97;7.33 155° idle
+1790 medvěd: 0.00;-1.30 180° sleep sleep
+1875 ! bear_stirred 0.00;-1.30 9
+1875 medvěd: 0.00;-1.30 180° stir alert
+1900 medvěd: 0.00;-1.30 180° one_eye eye
+1950 medvěd: 0.00;-1.30 180° sleep sleep
+2000 kuřátko: -6.24;7.95 4° walk whistle
+2000 druhé: -4.90;7.14 -68° walk
+2005 kuřátko: -5.77;7.98 4° walk whistle
+2005 druhé: -4.75;6.77 -68° idle
+2010 kuřátko: -5.39;7.76 -39° walk whistle
+2010 druhé: -4.81;6.17 -96° walk
+2012 ! way_shown -5.24;7.64 0
+2015 kuřátko: -5.02;7.47 -39° walk feather
+2015 druhé: -4.85;5.78 -96° idle
+2020 kuřátko: -4.86;7.07 -86° walk feather
+2020 druhé: -5.40;5.53 -155° walk
+2025 kuřátko: -4.82;6.60 -86° walk feather
+2025 druhé: -5.94;5.27 -155° idle
+2029 ! bear_stirred 0.00;-1.30 9
+2030 kuřátko: -4.79;6.14 -86° walk alert
+2030 druhé: -5.94;5.27 -48° point
+2030 medvěd: 0.00;-1.30 180° stir alert
+2035 kuřátko: -4.76;5.67 -86° walk alert
+2040 kuřátko: -4.73;5.21 -86° walk alert
+2045 kuřátko: -4.70;4.74 -86° walk alert
+2050 hra: bear_forest den 1 energie 0.82 srdíčka 2/3
+2050 kuřátko: -4.67;4.28 -86° walk alert
+2055 kuřátko: -4.67;4.28 -86° point alert
+2055 medvěd: 0.00;-1.30 180° one_eye eye
+2065 kuřátko: -4.67;4.28 -86° idle whistle
+2065 druhé: -5.94;5.27 -48° idle
+2106 ! way_shown -4.67;4.28 0
+2110 kuřátko: -4.65;3.90 -86° sneak whistle
+2110 medvěd: 0.00;-1.30 180° sleep sleep
+2115 kuřátko: -4.63;3.67 -86° sneak whistle
+2115 druhé: -5.85;5.16 -51° sneak
+2120 kuřátko: -4.62;3.44 -86° sneak whistle
+2120 druhé: -5.75;5.04 -55° sneak
+2125 kuřátko: -4.60;3.20 -86° sneak whistle
+2125 druhé: -5.66;4.89 -58° sneak
+2130 kuřátko: -4.58;2.97 -86° sneak whistle
+2130 druhé: -5.57;4.74 -61° sneak
+2135 kuřátko: -4.57;2.74 -86° sneak whistle
+2135 druhé: -5.48;4.57 -64° sneak
+2140 kuřátko: -4.55;2.51 -86° sneak whistle
+2140 druhé: -5.39;4.39 -66° sneak
+2145 kuřátko: -4.54;2.27 -86° sneak whistle
+2145 druhé: -5.31;4.20 -68° sneak
+2150 kuřátko: -4.52;2.04 -86° sneak whistle
+2150 druhé: -5.24;4.00 -70° sneak
+2152 ! jumped -4.52;1.99 0
+2155 hra: bear_forest den 1 energie 0.81 srdíčka 2/3
+2155 kuřátko: -4.52;1.99 -86° jump whistle výška 0.30
+2155 druhé: -5.18;3.83 -70° sneak
+2155 medvěd: 0.00;-1.30 180° one_eye eye
+2160 kuřátko: -4.52;1.99 -86° jump whistle výška 0.44
+2160 druhé: -5.13;3.71 -70° sneak
+2165 kuřátko: -4.52;1.99 -86° jump whistle výška 0.33
+2165 druhé: -5.10;3.62 -70° sneak
+2170 ! landed -4.52;1.99 0
+2170 kuřátko: -4.52;1.99 -86° idle whistle
+2170 druhé: -5.08;3.55 -70° sneak
+2171 ! jumped -4.52;1.99 0
+2175 hra: bear_forest den 1 energie 0.80 srdíčka 2/3
+2175 kuřátko: -4.52;1.99 -86° jump whistle výška 0.36
+2175 druhé: -5.06;3.49 -70° sneak
+2179 ! bear_woke 0.00;-1.30 30
+2180 kuřátko: -4.52;1.99 -86° jump alert výška 0.46
+2180 druhé: -5.03;3.43 -70° startle
+2180 medvěd: 0.00;-1.30 144° wake
+2185 kuřátko: -4.52;1.99 -86° jump alert výška 0.32
+2188 ! bear_roared 0.00;-1.30 30
+2190 ! landed -4.52;1.99 0
+2190 kuřátko: -4.52;1.99 -86° startle alert
+2190 medvěd: 0.00;-1.30 144° roar
+2195 kuřátko: -4.52;1.99 -86° sleep sleep
+2195 druhé: -5.35;2.92 -121° walk
+2195 medvěd: 0.00;-1.30 180° idle sleep
+2200 druhé: -5.60;2.51 -121° sleep
+2215 medvěd: 0.00;-1.30 180° sleep sleep
+2300 hra: bear_forest den 2 energie 0.30 srdíčka 2/3
+2300 kuřátko: -4.52;1.99 -86° idle whistle
+2300 druhé: -5.60;2.51 -121° idle
+2375 kuřátko: -4.41;1.81 -60° sneak worm
+2380 kuřátko: -4.30;1.62 -60° sneak worm
+2385 kuřátko: -4.19;1.43 -60° sneak worm
+2390 kuřátko: -4.08;1.25 -60° sneak
+2390 druhé: -5.55;2.47 -40° sneak
+2395 kuřátko: -3.98;1.06 -60° sneak
+2395 druhé: -5.43;2.37 -42° sneak
+2400 hra: bear_forest den 2 energie 0.29 srdíčka 2/3
+2400 kuřátko: -3.87;0.88 -60° sneak
+2400 druhé: -5.31;2.25 -44° sneak
+2405 kuřátko: -3.76;0.69 -60° sneak worm
+2405 druhé: -5.18;2.12 -45° sneak
+2410 kuřátko: -3.65;0.51 -60° sneak worm
+2410 druhé: -5.05;1.99 -47° sneak
+2413 ! bear_stirred 0.00;-1.30 9
+2415 kuřátko: -3.54;0.32 -60° sneak worm
+2415 druhé: -4.92;1.84 -48° sneak
+2415 medvěd: 0.00;-1.30 180° stir alert
+2420 kuřátko: -3.43;0.14 -60° sneak
+2420 druhé: -4.78;1.69 -49° sneak
+2425 kuřátko: -3.33;-0.05 -60° sneak
+2425 druhé: -4.65;1.54 -50° sneak
+2430 kuřátko: -3.22;-0.23 -60° sneak
+2430 druhé: -4.52;1.38 -51° sneak
+2435 kuřátko: -3.11;-0.42 -60° sneak worm
+2435 druhé: -4.40;1.22 -52° sneak
+2440 kuřátko: -3.00;-0.60 -60° sneak worm
+2440 druhé: -4.27;1.06 -53° sneak
+2440 medvěd: 0.00;-1.30 180° one_eye eye
+2445 kuřátko: -2.90;-0.78 -60° sneak worm
+2445 druhé: -4.14;0.89 -53° sneak
+2447 ! bear_woke 0.00;-1.30 30
+2450 kuřátko: -2.66;-1.02 -42° walk
+2450 druhé: -3.92;0.59 -52° walk
+2450 medvěd: 0.00;-1.30 174° wake
+2455 hra: bear_forest den 2 energie 0.28 srdíčka 2/3
+2455 kuřátko: -2.35;-1.30 -42° walk
+2455 druhé: -3.65;0.27 -50° walk
+2455 medvěd: 0.00;-1.30 -180° wake
+2456 ! bear_roared 0.00;-1.30 30
+2460 kuřátko: -2.03;-1.59 -42° walk
+2460 druhé: -3.39;-0.05 -50° walk
+2460 medvěd: 0.00;-1.30 -172° roar
+2465 kuřátko: -1.84;-1.75 -42° startle worm
+2465 druhé: -3.14;-0.35 -50° walk
+2465 medvěd: 0.00;-1.30 -166° roar
+2470 druhé: -3.00;-0.51 -50° walk
+2475 druhé: -2.92;-0.62 -50° walk
+2480 kuřátko: -1.84;-1.75 -42° startle
+2480 druhé: -2.90;-0.64 -50° startle
+2484 ! bear_swung 0.00;-1.30 9
+2485 medvěd: 0.00;-1.30 -166° swipe
+2490 kuřátko: -1.84;-1.75 -42° idle
+2490 druhé: -2.90;-0.64 -50° idle
+2495 kuřátko: -1.84;-1.75 -42° idle worm
+2500 ! clawed 0.00;-1.30 9
+2500 ! heart_lost -1.84;-1.75 0
+2500 hra: bear_forest den 2 energie 0.28 srdíčka 1/3
+2500 kuřátko: -1.84;-1.75 90° cry whistle výška 0.00
+2505 kuřátko: -2.39;-1.89 90° cry whistle výška 0.55
+2510 kuřátko: -2.93;-2.02 90° cry whistle výška 0.84
+2515 kuřátko: -3.47;-2.15 90° cry whistle výška 0.89
+2520 kuřátko: -4.01;-2.29 90° cry whistle výška 0.68
+2520 druhé: -2.96;-0.73 -124° walk
+2520 medvěd: 0.00;-1.30 -166° idle
+2525 kuřátko: -4.56;-2.42 90° cry whistle výška 0.23
+2525 druhé: -3.18;-0.99 -134° walk
+2527 ! landed -4.76;-2.47 0
+2530 kuřátko: -4.76;-2.47 90° cry whistle
+2530 druhé: -3.42;-1.22 -137° walk
+2535 kuřátko: -4.59;-2.47 0° walk whistle
+2535 druhé: -3.54;-1.33 -133° walk
+2540 kuřátko: -4.17;-2.47 0° walk whistle
+2540 druhé: -3.54;-1.33 -133° idle
+2545 kuřátko: -3.74;-2.48 0° walk whistle
+2550 kuřátko: -3.32;-2.48 0° walk whistle
+2550 druhé: -3.36;-1.29 14° idle
+2555 kuřátko: -2.91;-2.48 0° walk whistle
+2560 kuřátko: -2.49;-2.49 0° walk whistle
+2561 ! bear_gave_up 0.00;-1.30 30
+2565 kuřátko: -2.07;-2.49 0° walk joy
+2565 druhé: -3.36;-1.29 -51° enjoy
+2565 medvěd: 0.00;-1.30 -166° idle sleep
+2570 kuřátko: -1.65;-2.49 0° walk joy
+2570 druhé: -3.22;-1.41 -43° walk
+2575 kuřátko: -1.40;-2.50 0° enjoy joy
+2575 druhé: -3.00;-1.62 -43° walk
+2580 druhé: -2.88;-1.73 -43° walk
+2585 druhé: -2.78;-1.83 -43° walk
+2590 druhé: -2.78;-1.83 -43° enjoy
+2605 medvěd: 0.00;-1.30 180° idle sleep
+2615 kuřátko: -1.40;-2.50 0° idle whistle
+2615 druhé: -2.78;-1.83 -43° idle
+2625 kuřátko: -1.46;-2.59 0° idle whistle
+2625 medvěd: 0.00;-1.30 180° sleep sleep
+2630 hra: bear_forest den 2 energie 0.27 srdíčka 1/3
+2630 kuřátko: -1.30;-2.70 -16° sneak whistle
+2632 ! jumped -1.26;-2.71 0
+2635 hra: bear_forest den 2 energie 0.26 srdíčka 1/3
+2635 kuřátko: -1.26;-2.71 -16° jump whistle výška 0.31
+2635 medvěd: 0.00;-1.30 180° one_eye eye
+2640 kuřátko: -1.26;-2.71 -16° jump whistle výška 0.48
+2645 kuřátko: -1.26;-2.71 -16° jump whistle výška 0.40
+2650 kuřátko: -1.26;-2.71 -16° jump whistle výška 0.07
+2651 ! landed -1.26;-2.71 0
+2652 ! jumped -1.26;-2.71 0
+2655 hra: bear_forest den 2 energie 0.25 srdíčka 1/3
+2655 kuřátko: -1.26;-2.71 -16° jump whistle výška 0.32
+2660 ! bear_woke 0.00;-1.30 30
+2660 kuřátko: -1.26;-2.71 -16° jump alert výška 0.50
+2660 druhé: -2.78;-1.83 11° startle
+2660 medvěd: 0.00;-1.30 180° wake
+2665 kuřátko: -1.26;-2.71 -16° jump alert výška 0.43
+2665 medvěd: 0.00;-1.30 -132° wake
+2669 ! bear_roared 0.00;-1.30 30
+2670 kuřátko: -1.26;-2.71 -16° jump alert výška 0.11
+2670 medvěd: 0.00;-1.30 -132° roar
+2672 ! landed -1.26;-2.71 0
+2675 kuřátko: -1.26;-2.71 -16° startle alert
+2697 ! bear_swung 0.00;-1.30 9
+2700 medvěd: 0.00;-1.30 -132° swipe
+2705 kuřátko: -1.26;-2.71 -16° idle whistle
+2705 druhé: -2.78;-1.83 11° idle
+2713 ! clawed 0.00;-1.30 9
+2713 ! heart_lost -1.26;-2.71 0
+2715 hra: bear_forest den 2 energie 0.25 srdíčka 0/3
+2715 kuřátko: -1.41;-2.89 90° cry whistle výška 0.25
+2720 kuřátko: -1.80;-3.32 90° cry whistle výška 0.69
+2725 kuřátko: -2.18;-3.75 90° cry whistle výška 0.89
+2725 druhé: -2.73;-1.98 -73° walk
+2730 kuřátko: -2.57;-4.18 90° cry whistle výška 0.84
+2730 druhé: -2.68;-2.27 -87° walk
+2730 medvěd: 0.00;-1.30 -132° idle
+2735 kuřátko: -2.95;-4.61 90° cry whistle výška 0.53
+2735 druhé: -2.70;-2.63 -97° walk
+2740 kuřátko: -3.32;-5.03 90° cry whistle
+2740 druhé: -2.79;-3.04 -105° walk
+2745 druhé: -2.86;-3.31 -105° walk
+2750 druhé: -2.90;-3.46 -105° walk
+2755 druhé: -2.92;-3.54 -105° idle
+2760 druhé: -2.61;-4.05 -59° walk
+2765 druhé: -2.10;-4.90 -59° walk
+2770 druhé: -2.02;-5.03 -59° idle
+2795 hra: bear_forest den 2 energie 0.25 srdíčka 3/3
+2795 kuřátko: -19.00;0.30 90° idle
+2795 druhé: -17.80;-0.20 90° idle
+2795 medvěd: 0.00;-1.30 180° sleep sleep
+2833 načteno: {"chick_name":"","day":2.0,"deeds":["saw_forest","mouse_free","branch_cut","wolf_fed","trap_open","wolf_free","wolf_called"],"difficulty":"hard","energy":0.25,"flight_skill":0.0,"frog_verses":0.0,"has_eaten":false,"has_stick":false,"hearts":3.0,"is_rainbow":false,"jump_skill":0.24,"key_given":false,"map":"bear_forest","meadow_cuts":0.0,"most_hearts":3.0,"nest_shown":false,"nights_outside":1.0,"quest_solved":false,"rocks_seed":1.0,"sickle_taken":true,"spider_home":false,"stick_given":false,"stick_x":-2.0,"stick_y":-3.6,"stone_tries":0.0,"stump_open":false,"things":["sickle","whistle"],"water_cups":0.0,"web_cuts":0.0}
+2835 kuřátko: -19.00;0.30 90° idle worm
+2835 druhé: -17.70;0.30 90° idle
+2850 kuřátko: -19.00;0.30 90° idle
+2865 kuřátko: -19.00;0.30 90° idle worm
+2880 kuřátko: -19.00;0.30 90° idle
+2895 kuřátko: -19.00;0.30 90° idle worm
+2910 kuřátko: -19.00;0.30 90° idle

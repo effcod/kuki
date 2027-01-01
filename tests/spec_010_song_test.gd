@@ -1,6 +1,7 @@
 extends GdUnitTestSuite
 ## Krok na první leknín a zpěv, který se vždycky dohraje, ze zadání docs/specs/010-frog-song.md.
-## Na první leknín dojde jen Maja, jak je to u Juli, zkouší spec_030_test.gd.
+## Na první leknín dojde jen Maja, jak je to u Juli, zkouší spec_030_test.gd. Špatný skok začíná
+## sloku znovu jen v těžší hře, v lehčí to zkouší spec_048_test.gd.
 
 const SHORE := Vector2(9.6, 0.0)
 
@@ -17,13 +18,18 @@ func after() -> void:
 	GameFixture.forget_save()
 
 
-func _open() -> void:
-	_game = GameFixture.new_game()
+func _open(data: CharacterData = GameFixture.chick()) -> void:
+	GameFixture.forget_save()
+	_game = GameFixture.open(data)
 	GameFixture.go_to_second_map(_game)
 	_game.clock.day_seconds = 100000.0
 	_song = (_game.level as WebLevel).song
 	_seen.clear()
 	_game.happened.connect(func(event: WorldEvent) -> void: _seen.append(event.kind))
+
+
+func _open_harder() -> void:
+	_open(load("res://content/chicks/red/chick.tres") as CharacterData)
 
 
 func _place(pad: int) -> Vector2:
@@ -128,11 +134,10 @@ func test_walking_never_starts_a_wrong_leaf_or_ends_in_the_water() -> void:
 
 
 ## Proud kuřátko přes první leknín jen pronese, na břeh ho donese vždycky.
-func test_after_a_mistake_the_current_brings_the_chick_ashore_and_it_can_walk_again() -> void:
+func test_after_a_mistake_the_current_brings_the_chick_ashore_and_it_can_start_again() -> void:
+	_open_harder()
 	_game.chick.position = SHORE
-	assert_bool(_walk_to(6)).is_true()
-	# Hned po došlápnutí by skok ještě patřil prvnímu leknínu.
-	GameFixture.run(_game, FrogSong.ARRIVES_FOR)
+	_hop(6)
 	_hop(7)
 	assert_array(_seen).contains([&"pad_sank", &"splashed"])
 	for _i in 150:
@@ -141,7 +146,7 @@ func test_after_a_mistake_the_current_brings_the_chick_ashore_and_it_can_walk_ag
 		_game.tick(GameFixture.TICK)
 		assert_int(_song.next_pad()).is_equal(6)
 	assert_bool(_game.map.is_dry(_game.chick.position, 0.4)).is_true()
-	assert_bool(_walk_to(6)).is_true()
+	_hop(6)
 	assert_int(_song.next_pad()).is_equal(1)
 	assert_bool(_game.is_in_water()).is_false()
 
@@ -196,9 +201,10 @@ func test_jumping_does_not_cut_the_song_off() -> void:
 
 ## Po chybě uprostřed zpěvu žába dozpívá, odmlčí se a začne znovu od prvního leknínu.
 func test_mistake_does_not_cut_the_song_off_and_it_starts_again() -> void:
+	_open_harder()
 	_game.chick.position = SHORE
 	var lights: Array[int] = []
-	assert_bool(_walk_to(6)).is_true()
+	_hop(6)
 	_watch_lights(1.0, lights)
 	assert_array(lights).contains_exactly([6])
 	_game.chick.look_at(_place(7))
@@ -209,15 +215,16 @@ func test_mistake_does_not_cut_the_song_off_and_it_starts_again() -> void:
 
 
 func test_after_a_mistake_the_whole_verse_is_sung_even_when_the_chick_hurries() -> void:
+	_open_harder()
 	_game.chick.position = SHORE
-	assert_bool(_walk_to(6)).is_true()
+	_hop(6)
 	_watch_lights(4.0, [])
 	_hop(7)
 	for _i in 150:
 		if not _game.is_in_water():
 			break
 		_game.tick(GameFixture.TICK)
-	assert_bool(_walk_to(6)).is_true()
+	_hop(6)
 	assert_int(_song.lit).is_equal(-1)
 	var lights: Array[int] = []
 	_watch_lights(3.0, lights)

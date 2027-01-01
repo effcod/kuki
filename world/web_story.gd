@@ -84,6 +84,8 @@ func react(event: WorldEvent) -> void:
 		create_tween().tween_method(swing, 0.0, 1.0, 0.6)
 	elif event.kind == &"pad_sank":
 		_pads.sink(event.target)
+	elif event.kind == &"bounced_back":
+		_pads.rise()
 	elif event.kind == &"leaves_rustled":
 		_rustle_leaves()
 		_scatter_leaves(3, 0.5)
@@ -107,12 +109,15 @@ func react(event: WorldEvent) -> void:
 ## U jezera má bublinu žába, jinak myška. Vzbuzený pavouk má svou vždycky.
 ## Spící žádnou nemá, měsíček by vypadal jako výzva ke spaní.
 func bubbles() -> Array[Bubble]:
-	var frog := _level.song.frog.icon()
-	var mouse := _level.mouse.icon() if frog.is_empty() else &""
+	var frog := Bubble.of(_level.song.frog, _frog)
+	var mouse := Bubble.of(_level.mouse, _mouse)
+	if not frog.icon.is_empty():
+		mouse.icon = &""
+		mouse.wish = &""
 	var spider := _level.spider.icon() if _spider.visible else &""
 	var animals: Array[Bubble] = [
-		Bubble.new(frog, _frog.position + _frog.above_head()),
-		Bubble.new(mouse, _mouse.position + _mouse.above_head()),
+		frog,
+		mouse,
 		Bubble.new(spider, _spider.position + _spider.above_head()),
 	]
 	return animals + super()

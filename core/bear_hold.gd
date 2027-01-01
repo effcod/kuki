@@ -145,13 +145,9 @@ func _place() -> Vector2:
 
 ## Vlk se tam vejde a mezi ním a medvědem nic nestojí.
 func _faces(place: Vector2, bear: Vector2) -> bool:
-	if not _walkable.is_free(place, FreeWolf.RADIUS, _level.trunk.obstacles):
-		return false
-	for wall: ObstacleData in _level.map.obstacles + _level.trunk.obstacles:
-		var nearest := Geometry2D.get_closest_point_to_segment(wall.position, place, bear)
-		if nearest.distance_to(wall.position) < wall.radius:
-			return false
-	return true
+	var trunk := _level.trunk.obstacles
+	var fits := _walkable.is_free(place, FreeWolf.RADIUS, trunk)
+	return fits and _walkable.is_line_clear(place, bear, trunk)
 
 
 func _walls() -> Array[ObstacleData]:

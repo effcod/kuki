@@ -9,6 +9,8 @@ const TONE_SECONDS := 0.65
 const PAUSE := 1.0
 const REPEAT_AFTER := 5.0
 const SINGS_TO := 9.5
+## O kolik dál žába kuřátko pustí. Kdo jde po hranici, nemá střídavě bublinu myšky a žáby.
+const LETS_GO := 1.5
 const HEARD_TO := 14.0
 const LONGEST_HOP := 2.5
 const CLOSEST_AIM := 0.7
@@ -21,6 +23,8 @@ const START_AIM := 0.5
 ## kuřátko za tu dobu nedojde.
 const ARRIVES_FOR := 0.8
 const EDGE_FROM := 0.3
+## Do jaké dálky má v lehčí hře pevný leknín přednost před břehem, i když je břeh blíž.
+const PAD_BEFORE_SHORE := 3.0
 
 ## Kdo zpívá. Nastaví ho level, na jehož mapě lekníny jsou.
 var frog: Character
@@ -28,9 +32,13 @@ var frog: Character
 var verses: int = 0
 ## Leknín, který právě zní, jinak -1.
 var lit: int = -1
+## Řada, která po písničce zůstane, v pořadí od vchodu.
+var crossing: PackedInt32Array
 
 var _map: MapData
 var _rules: DifficultyData
+## Odchází kuřátko, ale žába si ho ještě drží? Písnička mu přitom už v ničem nebrání.
+var _is_leaving: bool = false
 var _steps: int = 0
 var _mistakes: int = 0
 ## Hodiny zpěvu: záporné odpočítávají pauzu, od nuly běží tóny.
@@ -48,6 +56,7 @@ var _lost := PackedInt32Array()
 func _init(map: MapData, rules: DifficultyData) -> void:
 	_map = map
 	_rules = rules
+	crossing = map.straight_crossing if rules.is_crossing_straight else map.crossing
 
 
 func is_over() -> bool:
@@ -56,7 +65,7 @@ func is_over() -> bool:
 
 ## Kuřátko je u žáby a písnička ještě není hotová.
 func is_on() -> bool:
-	return frog != null and not frog.wish.is_empty()
+	return frog != null and not frog.wish.is_empty() and not _is_leaving
 
 
 func finish() -> void:
@@ -72,6 +81,15 @@ func hush() -> void:
 	_be_quiet(PAUSE)
 
 
+func is_singing() -> bool:
+	return not _melody.is_empty()
+
+
+## Žába tolik vteřin počká, aby její lekníny nesvítily jinde, než kam vede rada.
+func rest(seconds: float) -> void:
+	_be_quiet(seconds)
+
+
 ## Leknín, na který má kuřátko teď skočit.
 func next_pad() -> int:
 	return -1 if is_over() else _map.songs[verses][_steps]
@@ -85,7 +103,7 @@ func hint() -> int:
 
 ## Je leknín pod vodou a už se nevynoří?
 func is_gone(pad: int) -> bool:
-	return not _map.crossing.has(pad) if is_over() else _lost.has(pad)
+	return not crossing.has(pad) if is_over() else _lost.has(pad)
 
 
 func is_solid(pad: int) -> bool:
@@ -105,14 +123,24 @@ func holds(point: Vector2) -> bool:
 	return false
 
 
+## Střed pevného leknínu, na kterém kuřátko na tomhle místě stojí, jinak INF. Lekníny se na krajích
+## překrývají a soused, který nedrží, tam může být blíž.
+func pad_under(point: Vector2) -> Vector2:
+	var pad := _nearest(point, true)
+	return _place(pad) if pad >= 0 else Vector2.INF
+
+
 ## Kam proud donese toho, kdo spadl: na nejbližší pevný leknín, nebo na břeh, když je blíž.
-## Kdo má kus cesty hotový, nezačíná tak pokaždé od břehu.
+## Kdo má kus cesty hotový, nezačíná tak pokaždé od břehu. Kde lekníny odpouštějí, skončí na břehu
+## jen ten, kdo spadl daleko od nich.
 func nearest_solid(from: Vector2, shore: Vector2) -> Vector2:
-	var best := shore
+	var best := Vector2.INF
 	for i in _map.pads.size():
 		if is_solid(i) and _distance(i, from) < best.distance_to(from):
 			best = _place(i)
-	return best
+	var gap := best.distance_to(from)
+	var is_close := _rules.are_pads_forgiving and gap <= PAD_BEFORE_SHORE
+	return best if is_close or gap < shore.distance_to(from) else shore
 
 
 ## Dá se na tohle místo šlápnout? Kromě pevných leknínů i na první leknín sloky.
@@ -125,20 +153,27 @@ func is_start(point: Vector2) -> bool:
 	return _can_walk_on() and _nearest(point) == next_pad()
 
 
-## Kdo jde k prvnímu leknínu sloky, dojde na něj. Jinak by se vedle něj zastavil o vodu.
+## Kdo jde k prvnímu leknínu sloky, dojde na něj. Jinak by se vedle něj zastavil o vodu. Kde
+## lekníny odpouštějí, platí to ze břehu i pro krajní leknín řady, když už drží.
 func steer(from: Vector2, wanted: Vector2) -> Vector2:
-	if not _can_walk_on() or _distance(next_pad(), from) > STEP_FROM:
-		return wanted
-	var way := from.direction_to(_place(next_pad()))
-	return way * wanted.length() if way.dot(wanted.normalized()) >= CLOSEST_AIM else wanted
+	for pad: int in [next_pad() if _can_walk_on() else -1, _end_of_row(from)]:
+		if pad < 0 or _distance(pad, from) > STEP_FROM:
+			continue
+		var way := from.direction_to(_place(pad))
+		if way.dot(wanted.normalized()) >= CLOSEST_AIM:
+			return way * wanted.length()
+	return wanted
+
+
+## Dá se odtud na leknín doskočit? Jestli skok nemíří radši na jiný, říká hop_target().
+func reaches(from: Vector2, pad: Vector2) -> bool:
+	var under := _hops_off(from)
+	return pad.distance_to(_place(under) if under >= 0 else from) <= LONGEST_HOP
 
 
 ## Leknín, na který kuřátko doskočí, když se dívá tímhle směrem, jinak INF.
 func hop_target(from: Vector2, direction: Vector2) -> Vector2:
-	var under := _nearest(from)
-	# Na kraji břehu kuřátko nestojí na leknínu, i když je u něj.
-	if under >= 0 and not is_solid(under):
-		under = -1
+	var under := _hops_off(from)
 	# Z leknínu se míří od jeho středu, ať kuřátko stojí kdekoli na něm.
 	var origin := _place(under) if under >= 0 else from
 	# Kdo se z jeho kraje dívá přímo na ten správný, skočí na něj.
@@ -174,14 +209,20 @@ func hop_target(from: Vector2, direction: Vector2) -> Vector2:
 
 func tick(delta: float, chick: Character, is_on_land: bool) -> Array[WorldEvent]:
 	_since_step += delta
-	if not is_over() and is_on_land and _is_across(chick.position):
+	# Kde lekníny odpouštějí, musí na druhém břehu i dopadnout. Kdo by ho jen přeskočil a spadl za ním
+	# do vody, tomu by se s koncem písničky potopil leknín, na který se má vrátit.
+	var is_there := not (_rules.are_pads_forgiving and chick.leap.is_airborne())
+	if not is_over() and is_on_land and is_there and _is_across(chick.position):
 		# Kdo jezero přeletěl, tomu žába lekníny pro cestu zpět vynoří sama.
 		finish()
 		return [WorldEvent.new(&"song_done", chick.position, HEARD_TO)]
-	var is_near := not is_over() and chick.position.distance_to(frog.position) <= SINGS_TO
-	var is_singing := not _melody.is_empty()
-	frog.wish = &"note" if is_near or is_singing else &""
-	if not is_singing and not (is_near and _may_begin(chick, is_on_land)):
+	var far := chick.position.distance_to(frog.position) if not is_over() else INF
+	var is_near := far <= SINGS_TO
+	var was_singing := is_singing()
+	var is_called := is_near or was_singing
+	_is_leaving = not is_called and not frog.wish.is_empty() and far <= SINGS_TO + LETS_GO
+	frog.wish = &"note" if is_called or _is_leaving else &""
+	if not was_singing and not (is_near and _may_begin(chick, is_on_land)):
 		_be_quiet(PAUSE)
 		return []
 	frog.look_at(chick.position)
@@ -190,7 +231,7 @@ func tick(delta: float, chick: Character, is_on_land: bool) -> Array[WorldEvent]
 	var now := floori(_clock / TONE_SECONDS)
 	if _clock < 0.0 or now == before:
 		return []
-	if not is_singing:
+	if not was_singing:
 		_melody = _map.songs[verses].slice(_steps if _is_sung else 0)
 		_is_sung = true
 	if now >= _melody.size():
@@ -202,17 +243,22 @@ func tick(delta: float, chick: Character, is_on_land: bool) -> Array[WorldEvent]
 
 
 ## Kuřátko dopadlo, nebo šláplo na první leknín sloky.
-## Na správném leknínu se posune dál, špatný se pod ním potopí.
+## Na správném leknínu se posune dál, špatný se pod ním potopí. Kde lekníny odpouštějí, tam sloka
+## pokračuje a žába po chvilce zazpívá, co z ní zbývá.
 func land(at: Vector2) -> Array[WorldEvent]:
 	var pad := _nearest(at)
 	if is_over() or pad < 0 or is_solid(pad) or is_gone(pad):
 		return []
 	if pad != next_pad():
+		if _rules.are_pads_forgiving and holds(at):
+			# Vyskočilo na kraji pevného leknínu a dopadlo zase na něj, soused je jen blíž.
+			return []
 		if _rules.is_wrong_pad_lost and not _is_sung_about(pad):
 			_lost.append(pad)
-		_steps = 0
 		_mistakes += 1
-		_is_sung = false
+		if not _rules.are_pads_forgiving:
+			_steps = 0
+			_is_sung = false
 		_be_quiet(PAUSE)
 		return [WorldEvent.new(&"pad_sank", _place(pad), HEARD_TO)]
 	_steps += 1
@@ -264,6 +310,15 @@ func _can_walk_on() -> bool:
 	return _rules.walks_on_first_pad and not is_over() and _steps == 0
 
 
+## Krajní leknín řady, na který se odtud dá vkročit ze břehu, jinak -1.
+func _end_of_row(from: Vector2) -> int:
+	if not _rules.are_pads_forgiving or crossing.is_empty() or holds(from):
+		return -1
+	var is_first := _distance(crossing[0], from) < _distance(crossing[-1], from)
+	var pad := crossing[0] if is_first else crossing[-1]
+	return pad if is_solid(pad) else -1
+
+
 ## Ve vodě žába čeká. Skákání odloží jen opakování, první zpěv sloky ne.
 func _may_begin(chick: Character, is_on_land: bool) -> bool:
 	if chick.leap.is_airborne():
@@ -288,10 +343,10 @@ func _is_across(point: Vector2) -> bool:
 	return point.distance_to(last) < point.distance_to(first)
 
 
-func _nearest(point: Vector2) -> int:
+func _nearest(point: Vector2, only_solid: bool = false) -> int:
 	var best := -1
 	for i in _map.pads.size():
-		if _distance(i, point) <= MapData.PAD_RADIUS:
+		if _distance(i, point) <= MapData.PAD_RADIUS and (not only_solid or is_solid(i)):
 			if best < 0 or _distance(i, point) < _distance(best, point):
 				best = i
 	return best
@@ -301,6 +356,13 @@ func _nearest(point: Vector2) -> int:
 func _looks_at(pad: int, from: Vector2, origin: Vector2, direction: Vector2) -> bool:
 	var aim := from.direction_to(_place(pad)).dot(direction.normalized())
 	return aim >= SURE_AIM and _distance(pad, origin) <= LONGEST_HOP
+
+
+## Leknín, ze kterého by kuřátko na tomhle místě skákalo, jinak -1.
+func _hops_off(from: Vector2) -> int:
+	var under := _nearest(from, _rules.are_pads_forgiving)
+	# Na kraji břehu kuřátko nestojí na leknínu, i když je u něj.
+	return under if under >= 0 and is_solid(under) else -1
 
 
 func _distance(pad: int, point: Vector2) -> float:

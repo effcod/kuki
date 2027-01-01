@@ -48,7 +48,7 @@ func _stand_by_wolf(distance: float, way: Vector2 = Vector2.LEFT) -> void:
 	_forest().wolf._until_growl = 0.0
 	_game.chick.brain.stop()
 	_game.chick.leap.land()
-	_game._hop = Vector2.INF
+	_game._walk.hop = Vector2.INF
 	_game.chick.position = WOLF + way * distance
 	_seen.clear()
 
@@ -289,7 +289,7 @@ func test_juli_has_less_time_to_tap_when_the_fish_bites() -> void:
 
 
 func test_walking_tires_juli_a_fifth_more() -> void:
-	var spent: Dictionary[StringName, float] = {JULI: 0.042, MAJA: 0.035}
+	var spent: Dictionary[StringName, float] = {JULI: 0.028, MAJA: 0.0233}
 	for id in CHICKS:
 		_open(id)
 		_game.chick.position = Vector2(-4, 1.2)
