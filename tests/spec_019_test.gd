@@ -226,12 +226,11 @@ func test_nobody_walks_through_the_bear() -> void:
 			assert_bool(GameFixture.is_friend_well_placed(_game)).is_true()
 
 
-func test_one_patch_with_worms_is_right_at_the_entrance() -> void:
+func test_one_worm_is_right_at_the_entrance() -> void:
 	for id in CHICKS:
 		_enter_bear_forest(id)
-		assert_int(_game.map.soils.size()).is_equal(1)
-		assert_float(_game.map.soil_center(0).distance_to(_game.map.door)).is_less(3.5)
-		_walk(_game.map.soil_center(0))
+		assert_float(_game.map.tufts[0].distance_to(_game.map.door)).is_less(3.5)
+		_walk(FoodFixture.tuft(_game))
 		assert_str(_game.context()).is_equal("dig")
 		_game.act()
 		GameFixture.run(_game, 1.0)
@@ -243,7 +242,7 @@ func test_night_in_the_forest_is_outside_and_the_bear_does_nothing() -> void:
 		_enter_bear_forest(id)
 		var place := _bear().position + Vector2(0, 1.6)
 		_game._appear_at(place)
-		_game.clock.time = DayClock.NIGHT
+		_game._night.fall_asleep(_game.level, false)
 		GameFixture.run(_game, 0.5)
 		assert_bool(_game.is_sleeping()).is_true()
 		GameFixture.run(_game, 3.3)

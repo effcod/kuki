@@ -1,6 +1,6 @@
 # Vize hry
 
-Co řekl nebo schválil zadavatel (naposledy 2026-12-31). Směr z 31. 12. 2026 navrhla AI po rozboru hry a zadavatel ho schválil (H600).
+Co řekl nebo schválil zadavatel (naposledy 2027-01-01). Směr z 31. 12. 2026 navrhla AI po rozboru hry a zadavatel ho schválil (H600).
 Návrhy a otevřené otázky jsou v [decisions.md](decisions.md), plán verzí v [roadmap.md](roadmap.md).
 
 Hra se k téhle vizi teprve přestavuje. Jak se chová dnes, popisuje [architecture.md](architecture.md) a zadání ve [specs/](specs/).
@@ -30,15 +30,16 @@ Nejdřív má být se hrou spokojený zadavatel a jeho děti. Veřejné vydání
 
 ## Jak se hraje
 
-- **Pohyb je hračka.** Kuřátko skáče a létá a jde to umět líp. Každé nalezené pírko je jedno mávnutí navíc (H605).
+- **Pohyb je hračka.** Kuřátko skáče a létá a jde to umět líp. Trénink opakováním učí plachtit a každé nalezené bílé pírko je jedno mávnutí navíc (H605, H651).
 - **Volná louka.** Čtyři malé mapy vedle sebe, plné věcí. Kam kuřátko doletí, tam smí. Ke stejnému místu vede i pomalejší snadná cesta.
 - **Na všechno jde sáhnout a ono to odpoví.** Píp, pohlazení, lekníny s tóny, houba, která vyhodí.
 - **Hry s rodinou.** Kdo bydlí doma, zve ke hře, která je pokaždé trochu jiná. Hraje se pro radost, ne za odměnu.
-- **Den končí, když hráč chce.** Kuřátko jde spát do hnízda a ukáže se, koho dnes našlo.
+- **Jídlo je všude a různé.** Žížalky v trávě a u kmenů, občas duhová, po cestě utíká brouček (od H629).
+- **Noc přijde sama, ale spát se nemusí** (H642). Kdo chce, jde spát do hnízda. Časem se tam ukáže, koho dnes našlo.
 
 ## Co ve hře není
 
-- hlad a energie jako hrozba, noc, která přijde sama, čekání (H603)
+- trest za hlad nebo za noc vzhůru a čekání: energie zůstává, ale ve dne kuřátko neusne (H620)
 - návrat na začátek levelu (H604)
 - denní odměny, série, upozornění, losování a cokoli, co ubývá, když se nehraje
 - zvířátko, které je smutné nebo vyčítá, když hráč odejde
@@ -57,7 +58,7 @@ Radši čtyři živá zvířata než deset, která jen stojí.
 
 ## Ukládání
 
-Hra se ukládá sama: s každou důležitou věcí nebo krokem příběhu a po spánku.
+Hra se ukládá sama: s každou důležitou věcí nebo krokem příběhu a po spánku. Nalezená pírka zůstávají.
 
 ## Co se nesmí opakovat z kuratka
 

@@ -59,19 +59,19 @@ func test_walking_costs_energy_but_standing_does_not() -> void:
 	_run(2.0, Vector2.RIGHT)
 	var short_walk := 1.0 - _game.chick.energy.value
 	_run(4.0, Vector2.LEFT)
-	assert_float(1.0 - _game.chick.energy.value).is_equal_approx(short_walk * 3.0, 0.002)
+	assert_float(1.0 - _game.chick.energy.value).is_equal_approx(short_walk * 3.0, 0.0007)
 
 
-func test_jump_costs_one_percent_and_flight_three() -> void:
+func test_flight_costs_one_percent_and_jump_a_third_of_it() -> void:
 	_game.jump()
 	assert_bool(_game.chick.leap.flying).is_false()
-	assert_float(_game.chick.energy.value).is_equal_approx(0.99, 0.0001)
+	assert_float(_game.chick.energy.value).is_equal_approx(0.9967, 0.0001)
 	_run(1.0)
 	_game.chick.energy.value = 1.0
 	_game.chick.leap.running = 2.0
 	_game.jump()
 	assert_bool(_game.chick.leap.flying).is_true()
-	assert_float(_game.chick.energy.value).is_equal_approx(0.97, 0.0001)
+	assert_float(_game.chick.energy.value).is_equal_approx(0.99, 0.0001)
 
 
 func test_pushing_the_stone_is_harder_than_walking() -> void:
@@ -85,31 +85,29 @@ func test_pushing_the_stone_is_harder_than_walking() -> void:
 	assert_float(1.0 - _game.chick.energy.value).is_greater(walk)
 
 
-func test_below_half_worm_shows_once_for_five_seconds() -> void:
-	_game.chick.energy.value = 0.49
+func test_below_a_quarter_worm_shows_once_for_five_seconds() -> void:
+	_game.chick.energy.value = 0.24
 	var icon := _watch_worm_icon(12.0)
 	assert_float(icon.x).is_equal(1.0)
 	assert_float(icon.y).is_equal_approx(5.0, 0.1)
 	assert_int(_count(&"hungry")).is_equal(0)
 
 
-func test_below_thirty_percent_worm_blinks_every_second() -> void:
-	_game.chick.energy.value = 0.29
+func test_below_ten_percent_worm_blinks_every_second() -> void:
+	_game.chick.energy.value = 0.09
 	var icon := _watch_worm_icon(12.0)
 	assert_float(icon.x).is_equal(5.0)
 	assert_float(icon.y).is_equal_approx(2.5, 0.2)
 
 
-func test_below_ten_percent_worm_stays_and_chick_peeps_until_it_eats() -> void:
-	_game.chick.energy.value = 0.09
+func test_without_energy_worm_stays_and_chick_peeps_until_it_eats() -> void:
+	_game.chick.energy.value = 0.0
 	var icon := _watch_worm_icon(12.0)
 	assert_float(icon.x).is_equal(1.0)
 	assert_float(icon.y).is_equal_approx(12.0, 0.1)
-	assert_int(_count(&"hungry")).is_between(4, 6)
-	_game.pet()
-	assert_str(String(_game.chick.icon())).is_equal("worm")
+	assert_int(_count(&"hungry")).is_equal(2)
 	_run(2.0)
-	_game.chick.position = _game.map.soil_center(0)
+	_game.chick.position = FoodFixture.tuft(_game)
 	_game.act()
 	_run(Game.DIG_SECONDS + 2.0)
 	_seen.clear()
@@ -117,25 +115,41 @@ func test_below_ten_percent_worm_stays_and_chick_peeps_until_it_eats() -> void:
 	assert_int(_count(&"hungry")).is_equal(0)
 
 
-func test_no_energy_puts_chick_to_sleep_where_it_stands() -> void:
-	_game.chick.energy.value = 0.005
-	_game.has_eaten = true
-	_run(2.0, Vector2.RIGHT)
-	assert_bool(_game.is_sleeping()).is_true()
-	assert_str(String(_game.chick.icon())).is_equal("sleep")
-	_run(Game.SLEEP_SECONDS)
-	assert_int(_game.clock.day).is_equal(2)
-	assert_float(_game.chick.energy.value).is_equal_approx(0.5, 0.01)
-	assert_bool(FileAccess.file_exists(GameFixture.save_path())).is_false()
+## Ve dne neusne nikdy. Chodí na polovinu, skákat a létat smí dál a let je stejně dlouhý.
+func test_without_energy_chick_walks_half_as_fast_but_flies_the_same() -> void:
+	var walked: Array[float] = []
+	var flown: Array[float] = []
+	for energy: float in [1.0, 0.02, 0.0]:
+		_game = GameFixture.new_game()
+		_game.chick.position = Vector2(-4, 1.2)
+		_game.chick.energy.value = energy
+		var start := _game.chick.position
+		_run(1.0, Vector2.RIGHT)
+		walked.append(_game.chick.position.distance_to(start))
+		_game.chick.leap.running = 2.0
+		start = _game.chick.position
+		_game.jump()
+		assert_bool(_game.chick.leap.flying).is_true()
+		while _game.chick.leap.is_airborne():
+			_game.tick(GameFixture.TICK, Vector2.LEFT)
+		flown.append(_game.chick.position.distance_to(start))
+		_game.jump()
+		assert_bool(_game.chick.leap.is_airborne()).is_true()
+		_run(60.0)
+		assert_bool(_game.is_sleeping()).is_false()
+	assert_float(walked[1]).is_equal_approx(walked[0], 0.001)
+	assert_float(walked[2]).is_equal_approx(walked[0] / 2.0, 0.001)
+	assert_float(flown[1]).is_equal_approx(flown[0], 0.001)
+	assert_float(flown[2]).is_equal_approx(flown[0], 0.001)
 
 
-func test_worm_dug_with_the_last_strength_saves_the_chick() -> void:
-	_game.chick.position = _game.map.soil_center(0)
-	_game.chick.energy.value = 0.01
+func test_chick_without_energy_still_digs_and_eats() -> void:
+	_game.chick.position = FoodFixture.tuft(_game)
+	_game.chick.energy.value = 0.0
 	_game.act()
 	_run(Game.DIG_SECONDS + 0.5)
 	assert_bool(_game.is_sleeping()).is_false()
-	assert_float(_game.chick.energy.value).is_greater(0.15)
+	assert_float(_game.chick.energy.value).is_equal_approx(0.66, 0.001)
 
 
 func test_squirrel_drinks_from_the_full_bowl_and_returns() -> void:

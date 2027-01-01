@@ -10,14 +10,17 @@ Kam hra míří a v jakém pořadí, říká [roadmap.md](roadmap.md). Předchoz
 | Verze | Co | Stav |
 |---|---|---|
 | **0.2.0** | ovládání, rada kam dál, dva jazyky a připomínky z telefonu ([zadání 040 až 053](specs/)) | hotovo, [přehled níž](#co-je-v-020) je to, co se do ní nevešlo |
-| **0.3.0** | [zvířátka žijí vlastním životem](#hlavní-téma-030-zvířátka-žijí-vlastním-životem), k tomu N55, N56, [N59](#k-n59-pavouk-kuřátko-zamotá-a-myška-ho-vysvobodí) a N61; z [doplnění](#doplnění-po-srovnání-s-jinými-hrami) body 1, 2 a 6 | téma rozhodnuté (H421), podoba nahrubo |
+| **0.3.0** | sytá louka a první mávnutí ([zadání 060 až 067](specs/)) | hotová ke hraní, [co se odložilo](#odloženo-z-plánu-030) |
+| bez verze | [zvířátka žijí vlastním životem](#hlavní-téma-030-zvířátka-žijí-vlastním-životem), k tomu N55, N56, [N59](#k-n59-pavouk-kuřátko-zamotá-a-myška-ho-vysvobodí) a N61; z [doplnění](#doplnění-po-srovnání-s-jinými-hrami) body 1, 2 a 6 | původní téma 0.3.0 (H421), nahradila ho sytá louka (H600) |
 | **0.4.0, 0.5.0 a 1.0** | [mapa světa, nové schopnosti, zmrzlý kraj a první bratr](#pořadí) | směr rozhodnutý (H424), podoba z větší části návrh AI |
 | bez verze | ostatní náměty v tomhle souboru | k probrání |
 
 **Už ve hře je:** kuřátko se baví samo, píp s odpověďmi, motýl z květin a lucerna ([032](specs/032-lively-meadow.md)),
 duhová žížalka ([031](specs/031-rainbow-worm.md)), kopání do oříšků (H317), tráva se před kuřátkem rozhrne (H363),
-myška a pavouk ve 3D (H400), myška, která v levelu 2 žije po svém (H401), celá hra anglicky ([047](specs/047-two-languages.md))
-a věci, které si kuřátko vezme do křídla ([043](specs/043-things-in-hand.md)).
+myška a pavouk ve 3D (H400), myška, která v levelu 2 žije po svém (H401), celá hra anglicky ([047](specs/047-two-languages.md)),
+věci, které si kuřátko vezme do křídla ([043](specs/043-things-in-hand.md)), mávnutí za letu a dvě bílá pírka ([064](specs/064-wing-flap.md),
+[065](specs/065-white-feathers.md)), žížalky v trávě a v kmenech ([062](specs/062-worm-tufts.md), [063](specs/063-logs-and-rainbow-worms.md)),
+broučci ([067](specs/067-beetle.md)) a noc, ve které se nemusí spát ([061](specs/061-night-without-sleep.md)).
 
 Značky v tabulkách:
 
@@ -46,9 +49,25 @@ Hotové části z tabulky zmizely, popis je v zadáních 040 až 053. Kde je v t
 | 6 | nachlazení a čaj | část C | [N58](#k-n58-záchrana-druhého-kuřátka-déšť-a-nachlazení), H414 |
 | 7 | schovávaná | v levelu 4 po útěku medvěda | [N60](#k-n60-hra-na-schovávanou), H416 |
 | 7 | žabí kapela | po dokončené písničce je každý leknín tón, žába poslední melodii zopakuje | N18 |
-| 7 | pírka sourozenců | louka modré, level 2 bílé, level 3 žluté. Dosáhne na ně jen natrénovaný skok nebo let, doma se připnou k fotografii a sourozenec zapípá. | N53 |
+| 7 | pírka sourozenců | louka modré, level 2 bílé, level 3 žluté. Dosáhne na ně jen natrénovaný skok nebo let, doma se připnou k fotografii a sourozenec zapípá. Od 0.3.0 jsou bílá pírka něco jiného: přidávají mávnutí (H652), sourozenec v levelu 2 proto potřebuje jinou barvu. | N53 |
 | 7 | poklad v hlíně | šest pokladů, doma jsou vidět na poličce | N54, N30 |
 | 7 | Maja čaruje | kámen nadnese kouzlem: méně pokusů, víc energie za pokus, celkem stejně jako Juli | N33 |
+
+## Odloženo z plánu 0.3.0
+
+Při plánování 0.3.0 (1. 1. 2027) odloženo do dalších verzí. Co už číslo má, je jen odkaz.
+
+- houba, která vyhodí (N5), pavučina jako trampolína (N24), praporek doletu (N22)
+- další bílá pírka (k H656)
+- zdřímnutí, když se nic neděje (H611, N86)
+- zrušení tréninku opakováním (H651 ho nechává), volné přechody mezi mapami (H606), konec návratu na začátek levelu (H604), viz [roadmap.md](roadmap.md)
+
+| # | Námět |
+|---|---|
+| N88 | **Lucerna od domečku v křídle.** Zvětší světlý kruh v noci. |
+| N89 | **Světluška kamarádka.** Kuřátko jí pomůže a ona mu svítí. Příbuzné je N26. |
+| N90 | **Barevná pírka s jinou vlastností** než bílá (H652). Příbuzná jsou pírka rodiny (N53). |
+| N91 | **Vlastnosti kuřátek.** Zadavatel si představuje, že každé kuřátko z fotografie něco umí (duhové kouzlí, červené je chytré), v domečku se dají střídat, jedno hráč vede a druhé ho následuje a pomáhá. Rozhodne se při plánování verze se sourozenci. **(AI)** Střídání násobí práci: každé místo musí fungovat pro každé kuřátko. Příbuzné je N67. |
 
 ## Hlavní myšlenka
 
@@ -308,6 +327,11 @@ Další sem připisuj, i nápady dětí.
 
 Nápad zadavatele z 30. 12. 2026: když se kuřátku chvíli nevěnujeme, udělá něco nám, hráči, a potom se tváří jako by nic, nebo se hrozně směje.
 Navazuje na to, že se stojící kuřátko už dnes baví samo (H292). Podrobnosti navrhla AI.
+
+**Poznámka k lumpárně (zadavatel 1. 1. 2027):** v návrhu 0.4.0 chybí nějaká lumpárna nebo póza kuřátka, třeba že hodí kamenem nebo něco provede.
+K rozhodnutí při plánování: která, kdo ji spouští a co na ni odpoví svět. **(AI)** Podle rozboru hry ať ji spouští hráč a něco na ni odpoví (kamínek se odrazí a cinkne,
+veverka uskočí, žába žbluňkne, z jabloně spadne jablko, viz N87). Dítě ji pak zkouší na všem. Lumpárna, kterou kuřátko dělá samo, je jen na dívání a brzy se okouká.
+Nesmí nikomu ublížit, nic pokazit natrvalo ani stát srdíčko. Stačí jedna, dobře udělaná.
 
 | Lumpárna | Co se stane |
 |---|---|
@@ -590,7 +614,9 @@ Zadavatel ho napsal k N32 (oblékání), popisem patří k N31 (zahrádka).
 
 - **(Z)** Semínko si kuřátko vyslouží v nějaké hře, třeba ve [schovávané](#k-n60-hra-na-schovávanou) (N60) nebo v dalších plánovaných.
 - **(Z)** Zasadí se do záhonku, kde jsou žížalky, kdekoli ve hře. O žížalky z toho záhonku tím kuřátko přijde.
-- **(Z)** Jako náhrada přibudou broučci. Polezou venku nebo budou v kmenech starých spadlých stromů a dají se také jíst.
+- **(AI)** Záhonky od 0.3.0 ve hře nejsou, žížalky žijí v trsech trávy ([062](specs/062-worm-tufts.md)). Sázelo by se tedy místo trsu.
+- Náhrada, kterou k tomu zadavatel chtěl, už ve hře je: broučci běhají po cestě ([067](specs/067-beetle.md)) a v kmenech a pařezech
+  jsou žížalky ([063](specs/063-logs-and-rainbow-worms.md)).
 
 ### Kytka
 
@@ -606,10 +632,9 @@ Zadavatel ho napsal k N32 (oblékání), popisem patří k N31 (zahrádka).
 
 ### Na co myslet (AI)
 
-- Louka má čtyři záhonky, levely 2, 3 a 4 každý jen jeden (stav 0.1.1). Kdo tam zasadí, přijde o všechny žížalky na mapě.
-  Broučci proto musí být hotoví dřív než sázení, nebo spolu s ním.
-- V levelu 2 už žížalky v dutém kmeni jsou ([018](specs/018-leaves-in-the-log.md)). Broučci v něm nesmějí splést úkol s listím.
-- Den má od 0.2.0 šest minut, 5 dní je tedy asi půl hodiny hraní. Vadnutí musí být vidět předem.
+- Na každé mapě je šest až osm trsů a žížalka v nich za 90 vteřin doroste. Kdo jeden zasadí, o jídlo na mapě nepřijde.
+  Kolik trsů smí zmizet, se musí omezit, jejich počet na mapě hlídá test.
+- Den má od 0.3.0 i s nocí deset minut, 5 dní je tedy asi 50 minut hraní, kdo chodí spát, má je kratší. Vadnutí musí být vidět předem.
 - Barvy, tvary, stáří a poslední zalití se ukládají a dopočítají, i když je hráč na jiné mapě.
 
 ### Otázky, až na to přijde řada
@@ -620,7 +645,7 @@ Zadavatel ho napsal k N32 (oblékání), popisem patří k N31 (zahrádka).
 | Čím kuřátko „zazpívá“? | Pípnutím, tlačítko už na to je. |
 | Kdy se kytka naučí krásnou melodii? | Zhruba po čtyřech dnech, kdy je zalitá. Každý tvar má svou. |
 | Zpívají kytky spolu? | Ano, blízké se sladí do jedné písničky. Důvod mít jich víc. |
-| Které svítí? | Jeden vzácný tvar. Večer kolem něj lezou broučci. |
+| Které svítí? | Jeden vzácný tvar. Večer by kolem něj mohli lézt broučci, dnes jsou venku jen ve dne. |
 | Vrátí se po vykopání žížalky? | Ano, druhý den ráno. |
 
 ## K N58: záchrana druhého kuřátka, déšť a nachlazení
@@ -768,7 +793,7 @@ Možnosti jdou kombinovat, například obecná chování pro běžná zvířata 
 - Společná chování. První zkouška by mohla být pronásledování u pavouka a medvěda.
 - Společné úkoly, hlavně „chce věc a něco za ni dá“.
 - Místo pro víc kuřátek. Hra dnes počítá s dvojicí Juli a Maja a s jedním vlkem, ve verzi 2.0 mají přibýt táta a tři kuřátka (H106).
-- Uložené hry z každé další vydané verze jako test, že je novější hra umí načíst. Z 0.1.2 už jsou.
+- Uložené hry z každé další vydané verze jako test, že je novější hra umí načíst. Z 0.1.2 a 0.2.0 už jsou.
 - Nové pohyby modelu budou potřebovat kód ve všech možnostech.
 
 ### Co ověřit

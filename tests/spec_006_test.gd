@@ -85,7 +85,7 @@ func test_the_way_back_leads_to_the_meadow_and_nothing_bounces() -> void:
 	assert_bool(GameFixture.walk_to(_game, _game.map.door)).is_true()
 
 
-func test_there_is_no_food_on_the_second_map() -> void:
+func test_there_is_no_food_by_the_gate_of_the_second_map() -> void:
 	GameFixture.go_to_second_map(_game)
 	assert_str(String(_game.context())).is_empty()
 	_game.act()
@@ -115,7 +115,7 @@ func test_important_places_are_reachable_but_the_far_shore_is_not() -> void:
 func test_night_on_the_second_map_is_a_night_outside_and_is_not_saved() -> void:
 	GameFixture.go_to_second_map(_game)
 	_game.has_eaten = true
-	_game.clock.time = DayClock.NIGHT
+	GameFixture.fall_asleep(_game)
 	GameFixture.run(_game, Game.SLEEP_SECONDS + 0.3)
 	assert_int(_game.clock.day).is_equal(2)
 	assert_float(_game.chick.energy.value).is_equal_approx(Energy.AFTER_NIGHT_OUTSIDE, 0.05)
@@ -124,11 +124,11 @@ func test_night_on_the_second_map_is_a_night_outside_and_is_not_saved() -> void:
 
 
 func test_worms_do_not_grow_back_when_the_chick_only_walks_away() -> void:
-	_game.meadow.worms.fill(0)
+	FoodFixture.eat_everything(_game)
 	GameFixture.go_to_second_map(_game)
 	GameFixture.run(_game, 2.0, Vector2.LEFT)
 	assert_object(_game.level).is_same(_game.meadow)
-	assert_array(_game.worms).contains_exactly([0, 0, 0, 0])
+	assert_object(NextStep.food(_game.level, _game.chick)).is_null()
 
 
 func test_cut_grass_stays_cut_after_loading() -> void:

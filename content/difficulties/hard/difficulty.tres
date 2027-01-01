@@ -6,9 +6,8 @@
 script = ExtResource("1")
 id = &"hard"
 walking_cost = 1.2
-hungry_below = 0.3
 walks_on_first_pad = false
-push_energy = 0.08
+push_energy = 0.0267
 shows_pushes = false
 rock_pushes = 6
 rock_worm_chance = 0.5

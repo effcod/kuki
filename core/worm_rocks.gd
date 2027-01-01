@@ -18,6 +18,9 @@ const GRAZES := 0.3
 ## Tolik místa zůstane mezi dvěma kameny, ať se odvalí kamkoli. Projde jím kuřátko i vlk.
 const ROOM := 1.05
 
+## Náhoda od 0.0 do 1.0, podle které se snědená žížalka ráno vrátí. Testy si nastaví vlastní.
+static var returns_dice: Callable = randf
+
 var rocks: Array[RockData] = []
 ## Kde právě jsou. Pořadí je stejné jako v rocks.
 var places: Array[ObstacleData] = []
@@ -84,6 +87,16 @@ static func _scattered(map: MapData, seed_number: int) -> Array[RockData]:
 		if lying.all(func(other: RockData) -> bool: return rock.leaves_room_for(other, ROOM)):
 			lying.append(rock)
 	return lying
+
+
+## Ráno se pod některé odvalené kameny vrátí snědená žížalka. Stačí k tomu skutky, levely
+## s kameny nemusí být otevřené. Kde žádná nebyla, tam ani ráno není.
+static func grow_back(chick: Character) -> void:
+	for deed: StringName in chick.deeds.duplicate():
+		if deed.match(EATEN % "*"):
+			var chance: float = returns_dice.call()
+			if chance < Tuning.RAINBOW_RETURNS_CHANCE:
+				chick.deeds.erase(deed)
 
 
 ## Vrátí kameny tam, kam se podle skutků odvalily.

@@ -241,8 +241,7 @@ func test_there_are_worms_after_a_defeat_by_the_bear() -> void:
 	_wait_for(_game.is_defeated)
 	_wait_for(func() -> bool: return not _game.is_defeated())
 	assert_int(_game.clock.day).is_equal(1)
-	assert_int(_game.worms.size()).is_equal(_game.map.soils.size())
-	assert_array(_game.worms).is_not_empty()
+	assert_object(NextStep.food(_game.level, _game.chick)).is_not_null()
 
 
 ## Noc po závěru spí všichni doma, i když předtím kuřátko spalo venku.
@@ -265,12 +264,12 @@ func test_the_feather_from_an_older_game_goes_to_the_mother() -> void:
 	assert_array(GameFixture.load_game().chick.things).is_equal([&"whistle"])
 
 
-## Usne za bílého dne, a než se probudí, je půlnoc.
+## Jde spát za bílého dne, a než se probudí, je půlnoc.
 func test_it_gets_dark_during_the_sleep() -> void:
 	_open(&"meadow")
-	GameFixture.go_out(_game)
-	_game.chick.energy.value = 0.0
-	_wait_for(_game.is_sleeping)
+	GameFixture.stand_by_nest(_game)
+	_game.act()
+	assert_bool(_game.is_sleeping()).is_true()
 	assert_float(_game.clock.time).is_less(0.5)
 	var latest := 0.0
 	while _game.is_sleeping():

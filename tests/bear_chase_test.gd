@@ -138,13 +138,13 @@ func test_even_a_tired_chick_escapes_to_the_nearest_shelter_from_anywhere() -> v
 	var places := _around([1.8, 3.2, 5.0, 6.0], 9, false)
 	assert_int(places.size()).is_greater(25)
 	for place in places:
-		_flee_from(place, _shelters(), 0.03, 0.0)
+		_flee_from(place, _shelters(), 0.0, 0.0)
 
 
 func test_even_a_tired_chick_escapes_to_the_edge_of_the_forest() -> void:
 	var edge: Array[Vector2] = [_game.map.door]
 	for place in _around([2.4, 4.5, 6.0], 10, true):
-		_flee_from(place, edge, 0.03, 0.75)
+		_flee_from(place, edge, 0.0, 0.75)
 
 
 func test_rested_chick_escapes_too() -> void:

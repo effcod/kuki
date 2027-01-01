@@ -65,7 +65,7 @@ func test_dragging_a_finger_moves_the_chick_and_its_body() -> void:
 
 
 func test_buttons_work_while_another_finger_steers() -> void:
-	_main.game.chick.position = _main.game.map.soil_center(1)
+	_main.game.chick.position = _main.game.map.tufts[0]
 	await await_idle_frame()
 	_touch(Vector2(300, 400), true)
 	_drag(Vector2(300, 480))

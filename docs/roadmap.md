@@ -10,7 +10,7 @@ Rozbor hry z 31. 12. 2026 ukázal, že dnešní hra je hezká pohádka na jedno 
 - Kdo zná cestu, projde ji za 7 minut. Jen desetinu toho času hráč něco dělá, zbytek jsou scény, čekání a chůze.
 - Vede jedna správná cesta. Kdo se zasekne, nemá kam jít, a šikovnější dítě nezažije nic jiného než méně šikovné.
 - Skok a let se zlepšují počtem opakování, ne šikovností. Po závěru není co dělat.
-- Hlad, energie a noc každých pár minut zkracují právě to volné běhání, které má bavit.
+- Hlad, energie a noc každých pár minut zkracují právě to volné běhání, které má bavit. Energie a noc v 0.3.0 zůstávají, ale mnohem mírnější.
 
 Další kraje za sebou, zvířata s vlastním životem a počasí by přidaly věci na dívání a místa k projití. Hře chybí věci na dělání.
 Kuřátko, cit, vzhled, hraní beze slov a hotové mapy zůstávají, na nich se staví.
@@ -23,8 +23,8 @@ Jsi kuřátko, které po volné louce hledá svou rodinu. Každý, koho najdeš,
 
 1. **Nejdřív hračka, potom volnost, potom obsah.** Volná louka s nudným pohybem by byla jen větší prázdno.
 2. **Krajina se nepřestavuje, jen odemyká.** Čtyři mapy zůstanou vedle sebe a domeček na kraji. Žádná nová mapa, dokud tyhle nejsou plné.
-3. **Sbírají se jen pírka.** Každé nalezené pírko je jedno mávnutí navíc. Kam kuřátko doletí, tam smí.
-4. **Nic netrestá a nic nečeká.** Žádný hlad a energie jako hrozba, žádná noc, která přijde sama, žádný návrat na začátek levelu.
+3. **Sbírají se jen pírka.** Každé nalezené bílé pírko je jedno mávnutí navíc. Kam kuřátko doletí, tam smí. Barevná pírka dostanou časem jinou vlastnost.
+4. **Nic netrestá a nic nečeká.** Energie zůstává, ale jídla je dost a ve dne kuřátko neusne. Noc přichází sama, spát se nemusí. Od 0.4.0 žádný návrat na začátek levelu.
 5. **Těžké věci jsou vždy dobrovolné.** Šestileté dítě hru zvládne samo, jedenáctileté až dvanáctileté v ní má skutečnou výzvu (H601).
 6. **Do verze smí jen to, co slouží její jedné větě.** Každá verze má i seznam toho, co ze hry zmizí.
 7. **Co děti nehrají podruhé, jde pryč.** Hra ani odměna se nedrží jen proto, že už je hotová.
@@ -34,8 +34,8 @@ Jsi kuřátko, které po volné louce hledá svou rodinu. Každý, koho najdeš,
 
 | Verze | Téma | Co ověří | Odhad |
 |---|---|---|---|
-| 0.3.0 | Pohyb je hračka | baví děti jen tak létat? | 14 až 20 h |
-| 0.4.0 | Volná louka | odstraní volnost zaseknutí a nudu? | 18 až 24 h |
+| 0.3.0 | Sytá louka a první mávnutí | vydrží děti běhat, jíst a létat bez úkolu? | **hotová ke hraní**, ověřuje se na dětech |
+| 0.4.0 | Kam doletím, tam smím (předběžný návrh) | odstraní volnost zaseknutí a nudu? | určí plánování |
 | 0.5.0 | Sourozenci | chtějí najít dalšího? | 16 až 22 h |
 | 0.6.0 | Hry s rodinou | pustí si hru i po konci? | 12 až 18 h |
 | 0.7.0 | Celá rodina | je to hotová hra pro mladší i starší dítě? | 14 až 20 h |
@@ -43,35 +43,60 @@ Jsi kuřátko, které po volné louce hledá svou rodinu. Každý, koho najdeš,
 
 Každá verze jsou jedna až dvě sessions a závěrečná kontrola. Po 0.3.0 se počítá s malou opravnou verzí na doladění letu.
 
-## 0.3.0 Pohyb je hračka
+## 0.3.0 Sytá louka a první mávnutí
 
-- **Hlavní cíl:** aby děti bavilo jen běhat a létat, bez úkolu.
+**Stav: hotová ke hraní, ověřuje se na dětech.** Děti ani telefon ji zatím nezkoušely. Popis je v zadáních 060 až 067 ve [specs/](specs/),
+známé drobnosti v [backlog.md](backlog.md#drobnosti-z-verze-030). Plán schválil zadavatel 1. 1. 2027, rozhodnutí jsou v [decisions.md](decisions.md#verze-030-sytá-louka-a-první-mávnutí).
+
+- **Co ověřujeme:** vydrží děti běhat, hledat jídlo a létat deset minut bez úkolu a řeknou si o hru i druhý a třetí den? Pozná se to na chování, ne na tom, co řeknou.
+- **Cíl pro hráče:** energie přestane překážet, jídlo je všude a různé, noc nenutí spát a kuřátko se naučí první mávnutí.
 - **Rozsah:**
-  - nový let: skok a potom mávání, jedno pírko je jedno mávnutí. Základ jde jedním palcem.
-  - asi 12 pírek na čtyřech mapách, třetina snadná, třetina těžká. Nahrazují pírka sourozenců (N53) a mámino pírko (N55).
-  - věci na hraní s pohybem: houba, která vyhodí (N5), pavučina jako trampolína (N24), místa na přistání (pařez, kláda, střecha)
-  - praporek, kam kuřátko doletělo nejdál (N22), a lekníny jako volný nástroj (N18)
-  - kuřátko, se kterým se nic neděje, si samo zdřímne (H611)
-- **Pryč:** energie a hlad jako hrozba (žížalka zůstane jako radost), noc, která přijde sama (spát se chodí dobrovolně), trénink opakováním.
-- **Ověření:** děti dostanou svou dohranou hru a nikdo jim nic neříká. Vydrží deset minut bez úkolu? Opakují něco víc než třikrát?
-  Zvládne mladší let jedním palcem? Zkusí starší těžké pírko znovu po neúspěchu?
-- **Hotovo, když:** aspoň jedno dítě si o hru druhý i třetí den řekne samo a pohyb baví i zadavatele.
+  - energie vydrží asi třikrát déle
+  - jídlo v trávě a u kmenů, duhové žížalky, broučci na cestě
+  - noc přijde sama a pomalu, spát se nemusí, je tmavší se světlem kolem kuřátka
+  - první mávnutí a dvě bílá pírka. Trénink skoku a letu opakováním zůstává.
+- **Pryč:** kypré záhony, povinná noc, zpomalení unaveného kuřátka dřív, než energie dojde.
+- **Co sledovat:** Létají jen tak? Zkusí druhé pírko znovu? Jdou po duhové žížalce jako první (pak se energie ubere víc)? Přestanou kvůli hladu létat
+  (pak zlevní let)? Zůstanou v noci vzhůru, nebo se mladší bojí tmy? Honí broučka a nacházejí trsy samy?
 - **Když ne:** jedna opravná verze. Když nepomůže, těžiště se přesune z letu na legrační činnosti a hry s rodinou jdou dřív.
 
-## 0.4.0 Volná louka
+## 0.4.0 Kam doletím, tam smím
 
-- **Hlavní cíl:** konec jedné správné cesty. Mladší obejde, co nezvládne, starší si najde vlastní cestu.
-- **Rozsah:**
-  - na všechny mapy se dá dostat bez povinných úkolů. Dál pustí pírka, nebo pomalejší snadná cesta (lekníny, kamarád).
-  - veverka, myška, vlk a medvěd zůstanou jako dobrovolné příhody. Nošení vody a strkání kamene se zkrátí asi na třetinu.
-  - sestra nevyběhne sama: pípá z roští a jde se za hlasem (H412)
-  - fotografie rodiny ukazuje, koho už kuřátko našlo. Bez čísel a bez prázdných rámečků.
-  - úvod do tří minut, každou scénu jde přeskočit, čekání u žabí písničky zmizí
-- **Pryč:** návrat na začátek levelu, volba náročnosti jen na začátku (nahradí ji pomoc, která jde zapnout a vypnout kdykoli), povinný řetěz voda, kámen, dřívko, srp.
-- **Ověření:** obě děti začnou novou hru. Kde stálo mladší déle než půl minuty? Šlo starší jinudy než minule?
-  Automatický průchod změří, jakou část času hráč hraje: cíl je z desetiny nad třetinu.
-- **Hotovo, když:** mladší dojde k mámě, aniž by zařízení někomu předalo, a žádné místo nezasekne dítě dvakrát.
-- **Když se nestíhá:** první se škrtá zkracování starých úkolů.
+**Předběžný návrh, čeká na potvrzení zadavatele.** Nic na něm nestav. Zadavateli se 1. 1. 2027 líbil, potvrdí ho při plánování 0.4.0.
+Plánovat se má, až děti 0.3.0 hrály aspoň dva dny.
+
+| Věc | Co z ní má hráč | Poznámka |
+|---|---|---|
+| volné přechody mezi mapami | na další mapu se dostane pírky nebo pomalejší snadnou cestou, bez povinných úkolů | hlavní věc verze a největší (H606) |
+| konec návratu na začátek levelu | po zranění se pokračuje poblíž | rozhodnuto v H604 |
+| další 3 až 4 bílá pírka, dvě těžká | delší let a výzva pro starší dítě | jen když děti v 0.3.0 létaly |
+| houba, která vyhodí (N5) | skok do výšky bez pírek | malá věc |
+| lucerna od domečku v křídle (N88) | větší a teplejší světlý kruh v noci | jen když děti v noci zůstávaly vzhůru |
+| sestra pípá z roští (H412) | jde se za hlasem | zadání je hotové |
+| přeskakování scén | rychlejší nová hra | malá věc |
+| lumpárna nebo póza kuřátka (N70) | kuřátko něco provede: hodí kamínkem, něco shodí, zatváří se jako by nic | doplnil zadavatel 1. 1. 2027 |
+
+**Lumpárna.** Zadavateli v návrhu chybí nějaká lumpárna nebo póza. Ve hře zatím žádná není.
+
+- K rozhodnutí při plánování: která, kdo ji spouští a co na ni odpoví svět.
+- Doporučení AI: ať ji spouští **hráč** a něco na ni odpoví (kamínek se odrazí a cinkne, veverka uskočí, žába žbluňkne, z jabloně spadne jablko).
+  Dítě ji pak zkouší na všem. Lumpárna, kterou kuřátko dělá samo, je jen na dívání a brzy se okouká.
+- Nesmí nikomu ublížit, nic pokazit natrvalo ani stát srdíčko. Zvíře se nejvýš lekne nebo zamračí. Stačí jedna, dobře udělaná.
+
+**Co do 0.4.0 nepatří (návrh AI):**
+
+- světluška s vlastním příběhem, barevná pírka s jinou vlastností a střídání kuřátek podle toho, co které umí: patří k verzi se sourozenci
+- spojení map do jedné krajiny: byla by to přestavba celé hry, volné přechody dají dětem skoro totéž
+
+**Podle čeho se obsah upraví** (co děti v 0.3.0 dělaly druhý a třetí den):
+
+| Co děti dělaly | Co to změní |
+|---|---|
+| létají a hledají pírka | návrh zůstane |
+| nelétají | místo dalších pírek přijdou dřív legrační činnosti a hry s rodinou |
+| jdou vždy nejdřív po duhové žížalce | energie se ubere ještě víc |
+| v noci jdou hned spát | lucerna počká a noc se zkrátí |
+| nehoní broučky nebo nenacházejí trsy | jídlo se zjednoduší, než se přidá další |
 
 ## 0.5.0 Sourozenci
 

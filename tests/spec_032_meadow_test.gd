@@ -50,7 +50,7 @@ func test_lantern_shines_only_when_it_gets_dark() -> void:
 			_game.act()
 			_main._process(TICK)
 			assert_float(lantern.light()).is_equal(0.0)
-			_shine_at(DayClock.DUSK + (1.0 - DayClock.DUSK) * 0.4)
+			_shine_at(DayClock.DUSK + (DayClock.NIGHT - DayClock.DUSK) * 0.5)
 			var at_dusk := lantern.light()
 			assert_float(at_dusk).is_between(0.05, 0.95)
 			_shine_at(DayClock.NIGHT)

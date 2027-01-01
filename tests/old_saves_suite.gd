@@ -1,0 +1,134 @@
+class_name OldSavesSuite
+extends GdUnitTestSuite
+## Společný základ testů, které načtou a dohrají uložené hry ze starších verzí
+## (docs/specs/040-safety-net.md). Každá verze má vlastní sadu, aby mohly běžet zároveň.
+
+const FOLDER := "res://tests/saves/%s/%s.json"
+const LONGEST := 4000.0
+## Co se v uložené hře mění spánkem a jídlem, porovnává se proto se hrou, která běží.
+const LIVING: Array[String] = ["day", "energy", "has_eaten", "nights_outside", "is_rainbow"]
+
+var _version: String
+var _bot: StoryBot
+var _saved: Dictionary
+
+
+## Jde jen za příběhem: nejí, nehladí se a spát nechodí, usne, leda když ho uspí hra sama.
+## Dohrát se musí i tak a na číslech energie, na jídle ani na délce dne pak test nezávisí.
+class HurriedBot:
+	extends StoryBot
+
+	func _food() -> NextStep:
+		return null
+
+	func _may_pet() -> bool:
+		return false
+
+	func _is_bedtime() -> bool:
+		return false
+
+
+func before_test() -> void:
+	GameFixture.forget_save()
+
+
+func after() -> void:
+	GameFixture.forget_save()
+
+
+func _load(name: String, chick: StringName, difficulty: StringName) -> void:
+	var path := GameFixture.save_path()
+	DirAccess.copy_absolute(FOLDER % [_version, name], path)
+	_saved = JSON.parse_string(FileAccess.get_file_as_string(path))
+	_bot = HurriedBot.new()
+	_bot.limit = LONGEST
+	# Hra pokračuje se svou náročností, i kdyby si hráč teď vybral druhou.
+	var other := DifficultyData.HARD if difficulty == DifficultyData.EASY else DifficultyData.EASY
+	_bot.open(chick, other, path)
+	assert_object(_bot.game.hatching).is_null()
+	assert_str(_bot.game.chick.rules.id).is_equal(difficulty)
+
+
+func _check(map: StringName, day: int, things: Array[StringName], least_deeds: int) -> void:
+	var chick := _bot.game.chick
+	assert_str(_bot.where()).is_equal(map)
+	assert_int(_bot.game.clock.day).is_equal(day)
+	assert_array(chick.things).is_equal(things)
+	assert_int(chick.deeds.size()).is_greater_equal(least_deeds)
+	assert_array(chick.deeds).contains(_saved["deeds"])
+	assert_str(chick.nickname).is_equal(_saved["chick_name"])
+	assert_int(chick.hearts.value).is_equal(int(_saved_number("hearts")))
+	assert_int(chick.hearts.most).is_equal(int(_saved_number("most_hearts")))
+	assert_float(chick.leap.jump_skill).is_equal_approx(_saved_number("jump_skill"), 0.0001)
+	assert_float(chick.leap.flight_skill).is_equal_approx(_saved_number("flight_skill"), 0.0001)
+	for key in LIVING:
+		_check_living(_saved, key, 0.0001)
+
+
+func _check_trained() -> void:
+	assert_float(_bot.game.chick.leap.jump_skill).is_equal(1.0)
+	assert_float(_bot.game.chick.leap.flight_skill).is_equal(1.0)
+
+
+## Odvalí nejbližší kámen, po něm se hra uloží. Všechno, co v ní bylo, v ní má být dál.
+func _save_again() -> void:
+	var has_rolled := false
+	for _i in 10:
+		# Unavené kuřátko hra třeba nejdřív uspí.
+		_bot.wait_for(_bot.is_free, 20.0)
+		_bot.roll_a_rock()
+		has_rolled = _bot.has_seen(&"rock_empty") or _bot.has_seen(&"rock_rolled")
+		if has_rolled:
+			break
+	assert_bool(has_rolled).override_failure_message("Neodvalilo. " + _bot.trouble).is_true()
+	var again: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string(GameFixture.save_path())
+	)
+	for key: String in _saved:
+		if key == "version" or key == "things":
+			continue
+		if key == "deeds":
+			var deeds: Array = again[key]
+			# První krok se z uložené hry maže, viz Progress.save_first_step().
+			var kept: Array = _saved[key]
+			kept.erase(String(Progress.NOT_WALKED))
+			assert_array(deeds).contains(kept)
+		elif key in LIVING:
+			# Od uložení už kousek energie ubylo.
+			_check_living(again, key, 0.1)
+		elif _saved[key] is float:
+			var was: float = _saved[key]
+			var now: float = again[key]
+			assert_float(now).override_failure_message(key).is_equal_approx(was, 0.0001)
+		else:
+			assert_that(again[key]).override_failure_message(key).is_equal(_saved[key])
+
+
+## Je ve hře to, co v uloženém souboru?
+func _check_living(saved: Dictionary, key: String, gap: float) -> void:
+	var game := _bot.game
+	var now: Dictionary = {
+		"day": float(game.clock.day),
+		"energy": game.chick.energy.value,
+		"has_eaten": game.has_eaten,
+		"nights_outside": float(game.nights_outside),
+		"is_rainbow": game.chick.energy.is_rainbow,
+	}
+	if saved[key] is bool:
+		assert_that(now[key]).override_failure_message(key).is_equal(saved[key])
+	else:
+		var value: float = now[key]
+		var was: float = saved[key]
+		assert_float(value).override_failure_message(key).is_equal_approx(was, gap)
+
+
+func _saved_number(key: String) -> float:
+	return _saved[key]
+
+
+## Dohraje příběh a projde všechny mapy tam a zpátky.
+func _finish() -> void:
+	_bot.play(func() -> bool: return _bot.game.chick.deeds.has(Letter.ENDED))
+	_bot.travel_to(&"bear_forest")
+	_bot.travel_to(&"meadow")
+	assert_str(_bot.trouble).is_empty()

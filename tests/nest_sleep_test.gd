@@ -80,7 +80,7 @@ func test_both_chicks_sleep_inside_side_by_side() -> void:
 func test_an_exhausted_chick_falls_asleep_inside() -> void:
 	_start(&"red", false)
 	_stand(Vector2(-14.0, 8.9))
-	_game.chick.energy.value = 0.0
+	GameFixture.fall_asleep(_game)
 	GameFixture.run(_game, 1.2)
 	assert_vector(_game.chick.position).is_equal_approx(BED, Vector2(0.05, 0.05))
 	assert_int(_game.nights_outside).is_equal(0)

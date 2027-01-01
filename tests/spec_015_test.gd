@@ -285,7 +285,7 @@ func test_float_is_seen_from_every_shore() -> void:
 func test_bite_is_announced_and_shown_even_to_a_hungry_chick() -> void:
 	_make_rod()
 	_cast()
-	_game.chick.energy.value = 0.05
+	_game.chick.energy.value = 0.0
 	_game.tick(GameFixture.TICK)
 	assert_str(String(_game.chick.icon())).is_empty()
 	_wait_for_bite()
@@ -333,13 +333,19 @@ func test_walking_away_ends_fishing_and_the_rod_stays() -> void:
 	assert_bool(_forest().is_fishing()).is_true()
 
 
-func test_night_ends_fishing_and_in_the_morning_it_can_start_again() -> void:
+func test_tired_chick_fishes_even_at_night_and_sleeps_after_it() -> void:
 	_make_rod()
 	_cast()
 	_game.clock.time = DayClock.NIGHT
-	GameFixture.run(_game, 1.0)
-	assert_bool(_game.is_sleeping()).is_true()
+	_game.chick.energy.value = 0.1
+	GameFixture.run(_game, 3.0)
+	assert_bool(_forest().is_fishing()).is_true()
+	assert_bool(_game.is_sleeping()).is_false()
+	GameFixture.run(_game, 0.2, Vector2.UP)
 	assert_bool(_forest().is_fishing()).is_false()
+	_game.chick.position = BY_POND
+	GameFixture.fall_asleep(_game)
+	assert_bool(_game.is_sleeping()).is_true()
 	GameFixture.run(_game, 4.0)
 	assert_str(String(_game.context())).is_equal("rod")
 

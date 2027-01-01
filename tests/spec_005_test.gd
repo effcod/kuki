@@ -50,6 +50,23 @@ func _free_stick() -> void:
 	_game.meadow.stick.is_free = true
 
 
+## Vezme dřívko zpod odvaleného kamene a donese ho veverce ke stromu.
+func _bring_stick() -> void:
+	_game.meadow.stone_quest.tries = StoneQuest.NEEDED
+	_game.meadow.stone.position = _game.map.stone + Vector2(0, -1.1)
+	_game.meadow.stick.is_free = true
+	GameFixture.walk_to(_game, _game.meadow.stick.position)
+	_game.act()
+	GameFixture.run(_game, MeadowLevel.TAKE_SECONDS + 0.1)
+	GameFixture.walk_to(_game, _game.map.gift + Vector2(0, 0.6))
+	for _i in 600:
+		if _game.context() == &"give":
+			break
+		_game.tick(GameFixture.TICK)
+	_game.act()
+	GameFixture.run(_game, MeadowLevel.GIVE_SECONDS + 0.1)
+
+
 func _take_stick() -> void:
 	_free_stick()
 	_game.chick.position = _game.meadow.stick.position
@@ -128,7 +145,7 @@ func test_thirsty_squirrel_does_not_want_the_stick_yet() -> void:
 
 func test_squirrel_fetches_the_stick_and_acorn_stays_inside() -> void:
 	var home := _game.meadow.squirrel.position
-	GameFixture.bring_stick(_game)
+	_bring_stick()
 	assert_array(_seen).contains([&"stick_taken", &"stick_given"])
 	assert_str(String(_game.chick.carrying)).is_empty()
 	var has_carried := false
@@ -148,7 +165,7 @@ func test_squirrel_fetches_the_stick_and_acorn_stays_inside() -> void:
 
 
 func test_whole_story_leads_to_the_sickle_and_the_way_out() -> void:
-	GameFixture.bring_stick(_game)
+	_bring_stick()
 	_wait_for(&"stump_opened", 40.0)
 	assert_bool(GameFixture.walk_to(_game, _by_the_stump())).is_true()
 	assert_str(String(_game.context())).is_equal("sickle")

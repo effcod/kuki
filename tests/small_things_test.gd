@@ -85,7 +85,7 @@ func test_bubble_of_an_animal_never_covers_the_one_above_the_chick() -> void:
 		level.guide._next = level.map.trails[&"to_nest"].size()
 		level.mouse.position = Vector2(-14, 8.7)
 		main.game.chick.position = Vector2(-13.9, 9.9)
-		main.game.chick.energy.value = 0.49
+		main.game.chick.energy.value = 0.24
 		main._camera.jump_to(main.game.chick.position)
 		var both := 0
 		for _i in 30:
@@ -104,7 +104,7 @@ func _hold(seconds: float) -> void:
 
 
 func test_press_during_a_short_action_is_done_right_after_it() -> void:
-	_game.chick.position = _game.map.soil_center(0)
+	_game.chick.position = _game.map.tufts[0]
 	_hold(0.6)
 	_game.act()
 	GameFixture.run(_game, 0.3)
@@ -122,7 +122,7 @@ func test_press_during_a_short_action_is_done_right_after_it() -> void:
 ## Dvojí ťuknutí nehrabe dvakrát a starý stisk už neplatí. Kdo zmáčkl měsíc, usne hned potom,
 ## i když kuřátko zrovna něco dodělávalo (H438).
 func test_press_is_not_remembered_when_it_would_surprise() -> void:
-	_game.chick.position = _game.map.soil_center(0)
+	_game.chick.position = _game.map.tufts[0]
 	_game.act()
 	GameFixture.run(_game, 0.3)
 	_game.act()

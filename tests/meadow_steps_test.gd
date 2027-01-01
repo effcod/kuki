@@ -3,12 +3,12 @@ extends GdUnitTestSuite
 
 const MAPS: Array[StringName] = [&"meadow", &"web_meadow", &"wolf_forest", &"bear_forest"]
 ## Otisk louky: co na ní stojí, kde roste každá rostlina a leží stín, a kde skončila náhoda.
-## Čísla jsou z verze 0.1.2. Schválná změna mapy nebo sázení je změní, nová vypíše neúspěšný test.
+## Čísla jsou z verze 0.3.0. Schválná změna mapy nebo sázení je změní, nová vypíše neúspěšný test.
 const PRINTS: Dictionary[StringName, Array] = {
-	&"meadow": [3711816690, 2864778764, -248378945143010452],
-	&"web_meadow": [694031695, 1077325690, -2265448245828419646],
-	&"wolf_forest": [542586021, 2403664341, 8906311046029266212],
-	&"bear_forest": [849093692, 3703691057, -3610948799183643510],
+	&"meadow": [3714766828, 1506378495, 3542999184121562421],
+	&"web_meadow": [1835743507, 1454930220, 8770542643955217714],
+	&"wolf_forest": [2050735692, 533731283, -6449311975234326125],
+	&"bear_forest": [2023469509, 3631404142, -6157768739372556033],
 }
 
 

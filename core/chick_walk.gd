@@ -7,7 +7,6 @@ signal happened(event: WorldEvent)
 
 const WADE_SPEED := 0.5
 const CURRENT_SPEED := 2.4
-const DUSK_SPEED := 0.8
 ## O kolik stupňů se smí na kraji leknínu odchýlit, kdo se po něm sveze, a po jakých krocích to
 ## zkouší.
 const SLIDES_TO := 80
@@ -113,11 +112,9 @@ func tick_leap(delta: float) -> bool:
 
 
 ## Kdo jde po cestě z TapWalk (is_led), toho cestou nestáčí domeček ani lekníny.
-func tick(delta: float, wanted: Vector2, is_dusk: bool, is_led: bool = false) -> void:
+func tick(delta: float, wanted: Vector2, is_led: bool = false) -> void:
 	_chick.walking = false
 	_chick.top_speed = _chick.data.walk_speed * _chick.energy.speed_factor()
-	if is_dusk:
-		_chick.top_speed *= DUSK_SPEED
 	if _chick.leap.is_airborne() and hop.is_finite():
 		if not _chick.is_crying():
 			_chick.look_at(hop)
@@ -172,7 +169,7 @@ func tick(delta: float, wanted: Vector2, is_dusk: bool, is_led: bool = false) ->
 		is_running = is_running and not _chick.is_sneaking()
 		_chick.leap.running = _chick.leap.running + delta if is_running else 0.0
 	if _chick.walking:
-		var cost := _chick.data.energy_per_walking_second * _chick.rules.walking_cost
+		var cost := Tuning.WALK_ENERGY * _chick.rules.walking_cost
 		_chick.energy.spend(cost * wanted.length() * delta)
 
 

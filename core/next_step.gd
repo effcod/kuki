@@ -30,9 +30,9 @@ const KINDS: Array[StringName] = [
 ]
 ## Přejít na sousední mapu.
 const GO := &"go"
-## Není krok příběhu, ale za šera má přednost: jít si lehnout, kde je do čeho.
+## Není krok příběhu, ale kdo by v noci usnul únavou, jde si dřív lehnout, kde je do čeho.
 const BED := &"bed"
-## Není krok příběhu, ale vyčerpané kuřátko si říká jen o jídlo a stopy nesmí vést jinam.
+## Není krok příběhu, ale hladové kuřátko si říká jen o jídlo a stopy nesmí vést jinam.
 const FOOD := &"food"
 ## Mapy, jak jdou v příběhu za sebou.
 const MAPS: Array[StringName] = [&"meadow", &"web_meadow", &"wolf_forest", &"bear_forest"]
@@ -95,7 +95,7 @@ static func find(level: Level, chick: Character, wolf: FreeWolf) -> NextStep:
 	return null
 
 
-## Kam si za šera lehnout. Null, když na mapě není do čeho, nebo se tam nedá dojít po suchu.
+## Kam si na noc lehnout. Null, když na mapě není do čeho, nebo se tam nedá dojít po suchu.
 static func bed(level: Level, chick: Character) -> NextStep:
 	var there := Vector2.INF
 	if level.map.has_home():
@@ -107,20 +107,33 @@ static func bed(level: Level, chick: Character) -> NextStep:
 	return NextStep.new(BED, there, &"sleep", &"sleep")
 
 
-## Nejbližší záhon, kde ještě je žížalka. Null, když na mapě žádný není nebo je za jezerem.
+## Nejbližší trs, kmen nebo záhon, kde je žížalka. Null, když na mapě žádný není nebo je za jezerem.
 static func food(level: Level, chick: Character) -> NextStep:
 	var best: NextStep = null
+	for spot in level.food.spots:
+		if not spot.is_eaten:
+			var how_near := spot.radius + FoodSpot.REACH + chick.data.radius
+			best = _nearer_food(level, chick, best, spot.position, how_near)
 	if level.is_soil_covered:
 		return best
 	for i in level.map.soils.size():
-		var soil := level.map.soil_center(i)
-		if level.worms[i] == 0 or _is_lake_between(level, chick.position, soil):
-			continue
-		var gap := soil.distance_to(chick.position)
-		if best == null or gap < best.place.distance_to(chick.position):
-			best = NextStep.new(FOOD, soil, &"worm", &"dig")
-			best.reach = level.map.soils[i].z + ChickActions.DIG_REACH
+		if level.worms[i] > 0:
+			var how_near := level.map.soils[i].z + ChickActions.DIG_REACH
+			best = _nearer_food(level, chick, best, level.map.soil_center(i), how_near)
 	return best
+
+
+static func _nearer_food(
+	level: Level, chick: Character, best: NextStep, at: Vector2, how_near: float
+) -> NextStep:
+	var is_nearer := (
+		best == null or at.distance_to(chick.position) < best.place.distance_to(chick.position)
+	)
+	if not is_nearer or _is_lake_between(level, chick.position, at):
+		return best
+	var step := NextStep.new(FOOD, at, &"worm", &"dig")
+	step.reach = how_near
+	return step
 
 
 ## Komu se má cesta k cíli obloukem vyhnout, protože by kuřátku ublížil. Prázdné, když nikomu.

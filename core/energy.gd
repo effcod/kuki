@@ -7,8 +7,6 @@ const AFTER_NIGHT_OUTSIDE := 0.5
 ## Ráno po dni bez jídla nebo po druhé a další noci venku. A první ráno, když se kuřátko
 ## z vajíčka dostalo samo.
 const AFTER_BAD_NIGHT := 0.3
-const TIRED_BELOW := 0.35
-const SLOWEST := 0.5
 
 ## Postava snědla duhovou žížalku a až do rána se neunaví.
 var is_rainbow: bool = false
@@ -40,6 +38,6 @@ func rest(has_eaten: bool, nights_outside: int) -> void:
 		value = AFTER_NIGHT_OUTSIDE if nights_outside == 1 else FULL
 
 
-## Unavená postava chodí pomaleji, ale nikdy se nezastaví úplně.
+## Zpomalí jen ten, komu energie úplně došla, ale nikdy se nezastaví. Let se neřídí tímhle.
 func speed_factor() -> float:
-	return lerpf(SLOWEST, 1.0, clampf(value / TIRED_BELOW, 0.0, 1.0))
+	return 1.0 if value > 0.0 else Tuning.EMPTY_SPEED

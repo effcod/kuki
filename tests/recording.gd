@@ -31,6 +31,7 @@ func _init(path: String) -> void:
 func play(name: StringName) -> PackedStringArray:
 	match name:
 		&"story_red_hard":
+			bot.helps_to_hatch = false
 			bot.loses_on = &"web_meadow"
 			bot.restarts_after = &"fish_caught"
 			_play_story(&"red", DifficultyData.HARD)
@@ -102,7 +103,8 @@ func _continue(save: String, chick: StringName, difficulty: StringName) -> void:
 	bot.open(chick, difficulty, _path)
 
 
-## Juli ho vzbudí, uteče mu, u pelíšku usne a ráno odejde. V lehčí hře jí jen uhýbá.
+## Juli ho vzbudí, uteče mu a v noci se k němu unavená vrátí. V lehčí hře jí jen uhýbá, u pelíšku
+## usne a ráno odejde. V těžší ji kouše, usnout nestihne a přijde o srdíčka.
 func _play_spider() -> void:
 	for difficulty: StringName in DifficultyData.ALL:
 		bot.seen.clear()
@@ -124,8 +126,8 @@ func _play_spider() -> void:
 		bot.walk_to(den + Vector2(-4.6, 2.0), 0.3)
 		bot.wait(4.0)
 		bot.walk_to(den + Vector2(1.0, 2.0), 0.3, 3.0)
-		bot.game.clock.time = DayClock.NIGHT
-		bot.wait(5.0)
+		_get_tired_at_night()
+		bot.wait(6.0)
 		bot.walk_to(home, 0.5, 20.0)
 		SaveFile.new(_path).erase()
 
@@ -155,7 +157,7 @@ func _play_bear() -> void:
 	bot.wait(25.0)
 	bot.walk_to(by_the_bear, 0.3)
 	bot.wake_the_bear()
-	bot.game.clock.time = DayClock.NIGHT
+	_get_tired_at_night()
 	bot.wait(6.0)
 	bot.lose_all(Vector2.ZERO, 1.9)
 	bot.wait(4.0)
@@ -163,7 +165,8 @@ func _play_bear() -> void:
 	bot.wait(3.0)
 
 
-## S druhým kuřátkem a vlkem domů: chůze, skoky a lety, píšťalka, píp, kámen, spánek a načtení.
+## S druhým kuřátkem a vlkem domů: chůze, skoky a lety, píšťalka, píp a kámen. Doma s bílým pírkem
+## mávne ve dne i v noci, probdí svítání, další noc prospí a hru načte.
 func _play_friend() -> void:
 	_continue("3_after_trap.json", &"red", DifficultyData.EASY)
 	var random := RandomNumberGenerator.new()
@@ -177,11 +180,30 @@ func _play_friend() -> void:
 		bot.game.peep()
 		bot.wander(8.0, random)
 		bot.roll_a_rock()
+	_fly_and_flap()
+	bot.game.clock.time = DayClock.DAWN
+	_fly_and_flap()
+	bot.wander(Tuning.DAWN_SECONDS, random)
 	bot.game.clock.time = DayClock.DUSK
 	bot.play(func() -> bool: return bot.nights.has(&"meadow"))
 	bot.wait(8.0)
 	bot.restart()
 	bot.wander(20.0, random)
+
+
+## Na louce vezme bílé pírko, když ho ještě nemá, rozběhne se od něj k vodě, vzlétne a mávne.
+func _fly_and_flap() -> void:
+	var feather := bot.game.map.white_feather
+	bot.walk_to(Vector2(feather.x, feather.y), 0.3)
+	bot.wait(1.0)
+	var way := bot.at().direction_to(bot.game.map.bowl)
+	for _i in 45:
+		bot.step(way)
+	bot.press(&"jump")
+	for _i in 12:
+		bot.step(way)
+	bot.press(&"jump")
+	bot.wait_for(func() -> bool: return not bot.game.chick.leap.is_airborne(), 5.0)
 
 
 ## Nepřesný hráč na leknínech v těžší hře: před písničkou, v ní i po ní, z obou břehů. Hlídá, že
@@ -196,9 +218,15 @@ func _play_lake() -> void:
 			var moves := LakeMoves.new(bot, SameDice.SEED + verses)
 			for _i in 40:
 				moves.play()
-			bot.game.clock.time = DayClock.NIGHT
-			bot.wait(5.0)
+			_get_tired_at_night()
+			bot.wait(6.0)
 			SaveFile.new(_path).erase()
+
+
+## V noci samo usne jen kuřátko, které je unavené a stojí.
+func _get_tired_at_night() -> void:
+	bot.game.clock.time = DayClock.NIGHT
+	bot.game.chick.energy.value = StoryBot.TIRED
 
 
 # --- co se píše
@@ -224,6 +252,9 @@ func _after_tick() -> void:
 
 
 func _on_event(event: WorldEvent) -> void:
+	# Trsy se vrtí pořád a hru to nemění, záznam by byl jen delší.
+	if event.kind == &"tuft_wiggled":
+		return
 	lines.append(
 		"%d ! %s %s %d" % [_step + 1, event.kind, _place(event.position), roundi(event.loudness)]
 	)

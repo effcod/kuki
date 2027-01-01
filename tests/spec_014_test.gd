@@ -311,7 +311,7 @@ func test_sleep_does_not_refill_hearts_and_the_wolf_waits() -> void:
 	_come_to_forest()
 	_get_bitten()
 	GameFixture.run(_game, 1.2)
-	_game.clock.time = DayClock.NIGHT
+	_game._night.fall_asleep(_game.level, false)
 	GameFixture.run(_game, 1.0)
 	assert_bool(_game.is_sleeping()).is_true()
 	_stand(1.7)

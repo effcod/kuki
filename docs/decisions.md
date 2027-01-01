@@ -12,7 +12,7 @@ Stavy: **Rozhodnuto** (řekl zadavatel) · **Návrh** (navrhla AI, čeká na pot
 | 3. Proof of concept úrovně 1 na čisté architektuře | hotovo |
 | 4. Verze 1 (levely 1 až 4, H105 a H106) | všechny čtyři levely jsou ve hře celé i se závěrem, levely 3 a 4 čekají na vyzkoušení ([level-3.md](level-3.md), [level-4.md](level-4.md)). Pokrok se ukládá (T29). Na GitHubu vychází zkušební vydání pro Linux a Android (T22), první dojmy z telefonu opravila 0.1.1 (T26), připomínky zadavatele z 30. 12. 2026 řeší 0.1.2 |
 | 5. Verze 0.2.0 | hotová, do `master` ji slučuje skript (T51). Obsah je v zadáních 040 až 053 ve [specs/](specs/), co se z H406 nevešlo, je v [plans/](plans/README.md). Vydání ke stažení je zvlášť a jen na pokyn zadavatele (T52). Co přijde potom, říká řádek 6 |
-| 6. Směr po 0.2.0 | schválený 31. 12. 2026 (H600): volná louka místo jedné cesty levely. Plán verzí 0.3.0 až 0.7.0 je v [roadmap.md](roadmap.md). Na řadě je plánování 0.3.0, ze směru zatím není ve hře nic |
+| 6. Směr po 0.2.0 | schválený 31. 12. 2026 (H600): volná louka místo jedné cesty levely. Plán verzí 0.3.0 až 0.7.0 je v [roadmap.md](roadmap.md). Plán 0.3.0 schválil zadavatel 1. 1. 2027 a verze je hotová ke hraní (od H620, zadání 060 až 067) |
 
 ## Směr po 0.2.0
 
@@ -23,9 +23,9 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H600 | Rozhodnuto | Směr po 0.2.0: hra se mění z jedné cesty čtyřmi levely na volnou louku, kde kuřátko hledá rodinu. Každý, koho najde, ho něco naučí a nastěhuje se domů. Plán verzí 0.3.0 až 0.7.0 je v [roadmap.md](roadmap.md). Nahrazuje H421 a H424: zvířátka s vlastním životem, mapa světa, nové schopnosti a zmrzlý kraj s bratrem se odkládají. Z H505 se odkládají body 3 a 6, bod 1 nahrazuje H604 a bod 2 mění H613. Podobu jednotlivých verzí navrhla AI a potvrzuje se při plánování každé z nich. (zadavatel 31. 12. 2026) |
 | H601 | Rozhodnuto | Hra je pro děti od 6 do 12 let. Šestileté ji zvládne samo, jedenáctileté až dvanáctileté v ní má skutečnou výzvu, na starší se necílí. Šířku dávají dobrovolné těžké věci a pomoc volitelná kdykoli, ne dvě různé hry v jedné. Nahrazuje H1, H98 a H422, skupiny na Google Play zůstávají podle T50. (zadavatel 31. 12. 2026 určil 6 let jako minimum a 11 až 13 jako maximum, horní mez 12 doporučila AI z jeho pověření) |
 | H602 | Rozhodnuto | Nejdřív má být se hrou spokojený zadavatel a jeho dvě děti, které verze průběžně zkoušejí. Veřejné vydání, propagace, videa, zkušební verze pro cizí děti a další průzkum trhu se zatím neplánují. Jako výsledek stačí malá poctivá hra pro tisíce rodin. Odkládá H109 a vydání z H105. (zadavatel 31. 12. 2026) |
-| H603 | Rozhodnuto | Od 0.3.0 nejsou energie a hlad hrozba a noc nepřichází sama: spát se chodí dobrovolně a je to klidný konec dne. Žížalka zůstává jako radost. Mění H11, H13, H34, H41 a H475. Do vydání 0.3.0 se hra chová podle starých rozhodnutí. (zadavatel 31. 12. 2026) |
+| H603 | Rozhodnuto | Od 0.3.0 nejsou energie a hlad hrozba a noc nepřichází sama: spát se chodí dobrovolně a je to klidný konec dne. Žížalka zůstává jako radost. Mění H11, H13, H34, H41 a H475. Do vydání 0.3.0 se hra chová podle starých rozhodnutí. (zadavatel 31. 12. 2026) **Mění H620:** energie zůstává a noc dál přichází sama. Platí dál, že nic netrestá: kuřátko ve dne neusne a spát se nemusí. Podrobnosti od H621. (zadavatel 1. 1. 2027) |
 | H604 | Rozhodnuto | Od 0.4.0 hra nikoho nevrací na začátek levelu, v žádné náročnosti. Co přesně se stane po zranění, se určí při plánování 0.4.0. Mění H3, H73, H107, H245 a H246 a nahrazuje bod 1 z H505. Do vydání 0.4.0 se hra chová podle starých rozhodnutí. (zadavatel 31. 12. 2026) |
-| H605 | Rozhodnuto | Pírka místo tréninku opakováním: každé nalezené pírko je jedno mávnutí navíc a nic jiného se nesbírá. Kam kuřátko doletí, tam smí. Mění H29 a viditelný trénink z H406. Pírka sourozenců (N53) a mámino pírko (N55) dostanou tuhle roli. Staví se v 0.3.0. (zadavatel 31. 12. 2026) |
+| H605 | Rozhodnuto | Pírka místo tréninku opakováním: každé nalezené pírko je jedno mávnutí navíc a nic jiného se nesbírá. Kam kuřátko doletí, tam smí. Mění H29 a viditelný trénink z H406. Pírka sourozenců (N53) a mámino pírko (N55) dostanou tuhle roli. Staví se v 0.3.0. (zadavatel 31. 12. 2026) **Upřesňuje H651 a H652:** trénink opakováním zůstává, pírka se k němu přidávají a let zlepšují jen bílá. (zadavatel 1. 1. 2027) |
 | H606 | Návrh | Volná louka (0.4.0): čtyři mapy zůstanou vedle sebe a domeček na kraji, krajina se nepřestavuje. Na další mapu pustí pírka, nebo pomalejší snadná cesta. Úkoly veverky, myšky, vlka a medvěda jsou dobrovolné příhody, nošení a strkání se zkrátí. Fotografie rodiny ukazuje, koho už kuřátko našlo. Mění H4, H21 a H99. (navrhla AI, směr schválil zadavatel v H600) |
 | H607 | Návrh | Náročnost se nevolí jednou na začátku. Nahradí ji pomoc, kterou jde zapnout a vypnout kdykoli, a dobrovolné těžké věci. Mění H340. (navrhla AI, směr schválil zadavatel v H600) |
 | H608 | Návrh | Sourozenci (0.5.0): tři ve stávajících mapách, každý se hledá jinak, nastěhuje se domů a naučí jeden kousek. Žádná nová mapa, dokud čtyři dnešní nejsou plné. Táta je poslední hledaný (0.7.0). (navrhla AI, směr schválil zadavatel v H600) |
@@ -36,6 +36,86 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H613 | Rozhodnuto | Hra ve dvou na jednom zařízení se nestaví jako zkouška v 0.3.0, ale až bude dávat smysl, nejdřív po hrách s rodinou (0.6.0). Děti zadavatele sedí vedle sebe a hrají každé zvlášť. Mění bod 2 z H505. (zadavatel 31. 12. 2026) |
 | H614 | Rozhodnuto | Hraje se na telefonu, tabletu i notebooku. Pohyb a ovládání se proto ladí a zkoušejí na všech třech. (zadavatel 31. 12. 2026) Základ ovládání jedním palcem navrhla AI. |
 | S20 | Rozhodnuto | Verze má 8 až 24 hodin práce a každá má hru posunout správným směrem, ne jen přidat funkce. Zadavatel dá vývoji asi měsíc a po 0.7.0, zhruba na konci ledna 2027, vyhodnotí, jestli pokračovat, změnit směr, nebo skončit. Podle čeho, je v [roadmap.md](roadmap.md#vyhodnocení-po-070). (zadavatel 31. 12. 2026) K tomu návrh AI: plán verze začíná jednou větou, co ověřuje, a další verze se plánuje, až děti tu minulou hrály aspoň dva dny. |
+
+## Verze 0.3.0: Sytá louka a první mávnutí
+
+Plán verze schválil zadavatel 1. 1. 2027. Návrh je to, co v něm navrhla AI a zadavatel to viděl bez námitek. Kde starší rozhodnutí odporuje, platí tahle.
+Do vydání 0.3.0 se hra chová podle starých rozhodnutí. Čísla navrhla AI podle toho, co zadavatel řekl, po hraní se budou ladit.
+
+### Energie a hlad
+
+| # | Stav | Rozhodnutí |
+|---|---|---|
+| H620 | Rozhodnuto | Energie zůstává a noc dál přichází sama: dětem energie dává smysl, jen má vydržet déle a jídla má být víc. Nic netrestá, kuřátko ve dne neusne a spát se nemusí. Mění H603. (zadavatel 1. 1. 2027, zeptal se svých dětí) |
+| H621 | Rozhodnuto | Plná energie vydrží asi třikrát déle, asi 11 minut chůze. Těžší hra unaví dál o pětinu víc. Mění H34 a H475. |
+| H622 | Rozhodnuto | Jedna žížalka zasytí asi dvakrát víc než dřív (0,66), ať se nemusí pořád jíst. Mění H40. |
+| H623 | Rozhodnuto | Let bere energii, víc než chůze. Cena je nízká a nastavitelná (0,01). Zadavatel to chtěl proti doporučení AI, aby byl let zdarma. |
+| H624 | Návrh | Skok, hrabání a strkání do kamene stojí třetinu toho co dřív. Mění čísla v H265, H376 a H397. (rozhodla AI, čeká na kontrolu) |
+| H625 | Návrh | Až když energie dojde, kuřátko si řekne o jídlo a chodí na polovinu rychlosti. Do té doby nezpomaluje. Skákat a létat smí dál a let se nezpomaluje. Mění H34. (rozhodla AI, čeká na kontrolu) |
+| H626 | Návrh | Žížalka se nad kuřátkem ukáže pod čtvrtinou energie a bliká pod desetinou, v obou náročnostech. Mění H34 a H224. (rozhodla AI, čeká na kontrolu) |
+| H627 | Návrh | Samo usne kuřátko jen v noci, jen s energií pod 20 % a až když stojí: ne v letu, ve skoku ani uprostřed činnosti. Mění H34 a H538. (rozhodla AI, čeká na kontrolu) |
+
+### Jídlo
+
+| # | Stav | Rozhodnutí |
+|---|---|---|
+| H628 | Rozhodnuto | Kypré záhony ze hry zmizí z očí, nejsou hezké. V datech smějí zůstat. |
+| H629 | Rozhodnuto | Jídlo je v trávě na mnoha místech: trs se zavrtí a vykoukne žížalka, tam kuřátko hrabe hlavním tlačítkem. Jinde v trávě dál skáče a létá (H407). Hrabání kdekoli v trávě ani třetí tlačítko se nestaví. |
+| H630 | Rozhodnuto | Žížalky dorůstají i během dne, ne jen ráno. Vyjedený trs se ozve asi po 90 vteřinách (číslo navrhla AI). Mění H40. |
+| H631 | Návrh | Na mapě je 6 až 8 trsů. První hrábnutí rozhrne trávu, druhé najde žížalku s poloviční šancí, třetí vždy. (rozhodla AI, čeká na kontrolu) |
+| H632 | Rozhodnuto | Jídlo je i u spadlých kmenů a pařezů, aspoň jedno místo na každé mapě, jinde než v kmeni u myšky (H111). |
+| H633 | Návrh | U kmene hrábnutí odloupne kůru a vyleze žížalka, bez nového obrázku zvířete. (rozhodla AI, čeká na kontrolu) |
+| H634 | Rozhodnuto | V trsu je s malou šancí místo obyčejné žížalky duhová. Šanci 10 % navrhla AI, zadavatel zmínil 20 %. |
+| H635 | Rozhodnuto | Snědená duhová žížalka pod kamenem se každé ráno s 40% šancí objeví znovu. Doplňuje H288. |
+| H670 | Návrh | Trsy jsou i v levelu 2, dva hned u vchodu. Plyne to z H629 (jídlo je na mnoha místech), mění to ale H53, podle kterého tam zpočátku jídlo není. Listí v kmeni u myšky zůstává, jak je. (rozhodla AI, čeká na kontrolu) |
+| H671 | Návrh | Trs se vrtí každých 5 vteřin, každý jindy, a zblízka tiše zašustí. Rozhrabaný trs, ve kterém kuřátko žížalku ještě nenašlo, zůstane rozhrabaný a další hrábnutí navazuje. (rozhodla AI, čeká na kontrolu) |
+| H672 | Návrh | V trsu je jen jedna žížalka, ne jedna až dvě jako v záhonu. Trsů je ale 29 místo šesti záhonů a dorůstají i během dne. (rozhodla AI, čeká na kontrolu) |
+| H673 | Návrh | Hrabání v trsu má nejnižší přednost: kdo stojí u trsu a zároveň u kamene, věci z příběhu nebo postele, tomu tlačítko nabídne je. Tlačítko neproblikává stejně jako u hlíny (H443). (rozhodla AI, čeká na kontrolu) |
+| H674 | Návrh | Trsy nejsou za stromem, keřem ani pod úlem, kuřátko by u nich nebylo vidět. Ve vlčím lese je jich proto 7, v medvědím 6 a jinde 8. (rozhodla AI, čeká na kontrolu) |
+| H675 | Návrh | Stav trsů se neukládá, po načtení jsou plné. Uložené hry se tím nemění. Jestli je v trsu nebo v kmeni duhová žížalka, se proto hází při každém spuštění hry znovu, hráč tím nic neztratí. (rozhodla AI, čeká na kontrolu) |
+| H676 | Návrh | Po vyspání je žížalka ve všech trsech. Čas dorůstání běží i na mapách, kde kuřátko zrovna není, aby se vyplatilo vracet. (rozhodla AI, čeká na kontrolu) |
+| H677 | Návrh | Jídlo je u jednoho kmene nebo pařezu na každé mapě. Na louce a v levelu 2 k tomu přibyl nový kmen a nový pařez, protože ty dosavadní patří veverce a myšce. V medvědím lese je to pařez u vchodu, ne ten vedle medvěda. (rozhodla AI, čeká na kontrolu) |
+| H678 | Návrh | Jestli je žížalka duhová, se rozhodne, už když v trsu nebo v kmeni doroste. Duhová tak i vykukuje a dítě se na ni může těšit. Duhová může být i v kmeni, pravidla jsou stejná jako v trsu. (rozhodla AI, čeká na kontrolu) |
+| H679 | Návrh | Snědená žížalka pod kamenem se vrací na všech mapách najednou a házení je jen s novým dnem, ne při načtení hry. Kámen, pod kterým žádná nebyla, zůstane prázdný. (rozhodla AI, čeká na kontrolu) |
+| H636 | Rozhodnuto | Po cestě běží brouček, před kuřátkem utíká a dá se chytit a sníst. Je to potrava, ne kamarád: nemá úsměv ani oblečení. |
+| H637 | Rozhodnuto | Broučci jsou různí: hnědý chroust, zelený zlatohlávek, modrý roháček a jeden tmavý, o trochu menší než v návrhu. Beruška ne. |
+| H638 | Rozhodnuto | Každý druh broučka zasytí jinak, některý málo, jiný hodně. |
+| H639 | Návrh | Čím víc brouček zasytí, tím rychleji utíká a tím vzácněji se objeví: chroust 0,35, zlatohlávek 0,5, tmavý 0,66, modrý roháček 0,9. (rozhodla AI, čeká na kontrolu) |
+| H640 | Návrh | Měřítko modelu broučka je 0,6. Tmavý druh je černý s modrým leskem, ve tvaru chrousta. (rozhodla AI, čeká na kontrolu) |
+| H641 | Návrh | Na mapě je nejvýš jeden brouček, jen ve dne, ne při scénách ani při honičce s medvědem. Nový přijde asi po 75 vteřinách. (rozhodla AI, čeká na kontrolu) |
+
+### Noc
+
+| # | Stav | Rozhodnutí |
+|---|---|---|
+| H642 | Rozhodnuto | Noc přijde sama, ale pomalu, a spát se nemusí. Kdo chce, jde spát jako dřív, trvá to pár vteřin a je ráno. |
+| H643 | Návrh | Celý den a noc trvá 600 vteřin: 7 minut den, 1 minutu se stmívá, 2 minuty je noc. Mění H475. (rozhodla AI, čeká na kontrolu) |
+| H644 | Rozhodnuto | Před tmou kuřátko upozorní: zívne a nad hlavou má bublinu s měsícem. |
+| H645 | Návrh | Upozorní dvakrát: na začátku stmívání a 20 vteřin před tmou. Zadavatel řekl jednou až třikrát. (rozhodla AI, čeká na kontrolu) |
+| H646 | Rozhodnuto | Noc je tmavší než dřív, ale ne černá: krajina je vidět matně a kolem kuřátka je světlejší kruh asi 4 metry. Svítící oči zvířat nejsou. Zadavatel chtěl skoro úplnou tmu s očima, na námitku AI (strach šestiletých, čitelnost letu) je dohodnutá částečná tma. |
+| H647 | Návrh | Tma je 0,6, v kruhu kolem kuřátka 0,3 a v medvědím lese 0,45, aby se medvěd nevynořil ze tmy. Mění H162. (rozhodla AI, čeká na kontrolu) |
+| H648 | Rozhodnuto | V noci létá kuřátko v poloviční výšce a mávnutí nese jen dopředu. Je to místo zákazu nočního létání. |
+| H649 | Návrh | Kdo nespí, tomu se za svítání samy obnoví žížalky, pochůzky veverky a pohlazení. Energii doplní jen spánek a jídlo. (rozhodla AI, čeká na kontrolu) |
+| H650 | Návrh | Za šera a v noci se nechodí pomaleji než ve dne. V plánu to není, vzniklo při rozepsání úkolů. Měnilo by H103, který rozhodl zadavatel, proto to má potvrdit. (rozhodla AI, čeká na kontrolu) |
+
+### Let a pírka
+
+| # | Stav | Rozhodnutí |
+|---|---|---|
+| H651 | Rozhodnuto | Pírka trénink nenahrazují, přidávají se k němu. Trénink opakováním zůstává: učí základní plachtění a asi po dvaceti letech je na maximu. Pírka dávají mávnutí. Upřesňuje H605. |
+| H652 | Rozhodnuto | Létání zlepšují jen bílá pírka. Barevná dostanou časem jinou vlastnost, teď se nestaví. |
+| H653 | Rozhodnuto | Mávnutí je stisk tlačítka skoku během letu: kuřátko mávne, trochu vystoupá a doletí asi o 2 metry dál. Po přistání se mávnutí doplní. |
+| H654 | Návrh | Mávnutí nestojí žádnou energii navíc. (rozhodla AI, čeká na kontrolu) |
+| H655 | Rozhodnuto | Kolik bílých pírek kuřátko našlo, tolik má mávnutí. Pírka jsou velká asi jako jeho hlava, pomalu se otáčejí a lesknou. Nahoře je jejich řádka, při mávnutí jedno zešedne. Nalezení se oslaví. |
+| H656 | Rozhodnuto | Ve hře jsou dvě bílá pírka. První je snadné, na louce v levelu 1 a vidět od domečku. Druhé je těžší: je vidět, ale bez prvního se k němu nedoletí. Místa navrhne autor úkolu. AI navrhovala tři, zadavatel chce pro dnešní mapy dvě a vyzkouší to na dětech. |
+| H657 | Rozhodnuto | Mávnutí z pírek patří kuřátku, které hráč vede, ať je to kterékoli. |
+| H658 | Rozhodnuto | Delší let nesmí přeskočit nic z příběhu a příběh jde dohrát bez pírek. Lekníny jde dál přeletět natrénovaným letem. |
+| H659 | Rozhodnuto | Uložené hry z 0.2.0 zůstávají platné i s natrénovaným skokem a letem. |
+| H695 | Návrh | Brouček ([067](specs/067-beetle.md)) vyleze na cestě asi 7 m od kuřátka, tedy na kraji obrazovky. Když mu kuřátko odejde, počká na něj jinde. Před nocí, scénou a honičkou se schová. (navrhla AI, čeká na potvrzení) |
+| H696 | Návrh | Dohnat ho jde vždycky: jeho rychlost je díl rychlosti kuřátka, i unaveného, a kličkováním se zdrží. Kdo běží pořád za ním, má ho při zkoušce na všech mapách do 13 vteřin: chrousta v průměru za 4, roháčka za 6 až 10. (navrhla AI, čeká na potvrzení) |
+| H697 | Návrh | Brouček neláká tam, kde by se kuřátku něco stalo: blíž než 7 m k ležícímu medvědovi, k hladovému vlkovi ani ke spícímu pavoukovi neběhá. (navrhla AI, čeká na potvrzení) |
+| H698 | Návrh | Tlačítko nabízí broučka jen tam, kde místo samo nenabízí nic, a ne u leknínu, na který se dá skočit. Kousek od hlíny má přednost před hrabáním. (navrhla AI, čeká na potvrzení) |
+| H699 | Návrh | Brouček se neukládá: po načtení hry vyleze hned, i když kuřátko předtím jednoho snědlo. (navrhla AI, čeká na potvrzení) |
 
 ## Hra
 
@@ -51,9 +131,9 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H8 | Rozhodnuto | Hezká grafika je zásadní, z kuratka nemusí zůstat nic. |
 | H9 | Rozhodnuto | Verze 1: líhnutí, domeček, louka, strom s veverkou, žížalky, voda, záchod. Bez medvěda a bez druhého kuřátka. |
 | H10 | Rozhodnuto | Druhé kuřátko je to nevybrané. Připojí se ve verzi 2 nebo 3 a hráč mezi nimi přepíná. |
-| H11 | Rozhodnuto | Energie má ukazatel. Kdo nedojde na noc domů, usne venku a ráno má polovinu energie. Další noci venku upřesňuje H41. **Od 0.3.0 mění H603:** energie a hlad nejsou hrozba a noc nepřichází sama. |
+| H11 | Rozhodnuto | Energie má ukazatel. Kdo nedojde na noc domů, usne venku a ráno má polovinu energie. Další noci venku upřesňuje H41. **Od 0.3.0 mění H603:** energie a hlad nejsou hrozba a noc nepřichází sama. **H603 mezitím mění H620:** energie zůstává a noc přichází sama. |
 | H12 | Rozhodnuto | Medvěd je až ve verzi 4. Bez spojence vlka kuřátka sežere: trochu drsně, bez zbytečné krve. |
-| H13 | Rozhodnuto | Sleduje se energie, zdraví, odvaha a síla (rychlost). Červené má navíc chytrost, duhové kouzlení. **Od 0.3.0 mění H603:** energie a hlad nejsou hrozba a noc nepřichází sama. |
+| H13 | Rozhodnuto | Sleduje se energie, zdraví, odvaha a síla (rychlost). Červené má navíc chytrost, duhové kouzlení. **Od 0.3.0 mění H603:** energie a hlad nejsou hrozba a noc nepřichází sama. **H603 mezitím mění H620:** energie zůstává a noc přichází sama. |
 | H14 | Rozhodnuto | Zanedbaný záchod: kuřátko se rozzlobí, dojde si samo a neposlechne pokaždé. Pomáhá jídlo, pití, odpočinek a pohlazení. **H612 navrhuje nedělat.** |
 | H15 | Rozhodnuto | Bez odvahy se daleko od domečku bojí, zpomalí a pak uteče domů. Pohlazení schovávání zkrátí. **H612 navrhuje nedělat.** |
 | H16 | Rozhodnuto | Veverka radí celou hru: ukáže cestu nebo hodí oříšek k něčemu zajímavému. |
@@ -69,19 +149,19 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H26 | Rozhodnuto | Kuřátka mají být na louce menší a domeček větší. Kuřátko je o 30 % menší (1,5 m místo 2,15), domeček o 48 % větší (8 m místo 5,4). Velikosti čekají na schválení ve hře. |
 | H27 | Rozhodnuto | Do domečku se dá vejít po rampě. Uvnitř se zmáčkne spaní, kuřátko usne a probudí se další den. Spát jde kdykoli, nejen za šera. **Upřesnilo H408:** spaní se nabídne až u hnízda. |
 | H28 | Rozhodnuto | První úkol: veverka má žízeň. Kuřátko nosí vodu v zobáčku z rybníka do korýtka, po třetí je plné. Teprve potom přijdou oříšky. |
-| H29 | Rozhodnuto | Kuřátko umí skákat a z rozběhu popoletět už ve verzi 1. Obojí se tréninkem zlepšuje: vyšší skok, kratší rozběh, delší let. **Od 0.3.0 mění H605:** pírka místo tréninku opakováním. |
+| H29 | Rozhodnuto | Kuřátko umí skákat a z rozběhu popoletět už ve verzi 1. Obojí se tréninkem zlepšuje: vyšší skok, kratší rozběh, delší let. **Od 0.3.0 mění H605:** pírka místo tréninku opakováním. **Od 0.3.0 mění H651:** trénink opakováním zůstává a bílá pírka k němu přidají mávnutí. |
 | H30 | Rozhodnuto | Tlačítko dole se mění podle místa: hrabání na hlíně, voda u rybníka, spaní v domečku. **Rozšířilo H407:** hlavní tlačítko i mezerník udělají vždy to, co se hodí k místu. |
 | H31 | Rozhodnuto | Hra začíná výběrem kuřátka přes celou obrazovku. Co není hotové, je vidět, ale nejde zvolit. |
 | H32 | Rozhodnuto | Na pozadí hraje jemná melodická hudba, při ohrožení se změní. |
 | H33 | Rozhodnuto | Lektvary na sílu, rychlost a podobně přijdou později. Musí být poznat na pohybu, každá postava proto má vlastní tempo. |
-| H34 | Rozhodnuto | Chůze a námaha ubírají energii. Pod 50 % se nad kuřátkem na 5 s ukáže žížalka, pod 30 % na 5 s bliká po vteřině, pod 10 % kuřátko píská a žížalka zmizí, až když se nají nebo usne. Při 0 % usne. **Upřesnilo H224:** Juli hlad připomene až pod 30 %. **Od 0.3.0 mění H603:** energie a hlad nejsou hrozba a noc nepřichází sama. |
+| H34 | Rozhodnuto | Chůze a námaha ubírají energii. Pod 50 % se nad kuřátkem na 5 s ukáže žížalka, pod 30 % na 5 s bliká po vteřině, pod 10 % kuřátko píská a žížalka zmizí, až když se nají nebo usne. Při 0 % usne. **Upřesnilo H224:** Juli hlad připomene až pod 30 %. **Od 0.3.0 mění H603:** energie a hlad nejsou hrozba a noc nepřichází sama. **Od 0.3.0 mění H621, H626, H625 a H627:** energie vydrží déle, jiné jsou hranice upozornění, zpomalení i usnutí. |
 | H35 | Rozhodnuto | Plné korýtko: veverka se z něj každý den napije, voda už nemizí. |
 | H36 | Rozhodnuto | Oříšky padají rozházeně kolem stromu, ne na hromádku. |
 | H37 | Rozhodnuto | Červené kuřátko se jmenuje Juli, duhové Maja. Úvodní obrazovka má název Kuki a jména pod kuřátky. **Doplnilo H147:** hráč je může přejmenovat. |
 | H38 | Rozhodnuto | Esc (na telefonu tlačítko zpět) vrátí na úvodní obrazovku. Rozehraný den počká, dokud se hra nezavře. **Doplnilo H102:** na úvodní obrazovce Esc zavře aplikaci. |
 | H39 | Rozhodnuto | Pod středním kamenem je ukrytý nástroj na posekání trávy, tím se kuřátko dostane do dalšího levelu. AI vybrala srp. Nahrazuje kompas a hůlku pod kamenem a upřesňuje H21. **Místo změnilo H45:** srp je v pařezu, pod kamenem je dřívko. |
-| H40 | Rozhodnuto | Žížalka přidá nejvýš 33 % energie. V jednom záhonu jsou za den jedna nebo dvě. |
-| H41 | Rozhodnuto | Kdo celý den nejedl, probudí se s 30 % energie. První noc venku znamená ráno 50 %, každá další za sebou 30 %. **Od 0.3.0 mění H603:** energie a hlad nejsou hrozba a noc nepřichází sama. |
+| H40 | Rozhodnuto | Žížalka přidá nejvýš 33 % energie. V jednom záhonu jsou za den jedna nebo dvě. **Od 0.3.0 mění H622 a H630:** žížalka dá víc a dorůstá i během dne. |
+| H41 | Rozhodnuto | Kdo celý den nejedl, probudí se s 30 % energie. První noc venku znamená ráno 50 %, každá další za sebou 30 %. **Od 0.3.0 mění H603:** energie a hlad nejsou hrozba a noc nepřichází sama. **H603 mezitím mění H620:** energie zůstává a noc přichází sama. |
 | H42 | Rozhodnuto | Do vody se nedá vejít, ale dá se do ní spadnout z letu nebo skoku. U břehu je po kotníky, uprostřed do půlky těla. |
 | H43 | Rozhodnuto | Do domečku i ven dojde kuřátko samo, stačí být blízko a zamířit tam. |
 | H44 | Rozhodnuto | Veverka s plným korýtkem už nikdy nemá nad hlavou ikonu vody. |
@@ -95,7 +175,7 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H53 | Rozhodnuto | V levelu 2 zpočátku není jídlo, objeví se až později za úkol. |
 | H54 | Rozhodnuto | Žabí písnička a stezka po leknínech je přechod mezi levelem 2 a 3. Kdo hodně trénoval let, může vodu přeletět. |
 | H55 | Rozhodnuto | V rodině je 5 kuřátek, slepice a kohout. Na dnešní fotografii v domečku je kuřátek 7, obrázek se musí opravit. |
-| H56 | Rozhodnuto | Ve hnízdě se dá spát a ukládat, ale jen kdo se ten den najedl, vstane s plnou energií (H41). Kuřátko tak jí doma a spí tady. Upřesňuje H23. |
+| H56 | Rozhodnuto | Ve hnízdě se dá spát a ukládat, ale jen kdo se ten den najedl, vstane s plnou energií (H41). Kuřátko tak jí doma a spí tady. Upřesňuje H23. **Od 0.3.0 mění H620:** ve dne kuřátko neusne a spát se nemusí. |
 | H57 | Rozhodnuto | Trávu na konci louky kuřátko poseká třemi seknutími. Zůstane posekaná, i když později přijde o srp. |
 | H48 | Návrh | Nový ocásek Juli: krátký vějíř osmi zakulacených červených pírek uprostřed zadečku, při chůzi jen lehce pruží. Pírka jsou výjimka z T2, tvar z TripoSG byl křivý a roztřepený. Čeká na schválení ve hře. |
 | H49 | Návrh | Juli má na cípu šátku znak: žlutou hlavičku kuřátka s chocholkou. Potisk chtěl zadavatel, podobu vybrala AI. Čeká na schválení ve hře. |
@@ -125,7 +205,7 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H81 | Rozhodnuto | Po vysvobození vlka se hra hned uloží, je to milník. Upřesňuje H20 a H23. |
 | H82 | Rozhodnuto | Druhé kuřátko se přidá jen do hry, ve které ho hráč našel. Jeho vlastní uložená hra se nezmění. Upřesňuje H64. |
 | H83 | Rozhodnuto | Přivolaný vlk zůstane asi 20 vteřin a odběhne domů. Přivolat ho jde znovu. |
-| H84 | Rozhodnuto | V levelu 3 je u příchodu jeden záhon se žížalkami. Na konci je tmavý les s medvědími stopami, zatím neprůchozí. |
+| H84 | Rozhodnuto | V levelu 3 je u příchodu jeden záhon se žížalkami. Na konci je tmavý les s medvědími stopami, zatím neprůchozí. **Od 0.3.0 mění H628 a H629:** záhon se nekreslí, jídlo je v trsech trávy. |
 | H85 | Rozhodnuto | Myška měla klíč schovaný ve hnízdě, které kuřátku ukáže. |
 | H86 | Rozhodnuto | Úvodní animace při prvním spuštění: velké vajíčko v domečku postupně praská, vykoukne hlavička s kouskem skořápky a pak kuřátko vyleze celé. Rozhlíží se, chodí po pokoji, nikdo tam není a ven si netroufne. Je smutné (stačí ikona nad hlavou), hodně smutně píská, usne a po probuzení začíná hra. Podrobnosti a návrhy jsou v zadání [009](specs/009-hatching.md). |
 | H87 | Rozhodnuto | Kuřátko se líhne za soumraku, venku fouká vítr a houká sova. Proto se večer bojí ven a ráno si troufne. |
@@ -144,7 +224,7 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H100 | Rozhodnuto | Teď se nic nevydává. 0.0.1 je jen konec vývojářského dne, na Google Play nic nejde. **Nahradilo T22:** 0.1.0 vychází na GitHubu, na Google Play dál nic nejde. |
 | H101 | Rozhodnuto | Myšku je slyšet už od vchodu do levelu 2, jak chce zadání [007](specs/007-mouse-in-the-web.md): kuřátko přijde, myška píská, má „!“ a kuřátko se otočí. |
 | H102 | Rozhodnuto | Esc na úvodní obrazovce zavře aplikaci. Doplňuje H38. **Upřesnilo H374.** |
-| H103 | Rozhodnuto | Za šera chodí kuřátko o 20 % pomaleji, je to tak správně. |
+| H103 | Rozhodnuto | Za šera chodí kuřátko o 20 % pomaleji, je to tak správně. **Od 0.3.0 navrhuje změnit H650:** za šera by se nechodilo pomaleji. |
 | H104 | Rozhodnuto | Pohlazení dostane jinou ikonu než srdíčko, protože srdíčka budou životy (H73). Podobu vybere zadavatel z připravených variant. **Vybral:** ruka na hlavičce spokojeného kuřátka. |
 | H105 | Rozhodnuto | Verze 1.0 bude mít nejvýš ještě jeden další level. Po něm se ladí hratelnost a hra oficiálně vyjde na Google Play. Pokračování příběhu bude ve verzi 2.0. **Zatím platí, má ho změnit otevřený svět (H424):** verze 1.0 půjde dál než k nalezení mámy. **Změnilo H610:** co je verze 1.0, je znovu otevřené. |
 | H106 | Rozhodnuto | Poslední level verze 1.0 je level 4 s medvědem podle [level-4.md](level-4.md): kuřátka v něm najdou mámu. Na verzi 2.0 zbude táta a tři kuřátka. Level 3 se dodělá před ním. **Zatím platí, má ho změnit otevřený svět (H424):** level 4 uzavře první kapitolu, ne celou verzi 1.0. **Změnilo H610:** co je verze 1.0, je znovu otevřené. |
@@ -199,7 +279,7 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H157 | Návrh | Kdo dostane píšťalku až na louce, tomu se pelíšek objeví, až když se tam nedívá. (rozhodla AI, čeká na kontrolu) |
 | H160 | Návrh | Cesta za medvědem se otevře, až když vlk kuřátku předá píšťalku, ne hned po otevření pasti. Tmavé smrky v průchodu zmizí najednou. (rozhodla AI, čeká na kontrolu) |
 | H161 | Návrh | Spící medvěd má nad hlavou měsíček a chrápání je slyšet do 14 m, takže o něm hráč ví dřív, než k němu dojde. (rozhodla AI, čeká na kontrolu) |
-| H162 | Návrh | Medvědí les je ve dne trochu ztlumený do modrozelena. Noc je stejně tmavá jako na ostatních mapách. (rozhodla AI, čeká na kontrolu) |
+| H162 | Návrh | Medvědí les je ve dne trochu ztlumený do modrozelena. Noc je stejně tmavá jako na ostatních mapách. (rozhodla AI, čeká na kontrolu) **Od 0.3.0 mění H647:** v medvědím lese je noc slabší. |
 | H163 | Návrh | Otevřené oko ukazuje i bublina s okem nad medvědovou hlavou. Dítě tak pozná, že má stát, i na malé obrazovce a bez zvuku. (rozhodla AI, čeká na kontrolu) |
 | H164 | Návrh | Při otevřeném oku se počítá jen pohyb do 7 m od medvěda, dohromady 0,35 vteřiny na jedno otevření. Kdo stojí dál, může chodit. Skok na místě oko jen otevře, medvěd vstane, až když se kuřátko potom dál hýbe. (rozhodla AI, čeká na kontrolu) **Upřesnilo H227:** Maja má 0,5 a Juli 0,3 vteřiny. |
 | H165 | Návrh | Při plížení se kuřátko nerozběhne k letu, skočit může. (rozhodla AI, čeká na kontrolu) |
@@ -244,7 +324,7 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H221 | Rozhodnuto | Náročnost je pevně podle vybraného kuřátka, v menu se nenastavuje. Maja je lehčí (7 až 10 let), Juli těžší (9 až 12 let): má méně upozornění, na lekníny od začátku skáče a vlk ji kousne z větší dálky. Další rozdíly má domyslet AI. Podrobnosti v [zadání 030](specs/030-difficulty.md). (zadavatel 30. 12. 2026) **Nahradilo H340:** náročnost si hráč vybírá sám pro kterékoli kuřátko. Čísla z téhle a dalších řádek, kde stojí Juli, platí pro těžší hru a čísla u Maji pro lehčí. |
 | H222 | Rozhodnuto | Když kuřátko přijde blízko k pavoukovi, u Maji pavouk kousek odejde, Juli může kousnout. (zadavatel 30. 12. 2026) **Upřesnilo H244.** |
 | H223 | Rozhodnuto | Pohlazení přidá 5 % energie, nejvýš třikrát za den. (zadavatel 30. 12. 2026) |
-| H224 | Návrh | Juli méně napovídáme: žába prozradí leknín až po 4 chybách v jedné sloce, hlad se připomene až pod 30 % energie a nakrmený vlk ukazuje jen klíč, ne myšku. Chůzí se Juli unaví o pětinu víc. (rozhodla AI, čeká na kontrolu) |
+| H224 | Návrh | Juli méně napovídáme: žába prozradí leknín až po 4 chybách v jedné sloce, hlad se připomene až pod 30 % energie a nakrmený vlk ukazuje jen klíč, ne myšku. Chůzí se Juli unaví o pětinu víc. (rozhodla AI, čeká na kontrolu) **Od 0.3.0 mění H626:** hlad se připomíná pod čtvrtinou energie. |
 | H225 | Návrh | Vlk v pasti má na Juli všechny vzdálenosti 1,4krát delší: vrčí do 4,8 m a kouše do 2,5 m. Na cestu nedosáhne, ale zavrčí i na ní. (rozhodla AI, čeká na kontrolu) |
 | H226 | Návrh | Juli má u ryby na klepnutí 0,7 vteřiny, po dvou zmeškaných záběrech 1,0 a po čtyřech 1,4. (rozhodla AI, čeká na kontrolu) |
 | H227 | Návrh | U medvěda má na zastavení Maja 0,5 a Juli 0,3 vteřiny. Medvěd běží za Majou 80 % a za Juli 90 % její rychlosti, rovný útěk tak vyjde oběma. (rozhodla AI, čeká na kontrolu) |
@@ -269,7 +349,7 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H247 | Návrh | Srdíčka jsou vidět od prvního levelu, kde o ně jde přijít: Juli od levelu 2, Maja od levelu 3. (rozhodla AI, čeká na kontrolu) |
 | H248 | Návrh | Pavouk vyrazí na Juli, když je do 2,6 m od pelíšku, a běží 5,5 m/s, skoro dvakrát rychleji než ona. Dál než 2,6 m od pelíšku přitom nedojde a za 3,7 m už nekousne. Juli dopadne 3,4 m od pelíšku a než kousne znovu, má 1,2 vteřiny na nohou. Uteče i unavená. Kdo u něj spal, má ráno 3 vteřiny na odchod. (rozhodla AI, čeká na kontrolu) **Upřesnilo H402 a H403:** kousnutou Juli potom kus cesty honí. |
 | H249 | Návrh | Pavouk v pelíšku nemá bublinu s měsíčkem, vypadala jako výzva ke spaní. Že spí, je vidět na něm: krčí se a oddechuje. Měsíček nad medvědem (H161) zůstává. (rozhodla AI, čeká na kontrolu) |
-| H250 | Rozhodnuto | Když vajíčko praskne samo, probudí se kuřátko první ráno s málem energie, asi 30 %. Doplňuje H138. (zadavatel 30. 12. 2026) |
+| H250 | Rozhodnuto | Když vajíčko praskne samo, probudí se kuřátko první ráno s málem energie, asi 30 %. Doplňuje H138. (zadavatel 30. 12. 2026) **Od 0.3.0 mění H626:** žížalka nad hlavou se ukáže až pod čtvrtinou, ne při 30 %. |
 | H251 | Návrh | Samo znamená, že hráč neudělal ťuknutím všechny tři praskliny. Kdo úvod přeskočí, má plnou energii. Hlad ukáže žížalka nad hlavou jako po každé špatné noci a k prvnímu jídlu to kuřátko bez potíží dojde. (rozhodla AI, čeká na kontrolu) |
 | H252 | Rozhodnuto | Zvířátka mají na jmenovce i anglický název. Doplňuje H146. (zadavatel 30. 12. 2026) |
 | H253 | Návrh | Na jmenovce je velké jméno a pod ním menším písmem druh česky a anglicky, třeba „Tara“ a „vlk · wolf“. (rozhodla AI, čeká na kontrolu) |
@@ -282,7 +362,7 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H262 | Návrh | Ráno i po načtení hry se spánek v travnatém domečku nabídne, až když z něj kuřátko odejde, stejně jako doma (H136). (rozhodla AI, čeká na kontrolu) |
 | H263 | Rozhodnuto | Vysoká tráva v levelu 1 sahá vlevo i vpravo až do dolních rohů obrazovky. (zadavatel 30. 12. 2026) |
 | H264 | Návrh | Tráva za předním okrajem mapy se sází tak daleko, kam kamera dohlédne i na telefonu 20 : 9. Platí to pro všechny mapy. (rozhodla AI, čeká na kontrolu) |
-| H265 | Rozhodnuto | Maja má při strkání do kamene nad hlavou řadu, kolik strčení zbývá, stejnou jako u ryby. Juli ji nemá a jedno strčení ji stojí dvakrát víc energie. (zadavatel 30. 12. 2026) V číslech 4 % a 8 %. |
+| H265 | Rozhodnuto | Maja má při strkání do kamene nad hlavou řadu, kolik strčení zbývá, stejnou jako u ryby. Juli ji nemá a jedno strčení ji stojí dvakrát víc energie. (zadavatel 30. 12. 2026) V číslech 4 % a 8 %. **Od 0.3.0 mění H624:** strčení stojí třetinu. |
 | H266 | Rozhodnuto | Kámen jde odvalit několika strčeními a pod ním je duhová žížalka. Kdo ji sní, má celý den dost energie. (zadavatel 30. 12. 2026) Jak často tam žížalka je, viz H288. |
 | H267 | Návrh | Platí to pro čtyři kameny na louce v levelu 1, zatím ne pro kameny v levelech 2 až 4. Maja strčí pětkrát, Juli osmkrát, za stejnou energii jako u kamene s dřívkem. (rozhodla AI, čeká na kontrolu) **Nahradilo H375:** jdou odvalit i v levelech 2 až 4. **Změnilo H397:** v těžší hře stačí šest strčení. |
 | H268 | Návrh | Duhová žížalka počká, dokud ji kuřátko nesní, klidně do dalšího dne. Energii hned doplní a ta do spánku neubývá, kolem ukazatele proto běží duha. Po ztrátě všech srdíček i po načtení hry začíná nový den bez ní. (rozhodla AI, čeká na kontrolu) **Změnilo H387:** po načtení hry duha i plná energie zůstanou až do spánku. |
@@ -375,7 +455,7 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H373 | Návrh | Tlačítko „Ano“ u začátku znovu nemá vajíčko, ale koš, do kterého padají pírko a hvězda. Vajíčko lákalo a neříkalo, že se něco ztratí. „Ano“ je jinde než vajíčko pod jménem, opakované klepání na jedno místo proto hru nesmaže. Mění H346. (rozhodla AI, čeká na kontrolu) |
 | H374 | Návrh | Esc nebo zpět na telefonu zavře aplikaci až půl vteřiny po tom, co je úvodní obrazovka vidět. Kdo je při odchodu ze hry zmáčkl dvakrát, tomu se dřív zavřela celá a přišel o neuložený postup. Upřesňuje H102. (rozhodla AI, čeká na kontrolu) |
 | H375 | Rozhodnuto | Kameny, které jdou odvalit, jsou náhodně i v levelech 2, 3 a 4, ne jen v levelu 1. V těžší hře odvalení ubírá víc energie. (zadavatel 30. 12. 2026) |
-| H376 | Návrh | Jsou to stejné kameny jako na louce, i s duhovou žížalkou: v levelu 2 a 3 čtyři, v levelu 4 tři, kvůli honičce s medvědem. Odvalit jeden stojí v lehčí hře 20 % energie (pět strčení po 4 %), v těžší 48 % (šest po 8 %, H397). Komu energie dojde, ten u kamene usne a ráno pokračuje, zaseknout se nejde. (rozhodla AI, čeká na kontrolu) |
+| H376 | Návrh | Jsou to stejné kameny jako na louce, i s duhovou žížalkou: v levelu 2 a 3 čtyři, v levelu 4 tři, kvůli honičce s medvědem. Odvalit jeden stojí v lehčí hře 20 % energie (pět strčení po 4 %), v těžší 48 % (šest po 8 %, H397). Komu energie dojde, ten u kamene usne a ráno pokračuje, zaseknout se nejde. (rozhodla AI, čeká na kontrolu) **Od 0.3.0 mění H624 a H620:** strčení stojí třetinu a bez energie kuřátko ve dne neusne. |
 | H377 | Návrh | Každý kámen, který hráč v levelech 2 až 4 vidí, jde odvalit. Obyčejné kameny, se kterými nešlo nic dělat, proto z těch map zmizely. (rozhodla AI, čeká na kontrolu) |
 | H378 | Návrh | V každé nové hře leží kameny jinde, v jedné hře pořád stejně: po načtení, po návratu do levelu i po ztrátě všech srdíček. Vybírají se z míst, která jsou předem ověřená (29, 30 a 18): kámen ani odvalený nezavře cestu a neleží ve vodě, v křoví, na stopách, u úkolů ani na útěku před medvědem. (rozhodla AI, čeká na kontrolu) |
 | H379 | Návrh | Hra uložená dřív, než kameny v dalších levelech šly odvalit, je po načtení dostane taky. (rozhodla AI, čeká na kontrolu) |
@@ -386,14 +466,14 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H384 | Návrh | Dokud hráč stojí u kamene, druhé kuřátko, které uhnulo, zůstane stát. Vyjde za ním, až když je dál než 2,6 metru, jinde stačí 1,9. Dřív se vracelo do cesty a pobíhalo pořád sem a tam. Doplňuje H381. (rozhodla AI, čeká na kontrolu) |
 | H385 | Návrh | V levelu 1 se hra uloží i hned, jak má veverka plné korýtko, a po odvalení kamene s dřívkem. První sezení malého dítěte bylo jinak nejdelší neuložený úsek. Jednotlivé kapky vody ani strčení do kamene se zvlášť neukládají (H22). Doplňuje H343. (rozhodla AI, čeká na kontrolu) |
 | H386 | Návrh | V levelu 3 hru uloží i chycená ryba a nakrmený vlk. Kdo hru potom vypne, nechytá znovu. Doplňuje H343. (rozhodla AI, čeká na kontrolu) |
-| H387 | Návrh | S hrou se ukládá, že kuřátko ten den už jedlo, kolikátou noc po sobě spalo venku a že na něj do rána působí duhová žížalka. Po načtení je sice zase ráno, ale tenhle den tím nezačíná znovu: co kuřátko snědlo, platí do příštího spánku. (rozhodla AI, čeká na kontrolu) |
+| H387 | Návrh | S hrou se ukládá, že kuřátko ten den už jedlo, kolikátou noc po sobě spalo venku a že na něj do rána působí duhová žížalka. Po načtení je sice zase ráno, ale tenhle den tím nezačíná znovu: co kuřátko snědlo, platí do příštího spánku. (rozhodla AI, čeká na kontrolu) **Od 0.3.0 mění H667:** duhová žížalka skončí i za svítání bez spánku. |
 | H388 | Návrh | Hra se uloží po ztrátě všech srdíček v každém levelu, tedy i v medvědím lese. Kdo ji hned potom vypne, začíná stejně jako ten, kdo hraje dál: se všemi srdíčky, bez mámina pírka a na kraji lesa. Doplňuje H245 a H276. (rozhodla AI, čeká na kontrolu) |
 | H389 | Návrh | Kdo hru vypne po vyzvednutí zeleného pírka a dřív, než přijde „Pokračování příště“, tomu kuřátko asi 2 vteřiny po načtení ukáže fotografii s tátou znovu a obrazovka přijde až po ní. Pírko podruhé nepřiletí, kuřátko ho už má. Upřesňuje H286. (rozhodla AI, čeká na kontrolu) |
 | H393 | Návrh | Kolem travnatého domečku nerostou kytky ani trsy ještě metr do stran a půl metru dozadu. Jinak by se při pohledu zešikma kreslily přes jeho stěny. Vysoká tráva je překážka, ta zůstává. Upřesňuje H362. (rozhodla AI, čeká na kontrolu) |
 | H394 | Návrh | Jetel je znovu vyříznutý z původního listu zadavatele, i s celým horním lístkem, který mu dřív chyběl. (rozhodla AI, čeká na kontrolu) |
 | H395 | Návrh | Pod dubem u travnatého domečku kousek před kmenem nic neroste, aby kytky z nové krajiny nezakryly spadlé žaludy. Kopnutý žalud se zastaví nejdál 2,9 m od dubu, dál by na něj mohl dopadnout odvalený kámen. Upřesňuje H404. (rozhodla AI, čeká na kontrolu) |
 | H396 | Návrh | Pavouk se z honičky vrací, kudy přiběhl. Kámen, který mu tam mezitím někdo odvalil, obejde. Dřív u něj zůstal stát. Upřesňuje H403. (rozhodla AI, čeká na kontrolu) |
-| H397 | Rozhodnuto | Odvalit kámen s duhovou žížalkou stojí v těžší hře 48 % energie, tedy šest strčení místo osmi. (zadavatel 30. 12. 2026) Mění H267 a H376, 8 % za strčení z H265 platí dál. Kamene s dřívkem v levelu 1 se to netýká. |
+| H397 | Rozhodnuto | Odvalit kámen s duhovou žížalkou stojí v těžší hře 48 % energie, tedy šest strčení místo osmi. (zadavatel 30. 12. 2026) Mění H267 a H376, 8 % za strčení z H265 platí dál. Kamene s dřívkem v levelu 1 se to netýká. **Od 0.3.0 mění H624:** strčení stojí třetinu, počet strčení platí. |
 | H400 | Rozhodnuto | Myška a pavouk jsou ve 3D a vypadají pohádkově, ne skutečně: myška je šedá s červeným šátkem a cupitá po čtyřech, pavouk je ospalý kulatý spáč s noční čepičkou a pruhovanými ponožkami. Je klidný, při útoku drsný. (zadavatel 30. 12. 2026) Mění malované obrázky, H51 platí dál. |
 | H401 | Rozhodnuto | Myška žije po svém: různě pobíhá, sbírá a jí žaludy, občas spí nebo si hraje. (zadavatel 30. 12. 2026) Upřesňuje H313. |
 | H402 | Rozhodnuto | Pavouk polehává, nebo honí kuřátko, aby ho kousl. (zadavatel 30. 12. 2026) V lehčí hře platí dál H222, tam jen ustoupí. |
@@ -453,7 +533,7 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H528 | Návrh | Za strom, domeček, pavučinu, houští, kládu, mámu, medvěda a jinou věc nebo postavu, která sahá aspoň do 1,6 m, ťuknutí kuřátko nepošle, dojde před ni nebo vedle ní. Za obrázkem by nebylo vidět. Zem hned vedle stromu proto patří stromu. Kdo za něj chce, jde joystickem. Upřesňuje H544. (rozhodla AI, čeká na kontrolu) |
 | H529 | Návrh | Další ťuknutí do vteřiny a do 50 bodů od předchozího patří pořád prvnímu cíli, i když pod prstem je kvůli pohybu kamery už něco jiného. Neplatí, když hráč prst opravdu přesunul na jinou použitelnou věc. Děti ťukají na totéž místo obrazovky, když se jim zdá, že kuřátko jde pomalu. Upřesňuje H544. (rozhodla AI, čeká na kontrolu) |
 | H442 | Návrh | Spaní se u hnízda nabídne, až když tam kuřátko půl vteřiny klidně stojí, po skoku až po vteřině a půl. Kdo v domečku poskakoval, tomu se šipka měnila na měsíc těsně před stiskem a omylem prospal den (v 10 ze 14 pokusů). Kdo jen dojde k hnízdu a chce spát, čeká o půl vteřiny déle. Upřesňuje H435. (rozhodla AI, čeká na kontrolu) |
-| H443 | Návrh | Hrabání z tlačítka zmizí až o 25 cm dál od hlíny, než se objevilo, aby na okraji neproblikávalo. Dokud je vidět, kuřátko hrabe na okraji hlíny a žížalku najde. (rozhodla AI, čeká na kontrolu) |
+| H443 | Návrh | Hrabání z tlačítka zmizí až o 25 cm dál od hlíny, než se objevilo, aby na okraji neproblikávalo. Dokud je vidět, kuřátko hrabe na okraji hlíny a žížalku najde. (rozhodla AI, čeká na kontrolu) **Od 0.3.0 mění H628 a H629:** záhony se nekreslí, hrabe se u trsů a kmenů. |
 | H445 | Návrh | V řadě vlevo je i dřívko, které kuřátko nese v zobáčku, a ryba ([043](specs/043-things-in-hand.md)). Pod sebe se vejde sedm věcí, osmá a devátá jdou vedle. Dnes jich najednou bývá nejvýš tři, s pírky sourozenců jich bude šest. Upřesňuje H410. (rozhodla AI, čeká na kontrolu) |
 | H446 | Návrh | Píšťalka zapíská při každém klepnutí, i při tom, kterým se schová. Vlk je v levelu 4 potřeba a klepnutí bez pískotu by vypadalo jako chyba. Při pískání ji má kuřátko 0,8 vteřiny v zobáčku. Klávesa P jen zapíská a věc v křídle nechá. Upřesňuje H410. (rozhodla AI, čeká na kontrolu) |
 | H447 | Návrh | Při hrabání, strkání, sekání, chytání ryb, odemykání, jídle, spánku a pláči se věc z křídla na chvíli ztratí a potom je zpátky. Rybu a dřívko nosí kuřátko v zobáčku jako dřív, po klepnutí je přendá do křídla. (rozhodla AI, čeká na kontrolu) |
@@ -462,8 +542,8 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H450 | Návrh | Každá ztracená věc se v řadě s paprsky rozplyne, dřív jen mámino pírko. Nová přiletí od kuřátka. Ve tmě, po porážce a po načtení se nic neanimuje. Upřesňuje H285. (rozhodla AI, čeká na kontrolu) |
 | H451 | Návrh | Když kuřátko chytá ryby, klepnutí na věci patří splávku, ať dítě nemusí mířit. (rozhodla AI, čeká na kontrolu) |
 | H452 | Návrh | Když kuřátko při radě ukazuje, kam dál, věc v křídle mu zůstane. Na pět vteřin by jinak zmizela, i když se s ní nic neděje. Upřesňuje H447. (rozhodla AI, čeká na kontrolu) |
-| H453 | Návrh | Od chvíle, kdy myška ukáže hnízdo, se u něj ve dne spaní nenabízí, dokud kuřátko s klíčem neodejde aspoň 5 m a nevrátí se. Měsíc tam byl hned po klíči a jeden stisk prospal den, i když rada posílala zpívat. Od šera se spí hned, v noci a únavou kuřátko usne samo jako dosud. Kdo tu dřív přespí, tomu ráno stačí vyjít a vrátit se (H262). Platí v obou náročnostech i po načtení. Výjimka: kdo hru načte v hnízdě a ještě z něj nevyšel, tomu se spaní nenabídne ani od šera, stejně jako v domečku (H136, H262). Jiné místo, kde příběh končí u postele, ve hře není: spát jde jen v domečku a tady. Upřesňuje H435 a H442. (rozhodla AI, čeká na kontrolu) |
-| H454 | Návrh | Úplně vyčerpané kuřátko vede rada k nejbližší žížalce, ne k příběhu ani do postele. V bublině měla žížalku a šipky vedly k vodě, dítě by šlo za nimi hledat jídlo a kuřátko by usnulo. Kde k jídlu dojít nejde nebo by kuřátko usnulo cestou, je v bublině i na šipkách příběh: k jídlu se vede jen na polovinu cesty, na kterou stačí síly, nejvýš asi 19 m, v těžší hře 16 m. Upřesňuje H466 a H470. (rozhodla AI, čeká na kontrolu) |
+| H453 | Návrh | Od chvíle, kdy myška ukáže hnízdo, se u něj ve dne spaní nenabízí, dokud kuřátko s klíčem neodejde aspoň 5 m a nevrátí se. Měsíc tam byl hned po klíči a jeden stisk prospal den, i když rada posílala zpívat. Od šera se spí hned, v noci a únavou kuřátko usne samo jako dosud. Kdo tu dřív přespí, tomu ráno stačí vyjít a vrátit se (H262). Platí v obou náročnostech i po načtení. Výjimka: kdo hru načte v hnízdě a ještě z něj nevyšel, tomu se spaní nenabídne ani od šera, stejně jako v domečku (H136, H262). Jiné místo, kde příběh končí u postele, ve hře není: spát jde jen v domečku a tady. Upřesňuje H435 a H442. (rozhodla AI, čeká na kontrolu) **Od 0.3.0 mění H627:** únavou ve dne neusne a v noci jen s energií pod 20 %. |
+| H454 | Návrh | Úplně vyčerpané kuřátko vede rada k nejbližší žížalce, ne k příběhu ani do postele. V bublině měla žížalku a šipky vedly k vodě, dítě by šlo za nimi hledat jídlo a kuřátko by usnulo. Kde k jídlu dojít nejde nebo by kuřátko usnulo cestou, je v bublině i na šipkách příběh: k jídlu se vede jen na polovinu cesty, na kterou stačí síly, nejvýš asi 19 m, v těžší hře 16 m. Upřesňuje H466 a H470. (rozhodla AI, čeká na kontrolu) **Od 0.3.0 mění H620:** ve dne kuřátko cestou neusne. |
 | H455 | Návrh | Kdo od kuřátka něco chce a není vidět, má bublinu u okraje obrazu na své straně a na ní šipku ([044](specs/044-who-needs-me.md)). Platí to pro všechny čtyři okraje a všechny mapy. V bublině je to, co zvíře chce, ne radost nebo smutek, které má zrovna nad hlavou. (rozhodla AI, čeká na kontrolu) |
 | H456 | Návrh | Šipka vede jen k tomu, kdo něco chce. Kdo spí, hledá, honí, zlobí se nebo má hotovo, šipku nemá. U volného vlka vede jen k vlkovi, který jde pro píšťalku. Když drží medvěda, je úkol u úlu. (rozhodla AI, čeká na kontrolu) |
 | H457 | Návrh | Kdo je těsně za okrajem, má bublinu pořád naproti sobě a šipka mu postupně roste, od 40 bodů je celá. Stejně se bere i ten, koho zakrývá ukazatel nahoře nebo nad koho se bublina nevejde: jinak by špička mířila dolů, od něj. Bublina tak při chůzi podél okraje neposkočí ani neblikne. (rozhodla AI, čeká na kontrolu) |
@@ -479,7 +559,7 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H467 | Návrh | Stopy vedou tudy, kudy se opravdu jde: po rampě z domečku, po leknínech a obloukem kolem medvěda, hladového vlka a pavouka. Končí tam, kde tlačítko činnost opravdu nabídne. Na vlka se píská u klády, kde je píšťalka i na velkém tlačítku. (rozhodla AI, čeká na kontrolu) |
 | H468 | Návrh | Oříšek od veverky je jen obraz. Nepřekáží, nejde sebrat a do úkolu s oříšky se nepočítá. Leží u cíle, dokud hráč krok neudělá. (rozhodla AI, čeká na kontrolu) |
 | H469 | Návrh | Kdo už u cíle stojí a neví, co dělat, tomu při radě pulzuje tlačítko, které má zmáčknout. (rozhodla AI, čeká na kontrolu) |
-| H470 | Návrh | Za šera vede rada do postele místo k příběhu, když se k ní dá dojít po suchu a spánek se v ní nabízí. Jinak by poslala dítě od domečku do tmy. Je to výjimka z pravidla, že rada ukáže další krok. Kde postel není, radí se příběh dál. (rozhodla AI, čeká na kontrolu) |
+| H470 | Návrh | Za šera vede rada do postele místo k příběhu, když se k ní dá dojít po suchu a spánek se v ní nabízí. Jinak by poslala dítě od domečku do tmy. Je to výjimka z pravidla, že rada ukáže další krok. Kde postel není, radí se příběh dál. (rozhodla AI, čeká na kontrolu) **Od 0.3.0 mění H665:** do postele vede jen unavené kuřátko. |
 | H471 | Návrh | V nebezpečí a při ději, který vede hra, se neradí. Kdo čeká na veverku nebo na vlka, tomu taky ne, protože nic udělat nemůže. Když se medvěd zavrtí během rady, rada hned zmizí, aby neposílala dál toho, kdo má stát. Až je klid, přijde ještě jednou. (rozhodla AI, čeká na kontrolu) |
 | H472 | Návrh | Ukázání veverky na konec louky (H47) a vlk, který drží medvěda a ukazuje na úl, platí jako rada. Další přijde až za plnou dobu, aby se dvě nepotkaly. Nic jiného než opravdový postup radu neodloží, ani píšťalka nebo přecházení mezi mapami. (rozhodla AI, čeká na kontrolu) |
 | H473 | Návrh | Kdo pírko u trní minul a kládu už zkusil, toho rada neposílá zpátky kolem medvěda. Příběh se dá dokončit i bez něj. (rozhodla AI, čeká na kontrolu) |
@@ -494,7 +574,7 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H556 | Návrh | Dub s úlem v medvědím lese zprůsvitní na 60 % jako dub s veverkou, když je kuřátko za ním. Rada ke kládě vede právě tudy a kuřátko tam mizelo celé. Úl a jeho pád zůstávají vidět naplno. Doplňuje H272. (rozhodla AI, čeká na kontrolu) |
 | H557 | Návrh | Když ťuknutý leknín na doskok není, kuřátko k němu neskáče, ani když je tím směrem jiný, jen dojde na nejbližší kraj. Co je na doskok, skáče se stejnými pravidly jako tlačítkem, i s odpouštěním směru. Upřesňuje H525. (rozhodla AI, čeká na kontrolu) |
 | H558 | Návrh | Z každého místa, kam kuřátko dojde, ho dostane ven i ten, kdo jen ťuká. Do pěti koutů za křovím a trním v medvědím lese se šlo protáhnout joystickem, ale samotným ťukáním z nich skoro nebo vůbec odejít. Kouty zůstaly otevřené, kuřátko se v nich před medvědem schová. (rozhodla AI, čeká na kontrolu) |
-| H475 | Návrh | Den má 360 vteřin a chůze unaví o třetinu míň v obou náročnostech ([046](specs/046-long-day-and-finger.md)). Natahuje se jen to, co je část dne: šero, noc, světlo, veverčino poledne, večer myšky a mámy. Úkoly, pavouk, spánek a ceny skoku, letu a hrabání zůstávají. Žížalek je za den stejně (H40), celodenní chůze proto stojí tolik energie co dřív. (rozhodla AI, čeká na kontrolu) **Od 0.3.0 mění H603:** energie a hlad nejsou hrozba a noc nepřichází sama. |
+| H475 | Návrh | Den má 360 vteřin a chůze unaví o třetinu míň v obou náročnostech ([046](specs/046-long-day-and-finger.md)). Natahuje se jen to, co je část dne: šero, noc, světlo, veverčino poledne, večer myšky a mámy. Úkoly, pavouk, spánek a ceny skoku, letu a hrabání zůstávají. Žížalek je za den stejně (H40), celodenní chůze proto stojí tolik energie co dřív. (rozhodla AI, čeká na kontrolu) **Od 0.3.0 mění H603:** energie a hlad nejsou hrozba a noc nepřichází sama. **Od 0.3.0 mění H643 a H621:** den a noc trvá 600 vteřin a chůze unaví ještě méně. |
 | H476 | Návrh | Po líhnutí se vlevo dole ukáže prst, který táhne po obrazovce, na klávesnici čtyři šipky ([046](specs/046-long-day-and-finger.md)). Zmizí prvním krokem, kdo jen skáče nebo pípá, tomu zůstane. (rozhodla AI, čeká na kontrolu) |
 | H477 | Návrh | Prst nebo šipky se vybírají podle toho, čeho se hráč dotkl naposledy. Než se dotkne čehokoli, platí na telefonu prst a na počítači šipky. Myš za prst neplatí: chodit s ní jde, ale šipky jsou pohodlnější. (rozhodla AI, čeká na kontrolu) |
 | H478 | Návrh | Nápověda patří ke hře, ne k zařízení. V nové hře se ukáže znovu, může ji hrát jiné dítě. Ve hrách ze starších verzí se neukáže nikdy. (rozhodla AI, čeká na kontrolu) |
@@ -521,10 +601,35 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | H535 | Rozhodnuto | V úkrytech z křoví v medvědím lese se dá spát stejně jako v travnatém domečku v levelu 2 ([052](specs/052-sleep-in-the-burrow.md)): obě kuřátka vlezou dovnitř, je to jako doma včetně energie a uložení hry a ráno se spánek nabídne, až když odejdou. Nabídne se, jen když medvěd v lese už není, nebo leží a je daleko. (zadavatel 31. 12. 2026) Doplňuje H52, H128, H193 a H260. |
 | H536 | Návrh | „Daleko“ je aspoň 8 m od medvěda k úkrytu. Pět úkrytů ze šesti je dál, u úkrytu 4 (7,5 m) se spí, až když je medvěd pryč. Že se ležící medvěd z té dálky zavrtí nebo otevře oko, nevadí, kuřátko ho odtud nevzbudí. Měsíc by jinak na tlačítku každé tři vteřiny blikal. Upřesňuje H535. (rozhodla AI, čeká na kontrolu) |
 | H537 | Návrh | Spánek se nabídne jen před dírou, do 1,3 m od ní, jako u hnízda (H408). Ráno se nabídne znovu, až když kuřátko odejde aspoň 2,3 m. Upřesňuje H136 a H262. (rozhodla AI, čeká na kontrolu) |
-| H538 | Návrh | Kdo u křoví usne sám, v noci nebo únavou, spí venku před ním jako dřív. Dovnitř vlezou jen kuřátka, která tam poslal hráč. Noc, která přijde sama, v další verzi končí. (rozhodla AI, čeká na kontrolu) |
+| H538 | Návrh | Kdo u křoví usne sám, v noci nebo únavou, spí venku před ním jako dřív. Dovnitř vlezou jen kuřátka, která tam poslal hráč. Noc, která přijde sama, v další verzi končí. (rozhodla AI, čeká na kontrolu) **Od 0.3.0 mění H620 a H627:** noc dál přichází sama, usne ale jen unavené. |
 | H539 | Návrh | Ráno kuřátka koukají z díry, dokud je hráč nepošle dál. Je tak vidět, kde se vyspala, a že je bezpečno. (rozhodla AI, čeká na kontrolu) |
 | H540 | Návrh | Po načtení hry kuřátko nestojí v úkrytu, ale na kraji lesa jako dosud. Tam medvěd nemůže a uložená hra se nemění. (rozhodla AI, čeká na kontrolu) |
 | H541 | Návrh | Co se dá dělat hned vedle úkrytu, má přednost před spánkem. Kdo strká do kamene, by jinak dalším stiskem prospal den. (rozhodla AI, čeká na kontrolu) |
+| H660 | Návrh | Bez energie žížalka nad hlavou zůstane, dokud kuřátko energii nedostane, a píská jednou za 10 vteřin (dřív za 2,5): bez energie teď jde chodit, jak dlouho hráč chce, a častější pískání by obtěžovalo. Podrobnosti v [060](specs/060-energy-and-hunger.md). Mění čísla v H34. (rozhodla AI, čeká na kontrolu) |
+| H661 | Návrh | Pod 10 % energie vede rada k nejbližšímu jídlu, ať je jakkoli daleko, i úplně bez energie. Kuřátko cestou neusne, hranice vzdálenosti proto zmizela. Mění H454. (rozhodla AI, čeká na kontrolu) |
+| H662 | Návrh | Kuřátko, které se vylíhlo samo, má ráno dál 30 % energie, ale o jídlo si řekne až pod 25 %, ne hned po probuzení. Mění H251. (rozhodla AI, čeká na kontrolu) |
+| H663 | Návrh | Strčení do kamene stojí třetinu a v těžší hře dál dvakrát víc než v lehčí (0,0133 a 0,0267). Ukazatel kousek, který ubyl, zvýrazní od 1,2 %, tedy u strčení ano, u letu ne. Mění čísla v H380. (rozhodla AI, čeká na kontrolu) |
+| H690 | Návrh | Číslo tmy říká, kolik světla obrazu ubude. Dosavadní noc měla 0,44. Tmavší noc se od ní jen ztlumí a víc nezmodrá, šedý vlk by v ní jinak zmizel. Podrobnosti v [066](specs/066-darkness.md). Upřesňuje H647. (rozhodla AI, čeká na kontrolu) |
+| H691 | Návrh | Líhnutí a závěr mají noc světlou jako dřív a bez kruhu, jsou to scény pro celou obrazovku. Přechod mezi oběma nocemi trvá chvilku, aby obraz neblikl. (rozhodla AI, čeká na kontrolu) |
+| H692 | Návrh | Měsíc nad hlavou není celé šero, jen při zívnutí. Trvale zůstane kuřátku, kterému hrozí usnutí. Kdo spát nemusí, toho by měsíc jen pletl. Upřesňuje H644. (rozhodla AI, čeká na kontrolu) |
+| H693 | Návrh | Zívnutí začne, jen když má kuřátko chvilku volno, a doběhne i přes skok a drobnou činnost: hrající dítě by ho jinak nevidělo. Utne ho scéna, honička, pláč, ťukání, blízkost medvěda nebo hladového vlka, spánek a domeček. Co trvalo méně než 2 vteřiny, zopakuje se. První odpadne, když do druhého zbývá méně než 10 vteřin, a druhé, když už je tma. Upřesňuje H644. (rozhodla AI, čeká na kontrolu) |
+| H694 | Návrh | Zívá se i za chůze a měsíc na tu chvíli přebije žížalku. Zvuk je ospalé pípnutí, které už hra měla. Nikdo ho s obrazem neposlouchal. (rozhodla AI, čeká na kontrolu) |
+| H664 | Návrh | Unavené kuřátko v noci usne, až když 1,5 vteřiny stojí a nic nedělá. Kdo se jen otočí nebo na chvilku zastaví, by jinak usnul uprostřed hry. Chytání ryb se počítá jako činnost. Podrobnosti v [061](specs/061-night-without-sleep.md). Upřesňuje H627. (rozhodla AI, čeká na kontrolu) |
+| H665 | Návrh | Za šera a v noci vede rada do postele jen kuřátko, kterému hrozí usnutí, tedy s energií pod 20 %. Ostatní vede dál příběhem, protože spát se nemusí. U postele se spánek nabízí dál. Měsíc nad hlavou má také jen unavené kuřátko. Mění H470. (rozhodla AI, čeká na kontrolu) |
+| H666 | Návrh | Posledních 20 vteřin noci se rozednívá, aby světlo nepřišlo skokem. Dřív to nikdo neviděl, protože kuřátko v noci vždy spalo. (rozhodla AI, čeká na kontrolu) |
+| H667 | Návrh | Duhová žížalka skončí za svítání i tomu, kdo nespal. Jinak by kuřátko, které nespí, už nikdy nemělo hlad. Mění H387. (rozhodla AI, čeká na kontrolu) |
+| H668 | Návrh | Svítání bez spánku hru neuloží (H23) a nemění, jestli kuřátko jedlo a kolikátou noc spalo venku. Obojí se počítá od posledního spánku. (rozhodla AI, čeká na kontrolu) |
+| H669 | Návrh | Kdo nespal, tomu zvířata za svítání zůstanou, kde jsou: veverka dokončí cestu a medvěd honičku. Po spánku jsou na svých místech jako dřív. Jinak by hráči zmizela před očima. (rozhodla AI, čeká na kontrolu) |
+| H680 | Návrh | Mávnutí na konci letu přidá celé 2 metry, hned po vzletu jen asi 70 % z nich, zato kuřátko vyletí výš ([064](specs/064-wing-flap.md)). Kdo se trefí, doletí nejdál. (rozhodla AI, čeká na kontrolu) |
+| H681 | Návrh | Po vzletu a po každém mávnutí se 0,2 vteřiny mávnout nedá. Děti mačkají tlačítko dvakrát a dvojí stisk by jim spálil dvě mávnutí najednou. (rozhodla AI, čeká na kontrolu) |
+| H682 | Návrh | Mávnutí není nikde zakázané. Překážky platí i ve vzduchu, delší let proto přeskočí jen vodu a všude kromě jezera se dá obejít. Jezero jde přeletět už teď (H62), s pírky k tomu ale stačí kratší trénink. (rozhodla AI, čeká na kontrolu) |
+| H683 | Návrh | V noci let trvá stejně dlouho jako ve dne, jen je v poloviční výšce. Mávnutí ho prodlouží stejně, ale nezvedne. (rozhodla AI, čeká na kontrolu) |
+| H684 | Návrh | Při mávnutí vyletí bílá pírka, ne v barvě kuřátka. Barevná lítají, když mu někdo ublíží, a hráč by si to spletl. Křídla se při něm na půl vteřiny natáhnou, jinak nejsou z boku vidět. (rozhodla AI, čeká na kontrolu) |
+| H685 | Návrh | Druhé bílé pírko hlídá výška, ne dálka ([065](specs/065-white-feathers.md)): musí se k němu vyletět 1,55 m, nejvyšší let bez pírka má 1,5 m. Dálkou by to nešlo, na všechna místa se dá dojít nebo doletět i bez pírka. (rozhodla AI, čeká na kontrolu) |
+| H686 | Návrh | Na druhé pírko je potřeba i natrénovaný let, asi na 75 % (15 letů). Trénují ho i nepovedené pokusy. Kdo ho získá, přeletí jezero v levelu 2 i bez něj, druhé pírko tedy nic v příběhu nepřeskočí. (rozhodla AI, čeká na kontrolu) |
+| H687 | Návrh | Pod druhým pírkem je na zemi světlý kruh. Bez něj nebylo poznat, že pírko visí ve vzduchu a kde pod ním mávnout. (rozhodla AI, čeká na kontrolu) |
+| H688 | Návrh | Řádka pírek nahoře není prázdná ani zašedlá, kdo žádné nemá, nevidí nic. Kolik jich ve hře je, neprozrazuje. V závěru hry se nesebrané pírko na louce neukazuje, svítilo by rodině za zády. (rozhodla AI, čeká na kontrolu) |
+| H689 | Návrh | Mávnutí učí tlačítko: s prvním pírkem za letu pulzuje, dokud kuřátko poprvé nemávne, a když mu žádné mávnutí nezbývá, do přistání zešedne. Kdo pírko nemá, tomu nešedne nic, nevěděl by proč. (rozhodla AI, čeká na kontrolu) |
 
 ## Spolupráce
 
@@ -630,6 +735,20 @@ Rozhodnutí z 31. 12. 2026. Kde jim starší rozhodnutí odporuje, platí tahle.
 | T95 | Návrh | Místo na spaní je v každém levelu `Level.nest`, INF znamená, že teď spát nejde. `BearLevel` ho počítá podle medvěda, `Night` ani `ChickActions` proto o úkrytech nevědí. V `core/` kuřátka spí před křovím a dovnitř vlezou jen jejich těla, stejně jako při schovávání. (rozhodla AI, čeká na kontrolu) |
 | T96 | Návrh | Radu poprvé nakreslí `AdviceView.rehearse()` ve tmě s první mapou, volá ji `WorldView._unveil()`. Co do rady přibude, patří i tam, jinak první rada po instalaci zasekne obraz. Záři za šera kreslí `AdviceGlow` jako tytéž obrázky nad vrstvou `Daylight`, jen když je něco ztmavené, a počítá se až po pohybu kamery (`WorldView._show_lights()`), jinak by byla o snímek vedle. (rozhodla AI, čeká na kontrolu) |
 | T97 | Návrh | Síť `Pathfinder` má políčka po 25 cm a škvíru užší než asi 37 cm nemusí vidět. Když `closest()` nikam nevede a kuřátko stojí v malém uzavřeném koutu, najde škvíry kolem něj výpočtem z překážek a vede přes ně, i přes několik koutů za sebou. Jemnější síť by zdržovala každé hledání. `path()`, tedy vlk, druhé kuřátko a rada, se nezměnila. (rozhodla AI, čeká na kontrolu) |
+| T114 | Návrh | Kolik bílých pírek postava má, je v `Leap.feathers`, kolik mávnutí v letu zbývá, řekne `Leap.flaps_left()`. Testy, boti i sbírání pírek přidávají tam. Nový oblouk letu se při mávnutí spočítá tak, aby přesně trval, kolik má, délka letu proto nezávisí na výšce. (rozhodla AI, čeká na kontrolu) |
+| T115 | Návrh | Nalezené bílé pírko je skutek kuřátka (`white_feather_meadow`, `white_feather_web_meadow`), formát uložené hry se proto nemění. Počet mávnutí (`Leap.feathers`) se z nich spočítá při načtení. Na mapě je nejvýš jedno a jeho místo i výška jsou v `MapData.white_feather`. (rozhodla AI, čeká na kontrolu) |
+| T100 | Návrh | Čísla energie, jídla, noci, letu a broučků jsou na jednom místě se jménem a komentářem, aby je zadavatel po hraní snadno změnil. (rozhodla AI, čeká na kontrolu) |
+| T101 | Návrh | `verify.sh` dohraje vedle her z 0.1.2 i hry uložené ve verzi 0.2.0, z každé mapy, dohranou a s natrénovaným letem. (rozhodla AI, čeká na kontrolu) |
+| T102 | Návrh | Brouček je 3D model jako myška a pavouk. Když se do 30 minut nepodaří sestavit, použijí se ploché obrázky z návrhu. (rozhodla AI, čeká na kontrolu) |
+| T103 | Návrh | Tmu v noci kreslí jeden obdélník se shaderem, bez světel Godotu, kvůli rychlosti na telefonu. (rozhodla AI, čeká na kontrolu) |
+| T112 | Návrh | Záhony, které se nekreslí, jsou z map smazané, zůstal jen ten v kmeni u myšky, a kód záhonů s ním. Skrytý záhon by dál nabízel hrabání tam, kde se má skákat. Trsy jsou v mapě zvlášť (`MapData.tufts`). Na místech záhonů roste tráva, drobné rostliny se proto posunuly. (rozhodla AI, čeká na kontrolu) |
+| T113 | Návrh | Návrat žížalky pod kámen smaže její skutek `rock_*_eaten`, uložená hra proto nemá nové pole a verze se nemění. Náhodu v testech a záznamech vypíná `FoodSpot.rainbow_dice` a `WormRocks.returns_dice`. Vrtění trsů se do záznamů her nepíše, je to jen obraz a prodlužovalo je. (rozhodla AI, čeká na kontrolu) |
+| T116 | Návrh | Světlejší kruh kuřátka počítá stejný shader jako kruh lucerny (`world/lamp_light.gdshader`). Nasadí se jen za šera a v noci, ve dne je vrstva obyčejná nebo žádná. Rychlost na telefonu nikdo neměřil. Upřesňuje T103. (rozhodla AI, čeká na kontrolu) |
+| T117 | Návrh | Zívání je jen obraz a zvuk (`world/night_yawns.gd`). Do `core/` nic nepřidává, nic se neukládá a na nahrané hry v testech nemá vliv. Po načtení hry se ráno začíná znovu. (rozhodla AI, čeká na kontrolu) |
+| T118 | Návrh | Brouček patří hře, ne levelu: `Game.beetles` drží tolik `Beetle`, kolik říká `Tuning.BEETLES_ON_MAP`, a při přechodu je předá nové mapě. Jestli smí být venku, říká `Level.allows_beetles`. (rozhodla AI, čeká na kontrolu) |
+| T119 | Návrh | Testy a nahrávané záznamy hrají bez broučků (`Game.beetles_on_map = 0` v `GameFixture`), náhodné jídlo by jim měnilo energii. Brouček má vlastní sadu `spec_067_test.gd`, náhodu v ní určuje `Beetle.random`. (rozhodla AI, čeká na kontrolu) |
+| T120 | Návrh | Hry ze starších verzí dohrává bot, který jde jen za příběhem: nejí, nehladí se a spát nechodí, usne, jen když ho uspí hra sama (`HurriedBot` v `tests/old_saves_suite.gd`). Test tak nezávisí na číslech energie, na jídle ani na délce dne a zároveň hlídá, že se hra dá dohrát i hladová. (rozhodla AI, čeká na kontrolu) |
+| T121 | Návrh | Od verze 0.2.0 má každá verze svého bota v `tests/` přímo ve svém commitu, `tools/make_old_saves.sh` ho proto bere odtud a v `tools/old_saves/<verze>/` je jen to, co neumí. Upřesňuje T62. Denní doba se v 0.2.0 neukládá, hra uložená večer se proto načte ráno, a počet žížalek v záhonech taky ne. (rozhodla AI, čeká na kontrolu) |
 
 ## Ověřená fakta
 

@@ -4,11 +4,44 @@ extends GdUnitTestSuite
 
 ## Co v kterém záznamu musí být, aby po novém nahrání nehlídal míň.
 const COVERS: Dictionary[StringName, Array] = {
-	&"story_red_hard": ["! spider_bit", "! heart_lost", "! family_met", "načteno:", "den 3"],
-	&"story_rainbow_easy": ["! bitten", "! song_done", "! family_met", "načteno:", "den 3"],
+	&"story_red_hard":
+	[
+		"! tuft_raked",
+		"! worm_found",
+		"! petted",
+		"! spider_bit",
+		"! heart_lost",
+		"! family_met",
+		"načteno:",
+		"den 3"
+	],
+	&"story_rainbow_easy":
+	[
+		"! white_feather_found",
+		"! petted",
+		"! worm_found",
+		"! bitten",
+		"! song_done",
+		"! family_met",
+		"načteno:",
+		"sleep sleep",
+		"den 4"
+	],
 	&"spider": ["! spider_woke", "! spider_rushed", "! spider_bit", " rush alert", "sleep sleep"],
 	&"bear": ["! clawed", "! bear_held", "! bear_gave_up", "srdíčka 0/3", "načteno:"],
-	&"friend": ["! wolf_came", "! friend_answered", "druhé: ", " fly", "načteno:", "sleep sleep"],
+	# Ráno 3 přijde bez spánku, ráno 4 po spánku.
+	&"friend":
+	[
+		"! wolf_came",
+		"! friend_answered",
+		"druhé: ",
+		" fly",
+		"! flapped",
+		"meadow den 3",
+		"načteno:",
+		"sleep sleep",
+		"meadow den 4"
+	],
 	&"lake":
 	["! pad_sank", "! splashed", "! took_off", "! verse_done", "! song_done", "sleep sleep"],
 }

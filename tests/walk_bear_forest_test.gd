@@ -30,7 +30,7 @@ func test_important_places_are_reachable_and_the_bear_cannot_be_avoided() -> voi
 		places[&"burrow_4"],
 		places[&"burrow_5"],
 		places[&"burrow_6"],
-		game.map.soil_center(0)
+		game.map.tufts[0]
 	]:
 		var cell := Vector2i((place / GameFixture.CELL).round())
 		assert_bool(cells.has(cell)).override_failure_message(str(place)).is_true()

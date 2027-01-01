@@ -120,8 +120,10 @@ func _set_up(place: StringName) -> void:
 	match place:
 		&"nest":
 			_put(map.home_route[-1])
-		&"soil":
-			_put(map.soil_center(map.soils.size() - 1))
+		&"tuft":
+			_put(map.tufts[0])
+		&"food_log":
+			_put(map.food_logs[0] + Vector2(0, 0.95))
 		&"rock":
 			_put(_by_rock())
 		&"rock_worm":
@@ -150,6 +152,8 @@ func _set_up(place: StringName) -> void:
 		&"mailbox":
 			_chick().remember(Finale.SEEN)
 			_put(meadow.letter.at + Vector2(0, 0.9))
+		&"beetle":
+			_let_out_a_beetle()
 		&"web":
 			_chick().things = [&"sickle"]
 			_put(map.places[&"web"] + Vector2(0, 1.5))
@@ -205,6 +209,18 @@ func _wait_for(offer: StringName, seconds: float = 30.0) -> void:
 		if _game.context() == offer:
 			return
 		_step()
+
+
+## Ostatní místa se zkouší bez něj, viz GameFixture.
+func _let_out_a_beetle() -> void:
+	var beetle := Beetle.new(_chick())
+	beetle.enter(_game.level)
+	_game.beetles.append(beetle)
+	# Jinde vyleze hned u příchodu, doma je kuřátko v domečku.
+	if _game.level is MeadowLevel:
+		_put(MEADOW)
+	_step()
+	_put(beetle.character.position + Vector2(0, 0.9))
 
 
 func _by_rock() -> Vector2:

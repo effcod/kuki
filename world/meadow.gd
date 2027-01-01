@@ -20,6 +20,8 @@ const THINGS: Dictionary[StringName, Array] = {
 const WIDE_THINGS: Dictionary[StringName, Array] = {
 	&"log": ["scenery/log", 3.2],
 }
+## Místo před kmenem nebo pařezem, kam z něj spadne kůra a žížalka.
+const BEFORE_LOG := Vector2(0, 0.65)
 const LANTERN_WIDTH := 1.6
 ## Na kolik kroků se kreslení rostlin rozdělí. Kolik druhů vyroste, se předem neví.
 const CROWD_STEPS := 8
@@ -217,16 +219,17 @@ func show_behind_tree(at: Vector2, delta: float) -> void:
 
 
 ## Žížalka vykoukne, když ji kuřátko najde.
-func show_worm(at: Vector2) -> void:
-	# Vedle kuřátka, aby byla vidět, ale pořád v hlíně.
-	var place := at + Vector2(0.75, 0.3)
+func show_worm(at: Vector2, picture: String = "animals/worm") -> void:
+	# V trsu trávy hned před ním, v záhonu vedle kuřátka, aby byla vidět, ale pořád v hlíně.
+	var place := at + (BEFORE_LOG if _map.food_logs.has(at) else Vector2(0, 0.2))
 	var soil := _map.soil_at(at)
 	if soil >= 0:
+		place = at + Vector2(0.75, 0.3)
 		var center := _map.soil_center(soil)
 		if center.x < at.x:
 			place.x = at.x - 0.75
 		place = center + (place - center).limit_length(_map.soils[soil].z * 0.9)
-	var worm := Picture.stand(self, "animals/worm", place, 0.75, 0.1)
+	var worm := Picture.stand(self, picture, place, 0.75, 0.1)
 	var tween := worm.create_tween()
 	tween.tween_property(worm, "scale", Vector3.ONE, 0.15).from(Vector3(1, 0.1, 1))
 	tween.tween_property(worm, "scale", Vector3(0.8, 0.05, 1), 0.25).set_delay(0.5)

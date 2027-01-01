@@ -56,10 +56,10 @@ func test_tired_chick_leaves_the_pads_at_dusk() -> void:
 	for x: float in [10.0, 10.25, 10.5]:
 		for y: float in [-3.6, -3.0, -2.4, -1.8, -1.2]:
 			_game._walk.put(Vector2(16.87, 0.06))
-			_game.chick.energy.value = 0.12
+			_game.chick.energy.value = 0.0
 			_go(Vector2(x, y))
 			while _game.is_going:
-				_game.chick.energy.value = 0.12
+				_game.chick.energy.value = 0.0
 				_game.tick(GameFixture.TICK)
 			var rest := _game.chick.position.distance_to(Vector2(x, y))
 			assert_float(rest).override_failure_message("%.2f, %.2f" % [x, y]).is_less(0.8)

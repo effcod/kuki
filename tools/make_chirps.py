@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vyrobí dočasné pípání kuřátka, pískání myšky, volání veverky a kvákání žáby. Nahradí ho hlasy nahrané doma (viz Z1 v docs/decisions.md).
+"""Vyrobí dočasné pípání kuřátka, pískání myšky, volání veverky, kvákání žáby a mávnutí křídel. Nahradí ho hlasy nahrané doma (viz Z1 v docs/decisions.md).
 
 Použití: .venv/bin/python tools/make_chirps.py
 """
@@ -43,6 +43,17 @@ def croak(pitch: float = 440.0, seconds: float = 0.55) -> np.ndarray:
     return voice * rattle * np.minimum(t / 0.008, 1.0) * np.exp(-t * 6.5) * (1 - t / seconds) * 0.85
 
 
+def whoosh(low: float, high: float, seconds: float, loudness: float) -> np.ndarray:
+    """Vzduch pod křídlem: šum jen mezi low a high Hz, který rychle zesílí a pomaleji dozní."""
+    count = int(RATE * seconds)
+    spectrum = np.fft.rfft(np.random.default_rng(64).standard_normal(count))
+    pitch = np.fft.rfftfreq(count, 1 / RATE)
+    spectrum *= 1 / (1 + (low / np.maximum(pitch, 1.0)) ** 4) / (1 + (pitch / high) ** 4)
+    air = np.fft.irfft(spectrum, count)
+    t = np.arange(count) / count
+    return air / np.abs(air).max() * np.sin(np.pi * t**0.6) ** 2 * loudness
+
+
 SOUNDS = {
     name: np.concatenate(
         [np.concatenate([chirp(a, b, s, v), np.zeros(int(RATE * gap))]) for a, b, s, gap, v in parts]
@@ -50,6 +61,8 @@ SOUNDS = {
     for name, parts in CHIRPS.items()
 }
 SOUNDS["animals/frog"] = croak()
+# Křídla zaberou dolů a tišeji se vrátí nahoru.
+SOUNDS["chick/flap"] = np.concatenate([whoosh(250, 1500, 0.16, 1.4), whoosh(500, 2600, 0.14, 0.7)])
 for name, sound in SOUNDS.items():
     samples = (sound / 1.4 * 0.6 * 32767).astype("<i2")
     target = OUT / f"{name}.wav"

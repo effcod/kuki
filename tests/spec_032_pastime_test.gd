@@ -93,7 +93,7 @@ func test_any_step_or_press_ends_it_at_once() -> void:
 		assert_str(String(_main._chick.pastime.doing)).is_empty()
 		_watch(1.5)
 		_wait_for_play()
-		_game.chick.position = _game.map.soil_center(0)
+		_game.chick.position = _game.map.tufts[0]
 		_game.act()
 		_main._process(TICK)
 		assert_str(String(_main._chick._action)).is_equal("dig")
@@ -109,7 +109,7 @@ func _press_key(code: Key, pressed: bool) -> void:
 
 func test_chick_with_other_worries_does_not_play() -> void:
 	var worries: Dictionary[String, Callable] = {
-		"unavené": func() -> void: _game.chick.energy.value = Energy.TIRED_BELOW - 0.05,
+		"hladové": func() -> void: _game.chick.energy.value = Tuning.HUNGRY_BELOW - 0.05,
 		"něco nese": func() -> void: _game.chick.carrying = &"stick",
 		"nese rybu": func() -> void: _game.chick.things.append(&"fish"),
 		"něco si přeje": func() -> void: _game.chick.wish = &"water",

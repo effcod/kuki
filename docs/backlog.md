@@ -50,7 +50,7 @@ Nic z toho nebrání dohrání. Našly je kontroly 31. 12. 2026, oprava by před
 
 | Co | Poznámka |
 |---|---|
-| Úkryty | Rada za šera do nich nevede (`NextStep.bed()`) a zdálky nic neukazuje, že se v nich dá spát. |
+| Úkryty | Rada do nich ani unavené kuřátko nevede (`NextStep.bed()`) a zdálky nic neukazuje, že se v nich dá spát. |
 | Kláda | Stojí-li kuřátko správně a pulzuje píšťalka, svítí vedle ještě jedna stopa: krok `call` v `NextStep` nemá činnost. |
 | Poslední stopy u pavučiny | Asi 3 m od ní leží tak blízko, že ťuknutí na ně kuřátko pohladí a dál nejde. Ťuknutí na pavučinu funguje. |
 | Pata stromu s úlem | Když kuřátko stojí těsně před stromem, ťuknutí na zem u jeho paty s ním skoro nehne. |
@@ -58,11 +58,11 @@ Nic z toho nebrání dohrání. Našly je kontroly 31. 12. 2026, oprava by před
 | Stopy za šera | Leží i přes kmen dubu a přes hlavu druhého kuřátka, které na nich stojí. Do 6,5 vteřiny zmizí. |
 | Dva směry | Staré stopy svítí až 6,5 vteřiny vedle kruhu, když hráč ťukne jinam. |
 | Nová píšťalka | Pulzuje, dokud ji dítě nezkusí, i když rada vede jinam. Je to nejvýraznější trvalý rušivý prvek. |
-| Měsíc | Za šera znamená dvě věci: medvěd spí a kuřátko chce spát. |
+| Měsíc | Znamená dvě věci: medvěd spí a kuřátko chce spát. Od 0.3.0 ho má kuřátko jen při zívnutí a když je unavené. |
 | Bublina s úlem | Když vlk drží medvěda mimo obraz, visí vedle věcí vlevo a vypadá jako další z nich. |
 | Dub s úlem | Za šera je za ním z červeného kuřátka jen slabý obrys a včely za průsvitnou korunou jsou vidět slaběji. |
 | Houpání úlu | Houpající se úl zčásti zakrývají bubliny nad ním a nad kuřátkem. |
-| Postel za šera | Kuřátko v ní od denní doby 0,74 vypadá průsvitně. |
+| Postel za šera a v noci | Kuřátko v ní vypadá průsvitně a vybledlé světlem domečku. Neví se, jestli to zhoršila tmavší noc z 0.3.0. |
 | Kouty v medvědím lese | Ve dvou z pěti (H558) zakryje kuřátko úplně křoví, ve třetím skoro celé smrk. Odejít z nich jde. |
 | Proužek energie | Po návratu z výběru kuřátka ukazuje chvilku plno. Bylo to už v 0.1.2. |
 
@@ -95,15 +95,71 @@ Viděl je jen robot při náhodném hraní, příčinu nikdo nedokázal.
 | Ťukací robot | `TapBot._leave_home()` si vybírá i místa mimo obrazovku, má ťukat podle `home_route`. |
 | Kód jen pro testy | `Hud._gift_place()`, `MotherBody.chick_place()`, `FourLegsBody.top_of_head()`, `WolfBody.GIVES_AT`, `ThingColumn.vanishing()` a `Game.DEFEAT_SECONDS`. |
 | Nepoužitý zvuk | `assets/sounds/wolf/howl.wav` (202 kB) hra nikde nepřehraje. |
-| Výroba starých her | `tools/make_old_saves.sh` posílá Godot do `tee` bez `pipefail`, vypršení času tak nepozná. |
 | Testy podle skutečných hodin | `spec_044_sound_test.gd`, `hive_view_test.gd` a `bear_story_test.gd` můžou spadnout na hodně vytíženém počítači. |
 | Dvakrát H49 | V [decisions.md](decisions.md) mají číslo H49 dvě různá rozhodnutí: mapa levelu 2 a znak na šátku Juli. |
+
+## Drobnosti z verze 0.3.0
+
+Nic z toho nebrání hraní ani dohrání. Našly je kontroly 1. 1. 2027.
+
+**Mávnutí a bílá pírka**
+
+| Co | Poznámka |
+|---|---|
+| Kruh pod druhým pírkem | Láká skákat přímo pod ním, odtud ale na pírko nejde dosáhnout nikdy, odrazit se musí aspoň 3 až 5 m před kruhem. Hra ani neřekne, že je potřeba natrénovaný let. Část menších dětí to nejspíš vzdá, v příběhu o nic nepřijdou. |
+| Kdy mávnout | Kdo čeká, až bude kuřátko nízko, pírko skoro nikdy netrefí a po dopadu jen poskočí. Bez tréninku ho netrefí ani ten, kdo mávne v nejvyšším bodě. |
+| Druhé pírko a ukazatele | U vchodu do levelu 2 ho zčásti kryje ukazatel dne, po 1,5 m chůze je vidět celé. Na obrazovce 1280 × 720 ho tam zčásti kryje i šipka. |
+| Let zpátky na louku | Plně natrénované kuřátko, které letí opačným směrem a odrazí se až u kruhu, doletí do přechodu a je zpátky na louce. |
+| Dřív přes jezero | S pírky stačí k přeletu jezera kratší trénink, žabí písnička jde tedy přeskočit dřív. H62 to dovoluje, myšku ani klíč přeskočit nejde. |
+| Kraj jezera u leknínů | Kuřátko odtud i s pírky jen skočí na leknín, `ChickWalk.will_fly()` o mávnutí neví. |
+| Nápověda po pádu hry | Že kuřátko už mávlo, se uloží až s dalším uložením. Když hra spadne hned po prvním mávnutí, tlačítko příště napovídá znovu. |
+| Počítání pírek | `WhiteFeather.count()` bere každý skutek, který začíná `white_feather_`. Ručně upravená uložená hra tak může mít mávnutí navíc, nejvýš ale dvě. |
+
+**Jídlo a broučci**
+
+| Co | Poznámka |
+|---|---|
+| Trs za tlačítky | Na obrazovce 16 : 9 se trs vpravo dole může schovat za tlačítka. |
+| Konec dlouhého kmene | U konců třímetrového kmene je na tlačítku skok místo hrabání. Ťuknutí na kmen funguje. |
+| Žížalka s plnou energií | Kuřátko ji sní, i když mu nic nepřidá. Bylo to tak i dřív. |
+| Duhová žížalka a ukládání | Ta, která se za svítání bez spánku vrátí pod kámen, se neuloží hned. V trsu jde duhovou získat i opakovaným spouštěním hry, to je přijaté (H675). |
+| Brouček v medvědím lese | Na tmavé trávě je vidět nejhůř, na cestě dobře. |
+| Podoba broučků | Chroust a tmavý brouk mají stejný tvar, liší se jen barvou. Na tlačítku je pro všechny druhy modrý roháček. |
+| Brouček u kamene | Vedle kamene je při honičce na tlačítku strkání kamene, ne brouček. Je to podle zadání, dítě to ale může zmást. |
+
+**Noc, spánek a hlad**
+
+| Co | Poznámka |
+|---|---|
+| Hlad a noc beze slov | Že je kuřátko hladové a že se večer spát nemusí, se bez čtení pozná jen nepřímo. Měsíc nad hlavou má za šera jen při zívnutí, trvale jen unavené kuřátko. |
+| Spánek na leknínu a při honičce | Unavené kuřátko v noci usne, když zůstane stát, i na leknínu (v lehčí hře po písničce) a při honičce s medvědem. Obojí bez újmy. |
+| Zívnutí po návratu z menu | Kdo za šera odejde na úvodní obrazovku a vrátí se, tomu kuřátko zívne znovu. |
+| Rychlé svítání | Kdo usne už za šera, tomu se rozední asi za 0,4 vteřiny. |
+| Spánek bez jídla bere energii | Kdo ten den nic nesnědl, vstane i z postele s 30 % energie, i když šel spát skoro plný. Platí tak H41, jde to ale proti H620, že nic netrestá. Návrh: spánek v posteli energii nikdy nesníží (`core/energy.gd`, `rest()`). Čeká na zadavatele. |
+| Denní čas se neukládá | Po každém spuštění hry je ráno téhož dne. Kdo hraje méně než 7 minut, noc nikdy neuvidí. Bylo to tak i dřív. |
+| Pípnutí po příchodu domů | Hned po příchodu s druhým kuřátkem odpoví jen vlk, kuřátko se zrovna raduje. Jindy odpovídá. |
+| Osvobození myšky | Samo se neukládá (chybí v `milestones` v `core/web_level.gd`). Kdo hru zavře dřív, než mu myška dá klíč, stříhá pavučinu znovu. Bylo to tak i v 0.2.0. |
+
+**Zvuky, které nikdo neposlouchal**
+
+Šustění trsu, odloupnutí kůry, brouček, mávnutí, sebrání pírka a zívnutí. Poslechnout je i na telefonu.
+
+**Kód a testy**
+
+| Co | Poznámka |
+|---|---|
+| Robot a kmeny | `StoryBot._eat()` neumí jíst u kmene a pařezu, chce dojít na 0,45 m od středu a ten je v překážce. Když je kmen nejbližší jídlo, vzdá se. Hráč z kmene jí normálně. |
+| Robot a přechod mapy | Když `StoryBot` k přechodu doletí, `go_to()` spotřebuje ve vzduchu všechny pokusy a vzdá se. Hra po dopadu přejde normálně. |
+| Komentář u `EMPTY_SPEED` | V `core/tuning.gd` je „kolikrát pomaleji chodí“, číslo je ale násobek rychlosti (0,5 = polovina). |
+| Mez u starých her | `LONGEST` v `tests/old_saves_suite.gd` je 4000 vteřin, hry přitom končí do 450. Uváznutí, které spraví až noc, tak projde. Stačilo by 1500. |
+| Tlačítko na broučka | `spec_067_test.gd` zkouší chycení hlavním tlačítkem jen na louce. |
+| Co záznamy nehlídají | V `tests/records/` jsou broučci vypnutí a není v nich duhová žížalka z trsu, kmeny, druhé pírko ani spánek u pavouka v těžší hře. Mají jen vlastní testy. |
 
 ## Do verze 1.0
 
 | Co | Poznámka |
 |---|---|
-| Ostatní ve 3D | Ve 3D jsou kuřátka, veverka, vlk, medvěd, máma, myška a pavouk. Malované zůstávají žába, stromy a domeček (T14). |
+| Ostatní ve 3D | Ve 3D jsou kuřátka, veverka, vlk, medvěd, máma, myška, pavouk a broučci. Malované zůstávají žába, stromy a domeček (T14). |
 | Cíp křídla | Při mávání vyjede kuřátkům z pravého křídla tenký cíp, chyba je ve společném těle. |
 | Velikost pavouka | Je asi třikrát širší než kuřátko. Teď se nemění, příště posoudit. |
 | Vyzkoušet levely 3 a 4 | Oba jsou ve hře celé a čekají na zadavatele, stav částí je v [level-3.md](level-3.md) a [level-4.md](level-4.md). |
@@ -120,8 +176,8 @@ Celý postup a seznam úkolů je v [release-google-play.md](release-google-play.
 | Projít licence | Rozhodnout, jestli grafika, zvuky a příběh zůstanou pod GPL jako kód (T18), nebo dostanou přísnější licenci. Změna platí jen pro nové verze, už zveřejněné zůstanou pod GPL. |
 | Uvést cizí autory ve hře | Hra pro Linux má texty licencí a [autory](../CREDITS.md) v balíčku vedle sebe. V APK jsou uvnitř, hráč se k nim ale nedostane, zatím na ně odkazuje jen popis vydání. Závěrečné titulky autory jmenují, licence v nich nejsou. Zbývá obrazovka s autory a licencemi přímo ve hře. |
 | Odchod z hry při načítání mapy | Kdo na Androidu přepnul do jiné aplikace zrovna ve chvíli, kdy se stavěla mapa, a hned se vrátil, uviděl černou obrazovku. Spravil ji další odchod a návrat, hra běžela dál. Zjištěno jen v emulátoru, kde stavba mapy trvala přes 10 s v jednom kuse. Od 0.2.0 se staví po krátkých kusech a hra mezi nimi na odchod i návrat odpoví (T70). V emulátoru ani na telefonu to po změně nikdo nezkoušel: ověřit a řádek smazat, nebo opravit. |
-| Plynulost na telefonu | Oprava trávy (T26) kreslí rostliny dvakrát. Na telefonu zkusit louku a jezero, hlavně na starším. Kdyby se hra cukala, změřit, a teprve potom zjednodušovat. Nový vzhled krajiny (H360) přidal práci grafice a na telefonu měřený není (T37). Na notebooku nejvíc ušetří vypnuté vyhlazování hran (MSAA, asi polovinu práce karty), potom kreslení světa na 75 % rozlišení (asi čtvrtinu) a půlka trávy. Dál jde ubrat druhá vrstva vlnek na vodě a stíny mraků v `ground.gdshader`, potom stíny stromů, kytky navíc (`Meadow.STRAYS`, `HEM_TUFTS`) a pyl. |
-| Zkouška na telefonu s dítětem | Verzi 0.1.2 děti na telefonu hrály a jejich připomínky vyřešila 0.2.0 (H543 až H548). Nové ovládání ťuknutím, velikost tlačítek a stopy na telefonu ještě nikdo nezkoušel. |
+| Plynulost na telefonu | Oprava trávy (T26) kreslí rostliny dvakrát. Na telefonu zkusit louku a jezero, hlavně na starším. Kdyby se hra cukala, změřit, a teprve potom zjednodušovat. Nový vzhled krajiny (H360) přidal práci grafice a na telefonu měřený není (T37). Na notebooku nejvíc ušetří vypnuté vyhlazování hran (MSAA, asi polovinu práce karty), potom kreslení světa na 75 % rozlišení (asi čtvrtinu) a půlka trávy. Dál jde ubrat druhá vrstva vlnek na vodě a stíny mraků v `ground.gdshader`, potom stíny stromů, kytky navíc (`Meadow.STRAYS`, `HEM_TUFTS`) a pyl. Z 0.3.0 změřit noc na louce u lucerny, šero na všech mapách a medvědí les s broučkem i při honičce. |
+| Zkouška na telefonu s dítětem | Verzi 0.1.2 děti na telefonu hrály a jejich připomínky vyřešila 0.2.0 (H543 až H548). Nové ovládání ťuknutím, velikost tlačítek a stopy na telefonu ještě nikdo nezkoušel, ani mávnutí, honění broučka a tmavší noc z 0.3.0. Co u dětí sledovat, je v [roadmap.md](roadmap.md#030-sytá-louka-a-první-mávnutí). |
 
 ## Další verze
 

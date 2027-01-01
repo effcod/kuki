@@ -5,7 +5,7 @@ extends GdUnitTestSuite
 const TICK := GameFixture.TICK
 const DEN := Vector2(0, -1.3)
 const HIVE := Vector2(12.2, 6.0)
-const TIRED := 0.03
+const TIRED := 0.0
 const DUSK := 0.75
 
 var _game: Game

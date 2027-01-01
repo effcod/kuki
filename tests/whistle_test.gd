@@ -16,7 +16,12 @@ func before_test() -> void:
 	GameFixture.keep_assets()
 	_game = _main.game
 	_seen.clear()
-	_game.happened.connect(func(event: WorldEvent) -> void: _seen.append(event.kind))
+	# Trsy s žížalkou se vrtí samy od sebe.
+	_game.happened.connect(
+		func(event: WorldEvent) -> void:
+			if event.kind != &"tuft_wiggled":
+				_seen.append(event.kind)
+	)
 	await await_idle_frame()
 
 
@@ -72,8 +77,7 @@ func test_whistle_is_heard_only_when_the_chick_has_it_and_is_awake() -> void:
 	_game.chick.things.append(&"whistle")
 	_game.whistle()
 	assert_array(_seen).is_equal([&"whistled"])
-	_game.clock.time = DayClock.NIGHT
-	_game.tick(GameFixture.TICK)
+	GameFixture.fall_asleep(_game)
 	assert_bool(_game.is_sleeping()).is_true()
 	_game.whistle()
 	assert_array(_seen).is_equal([&"whistled"])

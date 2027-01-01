@@ -5,6 +5,7 @@ const CHICKS: Array[StringName] = [&"red", &"rainbow"]
 const BY_POND := Vector2(-4.6, 5.4)
 ## Kdy je šero a měsíček jindy zve do postele.
 const DUSK := 0.7
+const ENERGY: Dictionary[StringName, float] = {&"": 1.0, &"worm": 0.05, &"sleep": 0.15}
 
 var _main: Main
 var _level: ForestLevel
@@ -65,12 +66,13 @@ func _shown() -> Array[StringName]:
 
 func test_only_the_row_of_fish_is_above_a_fishing_chick() -> void:
 	for id in CHICKS:
-		# Hlad i večer jindy mají nad kuřátkem svoji bublinu.
+		# Hlad i únava večer jindy mají nad kuřátkem svoji bublinu.
 		for trouble: StringName in [&"", &"worm", &"sleep"]:
 			_open(id)
-			_main.game.chick.energy.value = 0.05 if trouble == &"worm" else 1.0
+			_main.game.chick.energy.value = ENERGY[trouble]
 			_main.game.clock.time = DUSK if trouble == &"sleep" else 0.3
-			_step(0.2)
+			# Žížalka se ukáže jen na chvíli, měsíček až po ní.
+			_step(Hunger.SHOWN_SECONDS + 0.5 if trouble == &"sleep" else 0.2)
 			var before: Array[StringName] = [trouble]
 			assert_array(_shown()).is_equal(before if trouble else [] as Array[StringName])
 			_main.game.act()

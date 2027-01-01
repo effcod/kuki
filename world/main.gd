@@ -38,6 +38,7 @@ const AGAIN_NEAR := 50.0
 const MENU := "res://world/choose.tscn"
 ## Barva hrudek, které odlétnou od hlíny.
 const EARTH := Color("7a5233")
+const BARK := Color("8a6a48")
 
 const CHICK := "res://content/chicks/%s/chick.tres"
 ## Každé kuřátko má svou uloženou hru, výběr druhého tak nic nepřepíše.
@@ -460,14 +461,19 @@ func _show_event(event: WorldEvent) -> void:
 			_meadow.scatter_dirt(event.position + Vector2(0, 0.3), Color("7cc8ee"))
 		&"web_cut", &"mouse_freed":
 			_meadow.scatter_dirt(event.target, Color("eef4ee"))
-		&"grass_cut", &"grass_opened", &"nest_shown":
+		&"grass_cut", &"grass_opened", &"nest_shown", &"tuft_raked":
 			_meadow.scatter_dirt(event.target, Color("7fae3e"))
 		&"sickle_broke":
 			_meadow.drop_sickle(event.position)
 		&"stone_rolled", &"log_dragged", &"log_slid", &"rock_rolled", &"rock_empty":
 			_meadow.scatter_dirt(event.target, EARTH)
-		&"rainbow_worm_found":
+		&"bark_peeled":
+			_meadow.scatter_dirt(event.target + Meadow.BEFORE_LOG, BARK)
+		&"rainbow_worm_found", Beetle.EATEN:
 			_meadow.scatter_dirt(event.target, EARTH)
+			# Tu pod kamenem ukazuje RockView.
+			if game.level.food.is_at(event.target):
+				_meadow.show_worm(event.target, "animals/rainbow_worm")
 		&"worm_found":
 			_meadow.scatter_dirt(event.target, EARTH)
 			_meadow.show_worm(event.target)
@@ -481,6 +487,10 @@ func _show_event(event: WorldEvent) -> void:
 			_chick.blow()
 		Advice.SHOWN, Advice.THROWN:
 			_show_way(event)
+		&"flapped":
+			_chick.flap()
+		WhiteFeather.FOUND:
+			_hud.feathers.arrive(_camera.unproject_position(_story.white_feather_at()))
 		&"peeped":
 			_chick.reply()
 			_chick.sing()

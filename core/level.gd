@@ -32,15 +32,23 @@ var dangers: Array[ObstacleData] = []
 var companions: Array[Character] = []
 ## Vlk je na mapě s kuřátkem. Nastavuje Game.
 var is_wolf_here: bool = false
+## Broučci, kteří jsou zrovna venku. Nastavuje Game.
+var beetles: Array[Character] = []
 ## Tlačítka, která mají pulzovat, protože jedno z nich hráč teď potřebuje: whistle, jump.
 var hints: Array[StringName] = []
 ## Kam kuřátko z tohohle místa vyskočí, když ne na leknín. INF znamená obyčejný skok.
 var hop_to: Vector2 = Vector2.INF
 ## Události, po kterých hra uloží postup: milníky příběhu (H20, H22). Kameny jsou všude, zbytek
 ## přidá level.
-var milestones: Array[StringName] = [&"rock_rolled", &"rock_empty", &"rainbow_worm_found"]
+var milestones: Array[StringName] = [
+	&"rock_rolled", &"rock_empty", &"rainbow_worm_found", WhiteFeather.FOUND
+]
 ## Události, které kuřátku vezmou srdíčko, a jak daleko od svého místa ho v metrech odhodí.
 var hits: Dictionary[StringName, float] = {}
+## Leží na mapě ještě bílé pírko?
+var offers_white_feather: bool:
+	get:
+		return WhiteFeather.is_there(map, _chick)
 ## Jestli kuřátko po ztrátě všech srdíček začíná level znovu až další ráno.
 var restarts_in_the_morning: bool = true
 ## Srdíčka kuřátka. Příběh podle nich pozná, že přišlo o poslední.
@@ -60,6 +68,9 @@ var replies: Array[WorldEvent]:
 ## Pípat jde kdykoli, jen ne při ději, který vede hra, při honičce, a dokud žába zpívá.
 var allows_peep: bool:
 	get = _allows_peep
+## Broučci se před dějem, který vede hra, a před honičkou schovají.
+var allows_beetles: bool:
+	get = _allows_beetles
 ## Rada, kam dál, počká, když kuřátku jde o srdíčka, viz Advice.
 var allows_advice: bool:
 	get = _allows_advice
@@ -83,6 +94,8 @@ var is_at_bed: bool:
 var beds: Array[Vector2] = []
 ## Kameny, které jdou odvalit.
 var rocks: WormRocks
+## Trsy trávy se žížalkou.
+var food: Tufts
 var _chick: Character
 var _walkable: Walkable
 var _grass: Array[ObstacleData] = []
@@ -99,15 +112,18 @@ func _init(map_data: MapData, chick: Character) -> void:
 	_walkable = Walkable.new(map)
 	song = FrogSong.new(map, chick.rules)
 	_random.randomize()
+	food = Tufts.new(map, chick, _random)
 	for gate in map.gates:
 		if gate.is_overgrown:
 			_grass.append(ObstacleData.create(&"tall_grass", gate.place, gate.reach))
 
 
-func start_day() -> void:
+## Začal nový den. Kdo ho nezaspal, nemá has_slept a zvířata mu zůstanou tam, kde jsou.
+func start_day(_has_slept: bool = true) -> void:
 	worms.clear()
 	for _i in map.soils.size():
 		worms.append(_random.randi_range(1, MOST_WORMS))
+	food.grow()
 
 
 ## Co se na mapě stalo, zatímco na ní kuřátko je a nespí.
@@ -127,7 +143,9 @@ func offer() -> StringName:
 	# Žížalku pod kamenem vyhrabe a sní stejně jako obyčejnou.
 	if rocks.worm_here() >= 0:
 		return &"dig"
-	return &"push" if rocks.rock_here() >= 0 else &""
+	if rocks.rock_here() >= 0:
+		return &"push"
+	return &"dig" if food.here() else &""
 
 
 ## Hráč ťuknul, zatímco kuřátko něco dělá. Vrátí, jestli ťuknutí k činnosti patřilo.
@@ -146,6 +164,8 @@ func begin(what: StringName) -> Intent:
 			return Intent.new(&"push", ACT_PRIORITY, PUSH_SECONDS)
 		&"dig" when rocks.worm_here() >= 0:
 			_chick.look_at(rocks.rocks[rocks.worm_here()].worm)
+		&"dig" when food.here():
+			_chick.look_at(food.here().position)
 	return null
 
 
@@ -160,6 +180,8 @@ func finish(what: StringName) -> Array[WorldEvent]:
 			return [_push_rock()]
 		&"dig" when rocks.worm_here() >= 0:
 			return [rocks.eat(rocks.worm_here())]
+		&"dig" when food.here():
+			return [food.dig()]
 	return []
 
 
@@ -247,6 +269,10 @@ func _replies() -> Array[WorldEvent]:
 
 func _allows_peep() -> bool:
 	return not is_leading and not is_alarmed and not song.is_on()
+
+
+func _allows_beetles() -> bool:
+	return not is_leading and not is_alarmed
 
 
 func _allows_advice() -> bool:

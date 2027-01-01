@@ -156,8 +156,9 @@ func test_bitten_chick_cries_and_no_bubble_covers_the_wolf() -> void:
 			_open(id)
 			_show_map(&"wolf_forest", Vector2(2.4, 1.2))
 			var chick := _main.game.chick
-			# Jednou by svítila žížalka, podruhé měsíček.
-			chick.energy.value = 0.9 if last else 0.25
+			# Jednou by svítila žížalka, podruhé měsíček: o jídlo si unavené kuřátko už řeklo.
+			chick.energy.value = 0.15 if last else 0.2
+			chick.hunger.level = 1 if last else 0
 			_main.game.clock.time = DayClock.DUSK + 0.02
 			chick.hearts.value = 1 if last else 3
 			_step()

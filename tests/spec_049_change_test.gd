@@ -36,8 +36,7 @@ func test_hit_sleep_and_another_map_end_the_walk() -> void:
 	assert_bool(_game.go(TapGoal.new(_game.map.door))).is_false()
 	_open(&"meadow")
 	_go(_game.map.door + Vector2(3.0, 1.0))
-	_game.chick.energy.value = 0.0
-	GameFixture.run(_game, 0.2)
+	GameFixture.fall_asleep(_game)
 	assert_bool(_game.is_sleeping()).is_true()
 	assert_bool(_game.is_going).is_false()
 	assert_bool(_game.go(TapGoal.new(_game.map.door))).is_false()

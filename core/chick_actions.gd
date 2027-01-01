@@ -10,9 +10,6 @@ const DIG_SECONDS := 0.9
 const DIG_REACH := 0.55
 ## O kolik dál od hlíny hrabání zmizí, než kde se objevilo. Na okraji by jinak problikávalo.
 const DIG_STAYS := 0.25
-const WORM_ENERGY := 0.33
-const JUMP_ENERGY := 0.01
-const FLIGHT_ENERGY := 0.03
 ## Pohlazení přidá energii jen několikrát za den, radost má kuřátko pokaždé.
 const PET_ENERGY := 0.05
 const PETS_A_DAY := 3
@@ -21,6 +18,8 @@ const REMEMBERS_PRESS := 1.2
 const JUMP := &"jump"
 const WHISTLE := &"whistle"
 
+## Brouček, kterého hráč zrovna chytá tlačítkem. Sní ho Beetle, Game to potom smaže.
+var grabbed: Character
 var _chick: Character
 var _walk: ChickWalk
 var _night: Night
@@ -48,8 +47,12 @@ func offer(level: Level) -> StringName:
 	if _night.is_offered(level):
 		return &"sleep"
 	var offered := level.offer()
-	if not offered.is_empty():
+	# Trs počká, brouček by utekl.
+	var is_by_tuft := offered == &"dig" and level.food.here() != null
+	if not offered.is_empty() and not (is_by_tuft and _beetle_here(level)):
 		return offered
+	if _beetle_here(level):
+		return Beetle.OFFER
 	return &"dig" if _soil_at(level, _dig_spot(level)) >= 0 else &""
 
 
@@ -73,21 +76,39 @@ func act(level: Level) -> void:
 	if what == &"sleep":
 		_night.fall_asleep(level, true)
 		return
+	if what == Beetle.OFFER:
+		grabbed = _beetle_here(level)
+		return
 	var intent := level.begin(what)
 	_chick.brain.start(intent if intent else Intent.new(&"dig", Level.ACT_PRIORITY, DIG_SECONDS))
 
 
-## Z místa vyskočí, z rozběhu kousek popoletí. Na leknín doskočí přesně.
+## Z místa vyskočí, z rozběhu kousek popoletí. Na leknín doskočí přesně. Za letu mávne křídly.
 func jump(level: Level) -> void:
+	if _chick.leap.flying:
+		_flap()
+		return
 	var is_carried_away := level.map.has_current and _walk.is_in_water()
 	if _chick.brain.is_holding() and not _chick.leap.is_airborne() and not is_carried_away:
 		_remember_press(JUMP)
-	if is_carried_away or _chick.brain.is_holding() or not _chick.leap.start(_walk.will_fly()):
+	if is_carried_away or _chick.brain.is_holding() or not _takes_off():
 		return
 	_walk.aim()
-	_chick.energy.spend(FLIGHT_ENERGY if _chick.leap.flying else JUMP_ENERGY)
+	_chick.energy.spend(Tuning.FLIGHT_ENERGY if _chick.leap.flying else Tuning.JUMP_ENERGY)
 	var kind := &"took_off" if _chick.leap.flying else &"jumped"
 	happened.emit(WorldEvent.new(kind, _chick.position))
+
+
+func _takes_off() -> bool:
+	return _chick.leap.start(_walk.will_fly(), _night.is_night())
+
+
+## Kdo nemá bílé pírko nebo už v tomhle letu mávl tolikrát, kolik jich má, letí dál beze změny.
+func _flap() -> void:
+	if _chick.leap.flap(_chick.data.walk_speed * Leap.FLIGHT_SPEED, _night.is_night()):
+		_chick.energy.spend(Tuning.FLAP_ENERGY)
+		_chick.remember(WhiteFeather.FLAPPED)
+		happened.emit(WorldEvent.new(&"flapped", _chick.position))
 
 
 func pet() -> void:
@@ -140,6 +161,14 @@ func take_press(delta: float, level: Level) -> StringName:
 	return &"" if _pressed_left <= 0.0 or level.is_alarmed else what
 
 
+## Brouček, kterého kuřátko chytí tlačítkem, jinak null.
+func _beetle_here(level: Level) -> Character:
+	for beetle in level.beetles:
+		if beetle.position.distance_to(_chick.position) <= Beetle.CATCH_WITHIN:
+			return beetle
+	return null
+
+
 ## Hráč zmáčkl, co se mu nabízí, jen kuřátko ještě něco dodělává. Provede se to hned potom.
 func _remember_press(what: StringName) -> void:
 	_pressed = what
@@ -147,21 +176,27 @@ func _remember_press(what: StringName) -> void:
 
 
 func _finish_dig(level: Level) -> Array[WorldEvent]:
-	_chick.energy.spend(_chick.data.energy_per_dig)
-	# Mapa může mít k hrabání něco vlastního, třeba listí v dutém kmeni.
+	_chick.energy.spend(Tuning.DIG_ENERGY)
+	# Mapa může mít k hrabání něco vlastního, trs trávy nebo listí v dutém kmeni.
 	var raked := level.finish(&"dig")
 	# Snědená duhová žížalka se s ohlášením hned ukládá, hra o jídle proto musí vědět dřív.
 	_night.has_eaten = _night.has_eaten or _chick.energy.is_rainbow
 	if not raked.is_empty():
+		if raked[0].kind == &"worm_found":
+			_eat_worm()
 		return raked
 	var spot := _dig_spot(level)
 	var soil := _soil_at(level, spot)
 	if soil < 0 or level.worms[soil] == 0:
 		return [WorldEvent.new(&"nothing_found", _chick.position, 0.0, spot)]
 	level.worms[soil] -= 1
-	_night.has_eaten = true
-	_chick.energy.gain(WORM_ENERGY)
+	_eat_worm()
 	return [WorldEvent.new(&"worm_found", _chick.position, 0.0, spot)]
+
+
+func _eat_worm() -> void:
+	_night.has_eaten = true
+	_chick.energy.gain(Tuning.WORM_ENERGY)
 
 
 ## Hrabe před sebe. Když stojí na kypré půdě zády k ní, hrabe pod sebou, a kdo od ní kousek

@@ -17,8 +17,8 @@ Kdo jen stojí nebo bloudí, dostane do 35 vteřin radu, co a kde má dělat dá
 | hráč se při radě rozejde, skočí nebo něco zmáčkne | kuřátko hned poslechne a přestane ukazovat; stopy dosvítí a kdo jde po nich nebo kousek vedle, má před sebou pořád další |
 | kuřátko při radě už jde | jde dál stejně rychle, jen má bublinu; ukáže, až se zastaví |
 | u kuřátka při radě spadne žalud, pípne myška, zakňučí vlk nebo veverka na něco ukáže | v bublině zůstane, co udělat; přebije ho jen nebezpečí a to, co udělá hráč |
-| kuřátko má energii pod 10 % | v bublině je žížalka a rada vede k nejbližšímu záhonu, kde ještě nějaká je, i za šera; veverka nehází a po jídle stopy zmizí (H454). Vede tam jen tehdy, když cesta není delší než polovina té, na kterou mu stačí síly: při 10 % asi 19 m, v těžší hře 16 m |
-| kuřátko má energii pod 10 % a k žádné žížalce se na mapě nedojde, nebo je moc daleko | radí se příběh, za šera postel; v bublině je totéž co na konci stop, dokud vedou, i když kuřátko při radě vykročí, a potom zase žížalka |
+| kuřátko má energii pod 10 % | v bublině je žížalka a rada vede k nejbližšímu záhonu, kde ještě nějaká je, i za šera; veverka nehází a po jídle stopy zmizí (H454). Jak je záhon daleko, nerozhoduje, bez energie tam kuřátko dojde taky (H661). |
+| kuřátko má energii pod 10 % a k žádné žížalce se na mapě nedojde | radí se příběh, za šera postel; v bublině je totéž co na konci stop, dokud vedou, i když kuřátko při radě vykročí, a potom zase žížalka |
 | kuřátko dojde po stopách na jejich konec, i o 30 cm dřív | tlačítko tam nabízí to, co je v bublině |
 | kuřátko je skoro u cíle, ale tlačítko ještě nemá | vede ho aspoň jedna stopa; když je cesta kratší než 4,6 m, stopy kuřátko obejdou a kreslí se přes všechno, za jeho tělem a bublinou by nebyly vidět |
 | rada už padla a hráč krok neudělal | další přijde nejdřív za 30 vteřin |
@@ -33,8 +33,9 @@ Kdo jen stojí nebo bloudí, dostane do 35 vteřin radu, co a kde má dělat dá
 | hráč krok udělá, i jen jeho část (jedna voda, jedno strčení, jeden leknín) | stopy i oříšek zmizí a čeká se znovu od nuly |
 | hráč píská, skáče, chodí mezi dvěma mapami tam a zpátky nebo po špatném leknínu opakuje kus sloky | není to postup, čekání běží dál; poprvé na nové mapě postup je |
 | oříšek leží u cíle | nikomu nepřekáží, sebrat nejde a do oříšků pro veverku se nepočítá; leží, dokud hráč krok neudělá nebo neodejde z mapy |
-| je šero, na mapě je domeček nebo odkryté hnízdo a kuřátko si tam může hned lehnout | rada vede do postele místo k příběhu (výjimka, H470), veverka při tom nehází |
-| je šero, ale postel na mapě není, je za jezerem, kuřátko stojí na leknínu, nebo se v ní vzbudilo a celý den nevyšlo | radí se příběh jako ve dne |
+| je šero nebo noc, kuřátko má energii pod 20 %, na mapě je domeček nebo odkryté hnízdo a může si tam hned lehnout | rada vede do postele místo k příběhu (výjimka, H470 a H665), veverka při tom nehází; když se mezitím nají nebo se rozední, rada skončí |
+| je šero nebo noc a kuřátko má energie víc | radí se příběh jako ve dne ([061](061-night-without-sleep.md)) |
+| je šero, kuřátko je unavené, ale postel na mapě není, je za jezerem, kuřátko stojí na leknínu, nebo se v ní vzbudilo a celý den nevyšlo | radí se příběh jako ve dne |
 | příběh pokračuje na jiné mapě | rada vede k přechodu; kdo nemá klíč, jde zpátky za myškou, po závěru se jde domů ke schránce |
 | cesta vede přes jezero nebo k písničce | stopy vedou po suchu na břeh a odtud z leknínu na leknín, jen po těch, co drží nad vodou |
 | v cestě leží medvěd, hladový vlk nebo pavouk | stopy je obejdou; kdo už u nich stojí, toho vedou od nich |

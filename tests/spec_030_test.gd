@@ -121,18 +121,17 @@ func test_frog_shows_the_leaf_to_maja_sooner_than_to_juli() -> void:
 			assert_int(_song().hint()).is_equal(_game.map.songs[verse][1])
 
 
-func test_hunger_reminds_maja_at_fifty_and_juli_only_at_thirty_percent() -> void:
+func test_hunger_is_the_same_in_both_difficulties() -> void:
 	for id in CHICKS:
 		_open(id)
-		for energy: float in [0.51, 0.49, 0.31]:
+		for energy: float in [0.3, 0.26, 0.24, 0.11]:
 			_game.chick.energy.value = energy
 			_game.tick(TICK)
-			var is_called := id == MAJA and energy < 0.5
-			assert_bool(_game.chick.hunger.is_calling()).is_equal(is_called)
+			assert_bool(_game.chick.hunger.is_calling()).is_equal(energy < 0.25)
 		GameFixture.run(_game, 6.0)
 		assert_bool(_game.chick.hunger.is_calling()).is_false()
-		# Pod 30 % obě blikají, pod 10 % obě pískají.
-		_game.chick.energy.value = 0.29
+		# Pod 10 % obě blikají, bez energie obě pískají.
+		_game.chick.energy.value = 0.09
 		var icons: Array[StringName] = []
 		for _i in 60:
 			_game.tick(TICK)
@@ -140,7 +139,7 @@ func test_hunger_reminds_maja_at_fifty_and_juli_only_at_thirty_percent() -> void
 				icons.append(_game.chick.hunger.icon())
 		assert_array(icons).contains_exactly_in_any_order([&"worm", &""])
 		assert_array(_seen).not_contains([&"hungry"])
-		_game.chick.energy.value = 0.09
+		_game.chick.energy.value = 0.0
 		_game.tick(TICK)
 		assert_array(_seen).contains([&"hungry"])
 
@@ -213,8 +212,7 @@ func test_chick_that_slept_by_the_wolf_has_time_to_leave_in_the_morning() -> voi
 	for id in CHICKS:
 		_open(id, &"wolf_forest")
 		_stand_by_wolf(1.6)
-		_game.clock.time = DayClock.NIGHT
-		_game.tick(TICK)
+		_game._night.fall_asleep(_game.level, false)
 		assert_bool(_game.is_sleeping()).is_true()
 		while _game.is_sleeping():
 			_game.tick(TICK)
@@ -289,13 +287,13 @@ func test_juli_has_less_time_to_tap_when_the_fish_bites() -> void:
 
 
 func test_walking_tires_juli_a_fifth_more() -> void:
-	var spent: Dictionary[StringName, float] = {JULI: 0.028, MAJA: 0.0233}
+	var spent: Dictionary[StringName, float] = {JULI: 0.00936, MAJA: 0.0078}
 	for id in CHICKS:
 		_open(id)
 		_game.chick.position = Vector2(-4, 1.2)
 		for i in 150:
 			_game.tick(TICK, Vector2.RIGHT if i % 30 < 15 else Vector2.LEFT)
-		assert_float(1.0 - _game.chick.energy.value).is_equal_approx(spent[id], 0.0005)
+		assert_float(1.0 - _game.chick.energy.value).is_equal_approx(spent[id], 0.0002)
 
 
 ## Pohladí a počká, až se kuřátko doraduje. Vrátí, kolik energie tím přibylo.
@@ -335,7 +333,7 @@ func test_petting_helps_again_every_morning_wherever_the_chick_slept() -> void:
 			for _i in 4:
 				_pet()
 			_game.chick.position = GameFixture.nest(_game) if sleeps_at_home else _game.map.door
-			_game.clock.time = DayClock.NIGHT
+			GameFixture.fall_asleep(_game)
 			GameFixture.run(_game, Game.SLEEP_SECONDS + 0.5)
 			assert_int(_game.clock.day).is_equal(2)
 			_game.chick.energy.value = 0.2

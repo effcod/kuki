@@ -30,6 +30,8 @@ func test_clumsy_players_never_lose_a_verse_or_end_ashore() -> void:
 				LakeMoves.start(bot, 3, 1)
 			if i == 20 and number % 7 == 0:
 				bot.game.clock.time = DayClock.NIGHT
+				bot.game.chick.energy.value = StoryBot.TIRED
+				bot.wait(Night.DOZES_AFTER + 0.5)
 		falls += watch.falls_from_pads
 		assert_str(watch.trouble).is_empty()
 		assert_str(bot.trouble).is_empty()

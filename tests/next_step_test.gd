@@ -225,11 +225,33 @@ func test_dusk_leads_to_bed_where_there_is_one() -> void:
 	assert_object(NextStep.bed(_game.level, _game.chick)).is_null()
 
 
+## Spát se nemusí: kdo v noci neusne, toho rada vede příběhem, i když stojí vedle domečku.
+func test_advice_for_a_rested_chick_is_the_story_even_at_night() -> void:
+	_game.chick.position = Vector2(2, 0.5)
+	for time: float in [DayClock.DUSK, DayClock.NIGHT]:
+		_game.clock.time = time
+		_game.chick.energy.value = 0.21
+		assert_vector(_advise()[-1]).is_not_equal(_game.map.nest())
+		assert_str(String(_game.advice.step.kind)).is_equal("water")
+
+
+func test_advice_to_go_to_bed_ends_when_the_chick_eats() -> void:
+	_game.chick.position = Vector2(2, 0.5)
+	_game.clock.time = DayClock.DUSK
+	_game.chick.energy.value = 0.19
+	_advise()
+	assert_str(String(_game.advice.step.kind)).is_equal("bed")
+	_game.chick.energy.value = 0.8
+	_game.tick(GameFixture.TICK)
+	assert_object(_game.advice.step).is_null()
+
+
 func test_advice_at_dusk_is_bed_and_the_squirrel_does_not_throw() -> void:
 	var heard: Array[WorldEvent] = []
 	_game.happened.connect(func(event: WorldEvent) -> void: heard.append(event))
 	_game.chick.position = Vector2(2, 0.5)
 	_game.clock.time = DayClock.DUSK
+	_game.chick.energy.value = 0.19
 	GameFixture.run(_game, 32.0)
 	var shown: Array[WorldEvent] = heard.filter(
 		func(event: WorldEvent) -> bool: return event.kind in [Advice.SHOWN, Advice.THROWN]

@@ -19,6 +19,11 @@ static func _static_init() -> void:
 	Passage.is_instant = true
 	speak(Texts.CZECH)
 	Game.rocks_dice = func() -> int: return ROCKS_SEED
+	# Kuřátko by na náhodného broučka šláplo a mělo jinou energii. Zkouší je spec_067_test.gd.
+	Game.beetles_on_map = 0
+	# Duhová žížalka dá víc energie a den ji nebere. Zkouší ji spec_063_test.gd.
+	FoodSpot.rainbow_dice = func() -> float: return 1.0
+	WormRocks.returns_dice = func() -> float: return 1.0
 	Main.folder = "user://test_%d" % OS.get_process_id()
 	DirAccess.make_dir_absolute(Main.folder)
 
@@ -215,21 +220,14 @@ static func is_friend_well_placed(game: Game) -> bool:
 	return Walkable.new(game.map).is_free(friend.position, 0.38, walls, flies)
 
 
-## Vezme dřívko zpod odvaleného kamene a donese ho veverce ke stromu.
-static func bring_stick(game: Game) -> void:
-	game.meadow.stone_quest.tries = StoneQuest.NEEDED
-	game.meadow.stone.position = game.map.stone + Vector2(0, -1.1)
-	game.meadow.stick.is_free = true
-	walk_to(game, game.meadow.stick.position)
-	game.act()
-	run(game, MeadowLevel.TAKE_SECONDS + 0.1)
-	walk_to(game, game.map.gift + Vector2(0, 0.6))
-	for _i in 600:
-		if game.context() == &"give":
-			break
+## Kuřátko usne samo, kde zrovna stojí: je noc a je unavené.
+static func fall_asleep(game: Game) -> void:
+	game.clock.time = maxf(game.clock.time, DayClock.NIGHT)
+	game.chick.energy.value = 0.1
+	for _i in ceili(10.0 / TICK):
 		game.tick(TICK)
-	game.act()
-	run(game, MeadowLevel.GIVE_SECONDS + 0.1)
+		if game.is_sleeping():
+			return
 
 
 static func run(game: Game, seconds: float, wanted: Vector2 = Vector2.ZERO) -> void:

@@ -114,6 +114,9 @@ func _check_places(map: MapData, rock: RockData, at: Vector2, message: String) -
 	for soil in map.soils:
 		var gap := at.distance_to(Vector2(soil.x, soil.y)) - soil.z - rock.radius
 		assert_float(gap).override_failure_message(message).is_greater(PASSAGE)
+	for tuft in map.tufts:
+		var gap := at.distance_to(tuft) - FoodSpot.RADIUS - rock.radius
+		assert_float(gap).override_failure_message(message).is_greater(0.0)
 	for thing in map.scenery:
 		if thing.picture in Picture.LYING:
 			var gap := at.distance_to(thing.position) - thing.width / 2.0
@@ -271,13 +274,13 @@ func _goals(map: StringName) -> Array[Vector2]:
 			# První bod trasy je pod pavučinou, kde visí myška.
 		&"wolf_forest":
 			goals.append_array([at[&"bush"] + Vector2(0, 1.6), at[&"branch"], at[&"forest"]])
-			goals.append_array([at[&"pond"] + Vector2(0, -2.8), data.soil_center(0)])
+			goals.append_array([at[&"pond"] + Vector2(0, -2.8), data.tufts[0]])
 			goals.append_array([at[&"thicket"] + Vector2(0, 1), at[&"wolf"] + Vector2(0, 2.6)])
 			goals.append(at[&"wolf"] + Vector2(0, -2.6))
 		&"bear_forest":
 			goals.append_array([at[&"feather"] + Vector2(0, 1.5), at[&"log"] + Vector2(0, 1.25)])
 			goals.append_array([at[&"hive"], at[&"bear_exit"], at[&"wolf_from"]])
-			goals.append(data.soil_center(0))
+			goals.append(data.tufts[0])
 			for i in range(1, 7):
 				goals.append(at[StringName("burrow_%d" % i)])
 	return goals
@@ -481,7 +484,7 @@ func test_the_picture_follows_the_rock_in_every_level() -> void:
 
 ## Kolik strčení ubralo, je na ukazateli chvíli vidět. V těžší hře je ten kousek dvakrát delší.
 func test_the_meter_shows_how_much_a_push_took() -> void:
-	for cost: float in [DifficultyData.open(&"easy").push_energy, 0.08]:
+	for cost: float in [DifficultyData.open(&"easy").push_energy, 0.0267]:
 		var hud: Hud = auto_free(Hud.new())
 		# Načtená hra může mít energie míň, to se nezvýrazní.
 		hud.energy = 0.9
@@ -494,10 +497,10 @@ func test_the_meter_shows_how_much_a_push_took() -> void:
 		assert_float(hud._lost_left).is_greater(0.5)
 		hud._process(1.0)
 		assert_float(hud._lost_left).is_equal(0.0)
-		# Chůze, skok ani noc se takhle nezvýrazní.
+		# Chůze, let ani noc se takhle nezvýrazní.
 		for small: float in [0.001, 0.01, 0.5]:
 			hud.energy -= small
 			hud._process(0.05)
 			assert_float(hud._lost_left).is_equal(0.0)
 	var hard := DifficultyData.open(DifficultyData.HARD)
-	assert_float(hard.push_energy).is_equal(0.08)
+	assert_float(hard.push_energy).is_equal(0.0267)

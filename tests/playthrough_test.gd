@@ -83,7 +83,7 @@ func test_rainbow_chick_finishes_the_hard_game() -> void:
 
 func _finish(chick: StringName, difficulty: StringName) -> void:
 	_bot.open(chick, difficulty, GameFixture.save_path())
-	assert_float(_bot.game.clock.day_seconds).is_equal(360.0)
+	assert_float(_bot.game.clock.day_seconds).is_equal(DayClock.DAY_SECONDS)
 	_bot.play(func() -> bool: return _bot.game.chick.deeds.has(Letter.ENDED))
 	assert_str(_bot.trouble).is_empty()
 

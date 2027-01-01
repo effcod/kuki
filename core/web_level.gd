@@ -97,9 +97,9 @@ func is_mouse_free() -> bool:
 	return web_cuts >= WEB_CUTS
 
 
-func start_day() -> void:
-	super()
-	if key_given:
+func start_day(has_slept: bool = true) -> void:
+	super(has_slept)
+	if key_given and has_slept:
 		is_story_by_bed = false
 		life.start_day()
 

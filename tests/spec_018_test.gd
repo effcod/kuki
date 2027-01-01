@@ -145,11 +145,11 @@ func test_worms_are_like_on_the_meadow() -> void:
 	_seen.clear()
 	assert_str(String(_game.context())).is_equal("dig")
 	for eaten: int in [1, 2]:
-		_game.chick.energy.value = 0.4
+		_game.chick.energy.value = 0.2
 		_dig()
 		assert_int(_seen.count(&"worm_found")).is_equal(eaten)
-		# Žížalka přidá 33 % a zahrabání stojí 2 %.
-		assert_float(_game.chick.energy.value).is_equal_approx(0.71, 0.001)
+		# Žížalka přidá 66 % a zahrabání stojí 0,67 %.
+		assert_float(_game.chick.energy.value).is_equal_approx(0.8533, 0.001)
 	_dig()
 	assert_int(_seen.count(&"worm_found")).is_equal(2)
 	assert_array(_seen).contains([&"nothing_found"])

@@ -1,6 +1,8 @@
 # 046 Delší den a prst po líhnutí
 
 Stav: **zadáno zadavatelem** v obsahu 0.2.0 (H406), podrobnosti navrhla AI a čekají na kontrolu (H475 až H478, T79 a T80).
+**Od 0.3.0 platí o únavě, hladu a cenách činností [060](060-energy-and-hunger.md)**, čísla o nich níž jsou historie.
+**O délce dne a o noci platí [061](061-night-without-sleep.md)**: den má 600 vteřin, šero začne po 420, noc po 480 a kuřátko v noci spát nemusí.
 
 ## Delší den
 

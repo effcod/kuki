@@ -178,8 +178,7 @@ func test_the_mouse_sleeps_when_the_chick_does_but_not_in_its_bed() -> void:
 			_start(id, true, 0.4)
 			_level.mouse.position = Vector2(-5, 9.5)
 			_game.chick.position = place
-			_game.chick.energy.value = 0.0
-			_game.tick(TICK)
+			GameFixture.fall_asleep(_game)
 			assert_bool(_game.is_sleeping()).is_true()
 			var before := _level.mouse.position
 			while _game.is_sleeping():

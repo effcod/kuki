@@ -25,7 +25,12 @@ func _open(chick: String, path: String = GameFixture.save_path()) -> void:
 	_friend = _game.friend.chick
 	_game.clock.day_seconds = 100000.0
 	_seen.clear()
-	_game.happened.connect(func(event: WorldEvent) -> void: _seen.append(event.kind))
+	# Trsy s žížalkou se vrtí samy od sebe.
+	_game.happened.connect(
+		func(event: WorldEvent) -> void:
+			if event.kind != &"tuft_wiggled":
+				_seen.append(event.kind)
+	)
 
 
 ## Past otevře až část 016, tady stačí její skutek.
@@ -179,7 +184,7 @@ func test_steps_out_of_the_way_and_out_of_the_view() -> void:
 
 
 func test_changes_nothing_the_player_can_do() -> void:
-	_go_together(&"meadow", _game.map.soil_center(1))
+	_go_together(&"meadow", _game.map.tufts[0])
 	GameFixture.run(_game, 1.0)
 	assert_str(String(_game.context())).is_equal("dig")
 	_friend.position = _game.chick.position + _game.chick.facing * 0.5
@@ -339,12 +344,10 @@ func test_costs_and_gives_nothing() -> void:
 	for game: Game in [alone, _game]:
 		game.clock.day_seconds = 100000.0
 		game.chick.position = Vector2(-4, 1.2)
-		game.level.worms.fill(2)
 		GameFixture.run(game, 4.0, Vector2.RIGHT)
 		game.jump()
 		GameFixture.run(game, 1.0)
 	assert_float(_game.chick.energy.value).is_equal_approx(alone.chick.energy.value, 0.0001)
-	assert_array(_game.level.worms).is_equal(alone.level.worms)
 	assert_int(_game.chick.hearts.value).is_equal(3)
 	assert_array([_friend.energy.value, _friend.hearts.value]).is_equal([1.0, 3])
 

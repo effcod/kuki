@@ -6,7 +6,7 @@ Pro každé kuřátko si vybereš, jestli má být hra lehčí, nebo těžší. 
 ## Chci si zahrát
 
 Hra je ke stažení na stránce [Releases](https://github.com/effcod/kuki/releases), zatím jako zkušební verze.
-Tenhle popis platí pro verzi 0.2.0.
+Tenhle popis platí pro verzi 0.3.0.
 
 **Telefon nebo tablet s Androidem** (7 nebo novější):
 
@@ -36,13 +36,20 @@ Kdo má rozehranou hru, má pod jménem tlačítko hrát. Vajíčko se šipkou v
 
 - **Ťukni, kam má kuřátko jít.** Dojde tam samo a překážky obejde. Ťukni na věc nebo na zvířátko a kuřátko k nim dojde a udělá,
   co se tam dá dělat. Na počítači je ťuknutí klik myší. Komu se to líbí víc, může táhnout prstem jako joystickem.
-- **Velké tlačítko udělá, co je na něm nakreslené:** hrabe, strká, seká, spí. Kde není co dělat, kuřátko skočí. Jediné místo,
-  kde ťukání nestačí, je strom s úlem ve čtvrtém levelu: tam je potřeba skákat.
+- **Velké tlačítko udělá, co je na něm nakreslené:** hrabe, strká, seká, chytá, spí. Kde není co dělat, kuřátko skočí. Ťukání nestačí
+  jen u stromu s úlem ve čtvrtém levelu a pro druhé bílé pírko: tam je potřeba skákat.
+- **Skok a let se zlepšují tím, jak je kuřátko zkouší.** Kdo skočí v běhu, letí. Kdo najde bílé pírko, může za letu ještě jednou zmáčknout
+  skok: kuřátko mávne a doletí dál nebo výš. Pírka jsou dvě, jedno na louce a druhé ve druhém levelu. Kolik jich má, tolikrát za let mávne.
+- **Jídlo** je v trsech trávy, v pařezech a ve spadlých kmenech: občas z nich vykoukne žížalka, na druhý nebo třetí pokus ji kuřátko vyhrabe.
+  Za minutu a půl je tam nová. Po duhové žížalce se do rána neunaví. Ve dne běhá po cestě brouček, toho musí chytit.
+- **Energie** vydrží kolem deseti minut chůze. Když dochází, ukáže se nad kuřátkem žížalka. Bez energie chodí pomaleji, ale ve dne neusne.
 - **Věci, které kuřátko má,** jsou vlevo pod sebou. Ťuknutím si je vezme do křídla, píšťalka přitom zapíská.
 - **Nevíš, co dál?** Chvíli počkej, asi půl minuty. Kuřátko nebo veverka poradí a na zemi se rozzáří stopy, které ukazují směr.
   Kdo od kuřátka něco chce a není vidět, má u okraje obrazu bublinu se šipkou.
 - **Spát** jde v domečku, v hnízdě ve druhém levelu a ve čtvrtém levelu v křoví s dírou, když medvěd leží daleko nebo už v lese není.
   První ťuknutí tam kuřátko dovede, druhé po chvilce ho uspí.
+- **V noci se spát nemusí.** Den i s nocí trvá deset minut, před setměním kuřátko zívne. Ráno přijde i bez spaní.
+  Samo usne jen v noci, když je hodně unavené a zůstane stát.
 
 ## Ovládání
 
@@ -56,8 +63,9 @@ Kdo má rozehranou hru, má pod jménem tlačítko hrát. Vajíčko se šipkou v
 | praskání vajíčka v úvodu, záběr při chytání ryby | ťukni kamkoli | mezerník, E nebo Enter |
 | přeskočení úvodu a závěru | dvojitá šipka vpravo nahoře | jen myší |
 | chůze | ťukni, kam má dojít, nebo táhni prstem kdekoli | šipky nebo WASD |
-| co se hodí k místu: hrabání, voda, kámen, dřívko, pařez, sekání, prut, ryba, past, kláda, spaní | ťukni přímo na tu věc, nebo velké tlačítko, ikona ukazuje, co udělá | mezerník, E nebo Enter |
+| co se hodí k místu: hrabání, voda, kámen, dřívko, pařez, sekání, brouček, prut, ryba, past, kláda, spaní | ťukni přímo na tu věc, nebo velké tlačítko, ikona ukazuje, co udělá | mezerník, E nebo Enter |
 | skok, v běhu let | velké tlačítko, když na něm je šipka nebo křídla, jinak malé nad ním | Shift, a kde není co dělat, i mezerník |
+| mávnutí za letu, když má kuřátko bílé pírko | ještě jednou totéž tlačítko | Shift nebo mezerník |
 | pohlazení | ruka na hlavičce kuřátka, nebo ťukni na kuřátko | H nebo Q |
 | pípnutí, kdo je blízko, odpoví | malé tlačítko se zobáčkem | C |
 | vzít věc do křídla a zase ji schovat | ťukni na ni vlevo na obrazovce | číslice 1 až 9, shora dolů |

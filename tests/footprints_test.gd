@@ -200,7 +200,7 @@ func test_everything_from_the_advice_is_drawn_in_the_dark_first() -> void:
 
 ## Za šera a v přítmí lesa svítí stopy nad vrstvou, která všechno ztmaví. Ve dne není potřeba.
 func test_footprints_glow_above_the_dusk() -> void:
-	for hour: float in [0.3, 0.72]:
+	for hour: float in [0.3, 0.76]:
 		_game.clock.time = hour
 		_run(0.1)
 		_lead(_game.chick.position, Vector2(9.0, 0.0))

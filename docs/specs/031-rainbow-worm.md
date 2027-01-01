@@ -21,10 +21,11 @@ V levelech 2 a 3 jsou taky čtyři a v levelu 4 tři, v každé nové hře jinde
 | kámen se valí | skončí tam, kde nezavře cestu, neleží ve vodě, na hlíně ani na jiné věci; kuřátko nepřejede ani nezavře |
 | kuřátko stojí u duhové žížalky | tlačítko nabídne hrabání a kuřátko ji sní stejně jako obyčejnou |
 | kuřátko ji nesní hned | počká, i do dalšího dne |
-| kuřátko ji sní | energie je hned plná a do dalšího spánku neubývá, ani po odchodu na jinou mapu; kolem ukazatele energie běží duha |
+| kuřátko ji sní | energie je hned plná a do dalšího spánku nebo svítání ([061](061-night-without-sleep.md)) neubývá, ani po odchodu na jinou mapu; kolem ukazatele energie běží duha |
 | hráč hru vypne a zase spustí, než kuřátko usne | duha i plná energie zůstanou až do spánku (H387) |
 | kuřátko pak spí | duha zmizí a počítá se, že se ten den najedlo |
 | hra se načte | odvalené kameny zůstanou odvalené a snědené žížalky snědené; strčení do neodvaleného kamene se počítají znovu |
+| začne nový den | snědená žížalka se může pod kámen vrátit, viz [063](063-logs-and-rainbow-worms.md) |
 | kuřátko přijde v jiném levelu o všechna srdíčka | kameny i žížalky zůstanou, jak byly |
 | začne nová hra | na louce leží kameny stejně, v levelech 2 až 4 jinde |
 | hráč se vrátí do levelu nebo hru načte | leží tam, kde předtím |

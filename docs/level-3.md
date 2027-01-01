@@ -38,7 +38,7 @@ Měří asi 40 × 26 m, je tedy o něco menší než level 2, protože se po ní
 ```
 
 Vlk je uprostřed, od příchodu je vidět i slyšet dřív, než může kousnout. Kolem něj je dost místa, dá se bezpečně
-obejít. V těžší hře ale zavrčí i na cestě ([030](specs/030-difficulty.md)). Keř, tůň i hlína leží na bližší straně, takže se k nim kolem vlka nemusí.
+obejít. V těžší hře ale zavrčí i na cestě ([030](specs/030-difficulty.md)). Keř, tůň i většina trsů se žížalkou leží na bližší straně, takže se k nim kolem vlka nemusí.
 
 Čtyři kameny k odvalení leží v každé hře jinde ([031](specs/031-rainbow-worm.md)).
 
@@ -74,7 +74,7 @@ v kterémkoli levelu. Když zrovna spí v pelíšku a kuřátko ho vidí, vstane
 | bez vysvobozené myšky | Srp se u keře nezlomí, zlomí se až u pavučiny. |
 | bez srpu | Vzniknout to může jen ze starší uložené hry. Kdo v ní už srp ztratil a dřívko ještě nemá, dostane ho zpátky. |
 | po ztrátě srdíček | Level začíná od začátku: keř je zase celý, vlk hladový a zlomený srp se vrátí. Klíč, lekníny a všechno z levelů 1 a 2 zůstane. |
-| s malou energií | V hlíně hned u příchodu jsou žížalky. Kdo usne v lese, ráno je unavený, ale pokračuje dál. |
+| s malou energií | V trsech trávy hned u příchodu jsou žížalky. Kdo usne v lese, ráno je unavený, ale pokračuje dál. |
 | letem přes jezero | Žába mu lekníny pro cestu zpět vynoří sama. |
 
 ## Stav částí

@@ -75,6 +75,8 @@ func _show_ui(delta: float = get_process_delta_time()) -> void:
 	_hud.hearts = game.chick.hearts.value
 	_hud.heart = (game.chick.data as ChickData).heart
 	_hud.most_hearts = game.chick.hearts.most
+	_story.show_white_feather(game.finale == null)
+	_hud.feathers.show(game.chick.leap.feathers, game.chick.leap.flaps_left())
 	_controls.wants_taps = game.chick.is_tapped()
 	_controls.offers_peep = game.can_peep()
 	_controls.things = _hud.things
@@ -91,6 +93,9 @@ func _show_ui(delta: float = get_process_delta_time()) -> void:
 	_show_column()
 	var leap := game.chick.leap
 	_controls.jump_icon = &"fly" if leap.flying or game.will_fly else &"jump"
+	var can_flap := leap.flying and leap.flaps_left() > 0
+	_controls.hints_flap = can_flap and not game.chick.deeds.has(WhiteFeather.FLAPPED)
+	_controls.is_flap_spent = leap.flying and leap.feathers > 0 and not can_flap
 	var icon := game.chick.icon()
 	var is_busy := game.chick.hunger.is_calling() or game.chick.is_crying()
 	if game.finale:
@@ -98,7 +103,9 @@ func _show_ui(delta: float = get_process_delta_time()) -> void:
 	elif game.is_waiting:
 		# Hráč ťukl a kuřátko nejde. Ať je vidět, že o tom ví.
 		icon = &"alert"
-	elif icon.is_empty() and game.clock.is_dusk() and not (is_busy or game.chick.is_tapped()):
+	elif _yawns.is_on():
+		icon = &"sleep"
+	elif icon.is_empty() and game.is_sleepy and not (is_busy or game.chick.is_tapped()):
 		icon = &"sleep"
 	# I po konci děje, než se kamera vrátí ke kuřátku, na obrazovce nic navíc není.
 	var is_led := game.level.is_leading or _story.shot().w > 0.0

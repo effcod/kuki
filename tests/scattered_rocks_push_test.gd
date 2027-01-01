@@ -102,26 +102,16 @@ func test_rolling_a_rock_costs_more_in_the_harder_game_in_every_level() -> void:
 		assert_float(costs[JULI]).is_greater(costs[MAJA] * 2.0)
 
 
-## I vyčerpané kuřátko v těžší hře usne, ráno má zase sílu a kámen nakonec odvalí.
+## I kuřátko bez energie v těžší hře kámen odvalí, a ve dne při tom neusne.
 func test_nobody_gets_stuck_without_energy_by_a_rock() -> void:
 	for map in MAPS:
 		GameFixture.forget_save()
 		_open(JULI, map)
-		_game.chick.energy.value = 0.1
+		_game.chick.energy.value = 0.0
 		_stand_by(0)
-		var slept := 0
-		for _i in 80:
-			if _rocks().is_rolled(0):
-				break
-			if _game.is_sleeping():
-				slept += 1
-				GameFixture.run(_game, Game.SLEEP_SECONDS + 0.5)
-				assert_float(_game.chick.energy.value).is_greater_equal(
-					Energy.AFTER_BAD_NIGHT - 0.01
-				)
-				continue
+		for _i in _game.chick.rules.rock_pushes:
 			_game.act()
 			GameFixture.run(_game, Level.PUSH_SECONDS + 0.2)
 		assert_bool(_rocks().is_rolled(0)).override_failure_message(str(map)).is_true()
-		assert_int(slept).is_between(1, 5)
+		assert_bool(_game.is_sleeping()).is_false()
 		assert_bool(_game.is_defeated()).is_false()

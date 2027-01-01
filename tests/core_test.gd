@@ -23,10 +23,29 @@ func test_day_turns_into_dusk_night_and_next_morning() -> void:
 	assert_float(clock.time).is_equal_approx(0.05, 0.001)
 
 
-func test_energy_stays_in_range_and_tired_is_slower() -> void:
+func test_darkness_comes_with_dusk_and_leaves_before_the_morning() -> void:
+	var clock := DayClock.new()
+	clock.advance(Tuning.DAYLIGHT_SECONDS)
+	assert_float(clock.darkness()).is_equal_approx(0.0, 0.001)
+	assert_float(clock.seconds_to_night()).is_equal_approx(Tuning.DUSK_SECONDS, 0.01)
+	clock.advance(Tuning.DUSK_SECONDS - Tuning.LAST_YAWN_BEFORE_NIGHT)
+	assert_float(clock.darkness()).is_between(0.5, 0.9)
+	assert_float(clock.seconds_to_night()).is_equal_approx(Tuning.LAST_YAWN_BEFORE_NIGHT, 0.01)
+	clock.advance(Tuning.LAST_YAWN_BEFORE_NIGHT + 0.1)
+	assert_bool(clock.is_night()).is_true()
+	assert_float(clock.darkness()).is_equal_approx(1.0, 0.001)
+	assert_float(clock.seconds_to_night()).is_equal(0.0)
+	clock.advance(Tuning.NIGHT_SECONDS - 0.2)
+	assert_bool(clock.is_night()).is_true()
+	assert_float(clock.darkness()).is_equal_approx(0.0, 0.01)
+
+
+func test_energy_stays_in_range_and_only_the_empty_is_slower() -> void:
 	var energy := Energy.new()
 	energy.gain(5.0)
 	assert_float(energy.value).is_equal(1.0)
+	assert_float(energy.speed_factor()).is_equal(1.0)
+	energy.value = 0.001
 	assert_float(energy.speed_factor()).is_equal(1.0)
 	energy.spend(9.0)
 	assert_float(energy.value).is_equal(0.0)

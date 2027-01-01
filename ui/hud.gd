@@ -15,8 +15,8 @@ const HEART_SIZE := 21.0
 const JOY_SECONDS := 0.7
 const JOY_GROWS := 0.35
 ## Kolik energie musí naráz ubýt, aby to ukazatel zvýraznil. Nejméně tolik stojí strčení do kamene,
-## víc než druhé číslo ubere jen noc. Ztracený kousek chvíli svítí a pak se rozplyne.
-const LOST := Vector2(0.035, 0.15)
+## víc než let. Víc než druhé číslo ubere jen noc. Ztracený kousek chvíli svítí a pak se rozplyne.
+const LOST := Vector2(0.012, 0.15)
 const LOST_SECONDS := 0.9
 const LOST_COLOR := Color("fff3dc")
 const GIFT_SIZE := 74.0
@@ -53,6 +53,8 @@ var hearts: int = 0
 var heart: StringName = &"heart"
 var most_hearts: int = 0
 
+var feathers := FeatherRow.new()
+
 ## Srdíčko navíc: odkud na obrazovce letí a kolik cesty má za sebou. 1.0 je přílet, 0.0 neletí.
 var gift_from: Vector2
 var gift: float = 0.0
@@ -85,6 +87,7 @@ func _process(delta: float) -> void:
 		column.hide()
 	else:
 		column.tick(things, travel_shade > 0.0, delta)
+		feathers.tick(delta)
 	queue_redraw()
 
 
@@ -103,6 +106,7 @@ func _draw() -> void:
 			var icon := heart if i < hearts else &"heart_empty"
 			Icons.draw(self, icon, heart_place(i), HEART_SIZE)
 	column.draw(self)
+	feathers.draw(self, _row_end())
 	_draw_gift()
 	_draw_friend_gift()
 	if is_shade_over:
@@ -174,11 +178,16 @@ func heart_place(index: int) -> Vector2:
 func taken() -> Array[Rect2]:
 	if is_story:
 		return []
-	var right := heart_place(most_hearts - 1).x + HEART_SIZE if shows_hearts else BAR.end.x
+	var right := _row_end() + feathers.width()
 	var areas: Array[Rect2] = [Rect2(0, 0, right, BADGE_BOTTOM)]
 	var day := size.x - DAY_BAR_WIDTH - 60.0 - BADGE_RADIUS
 	areas.append(Rect2(day, 0, size.x - day, BADGE_BOTTOM))
 	return areas + ThingColumn.taken(things.size())
+
+
+## Kde končí energie nebo srdíčka. Za nimi je řádka bílých pírek.
+func _row_end() -> float:
+	return heart_place(most_hearts - 1).x + HEART_SIZE if shows_hearts else BAR.end.x
 
 
 ## Volné místo pod věcmi v každém sloupci. Bublina by tam vypadala jako další věc, kterou

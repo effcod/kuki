@@ -225,7 +225,7 @@ func test_chick_has_one_point_two_seconds_of_head_start() -> void:
 func test_bear_is_a_bit_slower_than_even_a_tired_chick() -> void:
 	var shares: Dictionary[StringName, float] = {&"red": 0.9, &"rainbow": 0.8}
 	for id in CHICKS:
-		for energy: float in [1.0, 0.03]:
+		for energy: float in [1.0, 0.0]:
 			for time: float in [0.0, 0.75]:
 				_enter_bear_forest(id)
 				_game.clock.time = time
@@ -305,28 +305,23 @@ func test_swipe_takes_one_heart_after_half_a_second_and_throws_three_meters() ->
 		assert_vector(_bear.character.position).is_equal(stood)
 
 
-func test_night_or_exhaustion_ends_the_chase() -> void:
+func test_sleep_ends_the_chase() -> void:
 	for id in CHICKS:
-		for is_tired: bool in [false, true]:
-			_enter_bear_forest(id)
-			_start_chase()
-			GameFixture.run(_game, 0.5, Vector2.LEFT)
-			if is_tired:
-				_game.chick.energy.value = 0.0
-			else:
-				_game.clock.time = DayClock.NIGHT
+		_enter_bear_forest(id)
+		_start_chase()
+		GameFixture.run(_game, 0.5, Vector2.LEFT)
+		GameFixture.fall_asleep(_game)
+		assert_bool(_game.is_sleeping()).is_true()
+		assert_bool(_bear.is_hunting()).is_false()
+		GameFixture.run(_game, 1.9)
+		# Za tmy už leží, ráno se nikam nepřenese.
+		assert_vector(_bear.character.position).is_equal(DEN)
+		while _game.is_sleeping():
 			_game.tick(TICK)
-			assert_bool(_game.is_sleeping()).is_true()
-			assert_bool(_bear.is_hunting()).is_false()
-			GameFixture.run(_game, 1.9)
-			# Za tmy už leží, ráno se nikam nepřenese.
-			assert_vector(_bear.character.position).is_equal(DEN)
-			while _game.is_sleeping():
-				_game.tick(TICK)
-			assert_int(_game.clock.day).is_equal(2)
-			assert_int(_game.chick.hearts.value).is_equal(3)
-			assert_str(String(_bear.phase)).is_equal("sleeping")
-			assert_float(_wait_for([&"stirring"])).is_greater(2.3)
+		assert_int(_game.clock.day).is_equal(2)
+		assert_int(_game.chick.hearts.value).is_equal(3)
+		assert_str(String(_bear.phase)).is_equal("sleeping")
+		assert_float(_wait_for([&"stirring"])).is_greater(2.3)
 
 
 func test_bear_goes_only_after_the_players_chick() -> void:

@@ -11,7 +11,7 @@ Navazuje na [002](002-first-impressions.md).
 | energie klesne pod 50 % | nad hlavou se na 5 vteřin ukáže bublina s žížalkou |
 | energie klesne pod 30 % | bublina s žížalkou 5 vteřin bliká, každou vteřinu se ukáže a zmizí |
 | energie klesne pod 10 % | kuřátko píská a žížalka zůstane, dokud se nenají nebo neusne |
-| energie dojde na 0 % | kuřátko usne, kde je; venku má ráno polovinu energie jako po noci venku (H11) |
+| energie dojde na 0 % | kuřátko chodí pomaleji ([060](060-energy-and-hunger.md)) a usne, jen když je noc ([061](061-night-without-sleep.md)) |
 | korýtko je plné | veverka seskočí, napije se a vrátí se na strom; vody neubude |
 | začne nový den | veverka se přijde napít znovu, jakmile je kuřátko poblízku, nejpozději kolem poledne |
 | veverce padají oříšky | každý se zakutálí jinam před strom, ne do korýtka ani na místo pro stupínek |
@@ -20,7 +20,7 @@ Navazuje na [002](002-first-impressions.md).
 
 | Co | Teď |
 |---|---|
-| plná energie vydrží | asi 214 vteřin nepřetržité chůze, v těžší hře 178 (den má 360 vteřin), viz [046](046-long-day-and-finger.md) |
+| plná energie vydrží | asi 214 vteřin nepřetržité chůze, v těžší hře 178 (den má 360 vteřin), viz [046](046-long-day-and-finger.md); od 0.3.0 platí [060](060-energy-and-hunger.md) a [061](061-night-without-sleep.md) |
 | skok / let / hrabání | 1 % / 3 % / 2 % |
 | strkání stupínku | 2,5× víc než chůze |
 | žížalka | +33 %, viz [004](004-second-tuning.md) |

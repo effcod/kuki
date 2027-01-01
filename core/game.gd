@@ -16,6 +16,8 @@ const PUSHED := 0.1
 
 ## Kde v nové hře leží kameny. Testy si nastaví vlastní, aby se jim mapa neměnila pod rukama.
 static var rocks_dice: Callable = randi
+## Kolik broučků hra má. Testy, které je nezkoušejí, mají nula, náhodné jídlo by jim měnilo energii.
+static var beetles_on_map: int = Tuning.BEETLES_ON_MAP
 
 var map: MapData:
 	get:
@@ -26,6 +28,8 @@ var chick: Character
 var friend: Friend
 ## Vlk, kterého kuřátko vysvobodilo. Přivolá ho píšťalka na kterékoli mapě.
 var wolf: FreeWolf
+## Chodí s kuřátkem po mapách, v jednu chvíli jich tak víc než beetles_on_map není.
+var beetles: Array[Beetle] = []
 ## Mapa, na které kuřátko právě je.
 var level: Level
 ## Louka u domečku, kam se kuřátko vrací spát. Hra ji má otevřenou, i když je kuřátko jinde.
@@ -43,6 +47,10 @@ var nights_outside: int:
 		return _night.nights_outside
 	set(value):
 		_night.nights_outside = value
+## Je šero nebo noc a unavenému kuřátku hrozí, že samo usne.
+var is_sleepy: bool:
+	get:
+		return _night.is_sleepy()
 ## První večer kuřátka. Dokud běží, hráč ho neřídí. Potom je prázdný.
 var hatching: Hatching
 ## Závěr hry. Dokud běží, hráč nic neřídí. Jinak je prázdný.
@@ -76,6 +84,8 @@ var tap_things: Array[TapGoal]:
 		return TapThings.find(level, chick, _night)
 ## Všechny mapy, na kterých už kuřátko bylo. Drží jen postup, ne obrázky.
 var _levels: Dictionary[StringName, Level] = {}
+## Den, do kterého už se vrátily snědené žížalky pod kameny.
+var _rocks_day: int
 ## Části hry. Každá zná jen některé z těch nad sebou a o Game neví. Co kam patří, je
 ## v docs/architecture.md.
 var _walk: ChickWalk
@@ -105,12 +115,14 @@ func _init(
 	if is_new:
 		_progress.data.rocks_seed = rocks_dice.call()
 	chick.rules = DifficultyData.open(_progress.data.difficulty)
-	chick.hunger.reminds_below = chick.rules.hungry_below
 	friend = Friend.new(chick)
 	wolf = FreeWolf.new(chick, friend.chick)
+	for _i in beetles_on_map:
+		beetles.append(Beetle.new(chick))
 	_enter(Levels.FIRST)
 	meadow = level as MeadowLevel
 	_load()
+	_rocks_day = clock.day
 	_prepare_morning()
 	if Finale.is_due(chick):
 		_begin_finale()
@@ -144,6 +156,7 @@ func tick(delta: float, wanted: Vector2 = Vector2.ZERO) -> void:
 	var left := delta
 	while left > 0.0:
 		_tick_once(minf(left, LONGEST_TICK), wanted.limit_length(1.0))
+		_tick_beetles(minf(left, LONGEST_TICK))
 		left -= LONGEST_TICK
 	_tidy_wing()
 
@@ -276,7 +289,7 @@ func stand_still() -> void:
 
 ## Kuřátko nic nedělá, nic mu nechybí a nikdo nebezpečný není nablízku.
 func is_carefree() -> bool:
-	var is_well := chick.icon().is_empty() and chick.energy.value >= Energy.TIRED_BELOW
+	var is_well := chick.icon().is_empty() and chick.energy.value >= Tuning.HUNGRY_BELOW
 	var is_light := chick.carrying.is_empty() and not chick.things.has(&"fish")
 	return can_peep() and is_well and is_light and not clock.is_dusk() and not level.is_by_danger
 
@@ -377,7 +390,10 @@ func _tick_once(delta: float, wanted: Vector2) -> void:
 	if level.is_leading:
 		_tick_led(delta)
 		return
-	_night.tick(delta, level)
+	if _night.tick(delta, level):
+		# Kdo nespal, tomu se obnoví, co je na den. Energii doplní jen spánek a jídlo.
+		chick.energy.is_rainbow = false
+		_prepare_morning(false)
 	level.friend_at = friend.chick.position if friend.is_out() else Vector2.INF
 	level.avoids = wolf.body()
 	level.is_wolf_here = wolf.is_shown()
@@ -389,7 +405,7 @@ func _tick_once(delta: float, wanted: Vector2) -> void:
 	var is_led := is_going
 	if is_led:
 		steers = _tap_walk.steer(chick_delta)
-	_walk.tick(chick_delta, steers, clock.is_dusk(), is_led)
+	_walk.tick(chick_delta, steers, is_led)
 	if chick.walking and chick.deeds.has(Progress.NOT_WALKED):
 		_progress.save_first_step()
 	_night.watch_leaving(level)
@@ -400,8 +416,9 @@ func _tick_once(delta: float, wanted: Vector2) -> void:
 	if not is_sleeping():
 		if chick.hunger.tick(delta, chick.energy.value):
 			_announce(WorldEvent.new(&"hungry", chick.position))
-		for event in level.tick(delta, clock.time):
+		for event in WhiteFeather.take(map, chick) + level.tick(delta, clock.time):
 			_announce(event)
+		_tick_food(delta)
 		_pass_gate()
 	_tick_others(delta)
 	var finished := chick.brain.tick(chick_delta)
@@ -420,9 +437,17 @@ func _tick_advice(delta: float) -> void:
 	if is_sleeping():
 		advice.forget()
 		return
-	var is_bedtime := clock.is_dusk() and not _night.is_still_home
+	var is_bedtime := is_sleepy and not _night.is_still_home
 	for event in advice.tick(delta, level, wolf, is_bedtime, context):
 		_announce(event)
+
+
+## Jídlo dorůstá všude, ale slyšet a vidět je jen to, které je na mapě s kuřátkem.
+func _tick_food(delta: float) -> void:
+	for visited: Level in _levels.values():
+		for event in visited.food.tick(delta):
+			if visited == level:
+				_announce(event)
 
 
 func _tick_others(delta: float) -> void:
@@ -430,6 +455,22 @@ func _tick_others(delta: float) -> void:
 	friend.avoids = wolf.body() + level.dangers
 	for event in friend.tick(delta) + wolf.tick(delta):
 		_announce(event)
+
+
+## Broučci jsou venku jen ve dne a když se zrovna nic neděje.
+func _tick_beetles(delta: float) -> void:
+	var is_calm := level.allows_beetles and not is_sleeping() and not is_defeated()
+	level.beetles.clear()
+	for beetle in beetles:
+		var who := beetle.character
+		for event in beetle.tick(delta, is_calm and not clock.is_dusk(), _actions.grabbed):
+			has_eaten = true
+			if is_going and _tap_walk.goal.who == who:
+				_tap_walk.stop()
+			_announce(event)
+		if beetle.is_out():
+			level.beetles.append(beetle.character)
+	_actions.grabbed = null
 
 
 func _finish(what: StringName) -> void:
@@ -476,7 +517,7 @@ func _hurt(danger: Vector2, distance: float) -> void:
 
 
 func _tick_defeat(delta: float) -> void:
-	_walk.tick(delta, Vector2.ZERO, clock.is_dusk())
+	_walk.tick(delta, Vector2.ZERO)
 	_walk.tick_leap(delta)
 	_tick_others(delta)
 	if _defeat.tick(delta):
@@ -537,6 +578,8 @@ func _enter(id: StringName) -> void:
 	level = _levels[id]
 	advice.step = null
 	level.companions = [friend.chick, wolf.character]
+	for beetle in beetles:
+		beetle.enter(level)
 	# Kde jde o srdíčka přijít, tam jsou odteď vidět (H112).
 	if not level.hits.is_empty():
 		chick.remember(&"saw_forest")
@@ -546,10 +589,14 @@ func _enter(id: StringName) -> void:
 	wolf.enter(level)
 
 
-func _prepare_morning() -> void:
+func _prepare_morning(has_slept: bool = true) -> void:
+	# Načtená hra nebo začátek levelu nový den nejsou, házelo by se pokaždé znovu.
+	if clock.day != _rocks_day:
+		_rocks_day = clock.day
+		WormRocks.grow_back(chick)
 	_actions.start_day()
 	for visited: Level in _levels.values():
-		visited.start_day()
+		visited.start_day(has_slept)
 
 
 func _announce(event: WorldEvent) -> void:

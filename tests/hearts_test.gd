@@ -57,7 +57,12 @@ func before_test() -> void:
 	_game.clock.day_seconds = 100000.0
 	_seen.clear()
 	_travels = 0
-	_game.happened.connect(func(event: WorldEvent) -> void: _seen.append(event.kind))
+	# Trsy s žížalkou se vrtí samy od sebe.
+	_game.happened.connect(
+		func(event: WorldEvent) -> void:
+			if event.kind != &"tuft_wiggled":
+				_seen.append(event.kind)
+	)
 	_game.travelled.connect(func() -> void: _travels += 1)
 
 
@@ -174,7 +179,7 @@ func test_bite_interrupts_digging() -> void:
 func test_sleeping_does_not_refill_hearts() -> void:
 	_bite(_game.chick.position + Vector2(1.0, 0))
 	GameFixture.run(_game, 1.2)
-	_game.clock.time = DayClock.NIGHT
+	GameFixture.fall_asleep(_game)
 	GameFixture.run(_game, Game.SLEEP_SECONDS + 0.3)
 	assert_int(_game.clock.day).is_equal(2)
 	assert_int(_game.chick.hearts.value).is_equal(2)
@@ -316,4 +321,4 @@ func test_no_character_shows_joy_as_a_heart() -> void:
 				for reaction in data.reactions:
 					assert_str(String(reaction.icon)).is_not_equal("heart")
 					joys += int(reaction.icon == &"joy")
-	assert_int(joys).is_equal(28)
+	assert_int(joys).is_equal(30)

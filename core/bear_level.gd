@@ -65,9 +65,10 @@ static func prepare(chick: Character) -> void:
 		chick.remember(deed)
 
 
-func start_day() -> void:
-	super()
-	bear.settle()
+func start_day(has_slept: bool = true) -> void:
+	super(has_slept)
+	if has_slept:
+		bear.settle()
 
 
 func tick(delta: float, _day_time: float) -> Array[WorldEvent]:
@@ -134,6 +135,11 @@ func _is_leading() -> bool:
 ## Spícího medvěda pípání nevzbudí, při honičce na něj není čas.
 func _allows_peep() -> bool:
 	return not is_leading and not bear.is_hunting() and bear.phase != &"searching"
+
+
+## Spící medvěd otevírá oko každou chvíli, kvůli tomu by brouček pořád mizel.
+func _allows_beetles() -> bool:
+	return not is_leading and (bear.is_lying() or bear.is_gone())
 
 
 ## Kolem medvěda, který se teprve vrací do pelíšku, nikoho nepošle. Kdo je u něj, ať se nehne ani

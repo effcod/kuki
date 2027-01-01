@@ -31,7 +31,7 @@ func test_both_difficulties_have_their_file_and_differ_in_everything() -> void:
 
 
 func test_chicks_differ_only_in_looks() -> void:
-	var same: Array[String] = ["radius", "walk_speed", "hearing", "energy_per_walking_second"]
+	var same: Array[String] = ["radius", "walk_speed", "hearing"]
 	for property in same:
 		assert_bool(_chick(&"red").get(property) == _chick(&"rainbow").get(property)).is_true()
 
@@ -47,8 +47,7 @@ func test_rules_follow_the_difficulty_and_hearts_the_chick() -> void:
 			game.chick.position = game.map.door
 			GameFixture.run(game, 1.0, Vector2.DOWN)
 			var spent := energy - game.chick.energy.value
-			assert_float(spent).is_equal_approx(0.0056 if is_hard else 0.00467, 0.0003)
-			assert_float(game.chick.hunger.reminds_below).is_equal(0.3 if is_hard else 0.5)
+			assert_float(spent).is_equal_approx(0.00187 if is_hard else 0.00156, 0.0001)
 			assert_int(game.meadow.rocks.pushes(0).x).is_equal(6 if is_hard else 5)
 			game.chick.position = game.map.stone + Vector2(0, 1.1)
 			game.meadow.stone_quest.tries = 1

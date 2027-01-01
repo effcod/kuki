@@ -1,12 +1,14 @@
 class_name DayClock
 extends RefCounted
-## Herní čas. Den začíná ránem (0.0), pak se stmívá a nakonec je noc.
+## Herní čas. Den začíná ránem (0.0), pak se stmívá a nakonec je noc. Jak co trvá, je v Tuning.
 
 ## Jak dlouhý je den, ve vteřinách. Co má trvat část dne, počítá se z tohohle čísla nebo z time,
 ## vlastní délku dne nikdo jiný nemá.
-const DAY_SECONDS := 360.0
-const DUSK := 0.70
-const NIGHT := 0.86
+const DAY_SECONDS := Tuning.DAY_SECONDS
+## Od kdy se stmívá, od kdy je noc a od kdy se v noci rozednívá, jako část dne.
+const DUSK := Tuning.DAYLIGHT_SECONDS / DAY_SECONDS
+const NIGHT := DUSK + Tuning.DUSK_SECONDS / DAY_SECONDS
+const DAWN := 1.0 - Tuning.DAWN_SECONDS / DAY_SECONDS
 
 var day: int = 1
 ## Část dne od 0.0 (ráno) do 1.0 (další ráno).
@@ -38,6 +40,11 @@ func is_night() -> bool:
 	return time >= NIGHT
 
 
-## 0.0 = plné světlo, 1.0 = úplná tma. K ránu se zase rozednívá.
+## Kolik vteřin zbývá do noci. V noci nula.
+func seconds_to_night() -> float:
+	return maxf(0.0, (NIGHT - time) * day_seconds)
+
+
+## Jak hluboká je noc: 0.0 ve dne, za šera přibývá a od NIGHT je 1.0. Ráno se zase rozední.
 func darkness() -> float:
-	return smoothstep(DUSK - 0.08, NIGHT, time) * (1.0 - smoothstep(0.95, 1.0, time))
+	return smoothstep(DUSK, NIGHT, time) * (1.0 - smoothstep(DAWN, 1.0, time))

@@ -34,7 +34,7 @@ func _dig_at(place: Vector2) -> void:
 
 func _sleep(at_home: bool) -> void:
 	_game.chick.position = GameFixture.nest(_game) if at_home else MEADOW
-	_game.clock.time = DayClock.NIGHT - 0.0001
+	GameFixture.fall_asleep(_game)
 	_run(Game.SLEEP_SECONDS + 0.3)
 	assert_bool(_game.is_sleeping()).is_false()
 
@@ -46,18 +46,11 @@ func _push_stone() -> void:
 	_run(MeadowLevel.PUSH_SECONDS + 1.0)
 
 
-func test_worm_adds_a_third_and_soil_has_one_or_two_a_day() -> void:
-	var counts: Dictionary[int, bool] = {}
-	for _day in 12:
-		for soil in _game.map.soils.size():
-			counts[_game.worms[soil]] = true
-		_sleep(true)
-	assert_array(counts.keys()).contains_exactly_in_any_order([1, 2])
-	_game.worms[0] = 2
-	for expected: float in [0.33 - 0.02, 0.33 - 0.02, -0.02]:
-		_game.chick.energy.value = 0.4
-		_dig_at(_game.map.soil_center(0))
-		assert_float(_game.chick.energy.value).is_equal_approx(0.4 + expected, 0.001)
+func test_worm_adds_two_thirds_and_tuft_has_only_one() -> void:
+	for expected: float in [0.66 - 0.0067, -0.0067]:
+		_game.chick.energy.value = 0.3
+		_dig_at(FoodFixture.tuft(_game))
+		assert_float(_game.chick.energy.value).is_equal_approx(0.3 + expected, 0.001)
 
 
 func test_day_without_food_ends_with_thirty_percent() -> void:
@@ -120,6 +113,8 @@ func test_player_can_change_mind_on_the_ramp() -> void:
 
 
 func test_passing_by_the_house_does_not_pull_chick_inside() -> void:
+	# Bílé pírko u cesty by ho zastavilo.
+	_game.chick.remember(WhiteFeather.deed(_game.map))
 	_game.chick.position = _game.map.door
 	_run(1.5, Vector2.RIGHT)
 	assert_float(_game.chick.position.x).is_greater(_game.map.door.x + 2.0)
@@ -171,8 +166,7 @@ func test_wading_is_slow() -> void:
 
 func test_chick_never_sleeps_in_water() -> void:
 	_game.chick.position = POND
-	_game.chick.energy.value = 0.0
-	_run(0.2)
+	GameFixture.fall_asleep(_game)
 	assert_bool(_game.is_sleeping()).is_true()
 	assert_bool(_game.is_in_water()).is_false()
 

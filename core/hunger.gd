@@ -1,19 +1,15 @@
 class_name Hunger
 extends RefCounted
-## Kdy si postava říká o jídlo. Čím méně má energie, tím je to naléhavější.
+## Kdy si postava říká o jídlo. Čím méně má energie, tím je to naléhavější. Hranice jsou v Tuning.
 
-## Pod těmito hodnotami energie bliká a nepřestane.
-const BLINKS_BELOW := 0.3
-const STARVES_BELOW := 0.1
 const SHOWN_SECONDS := 5.0
 const BLINK_SECONDS := 1.0
-const PEEP_EVERY := 2.5
+## Bez energie jde chodit, jak dlouho hráč chce. Častější pískání by ho trápilo.
+const PEEP_EVERY := 10.0
 const BLINKING := 2
 const STARVING := 3
 
-## Pod touhle energií se připomene poprvé.
-var reminds_below: float = 0.5
-## 0 = spokojená, 3 = vyčerpaná.
+## 0 = spokojená, 3 = bez energie.
 var level: int = 0
 var _shown_left: float = 0.0
 var _until_peep: float = 0.0
@@ -22,8 +18,12 @@ var _until_peep: float = 0.0
 ## Vrátí true, když má postava zapískat.
 func tick(delta: float, energy: float) -> bool:
 	var before := level
-	var limits: Array[float] = [reminds_below, BLINKS_BELOW, STARVES_BELOW]
-	level = limits.filter(func(limit: float) -> bool: return energy < limit).size()
+	if energy <= 0.0:
+		level = STARVING
+	elif energy < Tuning.HUNGER_BLINKS_BELOW:
+		level = BLINKING
+	else:
+		level = 1 if energy < Tuning.HUNGRY_BELOW else 0
 	_shown_left = maxf(0.0, _shown_left - delta)
 	if level > before:
 		_shown_left = SHOWN_SECONDS

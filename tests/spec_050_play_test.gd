@@ -14,7 +14,7 @@ const NEEDED: Array[StringName] = [
 	&"stump",
 	&"grass",
 	&"home",
-	&"soil",
+	&"tuft",
 	&"gate",
 	&"mouse",
 	&"leaves",

@@ -414,6 +414,12 @@ kind = &"willow"
 position = Vector2(20.6, -4.6)
 radius = 0.6
 
+[sub_resource type="Resource" id="o71"]
+script = ExtResource("2")
+kind = &"stump"
+position = Vector2(-5.3, 2.2)
+radius = 0.6
+
 [sub_resource type="Resource" id="s0"]
 script = ExtResource("4")
 picture = "plants/mushrooms"
@@ -449,6 +455,12 @@ script = ExtResource("4")
 picture = "plants/mushrooms"
 position = Vector2(21.6, -3.6)
 width = 1.1
+
+[sub_resource type="Resource" id="s6"]
+script = ExtResource("4")
+picture = "scenery/stump"
+position = Vector2(-5.3, 2.62)
+width = 1.8
 
 [sub_resource type="Resource" id="g0"]
 script = ExtResource("3")
@@ -699,19 +711,22 @@ rolls_to = PackedVector2Array(-6.1, -1.2, -8, -2.8, -6.9, -2.3)
 [resource]
 script = ExtResource("1")
 half_size = Vector2(24, 14)
-obstacles = Array[ExtResource("2")]([SubResource("o0"), SubResource("o1"), SubResource("o2"), SubResource("o3"), SubResource("o4"), SubResource("o5"), SubResource("o6"), SubResource("o7"), SubResource("o8"), SubResource("o9"), SubResource("o10"), SubResource("o11"), SubResource("o12"), SubResource("o13"), SubResource("o14"), SubResource("o15"), SubResource("o16"), SubResource("o17"), SubResource("o18"), SubResource("o19"), SubResource("o20"), SubResource("o21"), SubResource("o22"), SubResource("o23"), SubResource("o24"), SubResource("o25"), SubResource("o26"), SubResource("o27"), SubResource("o28"), SubResource("o29"), SubResource("o30"), SubResource("o31"), SubResource("o32"), SubResource("o33"), SubResource("o34"), SubResource("o35"), SubResource("o36"), SubResource("o37"), SubResource("o38"), SubResource("o39"), SubResource("o40"), SubResource("o41"), SubResource("o42"), SubResource("o43"), SubResource("o44"), SubResource("o45"), SubResource("o46"), SubResource("o47"), SubResource("o48"), SubResource("o49"), SubResource("o50"), SubResource("o51"), SubResource("o52"), SubResource("o53"), SubResource("o54"), SubResource("o55"), SubResource("o56"), SubResource("o57"), SubResource("o58"), SubResource("o59"), SubResource("o60"), SubResource("o61"), SubResource("o62"), SubResource("o63"), SubResource("o67"), SubResource("o68"), SubResource("o69"), SubResource("o70")])
+obstacles = Array[ExtResource("2")]([SubResource("o0"), SubResource("o1"), SubResource("o2"), SubResource("o3"), SubResource("o4"), SubResource("o5"), SubResource("o6"), SubResource("o7"), SubResource("o8"), SubResource("o9"), SubResource("o10"), SubResource("o11"), SubResource("o12"), SubResource("o13"), SubResource("o14"), SubResource("o15"), SubResource("o16"), SubResource("o17"), SubResource("o18"), SubResource("o19"), SubResource("o20"), SubResource("o21"), SubResource("o22"), SubResource("o23"), SubResource("o24"), SubResource("o25"), SubResource("o26"), SubResource("o27"), SubResource("o28"), SubResource("o29"), SubResource("o30"), SubResource("o31"), SubResource("o32"), SubResource("o33"), SubResource("o34"), SubResource("o35"), SubResource("o36"), SubResource("o37"), SubResource("o38"), SubResource("o39"), SubResource("o40"), SubResource("o41"), SubResource("o42"), SubResource("o43"), SubResource("o44"), SubResource("o45"), SubResource("o46"), SubResource("o47"), SubResource("o48"), SubResource("o49"), SubResource("o50"), SubResource("o51"), SubResource("o52"), SubResource("o53"), SubResource("o54"), SubResource("o55"), SubResource("o56"), SubResource("o57"), SubResource("o58"), SubResource("o59"), SubResource("o60"), SubResource("o61"), SubResource("o62"), SubResource("o63"), SubResource("o67"), SubResource("o68"), SubResource("o69"), SubResource("o70"), SubResource("o71")])
 rocks = Array[ExtResource("5")]([SubResource("r0"), SubResource("r1"), SubResource("r2"), SubResource("r3"), SubResource("r4"), SubResource("r5"), SubResource("r6"), SubResource("r7"), SubResource("r8"), SubResource("r9"), SubResource("r10"), SubResource("r11"), SubResource("r12"), SubResource("r13"), SubResource("r14"), SubResource("r15"), SubResource("r16"), SubResource("r17"), SubResource("r18"), SubResource("r19"), SubResource("r20"), SubResource("r21"), SubResource("r22"), SubResource("r23"), SubResource("r24"), SubResource("r25"), SubResource("r26"), SubResource("r27"), SubResource("r29")])
 gates = Array[ExtResource("3")]([SubResource("g0"), SubResource("g1")])
-scenery = Array[ExtResource("4")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5")])
+scenery = Array[ExtResource("4")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6")])
 pads = PackedVector3Array(11, -1.44, 4, 12.44, -1.58, 5, 13.88, -1.45, 6, 15.32, -1.55, 7, 16.76, -1.42, 8, 18.2, -1.54, 9, 10.75, 0.05, 2, 12.28, -0.05, 3, 13.81, 0.08, 4, 15.34, -0.04, 5, 16.87, 0.06, 6, 18.4, -0.08, 7, 10.75, 1.58, 0, 12.22, 1.46, 1, 13.69, 1.56, 2, 15.16, 1.42, 3, 16.63, 1.55, 4, 18.1, 1.45, 5)
 songs = Array[PackedInt32Array]([PackedInt32Array(6, 1, 8), PackedInt32Array(14, 9, 3, 4), PackedInt32Array(10, 15, 16, 17, 11)])
 crossing = PackedInt32Array(6, 1, 8, 15, 10, 11)
 straight_crossing = PackedInt32Array(6, 7, 8, 9, 10, 11)
 soils = PackedVector3Array(-2.1, 8.4, 0.75)
+tufts = PackedVector2Array(-18.5, -3.5, -14, 1.2, -12.8, -6, -15.2, 7, -8.8, 7.5, -7.5, 2.1, 1.2, -4.5, 2, 6)
+food_logs = PackedVector2Array(-5.3, 2.2)
 lilies = PackedVector3Array(12.4, -5.5, 1.2, 16.4, -7.2, 1, 13.1, 6.4, 1.2, 16.6, 4.4, 1, 15.2, 9.4, 1.2)
 path = PackedVector2Array(-24, 0, -20, 0.5, -16, -1, -11.5, -0.5, -6, 1, 0, 0.3, 5, -0.7, 9.4, 0.2, 14.6, 0, 19.6, 0.2, 24, 0)
 path_half_width = 0.6
 has_current = true
 places = Dictionary[StringName, Vector2]({&"web": Vector2(3.05, -7.2), &"nest": Vector2(-11.8, 7.9), &"bed": Vector2(-11.8, 9.1), &"den": Vector2(8, -5), &"frog": Vector2(13.4, -3.7), &"leaves": Vector2(-2.1, 8.3)})
 trails = Dictionary[StringName, PackedVector2Array]({&"to_nest": PackedVector2Array(3.05, -5.6, 0, 0.2, -6, 1, -11.5, -0.4, -13.2, -0.6, -12.6, 3, -16.4, 4.6, -17.4, 7, -14.9, 8.7, -13.3, 10.2, -9.7, 9.7), &"mouse": PackedVector2Array(-8.8, 9.5, -10.9, 10.45, -6.9, 10, -5, 9.5, -3.8, 9.9)})
+white_feather = Vector3(-11.2, 0.1, 1.55)
 door = Vector2(-21.4, 0.3)

@@ -127,8 +127,8 @@ func test_chick_looks_along_the_way_in_other_levels() -> void:
 	assert_float(_game.chick.facing.dot(to_feather)).is_greater(0.7)
 
 
-## Jen úplně vyčerpané kuřátko vede rada k záhonu. Bublina a stopy ukazují vždycky totéž.
-func test_only_a_starving_chick_is_led_to_food() -> void:
+## Jen hodně hladové kuřátko vede rada k trsu s žížalkou. Bublina a stopy ukazují vždycky totéž.
+func test_only_a_hungry_chick_is_led_to_food() -> void:
 	var shown: Dictionary[float, String] = {0.2: "feather", 0.05: "worm"}
 	for energy in shown:
 		_open()
@@ -142,7 +142,7 @@ func test_only_a_starving_chick_is_led_to_food() -> void:
 		assert_bool(_game.chick.is_showing()).is_true()
 		assert_str(String(_game.chick.icon())).is_equal(shown[energy])
 		assert_str(String(_game.advice.step.icon)).is_equal(shown[energy])
-		var place := _game.map.places[&"feather"] if energy > 0.1 else _game.map.soil_center(0)
+		var place := _game.map.places[&"feather"] if energy > 0.1 else _game.map.tufts[1]
 		assert_vector(_game.advice.step.place).is_equal(place)
 
 
@@ -181,14 +181,14 @@ func test_buttons_work_during_the_advice() -> void:
 	assert_bool(_game.chick.leap.is_airborne()).is_true()
 
 
-## Kdo stojí před záhonem, tomu hrabání zůstane na tlačítku i při radě a po ní.
+## Kdo stojí před trsem, tomu hrabání zůstane na tlačítku i při radě a po ní.
 func test_advice_does_not_take_away_what_the_place_offers() -> void:
-	# Na východním kraji, k vodě se jde na východ, takže od záhonu.
+	# Na východním kraji, k vodě se jde na východ, takže od trsu.
 	_game.chick.facing = Vector2.RIGHT
-	_game.chick.position = _game.map.soil_center(0)
+	_game.chick.position = _game.map.tufts[0]
 	while _game.context() == &"dig":
 		_game.chick.position.x += 0.1
-	_game.chick.facing = Vector2.LEFT
+	_game.chick.position.x -= 0.1
 	_game.tick(TICK)
 	assert_str(String(_game.context())).is_equal("dig")
 	_wait()

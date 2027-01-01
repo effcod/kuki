@@ -4,8 +4,11 @@ extends BotPlayer
 ## stavu hry, takže umí pokračovat i v načtené hře.
 
 const MAPS: Array[StringName] = [&"meadow", &"web_meadow", &"wolf_forest", &"bear_forest"]
+## Jí dřív, než se nad hlavou ukáže žížalka. Do té doby by příběh dohrál skoro vždycky bez jídla.
 const HUNGRY := 0.45
-const WANTS_PETTING := 0.6
+const TIRED := 0.15
+## Hladí, jakmile to kuřátku znatelně přidá.
+const WANTS_PETTING := 0.9
 const PETS := 3
 ## Břehy jezera, odkud se jde na lekníny a kam se z nich vyjde.
 const SHORES: Array[Vector2] = [Vector2(9.2, 0.1), Vector2(20.0, 0.1)]
@@ -15,10 +18,14 @@ const HOP := 2.4
 ## Jak dlouho hráči trvá, než na potopený splávek klepne.
 const REACTS := 0.3
 
+## Ťuká na vajíčko? Jinak se vylíhne samo a kuřátko začíná hladové.
+var helps_to_hatch: bool = true
 ## Na které mapě se schválně připraví o všechna srdíčka.
 var loses_on: StringName = &""
 ## Na které mapě počká do večera a vyspí se, než půjde dál.
 var sleeps_on: StringName = &""
+## Celou hru probdí: nejde si lehnout a včas se nají, takže ani neusne únavou.
+var never_sleeps: bool = false
 ## Po které události hru zavře a spustí znovu.
 var restarts_after: StringName = &""
 ## Má kuřátko po načtení všechno, co mělo, když hráč hru zavřel?
@@ -84,7 +91,7 @@ func _think() -> void:
 		_leave_home()
 	elif _needs_calm():
 		_go_on()
-	elif chick.energy.value < HUNGRY and _food() >= 0 and not game.level.song.holds(at()):
+	elif chick.energy.value < HUNGRY and _food() and not game.level.song.holds(at()):
 		_eat()
 	elif chick.energy.value < WANTS_PETTING and _may_pet():
 		_petted += 1
@@ -171,7 +178,7 @@ func _go_on() -> void:
 
 
 func _hatch() -> void:
-	if game.hatching.wants_taps():
+	if helps_to_hatch and game.hatching.wants_taps():
 		press(&"act")
 		wait(0.8)
 	elif game.hatching.can_pet():
@@ -192,7 +199,7 @@ func _restart_once() -> void:
 
 
 func _is_bedtime() -> bool:
-	return game.clock.is_dusk()
+	return game.clock.is_dusk() and not never_sleeps
 
 
 func _has_nest() -> bool:
@@ -206,22 +213,14 @@ func _may_pet() -> bool:
 	return _petted < PETS and not is_busy()
 
 
-func _food() -> int:
-	var best := -1
-	if game.level.is_soil_covered:
-		return best
-	for i in game.map.soils.size():
-		var gap := at().distance_to(game.map.soil_center(i))
-		if game.worms[i] > 0:
-			if best < 0 or gap < at().distance_to(game.map.soil_center(best)):
-				best = i
-	return best
+func _food() -> NextStep:
+	return NextStep.food(game.level, game.chick)
 
 
 func _eat() -> void:
 	_aim("jídlo")
-	var soil := game.map.soil_center(_food())
-	if _cross_to(soil) and walk_to(soil, 0.45):
+	var food := _food().place
+	if _cross_to(food) and walk_to(food, 0.45):
 		act(&"dig")
 
 
@@ -252,10 +251,17 @@ func _sleep_in_the_nest() -> void:
 		act(&"sleep")
 
 
+## Kde není domeček ani hnízdo, usne, kde stojí, ale jen unavené. Chodit se kvůli tomu unavovat
+## by trvalo celé minuty, únavu proto dostane rovnou.
+func _sleep_outside() -> void:
+	if game.clock.is_night():
+		game.chick.energy.value = minf(game.chick.energy.value, TIRED)
+	wait(Night.DOZES_AFTER + 0.5)
+
+
 func go_to(map: StringName) -> void:
 	if sleeps_on == where():
-		# Kde není domeček ani hnízdo, usne, kde stojí.
-		wait(1.0)
+		_sleep_outside()
 		return
 	_aim("na mapu " + map)
 	for gate in game.map.gates:
@@ -594,7 +600,7 @@ func _in_the_bear_forest() -> void:
 		if walk_to(spot_by(place(&"feather"), 1.6), 0.15):
 			wait(0.5)
 	elif sleeps_on == where():
-		wait(1.0)
+		_sleep_outside()
 	elif loses_on == where():
 		lose_all(Vector2.ZERO, 1.9)
 	elif bear.is_gone():

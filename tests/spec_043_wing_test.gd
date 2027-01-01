@@ -102,7 +102,7 @@ func test_thing_in_the_wing_does_not_spoil_activities() -> void:
 			_chick().brain.stop()
 			body.refresh(_chick(), TICK, body.position)
 			assert_str(String(_in_wing())).is_equal("key")
-		_chick().position = _game.map.soil_center(0)
+		_chick().position = _game.map.tufts[0]
 		_step()
 		_press(KEY_SPACE)
 		_step(0.5)
@@ -166,7 +166,7 @@ func test_things_wait_while_the_chick_sleeps_or_cries() -> void:
 		_open(id, [&"key", &"whistle"], &"wolf_forest")
 		_tap(0)
 		_step()
-		_game.clock.time = DayClock.NIGHT
+		GameFixture.fall_asleep(_game)
 		_step()
 		assert_bool(_game.is_sleeping()).is_true()
 		assert_str(String(_in_wing())).is_empty()

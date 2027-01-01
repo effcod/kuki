@@ -62,17 +62,13 @@ func test_tapping_too_early_does_not_count() -> void:
 	assert_int(_game.hatching.taps).is_equal(0)
 
 
-func test_hungry_chick_asks_for_food_and_easily_gets_it() -> void:
-	for soil in _game.map.soils.size():
+func test_hungry_chick_easily_gets_to_food() -> void:
+	for tuft in _game.map.tufts.size():
 		_game = GameFixture.new_game()
 		_game.hatch()
 		_hatch(0)
-		_game.tick(TICK)
-		assert_str(String(_game.chick.icon())).is_equal("worm")
-		assert_bool(GameFixture.walk_to(_game, _game.map.soil_center(soil))).is_true()
-		# Ke třem záhonům ze čtyř dojde dřív, než píská hlady. K nejvzdálenějšímu dojde také.
-		var is_far := _game.map.door.distance_to(_game.map.soil_center(soil)) > 10.0
-		var least := 0.05 if is_far else Hunger.STARVES_BELOW
+		assert_bool(GameFixture.walk_to(_game, FoodFixture.tuft(_game, tuft))).is_true()
+		var least := Tuning.HUNGER_BLINKS_BELOW
 		assert_float(_game.chick.energy.value).is_greater(least)
 		var before := _game.chick.energy.value
 		_game.act()

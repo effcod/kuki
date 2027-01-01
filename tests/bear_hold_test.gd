@@ -209,10 +209,11 @@ func test_wolf_and_bear_only_stand_against_each_other() -> void:
 	_hold_from(BY_LOG)
 	_seen.clear()
 	GameFixture.run(_game, 18.0)
+	var expected: Array[StringName] = [
+		&"wolf_defended", &"friend_cheered", &"mother_called", &"hungry", &"tuft_wiggled"
+	]
 	for kind in _seen:
-		assert_array([&"wolf_defended", &"friend_cheered", &"mother_called", &"hungry"]).contains(
-			[kind]
-		)
+		assert_array(expected).contains([kind])
 	assert_int(_seen.count(&"wolf_defended")).is_between(4, 7)
 
 

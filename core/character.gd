@@ -122,7 +122,7 @@ func action() -> StringName:
 
 
 ## Hlad přebije ostatní ikony, jen spící ani plačící postava o jídlo neprosí. Kdo ukazuje, kam dál,
-## taky ne, vypadalo by to, že je tam jídlo. Vyčerpanému ukazuje k jídlu sama rada, viz Advice.
+## taky ne, vypadalo by to, že je tam jídlo. Hladovému ukazuje k jídlu sama rada, viz Advice.
 ## Při činnosti, kterou hráč ovládá klepnutím, ikona není žádná, aby ho nic nerušilo.
 func icon() -> StringName:
 	var is_sleeping := brain.current != null and brain.current.kind == &"sleep"

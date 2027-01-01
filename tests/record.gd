@@ -10,6 +10,9 @@ func _initialize() -> void:
 	var is_stuck := false
 	var recorded: Dictionary[StringName, PackedStringArray] = {}
 	Game.rocks_dice = func() -> int: return GameFixture.ROCKS_SEED
+	Game.beetles_on_map = 0
+	FoodSpot.rainbow_dice = func() -> float: return 1.0
+	WormRocks.returns_dice = func() -> float: return 1.0
 	for name in Recording.NAMES:
 		SaveFile.new(SAVE).erase()
 		var recording := Recording.new(SAVE)

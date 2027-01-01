@@ -163,8 +163,7 @@ func test_wolf_sleeps_through_the_night() -> void:
 	for id in CHICKS:
 		_be_friends(id)
 		_stand(BED + Vector2(2.6, 0.0))
-		_game.clock.time = DayClock.NIGHT
-		_game.tick(GameFixture.TICK)
+		GameFixture.fall_asleep(_game)
 		assert_bool(_game.is_sleeping()).is_true()
 		_game.chick.position = BED + Vector2(2.2, 0.0)
 		while _game.is_sleeping():
@@ -182,8 +181,7 @@ func test_wolf_beside_a_sleeping_chick_goes_to_bed_too() -> void:
 		_stand(Vector2(-6.0, 1.0))
 		_call_wolf()
 		assert_float(_wait_for(&"wolf_came")).is_greater(0.0)
-		_game.clock.time = DayClock.NIGHT
-		_game.tick(GameFixture.TICK)
+		GameFixture.fall_asleep(_game)
 		assert_bool(_game.is_sleeping()).is_true()
 		_wolf().stays_left = 0.5
 		assert_float(_wait_until(_is_asleep, 3.4)).is_greater(0.5)
@@ -202,8 +200,8 @@ func test_bed_stands_out_of_the_way() -> void:
 		var near := Geometry2D.get_closest_point_to_segment(BED, map.path[i], map.path[i + 1])
 		assert_float(near.distance_to(BED) - 0.7).is_greater(2.5)
 	assert_float(BED.distance_to(map.door)).is_greater(2.5)
-	for i in map.soils.size():
-		assert_float(BED.distance_to(map.soil_center(i)) - map.soils[i].z).is_greater(2.5)
+	for tuft in map.tufts:
+		assert_float(BED.distance_to(tuft)).is_greater(2.5)
 	for place: Vector2 in [map.stone, map.tree, map.gift, map.stump, map.bowl, map.exit]:
 		assert_float(BED.distance_to(place)).is_greater(6.0)
 	# Mezi pelíškem a čímkoli jiným projde kuřátko i vlk.
@@ -221,8 +219,7 @@ func test_everything_is_still_reachable_with_the_bed() -> void:
 	var places: Array[Vector2] = [map.exit, GameFixture.nest(_game), map.gift + Vector2(0, 0.5)]
 	places.append_array([map.stone + Vector2(0, 1.1), map.stump + Vector2(0, 1.1)])
 	places.append(map.bowl + Vector2(0, WaterQuest.BOWL_REACH - 0.2))
-	for i in map.soils.size():
-		places.append(map.soil_center(i))
+	places.append_array(map.tufts)
 	# Kolem pelíšku se dá obejít dokola.
 	for i in 16:
 		places.append(BED + Vector2.from_angle(TAU * i / 16.0) * 2.0)

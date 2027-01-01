@@ -62,9 +62,9 @@ func _init(map_data: MapData, chick: Character) -> void:
 	stone.position = map.stone
 
 
-func start_day() -> void:
-	super()
-	errands.start_day()
+func start_day(has_slept: bool = true) -> void:
+	super(has_slept)
+	errands.start_day(has_slept)
 	mother.start_day()
 
 

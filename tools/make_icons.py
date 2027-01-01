@@ -23,6 +23,7 @@ MORE_COLORS = {
     "beige": ("#ffeecb", "#e3b673"), "teal": ("#3fa07f", "#14504b"), "autumn": ("#ffb347", "#d9601f"),
     "wolf": ("#7d8798", "#434a59"), "muzzle": ("#c3cad4", "#8b94a3"), "bear": ("#b9794a", "#7a4725"),
     "tan": ("#f3d3a0", "#cf9d62"), "mouse": ("#c9c6ce", "#8b8794"),
+    "snow": ("#ffffff", "#dbe6f7"), "beetle": ("#6fa8f5", "#2450b0"),
 }
 
 
@@ -203,6 +204,10 @@ feather_green = (stroke("M32 92 C30 102 26 110 20 116", 9)
                  + shape("M18 86 C2 42 34 2 78 5 C102 7 116 26 115 58 C108 46 101 39 92 36 L95 50 L82 37 C75 37 70 40 66 45 "
                          "L68 58 L58 53 C53 61 50 69 49 77 L41 74 L46 88 C47 95 40 99 35 95 C28 100 20 95 18 86 Z", "teal")
                  + '<path d="M32 90 C24 56 40 21 76 20 C90 20 101 28 107 40" fill="none" stroke="#bfe8cf" stroke-width="4.5" stroke-linecap="round"/>')
+white_feather = ('<g transform="rotate(14 60 60)">' + stroke("M60 88 C60 100 59 108 57 117", 9)
+                 + shape("M66 1 C88 18 95 44 88 66 L75 62 L84 76 C80 86 74 93 66 97 C61 101 56 100 52 96 C45 92 39 85 36 77 "
+                         "L48 70 L33 66 C28 40 42 14 66 1 Z", "snow")
+                 + '<path d="M66 14 C60 38 59 62 60 92" fill="none" stroke="#9db2d6" stroke-width="4.5" stroke-linecap="round"/></g>')
 leaf = ('<g transform="rotate(18 60 60)">' + stroke("M60 84 C60 98 58 106 54 114", 8)
         + shape("M60 4 L71 25 L84 18 L81 42 L95 32 L98 42 L114 42 L103 57 L110 66 L84 79 L87 91 L60 87 "
                 "L33 91 L36 79 L10 66 L17 57 L6 42 L22 42 L25 32 L39 42 L36 18 L49 25 Z", "autumn")
@@ -219,6 +224,20 @@ father = (shape("M52 104 C46 84 48 66 44 54 C38 34 18 30 8 44 L10 104 H52 Z", "t
           + shape("M36 104 C36 90 46 78 47 60 C47 44 55 35 67 35 C80 35 87 45 87 58 C87 78 95 88 96 104 Z", "autumn", thin(4))
           + shape("M80 64 C76 74 77 90 85 90 C94 90 95 74 90 64 Z", "red", thin(3.5))
           + shape("M84 49 L106 59 L84 67 Z", "gold", thin(4)) + f'<circle cx="73" cy="53" r="5" fill="{INK}"/>')
+
+
+def beetle_legs(width: float, color: str) -> str:
+    return "".join(f'<path d="M{60 + 26 * s} {y} L{60 + 46 * s} {y + bend} L{60 + 52 * s} {y + 2.4 * bend}" fill="none" '
+                   f'stroke="{color}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"/>'
+                   for s in (-1, 1) for y, bend in ((58, -7), (76, 3), (92, 8)))
+
+
+beetle = (beetle_legs(15, INK) + beetle_legs(6, "#ffab2e")
+          + both(shape("M50 34 C30 32 22 16 36 4 C34 14 40 18 47 17 C43 11 45 6 50 5 C50 14 56 20 58 32 Z", "gold"))
+          + oval(60, 42, 21, 16, "url(#beetle)")
+          + shape("M60 52 C86 50 96 68 93 86 C90 106 76 115 60 115 C44 115 30 106 27 86 C24 68 34 50 60 52 Z", "beetle")
+          + stroke("M60 54 V113", 4) + both(oval(48, 38, 7.5, 8.5, "#fff", thin(3)) + oval(49, 37, 3.6, 4.4, INK, ""))
+          + shine("M37 84 q-1 -15 11 -21", 6, 0.65))
 
 
 def band(x: float, y: float, half: float, high: float) -> str:
@@ -341,7 +360,8 @@ ICONS = {
     # Ztracené srdíčko: stejný obrys, uvnitř je jen prohlubeň. Světlý lem je vidět i na tmavém pozadí.
     "heart_empty": f'<path d="{HEART}" fill="none" stroke="#fff1d2" stroke-width="13" stroke-linejoin="round"/>'
     f'<path d="{HEART}" fill="{INK}" fill-opacity=".45" {LINE}/>',
-    "joy": joy, "fish": fish, "rod": rod, "bite": bite, "mouse": mouse, "whistle": whistle, "feather": feather,
+    "joy": joy, "fish": fish, "rod": rod, "bite": bite, "mouse": mouse, "beetle": beetle, "whistle": whistle, "feather": feather,
+    "white_feather": white_feather,
     "feather_green": feather_green, "mailbox": mailbox, "photo": framed(mother), "photo_father": framed(father), "hive": hive, "leaf": leaf,
     "wolf": wolf, "bear": bear, "pencil": pencil, "peep": peep, "tune": tune,
     "easy": easy, "hard": hard, "again": again, "erase": erase,
@@ -365,7 +385,8 @@ NAMES = {
     "jump": "skok", "fly": "let", "drink": "nabrat vodu", "pour": "nalít vodu do korýtka", "water": "voda v zobáčku",
     "thirsty": "žízeň", "sad": "smutek, smutný smajlík se slzou", "skip": "přeskočit úvod", "play": "hrát dál", "leave": "odejít na úvodní obrazovku", "alert": "pozor, něco se děje", "eye": "medvěd má otevřené oko", "worm": "žížalka", "rainbow_worm": "duhová žížalka",
     "heart_empty": "ztracené srdíčko", "joy": "radost, usměvavé kuřátko", "fish": "ryba", "rod": "prut",
-    "bite": "splávek se potápí, teď klepnout", "mouse": "myška", "whistle": "píšťalka", "feather": "béžové pírko od mámy",
+    "bite": "splávek se potápí, teď klepnout", "mouse": "myška", "beetle": "brouček", "whistle": "píšťalka", "feather": "béžové pírko od mámy",
+    "white_feather": "bílé pírko, jedno mávnutí za letu",
     "feather_green": "zelené pírko z ocasu kohouta", "mailbox": "otevřít schránku", "photo": "fotografie s mámou", "photo_father": "fotografie s tátou",
     "hive": "úl s včelou", "leaf": "listí", "wolf": "vlk", "bear": "medvěd",
     "arrow": "šipka k tomu, kdo je mimo obrazovku",

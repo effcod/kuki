@@ -63,7 +63,7 @@ func test_every_place_in_the_forest_can_be_reached() -> void:
 		places[&"wolf"] + Vector2(0, 2.6),
 		places[&"wolf"] + Vector2(0, -2.6),
 		places[&"forest"],
-		_game.map.soil_center(0),
+		_game.map.tufts[0],
 	]:
 		var cell := Vector2i((place / GameFixture.CELL).round())
 		assert_bool(cells.has(cell)).override_failure_message(str(place)).is_true()
@@ -87,7 +87,7 @@ func test_dark_forest_cannot_be_crossed() -> void:
 func test_tired_chick_reaches_the_worms_in_time() -> void:
 	_go_to_forest()
 	_game.chick.energy.value = 0.3
-	assert_bool(GameFixture.walk_to(_game, _game.map.soil_center(0))).is_true()
+	assert_bool(GameFixture.walk_to(_game, FoodFixture.tuft(_game))).is_true()
 	assert_bool(_game.is_sleeping()).is_false()
 	_game.act()
 	GameFixture.run(_game, Game.DIG_SECONDS + 0.1)
@@ -98,7 +98,7 @@ func test_tired_chick_reaches_the_worms_in_time() -> void:
 func test_night_in_the_forest_is_a_night_outside_and_the_game_goes_on() -> void:
 	_go_to_forest()
 	var place := _game.chick.position
-	_game.clock.time = DayClock.NIGHT
+	GameFixture.fall_asleep(_game)
 	GameFixture.run(_game, Game.SLEEP_SECONDS + 0.3)
 	assert_int(_game.clock.day).is_equal(2)
 	assert_str(_map_name()).is_equal("wolf_forest")

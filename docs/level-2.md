@@ -46,11 +46,13 @@ myška je zase v pavučině a klíč má u sebe ([014](specs/014-hearts-and-wolf
 
 | Kdy | Jídlo | Spánek |
 |---|---|---|
-| než kuřátko pomůže myšce | jen doma na louce | jen doma |
-| potom | jen doma | doma i ve hnízdě, hra se uloží |
-| po vyhrabání listí z dutého kmene | i tady | doma i ve hnízdě |
+| než kuřátko pomůže myšce | trsy a pařez tady i doma na louce | jen doma |
+| potom | totéž | doma i ve hnízdě, hra se uloží |
+| po vyhrabání listí z dutého kmene | navíc žížalky v kmeni | doma i ve hnízdě |
 
-Proč takhle: první výprava je napínavá, protože se musí stihnout návrat. Pomoc myšce má hned velkou odměnu.
-A kdo chce ve hnízdě vstát s plnou energií, musí se ten den najíst doma (H41), takže domeček neztratí smysl.
+Jídlo v trávě je tu od 0.3.0 ([062](specs/062-worm-tufts.md), [063](specs/063-logs-and-rainbow-worms.md)). Předtím tu před vyhrabáním listí žádné nebylo
+a výprava stála na tom, jestli kuřátko stihne návrat. Pomoc myšce má pořád velkou odměnu: hnízdo.
+Kdo v něm chce vstát s plnou energií, musí ten den něco sníst (H41), je jedno kde.
 Ve hnízdě si kuřátko lehne dovnitř a druhé, když už s ním chodí, vedle něj (H260, H261).
-Zaseknout se nejde: i nejhorší ráno s 30 % energie dá asi 42 vteřin chůze a domů je to z konce mapy zhruba 25.
+Zaseknout se nejde: i nejhorší ráno s 30 % energie dá asi 3 minuty chůze (v těžší hře přes 2,5) a domů je to z konce mapy zhruba 25 vteřin.
+A když energie dojde, kuřátko chodí dál, jen pomaleji (H621 a [060](specs/060-energy-and-hunger.md)).

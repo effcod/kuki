@@ -14,7 +14,8 @@ const USED: Array[Array] = [
 	[&"meadow", &"open_stump", &"stump", &"take"],
 	[&"meadow", &"", &"rock", &"push"],
 	[&"meadow", &"worm", &"worm", &"dig"],
-	[&"meadow", &"", &"soil", &"dig"],
+	[&"meadow", &"", &"tuft", &"dig"],
+	[&"meadow", &"", &"food_log", &"dig"],
 	[&"meadow", &"sickle", &"grass", &"cut"],
 	[&"meadow", &"letter", &"mailbox", &"take"],
 	[&"web_meadow", &"sickle", &"web", &"cut"],
@@ -26,7 +27,7 @@ const USED: Array[Array] = [
 	[&"wolf_forest", &"rod", &"water", &"fish"],
 	[&"wolf_forest", &"fish", &"trapped_wolf", &"throw"],
 	[&"wolf_forest", &"key", &"trapped_wolf", &"open"],
-	[&"wolf_forest", &"", &"soil", &"dig"],
+	[&"wolf_forest", &"", &"tuft", &"dig"],
 	[&"bear_forest", &"", &"log", &"push"],
 ]
 

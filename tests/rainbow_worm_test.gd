@@ -5,7 +5,7 @@ const JULI := &"red"
 const MAJA := &"rainbow"
 const CHICKS: Array[StringName] = [JULI, MAJA]
 const PUSHES: Dictionary[StringName, int] = {MAJA: 5, JULI: 6}
-const COSTS: Dictionary[StringName, float] = {MAJA: 0.04, JULI: 0.08}
+const COSTS: Dictionary[StringName, float] = {MAJA: 0.0133, JULI: 0.0267}
 const CHANCES: Dictionary[StringName, float] = {MAJA: 0.75, JULI: 0.5}
 const SIDES := 24
 
@@ -303,8 +303,7 @@ func _check_ways(message: String) -> void:
 	var cells := GameFixture.reachable(_game, map.door, [_game.meadow.stone])
 	var goals: Array[Vector2] = [map.stone + Vector2(0, 1.1), map.exit + Vector2(-1.2, 0)]
 	goals.append_array([map.bowl + Vector2(-0.2, 0.9), map.gift, map.stump + Vector2(0, 1.1)])
-	for i in map.soils.size():
-		goals.append(map.soil_center(i))
+	goals.append_array(map.tufts)
 	for i in 4:
 		if _rocks().is_rolled(i):
 			goals.append(_rocks().rocks[i].worm)
@@ -318,8 +317,8 @@ func _check_ways(message: String) -> void:
 		if not _rocks().is_rolled(i):
 			continue
 		assert_float(map.water_distance(rock.position)).is_greater(rock.radius)
-		for soil in map.soils:
-			var gap := rock.position.distance_to(Vector2(soil.x, soil.y)) - soil.z
+		for tuft in map.tufts:
+			var gap := rock.position.distance_to(tuft) - FoodSpot.RADIUS
 			assert_float(gap).is_greater(rock.radius)
 		for other: ObstacleData in map.obstacles + _game.meadow.obstacles():
 			if other != rock:

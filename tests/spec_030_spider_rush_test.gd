@@ -71,7 +71,7 @@ func test_juli_can_always_run_away_after_a_bite() -> void:
 			var on_feet := 0.0
 			for _i in roundi(12.0 / TICK):
 				var chick := _game.chick
-				chick.energy.value = 0.03
+				chick.energy.value = 0.0
 				if not chick.brain.is_holding() and not chick.leap.is_airborne():
 					on_feet += TICK
 				var way := _way_out() if on_feet > 0.7 else Vector2.ZERO

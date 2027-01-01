@@ -295,8 +295,7 @@ func test_sleep_and_travel_silence_the_frog_until_the_chick_is_back() -> void:
 		assert_int(_song.lit).is_equal(1)
 		if sleeps:
 			_game.chick.brain.stop()
-			_game.chick.energy.value = 0.0
-			_game.tick(GameFixture.TICK)
+			GameFixture.fall_asleep(_game)
 			assert_bool(_game.is_sleeping()).is_true()
 			assert_int(_song.lit).is_equal(-1)
 			GameFixture.run(_game, 3.6)

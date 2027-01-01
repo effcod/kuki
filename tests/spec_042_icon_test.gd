@@ -101,18 +101,19 @@ func test_whistle_is_on_the_big_button_only_by_the_log() -> void:
 		assert_str(String(_controls()._shown_main)).override_failure_message(place).is_equal("jump")
 
 
-## Krok po kroku přes okraj hlíny. Ikona se změní hned a ve stejném kroku platí.
-func test_icon_on_the_edge_of_the_soil_is_always_true() -> void:
+## Krok po kroku přes okraj trsu. Ikona se změní hned a ve stejném kroku platí.
+func test_icon_on_the_edge_of_the_tuft_is_always_true() -> void:
 	_open(&"meadow")
-	var soil := _game.map.soils[1]
+	var tuft := _game.map.tufts[0]
 	var seen: Array[StringName] = []
 	for i in 40:
 		_chick().brain.stop()
 		_chick().leap.land()
-		_put(Vector2(soil.x + soil.z + 1.0 - i * 0.03, soil.y), Vector2.LEFT)
+		_put(tuft + Vector2(2.0 - i * 0.03, 0), Vector2.LEFT)
 		_step()
 		var icon := _controls()._shown_main
 		assert_str(String(icon)).is_equal(String(_controls().main_icon()))
+		_game.level.food.spots[0].digs = 0
 		if not seen.has(icon):
 			seen.append(icon)
 		assert_str(_press_and_see(icon)).is_empty()
@@ -120,20 +121,20 @@ func test_icon_on_the_edge_of_the_soil_is_always_true() -> void:
 
 
 ## Hrabání zmizí až kousek za místem, kde se objevilo, a po celou tu dobu opravdu hrabe.
-func test_digging_does_not_flicker_on_the_edge_of_the_soil() -> void:
+func test_digging_does_not_flicker_on_the_edge_of_the_tuft() -> void:
 	_open(&"meadow")
-	var soil := _game.map.soils[1]
-	var edge := soil.x + soil.z + ChickActions.DIG_REACH
+	var tuft := _game.map.tufts[0]
+	var edge := tuft.x + FoodSpot.RADIUS + FoodSpot.REACH + _chick().data.radius
 	var icons: Array[StringName] = []
 	for away: float in [0.3, 0.1, -0.05, 0.1, 0.2, 0.3, 0.1]:
-		_put(Vector2(edge + away, soil.y), Vector2.LEFT)
+		_put(Vector2(edge + away, tuft.y), Vector2.LEFT)
 		_step()
 		icons.append(_controls()._shown_main)
 	assert_array(icons).is_equal([&"jump", &"jump", &"dig", &"dig", &"dig", &"jump", &"jump"])
 	for away: float in [-0.05, 0.2]:
-		_put(Vector2(edge + away, soil.y), Vector2.LEFT)
+		_put(Vector2(edge + away, tuft.y), Vector2.LEFT)
 		_step()
-	_game.worms[1] = 1
+	FoodFixture.tuft(_game)
 	_press(KEY_SPACE)
 	_step(1.2)
 	assert_array(_seen).contains([&"worm_found"])
@@ -145,7 +146,7 @@ func test_icon_hops_when_it_changes() -> void:
 	_put(MEADOW)
 	_step(1.0)
 	assert_float(_controls()._pop_left).is_equal(0.0)
-	for place: Vector2 in [_game.map.soil_center(1), MEADOW]:
+	for place: Vector2 in [_game.map.tufts[0], MEADOW]:
 		_put(place)
 		_step()
 		assert_float(_controls()._pop_left).is_equal(0.3)

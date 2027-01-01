@@ -1308,6 +1308,16 @@
       0.41
     ]
   },
+  "sounds/chick/flap.wav": {
+    "description": "mávnutí křídel za letu",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_chirps.py",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      0.3
+    ]
+  },
   "sounds/chick/first_peep.wav": {
     "description": "dočasný zvuk: první pípnutí",
     "origin": "vyrobeno pro hru",
@@ -2728,6 +2738,175 @@
     "tool": "tools/make_footprint.py",
     "license": "vlastní",
     "date": "2026-12-31",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "scenery/white_feather.png": {
+    "description": "bílé pírko, se kterým jde za letu mávnout",
+    "origin": "nakresleno kódem",
+    "tool": "tools/make_white_feather.py",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      103,
+      244
+    ]
+  },
+  "ui/white_feather.svg": {
+    "description": "ikona: bílé pírko, jedno mávnutí za letu",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "animals/beetle_stag_model.glb": {
+    "description": "3D modrý roháček s kostrou, 5 tisíc trojúhelníků",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      0.94,
+      0.47,
+      1.25
+    ]
+  },
+  "animals/beetle_stag_model.png": {
+    "description": "barvy 3D roháčka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/beetle_stag_model_blink.png": {
+    "description": "barvy 3D roháčka se zavřenýma očima",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/beetle_chafer_model.glb": {
+    "description": "3D hnědý chroust s kostrou, 5 tisíc trojúhelníků",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      0.95,
+      0.52,
+      1.31
+    ]
+  },
+  "animals/beetle_chafer_model.png": {
+    "description": "barvy 3D chrousta",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/beetle_chafer_model_blink.png": {
+    "description": "barvy 3D chrousta se zavřenýma očima",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/beetle_rose_chafer_model.glb": {
+    "description": "3D zelený zlatohlávek s kostrou, 5 tisíc trojúhelníků",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      0.99,
+      0.48,
+      1.16
+    ]
+  },
+  "animals/beetle_rose_chafer_model.png": {
+    "description": "barvy 3D zlatohlávka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/beetle_rose_chafer_model_blink.png": {
+    "description": "barvy 3D zlatohlávka se zavřenýma očima",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/beetle_dark_model.glb": {
+    "description": "3D tmavý brouk s modrým leskem s kostrou, 5 tisíc trojúhelníků",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      0.95,
+      0.52,
+      1.31
+    ]
+  },
+  "animals/beetle_dark_model.png": {
+    "description": "barvy 3D tmavého brouka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "animals/beetle_dark_model_blink.png": {
+    "description": "barvy 3D tmavého brouka se zavřenýma očima",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/build_small_animals.sh (Blender)",
+    "license": "vlastní",
+    "date": "2027-01-01",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "ui/beetle.svg": {
+    "description": "ikona: brouček",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_icons.py",
+    "license": "vlastní",
+    "date": "2027-01-01",
     "size": [
       192,
       192

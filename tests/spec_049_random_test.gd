@@ -11,7 +11,7 @@ const NEARLY := 0.4
 const LONGER := 1.15
 const PATIENCE := 60.0
 ## Skoro vyčerpané kuřátko jde nejpomaleji a dělá nejkratší kroky.
-const TIRED := 0.12
+const TIRED := 0.0
 
 var _game: Game
 var _random := RandomNumberGenerator.new()

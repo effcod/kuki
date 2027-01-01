@@ -15,6 +15,9 @@ func _check(offer: StringName, message: String) -> void:
 		&"bite":
 			var tugs := (_game.level as ForestLevel).fishing.tugs
 			assert_int(tugs).override_failure_message(message).is_equal(1)
+		&"beetle":
+			_step()
+			assert_array(_seen).override_failure_message(message).contains([Beetle.EATEN])
 		_:
 			var said := "%s: %s (%s)" % [message, _doing(), _game._actions._doing]
 			var does := String(Offers.ALL[offer])
@@ -48,6 +51,7 @@ func test_space_and_the_big_button_do_what_every_place_offers() -> void:
 func test_no_offer_written_in_the_code_is_forgotten() -> void:
 	var found: Array[StringName] = []
 	var names := {"Letter.MAILBOX": Letter.MAILBOX, "WHISTLE": ChickActions.WHISTLE}
+	names["Beetle.OFFER"] = Beetle.OFFER
 	names["ChickActions.WHISTLE"] = ChickActions.WHISTLE
 	var literal := RegEx.create_from_string('^(?:&"(\\w+)"|((?:[A-Z]\\w+\\.)?[A-Z_]{3,}))$')
 	for file in DirAccess.get_files_at("res://core"):

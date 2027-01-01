@@ -48,6 +48,7 @@ func restore() -> void:
 	_chick.nickname = data.chick_name
 	_chick.leap.jump_skill = data.jump_skill
 	_chick.leap.flight_skill = data.flight_skill
+	_chick.leap.feathers = WhiteFeather.count(data.deeds)
 
 
 ## Uloží celou hru: levels jsou všechny navštívené mapy a level ta, na které kuřátko je.

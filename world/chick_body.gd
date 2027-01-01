@@ -53,10 +53,22 @@ const CHANGES_AT := 0.15
 ## Píšťalka v zobáčku. Dívá se náustkem k němu.
 const WHISTLE_PLACE := Vector3(0.05, 0.02, 0.95)
 const BLOWS := 0.8
+## Mávnutí za letu: dva rozmachy, mnohem větší než třepotání, kterým letí. Jak dlouho trvají a
+## jak vysoko a nízko při nich křídla jsou.
+const FLAP_SECONDS := 0.5
+const FLAP_TOP := 2.0
+const FLAP_BOTTOM := -0.2
+## Kolikrát se křídla při rozmachu natáhnou. Jsou krátká a z boku by nebyla vidět.
+const FLAP_REACH := 1.6
 ## Jak dlouho letí chycená ryba z vody do zobáčku.
 const FISH_FLIES := 0.5
 const DROP := "res://assets/ui/water.svg"
 const TEAR_SECONDS := 0.7
+## Zívnutí: o kolik radiánů zvedne zobáček a křídla, o kolik se protáhne a od kdy má zavřené oči.
+const YAWNS_UP := 0.42
+const YAWN_LIFTS_WINGS := 0.6
+const YAWN_STRETCHES := 0.08
+const YAWN_SHUTS_EYES := 0.3
 ## O kolik radiánů při pípnutí zvedne hlavu.
 const PEEPS_UP := 0.4
 ## Kdy po ztrátě srdíčka ukápnou první slzy a za jak dlouho po nich druhé.
@@ -73,6 +85,8 @@ var may_play: bool = false
 var pastime := Pastime.new()
 ## O kolik radiánů je prut zvednutý. Při chytání ho nastavuje FishingView.
 var rod_turn: float = 0.0
+## Jak moc zrovna zívá, od 0.0 do 1.0. Jde to i za chůze, viz NightYawns.
+var yawn: float = 0.0
 
 var _drop: Sprite3D
 var _stick: Sprite3D
@@ -80,6 +94,7 @@ var _fish: Sprite3D
 var _key: Sprite3D
 var _whistle: Sprite3D
 var _blows_left: float = 0.0
+var _flap_left: float = 0.0
 var _rod: Sprite3D
 var _wings: Array[BoneAttachment3D] = []
 ## Jak moc je které křídlo zvednuté kvůli věci, od 0.0 do 1.0.
@@ -156,6 +171,12 @@ func weep() -> void:
 ## Zapíská, píšťalku má na chvíli v zobáčku.
 func blow() -> void:
 	_blows_left = BLOWS
+
+
+## Mávne za letu křídly a pár bílých pírek se snese dolů.
+func flap() -> void:
+	_flap_left = FLAP_SECONDS
+	Feathers.shed(get_parent_node_3d(), position + Vector3(0, 0.6 + _height, 0) * scale)
 
 
 func drop_tears() -> void:
@@ -257,9 +278,10 @@ func _animate(blend: float) -> void:
 	for part in _pose:
 		var target: float = wanted.get(part, 1.0 if part == &"squash" else 0.0)
 		_pose[part] = lerpf(_pose[part], target, blend)
+	_swing_wings()
 	var closed: Array[StringName] = [&"eat", &"enjoy", &"sleep", &"doze", &"cry", &"stretch"]
 	var blinks := _action in closed or fmod(_since, 3.2) > 3.05
-	_blink(blinks)
+	_blink(blinks or yawn > YAWN_SHUTS_EYES)
 	_blows_left = maxf(0.0, _blows_left - _delta)
 	_whistle.visible = _blows_left > 0.0
 	_drop.visible = _carrying == &"water" and not _whistle.visible
@@ -276,19 +298,20 @@ func _animate(blend: float) -> void:
 	_shadow.visible = _sunk < 0.05
 	_ripple.visible = _sunk >= 0.05
 	_ripple.scale = Vector3.ONE * (1.0 + 0.08 * sin(_since * 5.0))
-	var squash := _pose[&"squash"]
+	var squash := _pose[&"squash"] + YAWN_STRETCHES * yawn
 	var wide := 1.0 + (1.0 - squash) * 0.5
 	_model.scale = Vector3(wide, squash, wide) * SIZE
 	_model.position.y = FEET * SIZE * squash
 	_model.rotation = Vector3(_pose[&"lean"], _yaw, 0)
 	_tilted.position.y = Picture.LIFT + _height + _pose[&"lift"] - _sunk
 	var peep := absf(sin(TAU * _reply_left / REPLY_SECONDS))
-	_bend(&"head", Vector3(_pose[&"nod"] - PEEPS_UP * peep, _pose[&"shake"], 0))
+	_bend(&"head", Vector3(_pose[&"nod"] - PEEPS_UP * peep - YAWNS_UP * yawn, _pose[&"shake"], 0))
 	var holder := -1 if in_wing.is_empty() else _hand
 	for i in _raised.size():
 		_raised[i] = lerpf(_raised[i], 1.0 if i == holder else 0.0, blend)
-		var flap := lerpf(_pose[&"flap"], maxf(_pose[&"flap"], HOLDS_UP), _raised[i])
-		_bend(_wings[i].bone_name, Vector3(0, 0, flap * (-1.0 if i == 0 else 1.0)))
+		var loose := maxf(_pose[&"flap"], YAWN_LIFTS_WINGS * yawn)
+		var bend := lerpf(loose, maxf(loose, HOLDS_UP), _raised[i])
+		_bend(_wings[i].bone_name, Vector3(0, 0, bend * (-1.0 if i == 0 else 1.0)))
 	_bend(&"leg_l", Vector3(_pose[&"stride"], 0, 0))
 	_bend(&"leg_r", Vector3(-_pose[&"stride"], 0, 0))
 	_bend(&"tail", Vector3(_pose[&"perk"], _pose[&"wag"], 0))
@@ -296,6 +319,21 @@ func _animate(blend: float) -> void:
 	_lay_across(_fish)
 	_hold_rod()
 	_show_held(in_wing)
+
+
+## Rozmach se s ostatními pohyby nemísí, na krátký pohyb by míchání bylo moc pomalé.
+func _swing_wings() -> void:
+	_flap_left = maxf(0.0, _flap_left - _delta) if _action == &"fly" else 0.0
+	var reach := lerpf(1.0, FLAP_REACH, sin(PI * _flap_left / FLAP_SECONDS) ** 0.5)
+	for wing in _wings:
+		var bone := _skeleton.find_bone(wing.bone_name)
+		_skeleton.set_bone_pose_scale(bone, Vector3.ONE * reach)
+	if _flap_left <= 0.0:
+		return
+	var done := 1.0 - _flap_left / FLAP_SECONDS
+	var raised := 0.5 + 0.5 * cos(TAU * 2.0 * done)
+	_pose[&"flap"] = lerpf(FLAP_BOTTOM, FLAP_TOP, raised)
+	_pose[&"squash"] = lerpf(1.14, 0.96, raised)
 
 
 ## Stojící kuřátko se může bavit samo. Jakmile dělá něco jiného, je vidět zase to.

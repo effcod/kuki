@@ -6,7 +6,7 @@ SOURCE="$(realpath "${1:-../kuratka}")"
 cd "$(dirname "$0")/.."
 # prepare_pictures musí být první, další skripty z jeho obrázků vycházejí. sharpen_pictures poslední.
 for name in prepare_pictures make_rainbow_worm make_house make_web_props make_nest \
-	make_forest_props make_story_props make_wolf_props make_bear_props \
+	make_forest_props make_story_props make_wolf_props make_bear_props make_white_feather \
 	make_ground make_hollow make_plants make_egg make_icons make_flags make_footprint make_title make_chirps sharpen_pictures; do
 	echo "$name"
 	.venv/bin/python "tools/$name.py" "$SOURCE"

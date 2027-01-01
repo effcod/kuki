@@ -1,0 +1,287 @@
+class_name Beetle
+extends RefCounted
+## Brouček, který ve dne běhá po cestě a před kuřátkem utíká. Kdo ho chytí, sní ho. Je jeden pro
+## celou hru: kde je kuřátko, tam se objeví i on. Do uložené hry nepatří.
+
+## Nabídka na hlavním tlačítku.
+const OFFER := &"beetle"
+const EATEN := &"beetle_eaten"
+## Model má druh v assets/animals/ a čísla v Tuning.
+const KINDS: Array[StringName] = [&"chafer", &"rose_chafer", &"dark", &"stag"]
+const RADIUS := 0.2
+## Jak daleko od sebe smí kuřátko a brouček být, aby ho chytilo v běhu a aby šel chytit tlačítkem.
+const TOUCHES_WITHIN := 0.75
+const CATCH_WITHIN := 1.3
+## Uteče-li takhle daleko, zase se uklidní.
+const CALMS_DOWN_AT := 3.5
+## Na obrazovku se vejde asi osm metrů na každou stranu. Objeví se na jejím kraji, a když mu
+## kuřátko odejde, počká na něj jinde.
+const APPEARS_FROM := 7.0
+const LEFT_BEHIND_AT := 16.0
+## Z kolika nejbližších míst na cestě si vybírá a jak daleko od sebe jsou.
+const CHOICES := 12
+const SPOT_GAP := 0.5
+## Kdo zmizel kvůli ději nebo nenašel místo, zkusí to znovu za tolik vteřin.
+const HIDES_FOR := 5.0
+## Jakou částí své rychlosti běhá, když ho nikdo nehoní, a jak dlouho občas postojí.
+const STROLLS := 0.45
+const RESTS_FOR := Vector2(0.4, 1.3)
+## O kolik radiánů uhýbá ze směru a za jak dlouho změní stranu. Kličkování ho zdrží, jinak by ho
+## stejně rychlé kuřátko nedohnalo.
+const DODGES := 0.65
+const WIGGLES := 0.3
+const TURNS_AFTER := Vector2(0.35, 0.75)
+## Jak daleko od středu cesty smí, aniž by ho to táhlo zpátky, a jak moc ho to potom táhne.
+const STRAYS := 1.2
+const PULL := 0.5
+## Kolik směrů zkouší a jak daleko v nich musí mít volno.
+const WAYS := 24
+const LOOKS_AHEAD: Array[float] = [0.9, 0.45, 0.15]
+const SEES_WALLS := 2.5
+const FROM_GATE := 1.0
+
+var random := RandomNumberGenerator.new()
+var kind: StringName = KINDS[0]
+## Null, když na mapě žádný není.
+var character: Character
+var _chick: Character
+var _level: Level
+## Za jak dlouho se objeví další.
+var _away: float = 0.0
+## Místa na cestě od začátku do konce, i ta, kde být nemůže.
+var _spots := PackedVector2Array()
+var _walls: Array[ObstacleData] = []
+var _is_scared: bool = false
+var _goal: Vector2
+var _heading := Vector2.RIGHT
+var _dodge: float = 1.0
+var _until_turn: float = 0.0
+var _rest: float = 0.0
+
+
+func _init(chick: Character) -> void:
+	_chick = chick
+	random.randomize()
+
+
+## Kuřátko přešlo na jinou mapu. Kdo ještě není snědený, objeví se tam taky.
+func enter(level: Level) -> void:
+	_level = level
+	character = null
+	_spots.clear()
+	var path := level.map.path
+	for i in path.size() - 1:
+		var parts := ceili(path[i].distance_to(path[i + 1]) / SPOT_GAP)
+		for part in parts:
+			_spots.append(path[i].lerp(path[i + 1], float(part) / parts))
+
+
+func is_out() -> bool:
+	return character != null
+
+
+func distance() -> float:
+	return character.position.distance_to(_chick.position) if is_out() else INF
+
+
+## Smí teď venku být (may_be_out)? V noci, při dějích a při honičce zmizí. Koho chytá hráč
+## tlačítkem, toho předá ChickActions jako grabbed.
+func tick(delta: float, may_be_out: bool, grabbed: Character = null) -> Array[WorldEvent]:
+	_away -= delta
+	if not may_be_out:
+		character = null
+		_away = maxf(_away, HIDES_FOR)
+	elif not is_out():
+		if _away <= 0.0:
+			_appear()
+	elif character == grabbed or _is_touched():
+		return [_get_eaten()]
+	elif distance() > LEFT_BEHIND_AT:
+		character = null
+	else:
+		_live(delta)
+	return []
+
+
+func _is_touched() -> bool:
+	var is_running := _chick.walking and not _chick.leap.is_airborne()
+	return is_running and not _chick.brain.is_holding() and distance() <= TOUCHES_WITHIN
+
+
+func _get_eaten() -> WorldEvent:
+	var at := character.position
+	character = null
+	_away = Tuning.BEETLE_RETURNS_AFTER
+	_chick.energy.gain(Tuning.BEETLE_ENERGY[kind])
+	return WorldEvent.new(EATEN, _chick.position, 0.0, at)
+
+
+# --- kde se objeví
+
+
+## Na cestě kousek od kuřátka a jen tam, kam se k němu dá dojít, ne za jezerem, za kládou nebo
+## za spícím medvědem.
+func _appear() -> void:
+	_look_at_walls(Vector2.INF)
+	var barriers := _level.obstacles() + _dangers()
+	var places: Array[Vector2] = []
+	var from := _nearest_spot(_chick.position)
+	for side: int in [-1, 1]:
+		var i := from
+		while i >= 0 and i < _spots.size() and not _is_blocked(_spots[i], barriers):
+			var gap := _spots[i].distance_to(_chick.position)
+			if gap >= APPEARS_FROM and gap < LEFT_BEHIND_AT and _is_free(_spots[i]):
+				places.append(_spots[i])
+			i += side
+	if places.is_empty():
+		_away = HIDES_FOR
+		return
+	places.sort_custom(
+		func(a: Vector2, b: Vector2) -> bool:
+			return a.distance_squared_to(_chick.position) < b.distance_squared_to(_chick.position)
+	)
+	var at := places[random.randi_range(0, mini(CHOICES, places.size()) - 1)]
+	kind = _pick_kind()
+	var data := CharacterData.new()
+	data.id = OFFER
+	data.radius = RADIUS
+	character = Character.new(data, at)
+	_is_scared = false
+	_rest = 0.0
+	_until_turn = 0.0
+	_goal = at
+
+
+func _pick_kind() -> StringName:
+	var weights := PackedFloat32Array()
+	for one in KINDS:
+		weights.append(Tuning.BEETLE_WEIGHTS[one])
+	return KINDS[random.rand_weighted(weights)]
+
+
+func _nearest_spot(place: Vector2) -> int:
+	var best := 0
+	for i in _spots.size():
+		if _spots[i].distance_squared_to(place) < _spots[best].distance_squared_to(place):
+			best = i
+	return best
+
+
+## Přes tohle místo na cestě kuřátko neprojde.
+func _is_blocked(spot: Vector2, barriers: Array[ObstacleData]) -> bool:
+	return (
+		not _level.map.is_dry(spot, RADIUS)
+		or barriers.any(
+			func(wall: ObstacleData) -> bool: return wall.position.distance_to(spot) < wall.radius
+		)
+	)
+
+
+## Kde by kuřátku při honění někdo ublížil. U medvěda se chodí po špičkách, tam se honit nedá.
+func _dangers() -> Array[ObstacleData]:
+	var those := NextStep.foes(_level, _chick)
+	if _level is BearLevel:
+		for foe in those:
+			foe.radius = (_level as BearLevel).bear.data.sneak_within
+	return those
+
+
+# --- jak běhá
+
+
+func _live(delta: float) -> void:
+	character.walking = false
+	var was_scared := _is_scared
+	_is_scared = distance() <= (CALMS_DOWN_AT if was_scared else Tuning.BEETLE_FLEES_WITHIN)
+	if _is_scared:
+		if not was_scared:
+			_until_turn = 0.0
+		_run(delta, 1.0)
+		return
+	_rest -= delta
+	if _rest > 0.0:
+		return
+	if was_scared or character.position.distance_to(_goal) < SPOT_GAP:
+		_pick_goal()
+	_run(delta, STROLLS)
+
+
+## Popojde k některému z míst poblíž a občas si předtím odpočine.
+func _pick_goal() -> void:
+	var near := _nearest_spot(character.position)
+	var step := random.randi_range(3, CHOICES) * (1 if random.randf() < 0.5 else -1)
+	_goal = _spots[clampi(near + step, 0, _spots.size() - 1)]
+	_until_turn = 0.0
+	if random.randf() < 0.4:
+		_rest = random.randf_range(RESTS_FOR.x, RESTS_FOR.y)
+
+
+func _run(delta: float, share: float) -> void:
+	var speed: float = _chick.top_speed * _chick.pace * Tuning.BEETLE_SPEED[kind] * share
+	var step := speed * delta
+	_until_turn -= delta
+	if _until_turn <= 0.0 or not _is_free(character.position + _heading * step):
+		_turn()
+	var to := character.position + _heading * step
+	if _is_free(to):
+		character.position = to
+		character.facing = _heading
+		character.walking = step > 0.0
+
+
+## Vybere směr, ve kterém má volno: od kuřátka nebo k cíli, trochu stranou a ne daleko od cesty.
+func _turn() -> void:
+	_until_turn = random.randf_range(TURNS_AFTER.x, TURNS_AFTER.y)
+	_dodge = -_dodge
+	var at := character.position
+	_look_at_walls(at)
+	var wanted := at.direction_to(_goal).rotated(_dodge * WIGGLES)
+	if _is_scared:
+		wanted = _chick.position.direction_to(at).rotated(_dodge * DODGES)
+	for ahead in LOOKS_AHEAD:
+		var best := -INF
+		for i in WAYS:
+			var way := Vector2.from_angle(TAU * i / WAYS)
+			if not (_is_free(at + way * ahead) and _is_free(at + way * ahead / 2.0)):
+				continue
+			var strays := _from_path(at + way * ahead * 2.0) - STRAYS
+			var score := way.dot(wanted) - PULL * maxf(0.0, strays)
+			if score > best:
+				best = score
+				_heading = way
+		if best > -INF:
+			return
+	# Nikam to nejde, třeba si cíl vybral za stromem. Příště zkusí jiný.
+	_goal = at
+
+
+func _from_path(place: Vector2) -> float:
+	var nearest := INF
+	var path := _level.map.path
+	for i in path.size() - 1:
+		var there := Geometry2D.get_closest_point_to_segment(place, path[i], path[i + 1])
+		nearest = minf(nearest, there.distance_to(place))
+	return nearest
+
+
+## Zapamatuje si, co kolem něj stojí, na každý krok zvlášť by to bylo drahé. S INF všechno.
+## Nechodí ani tam, kde by kuřátko při honění přešlo na jinou mapu nebo mu někdo ublížil.
+func _look_at_walls(from: Vector2) -> void:
+	var all := _level.map.obstacles + _level.obstacles() + _level.avoids
+	all.append_array(_dangers())
+	for gate in _level.map.gates:
+		all.append(ObstacleData.create(&"gate", gate.place, gate.reach + FROM_GATE))
+	_walls.clear()
+	for wall in all:
+		var gap := wall.position.distance_to(from) - wall.radius - RADIUS
+		# Kdo si stoupl přímo na něj, tomu uteče.
+		if not from.is_finite() or (gap > 0.0 and gap < SEES_WALLS):
+			_walls.append(wall)
+
+
+func _is_free(place: Vector2) -> bool:
+	for wall in _walls:
+		if place.distance_to(wall.position) < wall.radius + RADIUS:
+			return false
+	var edge := _level.map.half_size - Vector2(RADIUS, RADIUS)
+	return (place / edge).length() <= 1.0 and not _level.map.is_on_home(place)

@@ -48,8 +48,8 @@ func test_mother_stands_in_nobodys_way() -> void:
 	for i in map.path.size() - 1:
 		var near := Geometry2D.get_closest_point_to_segment(at, map.path[i], map.path[i + 1])
 		assert_float(near.distance_to(at)).is_greater(radius + 0.7)
-	for soil in map.soils:
-		assert_float(at.distance_to(Vector2(soil.x, soil.y))).is_greater(radius + soil.z)
+	for tuft in map.tufts:
+		assert_float(at.distance_to(tuft)).is_greater(radius + FoodSpot.RADIUS)
 	for obstacle in map.obstacles:
 		var gap := at.distance_to(obstacle.position) - obstacle.radius - radius
 		assert_float(gap).override_failure_message("Moc blízko: %s" % obstacle.kind).is_greater(0.1)
@@ -102,7 +102,7 @@ func test_mother_sleeps_while_the_chick_sleeps() -> void:
 	_finish()
 	_game.chick.position = _game.meadow.mother.character.position + Vector2(0, 2.0)
 	GameFixture.run(_game, 1.0)
-	_game.clock.time = 0.9
+	GameFixture.fall_asleep(_game)
 	GameFixture.run(_game, 3.0)
 	assert_bool(_game.is_sleeping()).is_true()
 	assert_str(_action(_game.meadow.mother.character)).is_equal("sleep")

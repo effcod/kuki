@@ -144,8 +144,7 @@ func test_sleeping_juli_is_safe_and_has_time_to_leave_in_the_morning() -> void:
 	_wait_for_the_bite()
 	GameFixture.run(_game, 1.6)
 	_game.chick.brain.stop()
-	_game.clock.time = DayClock.NIGHT
-	_game.tick(TICK)
+	_game._night.fall_asleep(_game.level, false)
 	assert_bool(_game.is_sleeping()).is_true()
 	_seen.clear()
 	_game.chick.position = DEN + Vector2(-2.0, 0)

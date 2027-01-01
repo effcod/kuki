@@ -27,7 +27,7 @@ func _push() -> void:
 
 
 func test_one_push_costs_juli_twice_as_much() -> void:
-	var costs: Dictionary[StringName, float] = {MAJA: 0.04, JULI: 0.08}
+	var costs: Dictionary[StringName, float] = {MAJA: 0.0133, JULI: 0.0267}
 	for id in costs:
 		_open(id)
 		_push()
@@ -59,12 +59,11 @@ func test_even_juli_rolls_the_stone_away_in_a_day_and_gets_home() -> void:
 	_open(JULI)
 	_game.chick.position = _game.map.door
 	_game.clock.day_seconds = 210.0
-	_game.worms[0] = 1
 	assert_bool(GameFixture.walk_to(_game, _game.map.stone + Vector2(0, 1.1))).is_true()
 	for _i in 8:
 		_push()
 	assert_float(_game.chick.energy.value).is_greater(0.3)
-	assert_bool(GameFixture.walk_to(_game, _game.map.soil_center(0))).is_true()
+	assert_bool(GameFixture.walk_to(_game, FoodFixture.tuft(_game))).is_true()
 	_game.act()
 	GameFixture.run(_game, Game.DIG_SECONDS + 1.0)
 	assert_bool(_game.has_eaten).is_true()
@@ -74,14 +73,14 @@ func test_even_juli_rolls_the_stone_away_in_a_day_and_gets_home() -> void:
 	assert_float(_game.clock.time).is_less(DayClock.DUSK)
 
 
-## Komu při strkání dojde energie, ten usne, ale ráno v něm pokračuje.
-func test_exhausted_juli_goes_on_the_next_day() -> void:
+## Komu při strkání dojde energie, ten strká dál.
+func test_exhausted_juli_goes_on_pushing() -> void:
 	_open(JULI)
-	_game.chick.energy.value = 0.1
+	_game.chick.energy.value = 0.03
 	for _i in 2:
 		_push()
-	GameFixture.run(_game, Game.SLEEP_SECONDS + 0.5)
-	assert_int(_game.clock.day).is_equal(2)
+	assert_float(_game.chick.energy.value).is_equal(0.0)
+	assert_bool(_game.is_sleeping()).is_false()
 	assert_int(_game.meadow.stone_quest.tries).is_equal(2)
 	assert_str(String(_game.context())).is_equal("push")
 

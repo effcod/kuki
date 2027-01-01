@@ -13,11 +13,20 @@ var friend: ChickBody
 ## Kde na mapě rostou květiny.
 var flowers := PackedVector2Array()
 var _rocks: RockView
+var _white_feather: WhiteFeatherView
+var _food: FoodView
+var _logs: LogView
 
 
 func _init(level: Level) -> void:
 	_rocks = RockView.new(level)
 	add_child(_rocks)
+	_white_feather = WhiteFeatherView.new(level)
+	add_child(_white_feather)
+	_food = FoodView.new(level.food.spots)
+	add_child(_food)
+	_logs = LogView.new(level)
+	add_child(_logs)
 
 
 static func open(level: Level) -> Story:
@@ -34,6 +43,9 @@ static func open(level: Level) -> Story:
 
 func refresh(_darkness: float, delta: float) -> void:
 	_rocks.refresh(delta)
+	_white_feather.refresh(delta)
+	_food.refresh(delta)
+	_logs.refresh(delta)
 
 
 ## Lístek přeletí obloukem z místa na místo a zmizí.
@@ -67,6 +79,17 @@ func _drop_leaves(top: Vector3, spread: float, count: int, tint: Color = Color.W
 
 func react(event: WorldEvent) -> void:
 	_rocks.react(event)
+	_food.react(event)
+	_logs.react(event)
+
+
+func show_white_feather(is_shown: bool) -> void:
+	_white_feather.is_shown = is_shown
+
+
+## Kde ve 3D je nebo bylo bílé pírko.
+func white_feather_at() -> Vector3:
+	return _white_feather.middle()
 
 
 ## Bubliny nad zvířaty, každé má v seznamu pořád stejné místo. Kdo nic nechce, má prázdnou ikonu.
@@ -108,6 +131,11 @@ func sunny() -> float:
 ## Jak tmavý večer se na mapě ukáže. Čas ani postavy se tím nemění.
 func dusk(darkness: float) -> float:
 	return darkness
+
+
+## Jak tmavá je na mapě noc, viz Tuning.
+func night_darkness() -> float:
+	return Tuning.NIGHT_DARKNESS
 
 
 ## Nálada hudby, viz Sounds.MUSIC. Prázdná je ticho.

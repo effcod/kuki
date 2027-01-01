@@ -12,12 +12,10 @@ const ALL: Array[StringName] = [EASY, HARD]
 @export var id: StringName = EASY
 ## Kolikrát víc než obvykle unaví chůze.
 @export var walking_cost: float = 1.0
-## Pod jakou energií se poprvé připomene hlad. Blikání a pískání mají všechna kuřátka stejně.
-@export var hungry_below: float = 0.5
 ## Na první leknín sloky stačí dojít. Jinak se na něj musí skočit.
 @export var walks_on_first_pad: bool = true
 ## Kolik energie stojí jedno strčení do kamene a jestli je nad hlavou vidět, kolik jich zbývá.
-@export var push_energy: float = 0.04
+@export var push_energy: float = Tuning.PUSH_ENERGY
 @export var shows_pushes: bool = true
 ## Kolik strčení potřebuje kámen, pod kterým je duhová žížalka.
 @export var rock_pushes: int = 5

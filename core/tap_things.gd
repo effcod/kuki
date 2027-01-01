@@ -79,6 +79,7 @@ static func find(level: Level, chick: Character, night: Night) -> Array[TapGoal]
 		if goal.top() >= HIDES:
 			var at := goal.seen_at()
 			all._screens.append(Vector4(at.x, at.y, goal.wide, goal.top()))
+	all._white_feather()
 	all._things = []
 	return things
 
@@ -98,6 +99,11 @@ func _everywhere() -> void:
 			stone.lifted = ROCK_DOWN * rock.radius
 		elif rocks.is_worm_out(i):
 			_use(&"worm", rock.worm, Vector2(0.5, 0.7), [&"dig"], 0.1, 0.7)
+	for spot in _level.food.spots:
+		if not spot.is_eaten:
+			var kind := &"food_log" if spot.is_log else &"tuft"
+			var size := Vector2(1.0, 1.1) if spot.is_log else Vector2(0.7, 1.0)
+			_use(kind, spot.position, size, [&"dig"], spot.radius, FoodSpot.REACH)
 	if not _level.is_soil_covered:
 		for soil in map.soils:
 			var dig := func(goal: TapGoal) -> void: _dig_in(goal, soil.z)
@@ -124,10 +130,26 @@ func _everywhere() -> void:
 			var size := Vector2(1.6, 1.7)
 			var grass := _use(&"grass", gate.place, size, [&"cut"], gate.reach, Level.CUT_REACH)
 			grass.lifted = GRASS_DOWN
+	for beetle in _level.beetles:
+		# Honí ho, dokud se ho nedotkne.
+		var prey := _animal(&"beetle", beetle, Vector2(0.5, 0.6))
+		prey.near = 0.0
+		prey.is_useful = true
 	if _level.friend_at.is_finite():
 		_animal(&"friend", _level.companions[0], Vector2(0.5, 1.2))
 	if _level.is_wolf_here:
 		_animal(&"wolf", _level.companions[1], Vector2(1.0, 1.6))
+
+
+## Přidává se až po tom, co kuřátko schová: visí ve vzduchu a stát za ním jde.
+func _white_feather() -> void:
+	if not _level.offers_white_feather:
+		return
+	var at := _level.map.white_feather
+	var place := Vector2(at.x, at.y)
+	var feather := _flat(&"white_feather", place, 0.5).goes_to(place)
+	feather.tall = 1.2
+	feather.lifted = WhiteFeather.HANGS if at.z > 0.0 else WhiteFeather.STANDS
 
 
 func _on_the_meadow(level: MeadowLevel) -> void:

@@ -15,6 +15,9 @@ const AFTER_JUMP := 1.5
 ## Ťuknutím se spí, jen když aspoň tak dlouho předtím kuřátko u postele stálo a hráč neťukal.
 ## Kdo ťuká netrpělivě za sebou, by jinak prospal den (H523).
 const LONE_TAP := 1.5
+## Jak dlouho musí unavené kuřátko v noci stát, než samo usne. Kdo se jen otáčí nebo strká do
+## kamene, by jinak usnul uprostřed hry.
+const DOZES_AFTER := 1.5
 
 var has_eaten: bool = false
 var nights_outside: int = 0
@@ -30,6 +33,7 @@ var _speed: float = 1.0
 var _until_offer: float = STANDS
 var _since_tap: float = LONE_TAP
 var _since_arrival: float = 0.0
+var _stands_for: float = 0.0
 
 
 func _init(chick: Character, clock: DayClock, walk: ChickWalk) -> void:
@@ -38,8 +42,17 @@ func _init(chick: Character, clock: DayClock, walk: ChickWalk) -> void:
 	_walk = walk
 
 
+func is_night() -> bool:
+	return _clock.is_night()
+
+
 func is_sleeping() -> bool:
 	return _chick.brain.current != null and _chick.brain.current.kind == &"sleep"
+
+
+## Hrozí kuřátku, že v noci samo usne? Platí už od šera, aby se do postele stihlo dojít.
+func is_sleepy() -> bool:
+	return _clock.is_dusk() and _chick.energy.value < Tuning.FALLS_ASLEEP_BELOW
 
 
 func is_offered(level: Level) -> bool:
@@ -58,15 +71,19 @@ func may_tap_to_sleep() -> bool:
 	return minf(_since_tap, _since_arrival) >= LONE_TAP
 
 
-## Posune čas, ve spánku rychleji. V noci nebo bez energie kuřátko usne, kde zrovna je.
-func tick(delta: float, level: Level) -> void:
+## Posune čas, ve spánku rychleji. Unavené kuřátko v noci usne, kde stojí, ve dne samo nikdy.
+## Vrátí, jestli právě začal nový den a kuřátko přitom nespalo.
+func tick(delta: float, level: Level) -> bool:
 	if is_sleeping():
 		_clock.time = minf(_clock.time + delta * _speed, 0.9999)
-		return
+		return false
 	_watch_calm(delta, level)
+	_stands_for = _stands_for + delta if _is_idle() else 0.0
+	var day := _clock.day
 	_clock.advance(delta)
-	if _clock.is_night() or _is_exhausted():
+	if _clock.is_night() and is_sleepy() and _stands_for >= DOZES_AFTER:
 		fall_asleep(level, level.can_sleep())
+	return _clock.day != day
 
 
 ## Rampa ještě není venku, na prahu proto nabídka nebliká.
@@ -76,6 +93,7 @@ func watch_leaving(level: Level) -> void:
 
 
 func fall_asleep(level: Level, at_home: bool) -> void:
+	_stands_for = 0.0
 	_walk.stop()
 	_walk.leave_water()
 	level.song.hush()
@@ -110,6 +128,12 @@ func skip_to_morning() -> void:
 	_chick.energy.rest(true, 0)
 
 
+## Stojí a nemá nic rozdělané. Při chytání ryb se čeká, ruce ale volné nejsou.
+func _is_idle() -> bool:
+	var is_busy := _chick.brain.is_holding() or _chick.is_tapped()
+	return not (_chick.walking or _chick.leap.is_airborne() or is_busy)
+
+
 func _is_by_bed(level: Level) -> bool:
 	return _chick.position.distance_to(level.nest) <= BED_REACH
 
@@ -125,9 +149,3 @@ func _watch_calm(delta: float, level: Level) -> void:
 	if _chick.walking or not _is_by_bed(level):
 		_until_offer = maxf(_until_offer, STANDS)
 		_since_arrival = 0.0
-
-
-## Nemá už žádnou energii. Co má rozdělané, ještě dokončí, třeba najde žížalku.
-func _is_exhausted() -> bool:
-	var is_busy := _chick.brain.is_holding() or _chick.leap.is_airborne()
-	return _chick.energy.value <= 0.0 and not is_busy

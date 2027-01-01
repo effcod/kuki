@@ -26,6 +26,10 @@ const PAD_RADIUS := 0.8
 @export var path_half_width: float = 0.7
 ## Kruhy kypré půdy: x, y a poloměr.
 @export var soils: PackedVector3Array
+## Trsy trávy, ve kterých se dá vyhrabat žížalka, viz FoodSpot.
+@export var tufts: PackedVector2Array
+## Středy spadlých kmenů a pařezů, ze kterých se dá vyhrabat žížalka, viz FoodSpot.
+@export var food_logs: PackedVector2Array
 ## Přechody do jiných map.
 @export var gates: Array[GateData] = []
 ## Lekníny na hladině: x, y a šířka.
@@ -46,6 +50,8 @@ const PAD_RADIUS := 0.8
 @export var trails: Dictionary[StringName, PackedVector2Array] = {}
 ## Jaké stromy rostou za okrajem mapy, častější se opakují.
 @export var forest: Array[StringName] = [&"oak", &"spruce", &"willow", &"birch"]
+## Bílé pírko: x, y a jak vysoko musí kuřátko vyletět, aby na něj dosáhlo, viz WhiteFeather.
+@export var white_feather: Vector3 = Vector3.INF
 ## Co kvete v záhoncích, vždy po dvou: hlavní květina a její doplněk.
 @export var flowers: Array[StringName] = [
 	&"daisy", &"clover", &"bluebell", &"fern", &"buttercup", &"daisy", &"poppy", &"leaves"

@@ -51,16 +51,17 @@ func test_walks_and_faces_wanted_direction() -> void:
 
 
 ## H103: za stejný čas ujde za šera jen 0,8 vzdálenosti ze dne.
-func test_walks_a_fifth_slower_at_dusk() -> void:
+func test_walks_as_fast_at_dusk_and_at_night_as_by_day() -> void:
 	var walked: Array[float] = []
-	for time: float in [0.0, DayClock.DUSK]:
+	for time: float in [0.0, DayClock.DUSK, DayClock.NIGHT]:
 		_game.clock.time = time
 		_game.chick.energy.value = 1.0
 		_game.chick.position = Vector2(-1, 1)
 		_run(0.5, Vector2.RIGHT)
 		walked.append(_game.chick.position.distance_to(Vector2(-1, 1)))
 	assert_float(walked[0]).is_greater(0.5)
-	assert_float(walked[1] / walked[0]).is_equal_approx(0.8, 0.01)
+	assert_float(walked[1]).is_equal_approx(walked[0], 0.001)
+	assert_float(walked[2]).is_equal_approx(walked[0], 0.001)
 
 
 func test_stops_at_or_slides_along_every_obstacle() -> void:
@@ -107,16 +108,15 @@ func test_chick_out_of_earshot_does_nothing() -> void:
 	assert_vector(_game.chick.facing).is_equal(facing)
 
 
-func test_worm_in_soft_soil_gives_energy_once() -> void:
-	_game.worms[0] = 1
+func test_worm_in_the_tuft_gives_energy_once() -> void:
 	_game.chick.energy.value = 0.4
-	_dig_at(_game.map.soil_center(0))
+	_dig_at(FoodFixture.tuft(_game))
 	assert_array(_seen).contains([&"worm_found"])
 	assert_str(String(_game.chick.action())).is_equal("eat")
 	assert_float(_game.chick.energy.value).is_greater(0.5)
 	_run(2.0)
 	_seen.clear()
-	_dig_at(_game.map.soil_center(0))
+	_dig_at(FoodFixture.tuft(_game))
 	assert_array(_seen).contains([&"nothing_found"])
 
 
@@ -148,9 +148,8 @@ func test_sleep_at_home_restores_energy_and_saves() -> void:
 
 func test_night_outside_gives_half_energy_and_does_not_save() -> void:
 	_game.chick.position = Vector2(0, 2)
-	_game.clock.time = DayClock.NIGHT - 0.001
 	_game.has_eaten = true
-	_run(1.0, Vector2.RIGHT)
+	GameFixture.fall_asleep(_game)
 	assert_bool(_game.is_sleeping()).is_true()
 	var place := _game.chick.position
 	_run(Game.SLEEP_SECONDS)
@@ -176,7 +175,7 @@ func test_petting_makes_chick_happy() -> void:
 
 
 func test_whole_day_can_be_played_without_a_window() -> void:
-	assert_bool(GameFixture.walk_to(_game, _game.map.soil_center(0))).is_true()
+	assert_bool(GameFixture.walk_to(_game, FoodFixture.tuft(_game))).is_true()
 	_game.act()
 	_run(1.0)
 	assert_bool(_game.has_eaten).is_true()

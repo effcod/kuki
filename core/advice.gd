@@ -21,9 +21,6 @@ const KNOWN_TO := 60.0
 const LOOKS_EVERY := 0.5
 ## Kuřátko se dívá takhle daleko po cestě, ne rovnou k cíli za domečkem.
 const LOOKS_AHEAD := 2.5
-## Jakou část cesty, na kterou vyčerpanému kuřátku stačí síly, smí mít cesta k jídlu. Únavou ještě
-## zpomalí a dítě nejde přesně po stopách.
-const SURE_WAY := 0.5
 ## Ukázání, která radí sama od sebe: vlk na úl a veverka na konec louky (H47). To platí jen tomu,
 ## kdo tam má jít.
 const WOLF_SHOWS := &"bear_held"
@@ -75,8 +72,8 @@ func perceive(event: WorldEvent) -> void:
 		_start_over()
 
 
-## is_bedtime říká, že je šero a kuřátko si smí jít lehnout, context, co mu nabízí místo, kde stojí,
-## viz Game.context().
+## is_bedtime říká, že kuřátko v noci usne únavou a smí si jít lehnout, context, co mu nabízí
+## místo, kde stojí, viz Game.context().
 func tick(
 	delta: float, level: Level, wolf: FreeWolf, is_bedtime: bool, context: Callable
 ) -> Array[WorldEvent]:
@@ -86,6 +83,9 @@ func tick(
 		_until_look = LOOKS_EVERY
 		_look(level, wolf)
 	age += delta
+	if step and step.kind == NextStep.BED and not is_bedtime:
+		# Mezitím se najedlo, nebo už svítá.
+		step = null
 	if step and age < LASTS and not level.allows_advice:
 		_cut_off()
 	_chick.led_to = step.icon if step and age < LASTS else &""
@@ -163,7 +163,7 @@ func _look(level: Level, wolf: FreeWolf) -> void:
 			_seen[mark] = true
 			_start_over()
 	elif step and step.kind == NextStep.FOOD:
-		step = step if _is_starving() else null
+		step = step if _is_hungry() else null
 	elif step and step.kind != NextStep.BED:
 		var ran_away := step.kind == &"mouse" and _next.place.distance_to(_goal) > RAN_AWAY
 		# Vlk přiběhl: pořád jde o úl, ale píšťalka už potřeba není.
@@ -181,7 +181,7 @@ func _cut_off() -> void:
 
 
 func _show(level: Level, offered: StringName, is_bedtime: bool) -> WorldEvent:
-	step = _food(level)
+	step = NextStep.food(level, _chick) if _is_hungry() else null
 	if step == null and is_bedtime:
 		step = NextStep.bed(level, _chick)
 	var is_story := step == null
@@ -209,22 +209,8 @@ func _show(level: Level, offered: StringName, is_bedtime: bool) -> WorldEvent:
 	return WorldEvent.new(SHOWN, _chick.position, 0.0, step.place)
 
 
-## Jídlo, ke kterému vyčerpané kuřátko opravdu dojde. Jinak by po stopách usnulo cestou.
-func _food(level: Level) -> NextStep:
-	var food := NextStep.food(level, _chick) if _is_starving() else null
-	if food == null:
-		return null
-	var found := _ways.find(_chick, food.place, level)
-	var length := 0.0
-	for i in range(1, found.size()):
-		length += found[i - 1].distance_to(found[i])
-	var cost := _chick.data.energy_per_walking_second * _chick.rules.walking_cost
-	var lasts := _chick.energy.value / cost
-	return food if length <= _chick.top_speed * lasts * SURE_WAY else null
-
-
-func _is_starving() -> bool:
-	return _chick.hunger.level == Hunger.STARVING
+func _is_hungry() -> bool:
+	return _chick.hunger.level >= Hunger.BLINKING
 
 
 ## Kdo vykročil, tomu kuřátko hned přestane ukazovat. Kdo šel a kvůli radě se zastavil, tomu ukáže.

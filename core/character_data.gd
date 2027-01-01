@@ -11,6 +11,4 @@ extends Resource
 @export var radius: float = 0.4
 @export var walk_speed: float = 2.6
 @export var hearing: float = 1.0
-@export var energy_per_walking_second: float = 0.00467
-@export var energy_per_dig: float = 0.02
 @export var reactions: Array[ReactionData] = []

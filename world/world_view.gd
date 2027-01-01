@@ -7,6 +7,11 @@ extends Node3D
 const FILM_SPEED := 1.3
 const STORY_SPEED := 1.8
 const HATCHING_LAMP := 0.45
+## O kolik se za vteřinu smí změnit, jak tmavá je noc. Závěr v noci je světlejší než hra, bez
+## tohohle by na jeho začátku obraz bliknul.
+const NIGHT_CHANGES_BY := 0.15
+## Jak rychle se tělo vrátí ze zívnutí, když kuřátko začne dělat něco jiného, za vteřinu.
+const YAWN_CHANGES_BY := 6.0
 
 ## Mapy, které už se od spuštění nakreslily.
 static var _drawn: Dictionary[StringName, bool] = {}
@@ -32,6 +37,9 @@ var _tap_glow: TapGlow
 ## Zatmění při přechodu na jinou mapu a z úvodní obrazovky, zakryje stavbu mapy.
 var _passage := Passage.new()
 var _unveiling: Unveiling
+## Jak tmavá je noc v dálce a kolem kuřátka, viz Daylight.refresh().
+var _night := Daylight.STORY_NIGHT
+var _yawns := NightYawns.new()
 
 @onready var _daylight: Daylight = $Daylight
 @onready var _sounds: Sounds = $Sounds
@@ -127,8 +135,9 @@ func _unveil(map: StringName) -> bool:
 ## Když hra stojí (is_stopped), nebaví se ani druhé kuřátko.
 func _show_world(delta: float, is_stopped: bool = false) -> void:
 	var darkness := game.darkness()
-	_daylight.refresh(_story.dusk(darkness), game.map.gloom, _story.sunny())
+	_show_darkness(darkness, delta)
 	var moving := _moving(delta)
+	_show_yawn(moving, is_stopped)
 	_chick.refresh(game.chick, moving, _meadow.stand_at(game.chick.position))
 	_chick.depth = (
 		game.map.water_depth(game.chick.position)
@@ -170,17 +179,54 @@ func _show_world(delta: float, is_stopped: bool = false) -> void:
 	_camera.follow(game.chick.position + _story.glance(), delta)
 
 
+func _show_yawn(delta: float, is_stopped: bool) -> void:
+	var chick := game.chick
+	var is_busy := chick.leap.is_airborne() or chick.brain.current != null
+	var may_start := not (is_busy or game.is_waiting)
+	if _yawns.tick(delta, game.clock, may_start, not is_stopped and _may_yawn()):
+		_sounds.react(WorldEvent.new(&"yawned", chick.position), chick.position)
+	# Kdo při zívání vyskočí nebo hrabe, má nad hlavou dál měsíc, tělo ale dělá to druhé.
+	var wanted := 0.0 if is_busy else _yawns.share()
+	_chick.yawn = move_toward(_chick.yawn, wanted, delta * YAWN_CHANGES_BY)
+
+
+## Zívnutí neruší scény, honičku ani pláč. U medvěda a hladového vlka má hráč koukat na ně, ne na
+## měsíc. Doma a v úkrytu není potřeba.
+func _may_yawn() -> bool:
+	var at := game.chick.position
+	var is_shown := _passage.shade <= 0.0 and _story.shot().w <= 0.0
+	var is_at_home := game.map.is_on_home(at) or game.level.is_at_bed
+	var is_in_trouble := game.chick.is_crying() or game.level.is_by_danger
+	return game.can_peep() and is_shown and not (is_at_home or is_in_trouble)
+
+
+func _show_darkness(darkness: float, delta: float) -> void:
+	var wanted := Daylight.STORY_NIGHT
+	if not _is_story():
+		wanted = Vector2(_story.night_darkness(), Tuning.NIGHT_CIRCLE_DARKNESS)
+	# Ve dne to není vidět, tam se smí změnit hned.
+	_night = _night.move_toward(wanted, delta * NIGHT_CHANGES_BY) if darkness > 0.0 else wanted
+	_daylight.refresh(_story.dusk(darkness), game.map.gloom, _story.sunny(), _night)
+
+
 ## Až když kamera stojí, kde má být. Světla v bodech obrazovky by jinak byla o snímek pozadu.
 func _show_lights() -> void:
 	_way_view.glow(_daylight.dims())
+	var circle := _circle(_chick.position, Tuning.NIGHT_CIRCLE_RADIUS)
+	_daylight.light_chick(Vector2(circle.x, circle.y), circle.z)
 	var lantern := _meadow.shining_lantern()
 	if lantern == null:
 		_daylight.light_up(Vector2.ZERO, 1.0, 0.0)
 		return
-	var at := _camera.unproject_position(lantern.middle())
-	var edge := lantern.middle() + Vector3(Lantern.SHINES_TO, 0, 0)
-	var radius := _camera.unproject_position(edge).x - at.x
-	_daylight.light_up(at, radius, lantern.light_around())
+	circle = _circle(lantern.middle(), Lantern.SHINES_TO)
+	_daylight.light_up(Vector2(circle.x, circle.y), circle.z, lantern.light_around())
+
+
+## Kruh kolem místa ve světě v bodech obrazovky: střed a na konci poloměr.
+func _circle(middle: Vector3, meters: float) -> Vector3:
+	var at := _camera.unproject_position(middle)
+	var edge := _camera.unproject_position(middle + Vector3(meters, 0, 0))
+	return Vector3(at.x, at.y, edge.x - at.x)
 
 
 func _open_hatching() -> void:

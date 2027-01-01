@@ -132,21 +132,15 @@ func test_loaded_game_starts_outside_so_the_chick_can_come_in_and_sleep() -> voi
 
 
 func test_chick_that_never_went_out_still_falls_asleep_at_home() -> void:
-	for is_night: bool in [true, false]:
-		_game = GameFixture.new_game()
-		_wake_up_at_home()
-		_game.has_eaten = true
-		if is_night:
-			_game.clock.time = DayClock.NIGHT - 0.0001
-		else:
-			_game.chick.energy.value = 0.0
-		_run(0.2)
-		assert_bool(_game.is_sleeping()).is_true()
-		_run(Game.SLEEP_SECONDS + 0.2)
-		assert_int(_game.clock.day).is_equal(3)
-		assert_float(_game.chick.energy.value).is_greater(0.99)
-		assert_int(GameFixture.load_game().clock.day).is_equal(3)
-		assert_bool(_game._night.is_offered(_game.level)).is_false()
+	_wake_up_at_home()
+	_game.has_eaten = true
+	GameFixture.fall_asleep(_game)
+	assert_bool(_game.is_sleeping()).is_true()
+	_run(Game.SLEEP_SECONDS + 0.2)
+	assert_int(_game.clock.day).is_equal(3)
+	assert_float(_game.chick.energy.value).is_greater(0.99)
+	assert_int(GameFixture.load_game().clock.day).is_equal(3)
+	assert_bool(_game._night.is_offered(_game.level)).is_false()
 
 
 func test_night_inside_counts_as_sleep_at_home() -> void:
@@ -160,8 +154,8 @@ func test_night_inside_counts_as_sleep_at_home() -> void:
 func test_button_changes_with_the_place() -> void:
 	_game.chick.position = Vector2(-4, 1.2)
 	assert_str(String(_game.context())).is_empty()
-	for i in _game.map.soils.size():
-		_game.chick.position = _game.map.soil_center(i)
+	for tuft in _game.map.tufts:
+		_game.chick.position = tuft
 		assert_str(String(_game.context())).is_equal("dig")
 	_game.chick.position = _shore()
 	assert_str(String(_game.context())).is_equal("drink")
@@ -279,15 +273,13 @@ func test_own_tempo_speeds_up_only_that_character() -> void:
 
 
 ## Noc přijde uprostřed skoku. Kuřátko spí na zemi, ne ve vzduchu, a ve spánku už nedopadá.
-func test_sleep_ends_a_jump() -> void:
-	_game.clock.time = DayClock.NIGHT - 0.0005
+func test_tired_chick_lands_before_it_falls_asleep() -> void:
+	_game.clock.time = DayClock.NIGHT
+	_game.chick.energy.value = 0.1
 	_game.jump()
-	_game.tick(TICK)
-	assert_bool(_game.is_sleeping()).is_false()
-	assert_bool(_game.chick.leap.is_airborne()).is_true()
-	_run(0.2)
+	while _game.chick.leap.is_airborne():
+		assert_bool(_game.is_sleeping()).is_false()
+		_game.tick(TICK)
+	assert_array(_seen).contains([&"jumped", &"landed"])
+	_run(Night.DOZES_AFTER + 0.2)
 	assert_bool(_game.is_sleeping()).is_true()
-	assert_float(_game.chick.leap.height).is_equal(0.0)
-	_run(Game.SLEEP_SECONDS)
-	assert_bool(_game.is_sleeping()).is_false()
-	assert_array(_seen).contains([&"jumped"]).not_contains([&"landed"])

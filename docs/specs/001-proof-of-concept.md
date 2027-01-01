@@ -23,7 +23,7 @@ Ověřit vzhled, hratelnost, architekturu a naši spolupráci na malém, ale poc
 | hrabe na cestě | nic nenajde a dá to najevo (kameny jdou od zadání [031](031-rainbow-worm.md) odvalit) |
 | přistrčí pod dutinu stupínek (nahradilo zadání 005) | veverka oříšek uloží, raduje se a ukáže další místo |
 | setmí se a kuřátko spí v domečku | ráno má plnou energii a hra je uložená |
-| setmí se a kuřátko je venku | usne na místě a ráno má polovinu energie |
+| setmí se a kuřátko je venku | usne na místě, jen když má málo energie, a ráno jí má polovinu (od zadání [061](061-night-without-sleep.md)) |
 | hráč kuřátko pohladí | kuřátko se potěší |
 
 ## Co v něm není

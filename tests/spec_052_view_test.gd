@@ -86,7 +86,7 @@ func test_both_chicks_sleep_in_every_shelter_and_peek_out_in_the_morning() -> vo
 ## Kdo usne sám, zůstane ležet před křovím.
 func test_who_falls_asleep_alone_stays_outside() -> void:
 	_stand_by(5)
-	_main.game.chick.energy.value = 0.0
+	GameFixture.fall_asleep(_main.game)
 	_step(2.0)
 	assert_bool(_main.game.is_sleeping()).is_true()
 	assert_object(_main._chick.hiding).is_null()

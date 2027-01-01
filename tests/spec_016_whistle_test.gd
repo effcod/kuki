@@ -260,8 +260,7 @@ func test_wolf_can_be_called_again_at_once() -> void:
 func test_whistle_is_silent_in_sleep_hatching_and_after_the_last_heart() -> void:
 	for id in CHICKS:
 		_have_whistle(id)
-		_game.clock.time = DayClock.NIGHT
-		_game.tick(GameFixture.TICK)
+		GameFixture.fall_asleep(_game)
 		assert_bool(_game.is_sleeping()).is_true()
 		_game.whistle()
 		assert_array(_seen).not_contains([&"whistled"])

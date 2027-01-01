@@ -152,6 +152,24 @@ kind = &"stump"
 position = Vector2(9.4, -1.9)
 radius = 0.55
 
+[sub_resource type="Resource" id="o23"]
+script = ExtResource("2")
+kind = &"log"
+position = Vector2(-3, 8.1)
+radius = 0.6
+
+[sub_resource type="Resource" id="o24"]
+script = ExtResource("2")
+kind = &"log"
+position = Vector2(-2, 7.9)
+radius = 0.6
+
+[sub_resource type="Resource" id="o25"]
+script = ExtResource("2")
+kind = &"log"
+position = Vector2(-1, 7.7)
+radius = 0.6
+
 [sub_resource type="Resource" id="g0"]
 script = ExtResource("3")
 place = Vector2(14.1, 0.4)
@@ -175,13 +193,15 @@ width = 2.4
 [resource]
 script = ExtResource("1")
 half_size = Vector2(15, 11)
-obstacles = Array[ExtResource("2")]([SubResource("o0"), SubResource("o1"), SubResource("o2"), SubResource("o3"), SubResource("o4"), SubResource("o5"), SubResource("o6"), SubResource("o7"), SubResource("o8"), SubResource("o9"), SubResource("o10"), SubResource("o11"), SubResource("o12"), SubResource("o13"), SubResource("o14"), SubResource("o15"), SubResource("o16"), SubResource("o17"), SubResource("o18"), SubResource("o19"), SubResource("o20"), SubResource("o21"), SubResource("o22")])
+obstacles = Array[ExtResource("2")]([SubResource("o0"), SubResource("o1"), SubResource("o2"), SubResource("o3"), SubResource("o4"), SubResource("o5"), SubResource("o6"), SubResource("o7"), SubResource("o8"), SubResource("o9"), SubResource("o10"), SubResource("o11"), SubResource("o12"), SubResource("o13"), SubResource("o14"), SubResource("o15"), SubResource("o16"), SubResource("o17"), SubResource("o18"), SubResource("o19"), SubResource("o20"), SubResource("o21"), SubResource("o22"), SubResource("o23"), SubResource("o24"), SubResource("o25")])
 gates = Array[ExtResource("3")]([SubResource("g0")])
 scenery = Array[ExtResource("4")]([SubResource("s0"), SubResource("s1")])
 lilies = PackedVector3Array(8.6, 4.1, 1.1, 10.6, 4.6, 0.9, 6.6, 5.6, 0.8)
 path = PackedVector2Array(-7.6, -2, -6.6, -0.7, -4, 0.2, 0, -0.4, 4, -0.6, 8, 0.6, 14.6, 0.4)
 path_half_width = 0.7
-soils = PackedVector3Array(-6.5, 3, 1.2, -0.5, 4, 1.2, 10, -6, 1.1, -4.5, -8, 1)
+white_feather = Vector3(-4.4, -1, 0)
+tufts = PackedVector2Array(-4.6, 3.4, -0.5, 5, -9.5, 3, -6, 6.5, 2.5, 7, -4.5, -7.5, 1, -3, 9.5, -6)
+food_logs = PackedVector2Array(-2, 7.9)
 door = Vector2(-7.4, -1.7)
 home = Vector2(-10.6, -2.3)
 home_ramp = PackedVector3Array(-7.74, -2.4, 0.45, -8, -2.8, 0.42, -8.22, -3.2, 0.42, -8.5, -3.55, 0.42, -8.76, -3.87, 0.45)

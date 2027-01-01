@@ -10,6 +10,7 @@ const PEEKING := -0.25
 var may_play: bool = false
 var _friend := ChickBody.new()
 var _wolf := FreeWolfView.new()
+var _beetles: Array[BeetleView] = []
 var _game: Game
 
 
@@ -20,6 +21,11 @@ func build(game: Game) -> void:
 	_friend.build(game.friend.chick.data.id)
 	add_child(_wolf)
 	_wolf.build(game)
+	for beetle in game.beetles:
+		var view := BeetleView.new()
+		add_child(view)
+		view.build(beetle)
+		_beetles.append(view)
 
 
 func friend_body() -> ChickBody:
@@ -28,6 +34,8 @@ func friend_body() -> ChickBody:
 
 func refresh(delta: float, meadow: Meadow) -> void:
 	_wolf.refresh(delta, meadow)
+	for view in _beetles:
+		view.refresh(delta, meadow, _game.hatching == null and _game.finale == null)
 	var friend := _game.friend
 	_friend.visible = friend.is_shown()
 	if not _friend.visible:

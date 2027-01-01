@@ -12,8 +12,7 @@ func test_all_important_places_are_reachable() -> void:
 	places.append(game.map.gift + Vector2(0, 0.5))
 	places.append(game.map.stump + Vector2(0, 1.1))
 	places.append(game.map.bowl + Vector2(0, WaterQuest.BOWL_REACH - 0.2))
-	for i in game.map.soils.size():
-		places.append(game.map.soil_center(i))
+	places.append_array(game.map.tufts)
 	for place in places:
 		var cell := Vector2i((place / GameFixture.CELL).round())
 		assert_bool(cells.has(cell)).override_failure_message("Nedojde na %s" % place).is_true()

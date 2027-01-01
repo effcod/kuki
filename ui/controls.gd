@@ -40,6 +40,10 @@ const JUMPS: Array[StringName] = [&"jump", &"fly"]
 const POP_SECONDS := 0.3
 const POP_GROWS := 0.13
 const POP_ICON := 0.3
+## Let trvá někdy jen 0,8 s. Mávnutí proto pulzuje rychleji a víc než ostatní, ať si ho dítě všimne.
+const FLAP_BEATS := 12.0
+const FLAP_GROWS := 0.2
+const SPENT := Color(0.62, 0.64, 0.7, 0.75)
 
 ## Co místo nabízí, prázdné znamená, že velké tlačítko skáče.
 var action_icon: StringName = &""
@@ -59,6 +63,10 @@ var hints_whistle: bool = false
 var offers_peep: bool = false
 ## Pod úlem je potřeba vyskočit, pulzuje proto skok.
 var hints_jump: bool = false
+## Kuřátko letí a může mávnout, jen to hráč ještě nikdy nezkusil.
+var hints_flap: bool = false
+## Kuřátko letí a všechna mávnutí už má za sebou, další stisk nic neudělá.
+var is_flap_spent: bool = false
 ## Kuřátko právě poradilo činnost, která je na velkém tlačítku.
 var hints_action: bool = false
 ## Hra čeká na rychlé klepnutí kamkoli. Platí pak už dotek každého prstu, ne až jeho zvednutí.
@@ -354,7 +362,8 @@ func _press_action() -> void:
 
 
 func _press_jump() -> void:
-	_pressed_glow[&"jump" if offers_jump() else &"main"] = 1.0
+	if not is_flap_spent:
+		_pressed_glow[&"jump" if offers_jump() else &"main"] = 1.0
 	jump_pressed.emit()
 
 
@@ -407,8 +416,9 @@ func _draw() -> void:
 		return
 	_draw_main()
 	if _jump_size > 0.0:
-		var radius := JUMP_RADIUS * _jump_size
-		_draw_button(jump_center(), radius, jump_icon, _pressed_glow[&"jump"])
+		var radius := JUMP_RADIUS * _jump_size * (_flap_beat() if hints_flap else 1.0)
+		var tint := SPENT if is_flap_spent else Color.WHITE
+		_draw_button(jump_center(), radius, jump_icon, _pressed_glow[&"jump"], 1.0, tint)
 	_draw_button(pet_center(), PET_RADIUS, &"pet", _pressed_glow[&"pet"])
 	if offers_peep:
 		_draw_button(peep_center(), PEEP_RADIUS, &"peep", _pressed_glow[&"peep"])
@@ -421,7 +431,7 @@ func _draw() -> void:
 ## Pulzuje velké tlačítko? Jen když je na něm to, co hráč teď potřebuje.
 func is_main_hinted() -> bool:
 	if action_icon.is_empty():
-		return hints_jump
+		return hints_jump and not is_flap_spent
 	return hints_action or (hints_whistle and action_icon == &"whistle")
 
 
@@ -435,13 +445,22 @@ func _draw_main() -> void:
 		return
 	var pop := sin(PI * _pop_left / POP_SECONDS)
 	var grows := maxf(_beat() if is_main_hinted() else 1.0, 1.0 + POP_GROWS * pop)
+	var tint := Color.WHITE
+	if action_icon.is_empty():
+		grows = maxf(grows, _flap_beat() if hints_flap else 1.0)
+		tint = SPENT if is_flap_spent else tint
 	var radius := MAIN_RADIUS * _main_size * grows
-	_draw_button(main_center(), radius, _shown_main, _pressed_glow[&"main"], 1.0 + pop * POP_ICON)
+	var icon_grows := 1.0 + pop * POP_ICON
+	_draw_button(main_center(), radius, _shown_main, _pressed_glow[&"main"], icon_grows, tint)
 
 
 ## Jak je tlačítko, které hráč teď potřebuje, zrovna velké.
 func _beat() -> float:
 	return 1.0 + 0.12 * maxf(0.0, sin(_seconds * 6.0))
+
+
+func _flap_beat() -> float:
+	return 1.0 + FLAP_GROWS * maxf(0.0, sin(_seconds * FLAP_BEATS))
 
 
 ## Ukazováček se napřáhne a ťukne, při ťuknutí se kolem špičky rozběhne kruh.
@@ -457,8 +476,13 @@ func _draw_tap_hint() -> void:
 
 
 func _draw_button(
-	at: Vector2, radius: float, icon: StringName, glow: float, icon_grows: float = 1.0
+	at: Vector2,
+	radius: float,
+	icon: StringName,
+	glow: float,
+	icon_grows: float = 1.0,
+	tint: Color = Color.WHITE
 ) -> void:
 	var shown := radius * (1.0 - 0.1 * glow)
-	Icons.draw(self, &"button", at, shown * 1.1, Color.WHITE.lerp(Color("ffd98a"), glow))
-	Icons.draw(self, icon, at, shown * 0.58 * icon_grows)
+	Icons.draw(self, &"button", at, shown * 1.1, tint * Color.WHITE.lerp(Color("ffd98a"), glow))
+	Icons.draw(self, icon, at, shown * 0.58 * icon_grows, tint)

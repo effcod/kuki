@@ -141,6 +141,10 @@ func dusk(darkness: float) -> float:
 	return _reunion.dusk(darkness)
 
 
+func night_darkness() -> float:
+	return Tuning.BEAR_FOREST_DARKNESS
+
+
 func mood() -> StringName:
 	if _reunion.is_on():
 		return _reunion.mood()

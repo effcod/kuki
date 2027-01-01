@@ -262,7 +262,7 @@ func test_hint_has_its_own_place_on_both_screens() -> void:
 
 func test_hint_hides_while_the_chick_sleeps() -> void:
 	_hatched()
-	_main.game.clock.time = DayClock.NIGHT
+	GameFixture.fall_asleep(_main.game)
 	_step(1.0)
 	assert_bool(_main.game.is_sleeping()).is_true()
 	assert_bool(_hint().visible).is_false()

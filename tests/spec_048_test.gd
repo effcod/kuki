@@ -163,7 +163,7 @@ func test_the_lake_is_crossed_just_by_holding_the_way_and_jumping_at_any_time() 
 				for every: int in [0, 1, 3, 7, 12, 20, 33, 50]:
 					for row: float in [-0.5, 0.1, 0.6]:
 						_stand(Vector2(WEST.x if way.x > 0.0 else EAST.x, row))
-						_game.chick.energy.value = 0.1 if tired else 1.0
+						_game.chick.energy.value = 0.0 if tired else 1.0
 						var message := "%s %s po %d z řádky %s" % [id, way, every, row]
 						assert_float(_cross(way, every)).override_failure_message(message).is_less(
 							14.0 if tired else 9.0
@@ -463,8 +463,7 @@ func test_night_during_a_wrong_jump_ends_on_the_same_pad() -> void:
 			_game.chick.facing = way
 			_game.jump()
 			GameFixture.run(_game, wait, way)
-			_game.clock.time = DayClock.NIGHT
-			_game.tick(TICK)
+			GameFixture.fall_asleep(_game)
 			assert_bool(_game.is_sleeping()).is_true()
 			GameFixture.run(_game, Night.SLEEP_SECONDS + 0.5)
 			assert_bool(_game.is_sleeping()).is_false()
@@ -473,7 +472,8 @@ func test_night_during_a_wrong_jump_ends_on_the_same_pad() -> void:
 			assert_float(gap).override_failure_message(message).is_less(MapData.PAD_RADIUS)
 
 
-## Usnulo, zrovna když ho leknín vyhupoval. Ráno se po skoku dívá, kam skočilo, ne kam chtělo večer.
+## Spánek přišel, zrovna když ho leknín vyhupoval. Ráno se po skoku dívá, kam skočilo, ne kam
+## chtělo večer.
 func test_bounce_cut_short_by_the_night_does_not_turn_the_chick_later() -> void:
 	_sing(2, 2)
 	_stand(_place(10))
@@ -484,8 +484,7 @@ func test_bounce_cut_short_by_the_night_does_not_turn_the_chick_later() -> void:
 		_game.tick(TICK, wrong)
 	_game.tick(TICK)
 	assert_bool(_game.chick.leap.is_airborne()).is_true()
-	_game.clock.time = DayClock.NIGHT
-	_game.tick(TICK)
+	_game._night.fall_asleep(_game.level, false)
 	GameFixture.run(_game, Night.SLEEP_SECONDS + 0.5)
 	assert_bool(_game.is_sleeping()).is_false()
 	# Hráč míří mezi lekníny, kuřátko se ve skoku otočí k tomu, na který letí.

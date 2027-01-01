@@ -9,19 +9,20 @@ import numpy as np
 
 HERE = Path(__file__).parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "four_legs")]
+import beetles
 from plan import ANIMALS, LEG
 from texture import save, spread
 
 NAME, WORK, OUTPUT = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
-PLAN = ANIMALS[NAME]()
+PLAN = (ANIMALS | beetles.BEETLES)[NAME]()
 SIZE, SHRINK = 2048, 2
 rgb = lambda text: np.array([int(text[i : i + 2], 16) for i in (0, 2, 4)]) / 255
 COLORS = {
     "mouse": {"fur": "8d8a8c", "ear": "8d8a8c", "skin": "f3a6a8", "nose": "e8717c", "scarf": "d8504a", "eye": "8d8a8c"},
     "spider": {"fur": "5f4a42", "leg": "53403a", "sock": "e06a4a", "cap": "4f86c9", "trim": "fff6e6", "eye": "5f4a42"},
-}
+} | beetles.COLORS
 # Oči se malují zvlášť, srst pod nimi má barvu srsti, aby se kolem nich nerozpíjela.
-EYES = {"mouse": "17110f", "spider": "fffaf0"}
+EYES = {"mouse": "17110f"}
 INK, WHISKER, CREAM = rgb("3a211b"), rgb("5b4a45"), rgb("fbe7c4")
 
 
@@ -93,9 +94,9 @@ def paint_eyes(color, points, look):
         height, aside = way @ up, way @ right
         dot = lambda to, low: smooth(low - 0.02, low + 0.02, way @ (to / np.linalg.norm(to)))
         sleepy = eye["kind"] == "sleepy"
-        skin = rgb(COLORS[NAME]["fur"])
-        ball = np.tile(rgb(EYES[NAME]), (len(points), 1))
-        if sleepy:
+        skin = rgb(COLORS[NAME]["eye"])
+        ball = np.tile(rgb(EYES.get(NAME, "fffaf0")), (len(points), 1))
+        if eye["kind"] != "bead":
             ball = mix(ball, rgb("17110f"), dot(front, 0.7))
         ball = mix(ball, (1, 1, 1), dot(front + 0.36 * up + 0.3 * right, 0.955))
         ball = mix(ball, (1, 1, 1), dot(front - 0.3 * up - 0.26 * right, 0.985))
@@ -107,8 +108,14 @@ def paint_eyes(color, points, look):
             edge = 0.28 if look == "open" else 0.16 + 0.6 * aside * side
             ball = mix(ball, skin * 0.92, smooth(-0.03, 0.03, height - edge))
             ball = mix(ball, INK, smooth(0.1, 0.06, np.abs(height - edge)))
+        elif eye["kind"] == "round":
+            # Zezadu je oko schované pod víčkem.
+            ball = mix(ball, skin * 0.85, smooth(-0.02, -0.1, way @ front))
         color = mix(color, ball, smooth(1.16, 1.1, near))
     return color
+
+
+PAINTERS = {"mouse": paint_mouse, "spider": paint_spider} | beetles.PAINTERS
 
 
 def main():
@@ -120,7 +127,7 @@ def main():
     kinds = list(data["kinds"])
     share = lambda kind: paint[:, kinds.index(kind)]
     color = sum(share(kind)[:, None] * rgb(text) for kind, text in COLORS[NAME].items())
-    color = (paint_mouse if NAME == "mouse" else paint_spider)(color, share, points, normals)
+    color = PAINTERS[NAME](color, share, points, normals)
     # Malované světlo shora a stín mezi díly, stejně jako u ostatních zvířat.
     light = 1.12 * (0.76 + 0.24 * smooth(-0.7, 0.7, normals[:, 1])) * (0.7 + 0.3 * smooth(0.1, 0.85, open_air))
     strip = np.zeros_like(used)

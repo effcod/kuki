@@ -48,10 +48,12 @@ func wants_stick() -> bool:
 	return _water.solved and _quest.has_dropped and not _quest.solved and not _stick.is_given
 
 
-## Ráno je na stromě. Co nestihla, udělá znovu, a jednou za den ukáže cestu dál.
-func start_day() -> void:
-	trip.go_home()
-	_squirrel.carrying = &""
+## Ráno je na stromě. Co nestihla, udělá znovu, a jednou za den ukáže cestu dál. Komu svítá
+## před očima, tomu nezmizí, cestu dokončí.
+func start_day(has_slept: bool = true) -> void:
+	if has_slept:
+		trip.go_home()
+		_squirrel.carrying = &""
 	is_thirsty = _water.solved
 	_until_show = SHOW_AFTER
 	_squirrel.wish = _wish()

@@ -125,22 +125,17 @@ func test_in_the_morning_the_chick_has_to_leave_first() -> void:
 	assert_str(String(_game.main_action)).is_equal("sleep")
 
 
-## Koho zastihne noc nebo únava, ten u křoví spí venku jako dřív a nic se neuloží.
+## Koho zastihne noc, ten u křoví spí venku jako dřív a nic se neuloží.
 func test_who_falls_asleep_alone_sleeps_outside() -> void:
-	for is_tired: bool in [false, true]:
-		_open()
-		_stand_by(5)
-		if is_tired:
-			_game.chick.energy.value = 0.0
-		else:
-			_game.clock.time = DayClock.NIGHT
-		_run(0.1)
-		assert_bool(_game.is_sleeping()).is_true()
-		assert_bool(_level.sleeps_in_shelter).is_false()
-		while _game.is_sleeping():
-			_game.tick(TICK)
-		assert_int(_game.nights_outside).is_equal(1)
-		assert_bool(GameFixture.open(_game.chick.data).is_new).is_true()
+	_open()
+	_stand_by(5)
+	GameFixture.fall_asleep(_game)
+	assert_bool(_game.is_sleeping()).is_true()
+	assert_bool(_level.sleeps_in_shelter).is_false()
+	while _game.is_sleeping():
+		_game.tick(TICK)
+	assert_int(_game.nights_outside).is_equal(1)
+	assert_bool(GameFixture.open(_game.chick.data).is_new).is_true()
 
 
 ## Kdo u úkrytu strká do kamene, nesmí dalším stiskem prospat den.
