@@ -348,7 +348,7 @@ func test_after_losing_hearts_only_this_level_starts_again() -> void:
 	_game.meadow.cuts = 3
 	_game.visit(&"web_meadow")
 	var web := _game.level as WebLevel
-	web.web_cuts = 3
+	web.web_cuts = WebLevel.WEB_CUTS
 	web.key_given = true
 	web.song.finish()
 	_game.chick.remember(&"mouse_free")

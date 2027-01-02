@@ -184,7 +184,7 @@ func test_there_is_no_peeping_where_it_would_disturb() -> void:
 
 
 func _expect_silence(when: String) -> void:
-	assert_bool(_game.can_peep()).override_failure_message("Píp jde " + when).is_false()
+	assert_bool(_game.can_peep).override_failure_message("Píp jde " + when).is_false()
 	_game.peep()
 	assert_int(_heard.count(&"peeped")).override_failure_message(when).is_equal(0)
 

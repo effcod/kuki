@@ -7,6 +7,8 @@ const FOLDER := "res://tests/saves/%s/%s.json"
 const LONGEST := 4000.0
 ## Co se v uložené hře mění spánkem a jídlem, porovnává se proto se hrou, která běží.
 const LIVING: Array[String] = ["day", "energy", "has_eaten", "nights_outside", "is_rainbow"]
+## Kolik vody, strčení do kamene s dřívkem a říznutí do pavučiny hra má.
+const COUNTED: Array[String] = ["water_cups", "stone_tries", "web_cuts"]
 
 var _version: String
 var _bot: StoryBot
@@ -92,8 +94,13 @@ func _save_again() -> void:
 	var again: Dictionary = JSON.parse_string(
 		FileAccess.get_file_as_string(GameFixture.save_path())
 	)
+	# Počty ze starších verzí se při načtení přepočítávají, viz spec_075_save_test.gd.
+	var converted := SaveData.from_dictionary(_saved).to_dictionary()
 	for key: String in _saved:
 		if key == "version" or key == "things":
+			continue
+		if key in COUNTED:
+			assert_int(int(str(again[key]))).override_failure_message(key).is_equal(converted[key])
 			continue
 		if key == "deeds":
 			var deeds: Array = again[key]

@@ -193,7 +193,7 @@ func _ready() -> void:
 		func(thing: StringName) -> void: _unless_dark(game.hold.bind(thing)).call()
 	)
 	_controls.peep_pressed.connect(_unless_dark(game.peep))
-	_controls.skip_pressed.connect(_unless_dark(_skip_story))
+	_controls.skip_pressed.connect(_unless_dark(game.skip))
 	_controls.aimed.connect(_on_aimed)
 	_controls.tapped.connect(_on_tapped)
 	_controls.column = _hud.column
@@ -215,13 +215,6 @@ func _unless_dark(action: Callable) -> Callable:
 	return func() -> void:
 		if not _passage.is_dark:
 			action.call()
-
-
-func _skip_story() -> void:
-	if game.hatching:
-		game.hatching.skip()
-	if game.finale:
-		game.finale.skip()
 
 
 ## Hra už je na jiné mapě a uložená. Po porážce a v závěru je obraz zatmělý už teď.
@@ -306,7 +299,7 @@ func _process(delta: float) -> void:
 		_smoke_seconds -= step
 		# Vteřina líhnutí ověří i jeho obrázky a zvuky, potom se jde na louku.
 		if _smoke_seconds < SMOKE_SECONDS - 1.0:
-			_skip_story()
+			game.skip()
 		if _smoke_seconds <= 0.0:
 			_finish_smoke_test()
 
@@ -507,12 +500,12 @@ func _show_event(event: WorldEvent) -> void:
 	_story.react(event)
 
 
-## Z půdy v trávě kuřátko žížalku vytáhne, u kmene a v záhonu sama vykoukne.
+## Z půdy v trávě a z kmene kuřátko žížalku vytáhne, v záhonu sama vykoukne.
 func _show_found(event: WorldEvent, is_rainbow: bool) -> void:
-	if game.level.dug.spot_at(event.target):
+	if game.level.dug.spot_at(event.target) or game.level.food.is_at(event.target):
 		_story.pull_worm(event.target, event.position, is_rainbow)
-	elif not is_rainbow or game.level.food.is_at(event.target):
-		_meadow.show_worm(event.target, is_rainbow)
+	elif not is_rainbow:
+		_meadow.show_worm(event.target)
 
 
 func _show_way(told: WorldEvent) -> void:

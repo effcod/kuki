@@ -91,3 +91,12 @@ func _mothers() -> int:
 		if parent == _main and (body as MotherBody).is_visible_in_tree():
 			seen += 1
 	return seen
+
+
+## Závěr po přivítání jde přeskočit až za vteřinu (docs/specs/077-skip-the-reunion.md).
+func _skip_finale() -> void:
+	for _i in ceili(Tuning.SKIPS_AFTER / TICK) + 1:
+		_step()
+	_main._controls.skip_pressed.emit()
+	_step()
+	assert_object(_main.game.finale).is_null()

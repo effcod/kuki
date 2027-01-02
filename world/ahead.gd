@@ -52,6 +52,7 @@ const COMMON: Array[String] = [
 	"res://assets/plants/daisy.png",
 	"res://assets/plants/poppy.png",
 	"res://assets/scenery/birch.png",
+	"res://assets/scenery/log.png",
 	"res://assets/scenery/oak.png",
 	"res://assets/scenery/rock.png",
 	"res://assets/scenery/spruce.png",
@@ -83,6 +84,7 @@ const OF_MAPS: Dictionary[StringName, Array] = {
 		"res://assets/scenery/grass_nest_front.png",
 		"res://assets/scenery/stump.png",
 		"res://assets/scenery/web.png",
+		"res://assets/scenery/web_half.png",
 		"res://assets/scenery/willow.png",
 	],
 	&"wolf_forest":

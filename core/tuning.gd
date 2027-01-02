@@ -3,6 +3,30 @@ extends RefCounted
 ## Čísla, která se po hraní nejčastěji mění. Energie je od 0.0 do 1.0, šance také, vzdálenosti
 ## jsou v metrech. O kolik je co dražší v těžší hře, je v content/difficulties/.
 
+# Kolikrát a po kolika dnech
+
+## Kolikrát se musí strčit do malého kamene, než se odvalí. 1 až 10.
+const SMALL_ROCK_PUSHES := 1
+## Kolikrát do středního. 1 až 10.
+const MEDIUM_ROCK_PUSHES := 2
+## Kolikrát do velkého. 1 až 10.
+const BIG_ROCK_PUSHES := 3
+## Kámen s menším poloměrem než tohle je malý. Na mapách jsou 0.5 až 0.9.
+const SMALL_ROCK_BELOW := 0.6
+## Kámen s menším poloměrem než tohle je střední, ostatní jsou velké.
+const MEDIUM_ROCK_BELOW := 0.75
+## Kolikrát se musí strčit do kamene, pod kterým je dřívko pro veverku. 1 až 10.
+const STICK_STONE_PUSHES := 2
+## Kolik zobáčků vody naplní veverce korýtko. 1 až 10.
+const WATER_CUPS := 1
+## Kolikáté ráno po nalití má veverka zase žízeň: nejdřív a nejpozději. 1 až 10, smí být stejná.
+const THIRSTY_AFTER_DAYS := Vector2i(2, 3)
+## Kolikrát se musí říznout do pavučiny s myškou. 1 až 10.
+const WEB_CUTS := 2
+## Kolikáté ráno zmizí prázdný důlek po odvaleném kameni. 1 až 10.
+## Při 1 se snědená duhová žížalka do důlku už nevrátí, zmizí dřív, než by mohla.
+const HOLE_GONE_AFTER_DAYS := 2
+
 # Energie a hlad
 
 ## Kolik energie ubere vteřina chůze. Plná vydrží asi 11 minut.
@@ -165,3 +189,9 @@ const BEETLE_WEIGHTS: Dictionary[StringName, int] = {
 	&"dark": 2,
 	&"stag": 1,
 }
+
+# Přeskočení přivítání a závěru
+
+## Kolik vteřin od začátku přivítání a od začátku závěru po něm tlačítko přeskočení ještě
+## nereaguje. 0.5 až 3. S nulou by rychlý dvojstisk přeskočil obojí.
+const SKIPS_AFTER := 1.0

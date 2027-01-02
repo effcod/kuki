@@ -9,7 +9,7 @@ Stav: **zadáno zadavatelem** (H632, H634, H635), podrobnosti navrhla AI a čeka
 | žížalka v kmeni je | každých 5 vteřin z díry vykoukne; vyjedená díra zůstane 90 vteřin prázdná |
 | v kmeni doroste žížalka | s šancí 0,1 je duhová a duhová i vykukuje |
 | kuřátko sní duhovou z kmene nebo vyhrabanou z trávy ([068](068-dig-in-grass.md)) | má plnou energii až do rána, stejně jako po té zpod kamene |
-| začne nový den, i beze spánku | každá snědená duhová žížalka pod kamenem se s šancí 0,4 vrátí, i na mapách, kde kuřátko zrovna není |
+| začne nový den, i beze spánku | každá snědená duhová žížalka pod kamenem se s šancí 0,4 vrátí, i na mapách, kde kuřátko zrovna není; jen dokud je po ní důlek, tedy jen první ráno ([074](074-rocks-and-holes.md)) |
 | načte se hra, i z 0.2.0, nebo kuřátko přejde na jinou mapu | nehází se, snědená zůstane snědená do dalšího rána |
 | pod kamenem žádná nebyla | ani ráno tam není |
 

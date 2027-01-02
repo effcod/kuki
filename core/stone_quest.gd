@@ -2,14 +2,16 @@ class_name StoneQuest
 extends RefCounted
 ## Pod středním kamenem je dřívko. Kuřátko kámen hned neodvalí, každým pokusem ale zesílí.
 
-const NEEDED := 8
+const NEEDED := Tuning.STICK_STONE_PUSHES
 const REACH := 0.3
 const ROLL := 1.1
 
-var tries: int = 0
-var solved: bool:
-	get:
-		return tries >= NEEDED
+var tries: int = 0:
+	set(value):
+		tries = clampi(value, 0, NEEDED)
+		solved = solved or tries == NEEDED
+## Odvalený zůstane odvalený, i když se počet strčení v ladění později zvýší. Ukládá se zvlášť.
+var solved: bool = false
 
 
 func can_push(at: Vector2, radius: float, stone: ObstacleData) -> bool:
@@ -17,9 +19,4 @@ func can_push(at: Vector2, radius: float, stone: ObstacleData) -> bool:
 
 
 func push() -> void:
-	tries = mini(tries + 1, NEEDED)
-
-
-## Jak moc se kámen při posledním pokusu pohnul, 0.0 až 1.0.
-func progress() -> float:
-	return float(tries) / NEEDED
+	tries += 1

@@ -13,7 +13,7 @@ func _has(thing: StringName) -> bool:
 func _get_key() -> void:
 	_travel(&"web_meadow")
 	await _walk(_game.map.places[&"web"] + Vector2(0, 1.6), &"cut")
-	for _i in 3:
+	for _i in WebLevel.WEB_CUTS:
 		assert_bool(_wait(func() -> bool: return _button() == "cut", 5.0)).is_true()
 		_press_action()
 		_step(1.0)

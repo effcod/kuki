@@ -9,7 +9,6 @@ walking_cost = 1.2
 walks_on_first_pad = false
 push_energy = 0.0267
 shows_pushes = false
-rock_pushes = 6
 rock_worm_chance = 0.5
 is_first_pad_shown = false
 pad_help_after = 4

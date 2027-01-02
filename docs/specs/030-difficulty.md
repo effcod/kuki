@@ -25,7 +25,7 @@ starší rozhodnutí proto mluví o nich.
 | lekníny po písničce | rovná řada, jde i přejít | klikatá řada, musí se skákat |
 | únava z chůze | 0,16 % energie za vteřinu, viz [060](060-energy-and-hunger.md) | 0,19 %, o pětinu víc |
 | jedno strčení do kamene | 1,3 % energie | 2,7 % |
-| odvalit celý kámen, ve všech levelech | 7 % energie (pět strčení) | 16 % (šest strčení) |
+| odvalit celý kámen, podle velikosti ([074](074-rocks-and-holes.md)) | 1,3 až 4 % energie (jedno až tři strčení) | 2,7 až 8 % (stejně strčení) |
 | duhová žížalka pod odvaleným kamenem | v 75 % | v 50 % |
 | kolik strčení zbývá | řada nad hlavou | neukáže se |
 | vlk v pasti zavrčí | do 3,4 m | do 4,8 m, slyší ho tedy i na cestě |

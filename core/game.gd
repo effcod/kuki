@@ -66,6 +66,12 @@ var is_new: bool:
 var main_action: StringName:
 	get:
 		return _actions.main(level)
+## Smí teď kuřátko pípnout? Tlačítko je vidět jen tehdy.
+var can_peep: bool:
+	get:
+		var is_story := hatching != null or finale != null
+		var is_awake := not is_story and not is_sleeping() and not is_defeated()
+		return is_awake and not chick.is_tapped() and level.allows_peep
 ## Všechno, co se tady dá dělat, i hrabání v trávě. To má malé tlačítko nad velkým.
 var nearby: StringName:
 	get:
@@ -101,6 +107,10 @@ var _actions: ChickActions
 var _defeat: Defeat
 var _progress: Progress
 var _peeping := Peeping.new()
+## Za kolik vteřin půjde přeskočit přivítání nebo závěr, který po něm hned začal.
+var _until_skip: float = 0.0
+## Děj se zrovna dohrává naráz. Obraz ani zvuk se o tom, co se v něm stalo, nedozví.
+var _is_silent: bool = false
 var _tap_walk: TapWalk
 
 
@@ -155,6 +165,7 @@ func tick(delta: float, wanted: Vector2 = Vector2.ZERO) -> void:
 	if finale == null and Finale.is_due(chick) and not is_defeated() and not is_sleeping():
 		_begin_finale()
 	if finale:
+		_until_skip -= delta
 		finale.tick(delta)
 		meadow.photo.rest(delta)
 		if finale.is_over():
@@ -166,6 +177,31 @@ func tick(delta: float, wanted: Vector2 = Vector2.ZERO) -> void:
 		_tick_beetles(minf(left, LONGEST_TICK))
 		left -= LONGEST_TICK
 	_tidy_wing()
+
+
+## Hráč chce děj přeskočit. Chvilku po začátku přivítání a hned po něm stisk neplatí, aby ho
+## neudělal omylem a jedním rychlým dvojstiskem nepřišel i o závěr (H760).
+func skip() -> void:
+	if hatching:
+		hatching.skip()
+	elif _until_skip > 0.0:
+		return
+	elif finale:
+		finale.skip()
+	elif level.is_leading:
+		_skip_led()
+
+
+## Přivítání se naráz a potichu dohraje. Dojde přesně tam, kam by došlo samo, a uloží se (H759).
+## Obraz se při tom zatmívá, závěr proto začne rovnou u domečku.
+func _skip_led() -> void:
+	_is_silent = true
+	while level.is_leading:
+		tick(LONGEST_TICK)
+	_is_silent = false
+	if Finale.is_due(chick):
+		_begin_finale()
+		finale.start_at_home()
 
 
 ## Co tady kuřátko může udělat. Podle toho se mění tlačítko, prázdné znamená nic zvláštního.
@@ -275,16 +311,10 @@ func _tidy_wing() -> void:
 		chick.in_wing = &""
 
 
-## Smí teď kuřátko pípnout? Tlačítko je vidět jen tehdy.
-func can_peep() -> bool:
-	var is_awake := hatching == null and finale == null and not is_sleeping() and not is_defeated()
-	return is_awake and not chick.is_tapped() and level.allows_peep
-
-
 ## Pípne. Nic to nestojí, nic nepřeruší a v pravidlech se tím nic nezmění.
 func peep() -> void:
 	_tap_walk.stop()
-	if can_peep() and _peeping.can_start():
+	if can_peep and _peeping.can_start():
 		_announce(WorldEvent.new(&"peeped", chick.position))
 		_peeping.start(chick.position, _replies())
 
@@ -303,7 +333,7 @@ func stand_still() -> void:
 func is_carefree() -> bool:
 	var is_well := chick.icon().is_empty() and chick.energy.value >= Tuning.HUNGRY_BELOW
 	var is_light := chick.carrying.is_empty() and not chick.things.has(&"fish")
-	return can_peep() and is_well and is_light and not clock.is_dusk() and not level.is_by_danger
+	return can_peep and is_well and is_light and not clock.is_dusk() and not level.is_by_danger
 
 
 ## Kdo by teď na pípnutí odpověděl.
@@ -317,7 +347,7 @@ func _replies() -> Array[WorldEvent]:
 
 
 func _tick_peeping(delta: float) -> void:
-	if not can_peep():
+	if not can_peep:
 		_peeping.hush()
 	var those: Array[WorldEvent] = []
 	if _peeping.is_waiting():
@@ -506,10 +536,12 @@ func _wake_up() -> void:
 func _tick_led(delta: float) -> void:
 	_tap_walk.stop()
 	_actions.forget_press()
+	_until_skip -= delta
 	for event in level.tick(delta, clock.time):
 		_announce(event)
 	if not level.is_leading:
 		friend.resume()
+		_until_skip = Tuning.SKIPS_AFTER
 
 
 ## Kdo dojde na konec mapy, objeví se na sousední a hra se uloží. Ze vzduchu ani ve spánku se
@@ -547,6 +579,7 @@ func _come_back() -> void:
 	if level.forget():
 		# Uložená hra o novém začátku ještě neví, proto se z ní nic nečte.
 		_levels[id] = Levels.open(id, chick, _progress.data.rocks_seed)
+		_levels[id].day = clock.day
 		_levels[id].start_day()
 	_enter(id)
 	if is_morning:
@@ -585,6 +618,7 @@ func visit(id: StringName, place: StringName = &"") -> void:
 func _enter(id: StringName) -> void:
 	if not _levels.has(id):
 		_levels[id] = Levels.open(id, chick, _progress.data.rocks_seed)
+		_levels[id].day = clock.day
 		_levels[id].read(_progress.data)
 		_levels[id].start_day()
 	if level:
@@ -610,6 +644,7 @@ func _prepare_morning(has_slept: bool = true) -> void:
 		WormRocks.grow_back(chick)
 	_actions.start_day()
 	for visited: Level in _levels.values():
+		visited.day = clock.day
 		visited.start_day(has_slept)
 
 
@@ -623,7 +658,10 @@ func _announce(event: WorldEvent) -> void:
 	friend.perceive(event)
 	wolf.perceive(event)
 	advice.perceive(event)
-	happened.emit(event)
+	if event.kind == LogHaul.BEGINS:
+		_until_skip = Tuning.SKIPS_AFTER
+	if not _is_silent:
+		happened.emit(event)
 	if is_hit:
 		_hurt(event.position, level.hits[event.kind])
 	# Píšťalku dá vlk kuřátku třeba i na jiné mapě, než kde byl v pasti.

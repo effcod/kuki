@@ -33,6 +33,12 @@ func _load(id: StringName, map: StringName) -> WormRocks:
 	_game.clock.day_seconds = 100000.0
 	BearLevel.prepare(_game.chick)
 	_game.visit(map)
+	var web := _game.level as WebLevel
+	if web:
+		# Kdo pustil vlka z pasti, má klíč od myšky dávno u sebe a ta už nikoho nevede.
+		web.nest_shown = true
+		web.key_given = true
+		web.life.lose()
 	_rocks().luck = func() -> float: return 0.0
 	return _rocks()
 
@@ -53,7 +59,7 @@ func _stand_by(index: int) -> void:
 
 func _roll(index: int) -> void:
 	_stand_by(index)
-	for _i in _game.chick.rules.rock_pushes:
+	for _i in WormRocks.needed(_rocks().rocks[index]):
 		assert_str(String(_game.context())).is_equal("push")
 		_game.act()
 		GameFixture.run(_game, Level.PUSH_SECONDS + 1.7)

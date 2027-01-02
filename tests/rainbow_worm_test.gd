@@ -4,7 +4,6 @@ extends GdUnitTestSuite
 const JULI := &"red"
 const MAJA := &"rainbow"
 const CHICKS: Array[StringName] = [JULI, MAJA]
-const PUSHES: Dictionary[StringName, int] = {MAJA: 5, JULI: 6}
 const COSTS: Dictionary[StringName, float] = {MAJA: 0.0133, JULI: 0.0267}
 const CHANCES: Dictionary[StringName, float] = {MAJA: 0.75, JULI: 0.5}
 const SIDES := 24
@@ -74,9 +73,13 @@ func _push() -> void:
 	GameFixture.run(_game, MeadowLevel.PUSH_SECONDS + 1.7)
 
 
+func _needed(index: int) -> int:
+	return WormRocks.needed(_rocks().rocks[index])
+
+
 func _roll(index: int) -> void:
 	_stand_by(index)
-	_rocks().tries[index] = PUSHES[_game.chick.data.id] - 1
+	_rocks().tries[index] = _needed(index) - 1
 	_push()
 	assert_bool(_rocks().is_rolled(index)).is_true()
 
@@ -88,24 +91,38 @@ func _eat(index: int) -> void:
 	GameFixture.run(_game, Game.DIG_SECONDS + 1.5)
 
 
-func test_every_rock_rolls_away_after_five_or_six_pushes() -> void:
+## Malý kámen chce strčení nejmíň, velký nejvíc. Řada nad hlavou je jen v lehčí hře a jen u kamene,
+## do kterého se strká víckrát.
+func test_every_rock_rolls_away_after_as_many_pushes_as_its_size_needs() -> void:
 	for id in CHICKS:
 		for index in 4:
 			_open(id)
 			_stand_by(index)
-			for i in PUSHES[id]:
+			var needed := _needed(index)
+			for i in needed:
 				assert_bool(_rocks().is_rolled(index)).is_false()
 				if i > 0:
-					var row := Vector2i(5, i) if id == MAJA else Vector2i.ZERO
+					var row := Vector2i(needed, i) if id == MAJA else Vector2i.ZERO
 					assert_vector(_game.meadow.pushes).is_equal(row)
 				_push()
 			assert_bool(_rocks().is_rolled(index)).is_true()
 			assert_bool(_rocks().is_worm_out(index)).is_true()
-			assert_float(1.0 - _game.chick.energy.value).is_equal_approx(
-				PUSHES[id] * COSTS[id], 0.001
-			)
+			assert_float(1.0 - _game.chick.energy.value).is_equal_approx(needed * COSTS[id], 0.001)
 			assert_array(_seen).contains([&"rock_rolled"])
 			assert_array(_seen).not_contains([&"stone_rolled"])
+
+
+## Podle obrázku se pozná, kolik strčení kámen chce, hranice je proto u obojího stejná.
+func test_rock_looks_small_exactly_when_it_rolls_like_a_small_one() -> void:
+	for more: float in [-0.01, 0.0, 0.01]:
+		var rock := RockData.new()
+		rock.radius = Tuning.SMALL_ROCK_BELOW + more
+		var stone: Node3D = auto_free(Node3D.new())
+		var picture := RockView.stand(stone, rock).texture.resource_path.get_file()
+		var is_small := more < 0.0
+		assert_str(picture).is_equal("pebble.png" if is_small else "rock.png")
+		var pushes := Tuning.SMALL_ROCK_PUSHES if is_small else Tuning.MEDIUM_ROCK_PUSHES
+		assert_int(WormRocks.needed(rock)).is_equal(pushes)
 
 
 func test_the_worm_fills_the_energy_and_keeps_it_full_until_the_night() -> void:
@@ -272,7 +289,7 @@ func test_rock_never_rolls_over_the_chick() -> void:
 
 func _roll_from(index: int, place: Vector2) -> void:
 	var message := "%d z %s" % [index, place]
-	_rocks().tries[index] = 4
+	_rocks().tries[index] = _needed(index) - 1
 	_game.act()
 	GameFixture.run(_game, MeadowLevel.PUSH_SECONDS + 0.1)
 	assert_bool(_rocks().is_rolled(index)).override_failure_message(message).is_true()

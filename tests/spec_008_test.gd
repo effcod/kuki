@@ -16,7 +16,7 @@ func _open(chick: String) -> Game:
 
 func _free_mouse(game: Game) -> void:
 	game.chick.position = BY_WEB
-	for _i in 3:
+	for _i in WebLevel.WEB_CUTS:
 		assert_bool((game.level as WebLevel).is_mouse_free()).is_false()
 		game.act()
 		GameFixture.run(game, Level.CUT_SECONDS + 0.1)

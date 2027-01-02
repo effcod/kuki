@@ -321,15 +321,8 @@ func _on_the_meadow() -> void:
 	var carries := game.chick.carrying
 	if game.chick.deeds.has(Finale.SEEN) and not game.chick.deeds.has(Letter.ENDED):
 		_open_the_mailbox(level.letter)
-	elif not level.water.solved and carries == &"water":
-		_aim("nalít vodu %d" % level.water.cups)
-		if walk_to(spot_by(map.bowl, 1.0), 0.2):
-			act(&"pour")
 	elif not level.water.solved:
-		_aim("nabrat vodu %d" % level.water.cups)
-		var by_water := func(there: Vector2) -> bool: return map.water_distance(there) <= 0.7
-		if walk_to(spot(map.bowl, by_water, 14.0), 0.15):
-			act(&"drink")
+		bring_water()
 	elif not level.stone_quest.solved:
 		_aim("kámen")
 		if walk_to(level.stone.position + Vector2(0, 1.15), 0.2):
@@ -352,6 +345,22 @@ func _on_the_meadow() -> void:
 			act(&"cut")
 	else:
 		go_to(&"web_meadow")
+
+
+## Jeden krok k napití veverky: nabere vodu, nebo ji nalije. Funguje i po příběhu, když má zase
+## žízeň.
+func bring_water() -> void:
+	var map := game.map
+	var cups := game.meadow.water.cups
+	if game.chick.carrying == &"water":
+		_aim("nalít vodu %d" % cups)
+		if walk_to(spot_by(map.bowl, 1.0), 0.2):
+			act(&"pour")
+	else:
+		_aim("nabrat vodu %d" % cups)
+		var by_water := func(there: Vector2) -> bool: return map.water_distance(there) <= 0.7
+		if walk_to(spot(map.bowl, by_water, 14.0), 0.15):
+			act(&"drink")
 
 
 func _open_the_mailbox(letter: Letter) -> void:

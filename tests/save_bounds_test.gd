@@ -18,10 +18,11 @@ func test_nonsense_numbers_in_a_save_are_put_right() -> void:
 	var most: Dictionary[String, int] = {
 		"day": 100000,
 		"nights_outside": 100000,
-		"water_cups": 3,
-		"stone_tries": 8,
+		# Nedodělanému vždycky aspoň jednou chybí.
+		"water_cups": WaterQuest.NEEDED - 1,
+		"stone_tries": StoneQuest.NEEDED - 1,
 		"meadow_cuts": 3,
-		"web_cuts": 3,
+		"web_cuts": WebLevel.WEB_CUTS - 1,
 		"frog_verses": 100000,
 	}
 	var errors := ErrorCounter.new()
@@ -59,8 +60,9 @@ func test_stick_that_cannot_be_reached_is_back_under_the_stone() -> void:
 	}
 	for place in places:
 		var saved := SaveData.new()
-		saved.water_cups = WaterQuest.NEEDED
-		saved.stone_tries = StoneQuest.NEEDED
+		saved.water_done = true
+		saved.thirsty_on = 3
+		saved.stone_rolled = true
 		saved.stick = place
 		SaveFile.new(GameFixture.save_path()).write(saved)
 		var game := GameFixture.load_game()

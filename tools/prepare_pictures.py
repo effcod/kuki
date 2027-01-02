@@ -26,22 +26,19 @@ PICTURES = {
     "scenery/spruce": ("environment/trees/spruce", "smrk", 0),
     "scenery/willow": ("environment/trees/willow", "vrba", 225),
     "scenery/birch": ("environment/trees/birch", "bříza", 246),
-    "scenery/stump": ("environment/zem1/zem1_01", "pařez, veverčina tajná skrýš", 0),
-    "scenery/log": ("environment/zem1/zem1_13", "ležící kmen", 0),
     "scenery/rock": ("environment/zem2/zem2_08", "kámen", 0),
     "plants/fern": ("environment/zem1/zem1_12", "kapradí", 0),
     "plants/mushrooms": ("environment/zem2/zem2_17", "houby", 0),
     "scenery/pebble": ("environment/zem2/zem2_10", "malý kámen", 0),
     "plants/leaves": ("environment/zem2/zem2_07", "listová růžice", 175),
-    "plants/daisy": ("environment/flowers/daisy", "kopretiny", 0),
     "plants/poppy": ("environment/flowers/poppy", "vlčí mák", 235),
     "plants/bluebell": ("environment/flowers/bluebell", "zvonek", 0),
     "plants/buttercup": ("environment/flowers/buttercup", "pryskyřník", 0),
 }
 # Jetel má v prepared/ useknutý vršek, bere se proto z původního listu: vlevo, nahoře, vpravo a dole v bodech.
 CLOVER = (474, 560, 568, 638)
-# Kameny mají kolem tmavého obrysu ještě světlou linku z pozadí.
-STONES = ("scenery/rock", "scenery/pebble")
+# Mají kolem obrysu ještě světlou linku z pozadí. Číslo je světlost, od které to už není kresba.
+LIGHT_EDGES = {"scenery/rock": 225, "scenery/pebble": 225, "scenery/oak": 190, "scenery/spruce": 190, "scenery/willow": 190}
 # Obrys jednoho oříšku na obrázku hromádky, v bodech zdroje.
 ACORN = [(39, 31), (43, 31), (47, 29), (52, 27), (58, 27), (63, 31), (69, 35), (74, 41), (75, 48),
          (73, 54), (68, 58), (60, 59), (52, 56), (46, 56), (42, 52), (41, 45), (42, 37), (39, 35)]
@@ -122,13 +119,13 @@ def in_meadow_green(picture: Image.Image) -> Image.Image:
     return Image.fromarray(pixels.clip(0, 255).astype("uint8"))
 
 
-def with_soft_foot(picture: Image.Image) -> Image.Image:
-    """Spodek rostliny se nepravidelně ztratí v trávě, aby nevypadala přilepená."""
+def with_soft_foot(picture: Image.Image, fade: float = 0.12, blade: int = 1) -> Image.Image:
+    """Spodek rostliny se nepravidelně ztratí v trávě, aby nevypadala přilepená. blade je šířka stébla v bodech."""
     pixels = np.array(picture).astype(float)
     height, width = pixels.shape[:2]
-    jitter = np.random.default_rng(width).random(width) * 0.09
+    jitter = np.random.default_rng(width).random(width)[np.arange(width) // blade] * 0.09
     up = 1 - np.arange(height)[:, None] / height
-    pixels[..., 3] *= np.clip((up - jitter) / 0.12, 0, 1)
+    pixels[..., 3] *= np.clip((up - jitter) / fade, 0, 1)
     return Image.fromarray(pixels.astype("uint8"))
 
 
@@ -196,8 +193,8 @@ def from_prepared(name: str) -> tuple[Image.Image, str, str]:
     picture = picture.crop(picture.getbbox())
     if name.startswith("plants/"):
         picture = with_soft_foot(in_meadow_green(picture))
-    if name in STONES:
-        picture = without_light_edge(picture)
+    if name in LIGHT_EDGES:
+        picture = without_light_edge(picture, LIGHT_EDGES[name])
     return picture, path, description
 
 

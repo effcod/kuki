@@ -124,7 +124,7 @@ func test_save_version_1_can_be_read() -> void:
 	assert_bool(data.quest_solved).is_true()
 	assert_bool(data.stick_given).is_true()
 	assert_bool(data.sickle_taken).is_false()
-	assert_int(data.water_cups).is_equal(WaterQuest.NEEDED)
+	assert_bool(data.water_done).is_true()
 	assert_float(data.flight_skill).is_equal(0.0)
 
 
@@ -132,7 +132,7 @@ func test_save_version_2_keeps_water_and_training() -> void:
 	var source := _old_saves()[1]
 	assert_int(int(str(source["version"]))).is_equal(2)
 	var data := SaveData.from_dictionary(source)
-	assert_int(data.water_cups).is_equal(3)
+	assert_bool(data.water_done).is_true()
 	assert_float(data.jump_skill).is_equal(0.5)
 	assert_float(data.flight_skill).is_equal(0.25)
 
@@ -223,6 +223,18 @@ func _old_saves() -> Array[Dictionary]:
 			)
 		)
 	)
+	(
+		texts
+		. append(
+			(
+				(
+					'{"version":12,%s,"frog_verses":2,"deeds":["mouse_free"],"hearts":3,"most_hearts":3,'
+					+ '"chick_name":"Eva","difficulty":"easy","rocks_seed":7}'
+				)
+				% seventh
+			)
+		)
+	)
 	var saves: Array[Dictionary] = []
 	for text in texts:
 		var content: Dictionary = JSON.parse_string(text)
@@ -261,7 +273,7 @@ func test_a_mouse_that_is_still_caught_is_not_free_in_an_older_save() -> void:
 
 func test_deeds_and_hearts_survive_saving() -> void:
 	var saved := SaveData.new()
-	assert_int(int(str(saved.to_dictionary()["version"]))).is_equal(12)
+	assert_int(int(str(saved.to_dictionary()["version"]))).is_equal(13)
 	saved.deeds = [&"mouse_free", &"wolf_fed"]
 	saved.hearts = 2
 	saved.most_hearts = 4

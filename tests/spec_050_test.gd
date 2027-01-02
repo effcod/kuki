@@ -70,7 +70,7 @@ func test_tapped_thing_is_used(
 func test_every_tap_is_one_push() -> void:
 	_open(&"meadow")
 	_chick().position = _game.meadow.stone.position + Vector2(0, 3.0)
-	for pushes in range(1, 4):
+	for pushes in range(1, StoneQuest.NEEDED + 1):
 		_tap(&"stone")
 		_arrive()
 		_run(1.0)
@@ -85,7 +85,7 @@ func test_tap_during_a_push_is_the_next_push() -> void:
 	assert_array(_done).contains_exactly([&"push"])
 	_tap(&"stone")
 	_run(Level.PUSH_SECONDS * 2.5)
-	assert_int(_game.meadow.stone_quest.tries).is_equal(2)
+	assert_int(_game.meadow.stone_quest.tries).is_equal(mini(2, StoneQuest.NEEDED))
 
 
 ## Na co nemá čím, k tomu jen přijde.

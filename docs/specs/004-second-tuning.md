@@ -17,7 +17,7 @@ Co se do této změny nevešlo, je v [backlog.md](../backlog.md).
 | kuřátko doletí nebo doskočí do vody | šplouchne, stojí v ní po kotníky nebo do půlky těla a pomalu se vybrodí |
 | kuřátko má usnout ve vodě | nejdřív vyleze na nejbližší břeh |
 | kuřátko tlačí do středního kamene | kámen se pokaždé víc zakýve, při osmém pokusu se odvalí a pod ním je srp (dřívko, viz zadání 005) |
-| korýtko je plné | veverka už nikdy nemá nad hlavou ikonu vody |
+| korýtko je plné | veverka nemá nad hlavou ikonu vody, dokud se korýtko za pár dní nevyprázdní ([075](075-squirrel-water.md)) |
 
 ## Vzhled
 

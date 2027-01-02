@@ -191,6 +191,22 @@ Nic z toho nebrání hraní ani dohrání. Našly je kontroly 1. 1. 2027.
 | Zadní stěna domečku | Místo `BEHIND` (0; −4,2) ve `spec_070_test.gd` leží ve vysoké trávě, zadní stěna se tak nezkouší. Hra je v pořádku, volno je na (±2,7; −3,6). |
 | Komentář u `_is_hopping()` | V `core/chick_actions.gd` nad ní zůstal komentář o chycení broučka, který patří k `_beetle_here()`. |
 
+## Drobnosti z verze 0.3.2
+
+Nic z toho nebrání hraní ani dohrání. Našly je závěrečné kontroly a autoři 2. 1. 2027.
+
+| Co | Poznámka |
+|---|---|
+| Dřívko za kamenem | Když kuřátko odvalí kámen s dřívkem od domečku doprava, zůstane dřívko asi ze dvou třetin za ním. Bublina ho ukáže a vzít jde. Bylo to tak i dřív. Pomohlo by kámen odvalit o kus dál. |
+| Rychlé řezání pavučiny | Kdo řízne podruhé hned, po 0,7 s, půlku pavučiny skoro neuvidí. |
+| Konec pavučiny | Po posledním říznutí se roztržená pavučina ukáže i na straně, která už byla prázdná. |
+| Kuřátko před pařezem | Když dojde páčkou přesně před pařez, zakryje štěrbinu i žížalku. Po ťuknutí na pařez se postaví bokem a vidět jsou. |
+| Kuřátko před korýtkem | Těsně před korýtkem zakrývá část korýtka a někdy i čumák pijící veverky. Po ťuknutí na korýtko je pití vidět. |
+| Tlapka veverky | Na levém místě u korýtka je vzdálenější tlapka zblízka kousek nad okrajem. |
+| Kámen u rybníka | Při jednom náhodném rozložení (číslo 30310) bot u rybníka stál tam, kde tlačítko nabízí prut, a kámen neodvalil. Kontrola kódu našla u každého zkoušeného kamene místo, odkud strčit jde, tohle rozložení ale zvlášť nezkoušela. |
+| Návrat duhové žížalky | S `HOLE_GONE_AFTER_DAYS` na 1 se snědená do důlku nevrátí nikdy, důlek zmizí dřív. S dnešní dvojkou se vrátit může. |
+| Rychlost na telefonu | Neměřil se snímek po přeskočení přivítání, které se v něm dohraje celé naráz, ani vstup na mapu s větším obrázkem kmene. |
+
 ## Do verze 1.0
 
 | Co | Poznámka |

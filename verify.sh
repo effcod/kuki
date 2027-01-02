@@ -31,6 +31,7 @@ spec_064_maps:35 spec_048:31 spec_042_sleep:31 spec_042_icon:25 playthrough:22 r
 spec_042:20 spec_042_play:22 spec_042_play_touch:24 spec_050_play:25 recording:20 advice_obey:15 advice_view:15 footprints:10 old_saves:20
 old_saves_0_2_0_early:19 old_saves_0_2_0_late:10
 old_saves_0_3_0_early:15 old_saves_0_3_0_house:15 old_saves_0_3_0_late:15
+old_saves_0_3_1_early:15 old_saves_0_3_1_middle:15 old_saves_0_3_1_late:15 old_saves_0_3_1_water:9
 reunion_finale:15 advice_story:14
 spec_030_spider_rush:15 spec_042_jump:15 fishing_bubbles:14 freed_wolf_place:14 restart:14
 finale_view:13 bear_chase:12 key_button_order:12 key_button:11 reunion_finale_off:11
@@ -38,7 +39,7 @@ scattered_rocks_push:11 spec_032_pastime:11 animal_body:10 scattered_rocks:10 sp
 advice:10 hive_view:9 old_photo:9 spec_015_touch:9 spec_041:9 finale_apart:8 spec_019:8 burrow_view:7
 mouse_acorns:7 spec_030_spider:7 spec_064:7 spec_065:7 bear_hold:6 bear_story:6 reunion:6 spec_009_view:6
 spec_042_nest:6 spec_050:6 spec_050_view:5 spec_052_view:7 spec_052:3 spec_044_edge:6 hive:5 mother_body:5 play:5 rainbow_worm:5 spec_020:5 spec_021:5 spec_041_dark:5
-spec_046_hint:5 spec_049_random:12 spec_049_touch:7 spec_047:5 thrown:5 free_wolf_view:4 held_bear_friend:4 names:4 nothing_hidden:4
+spec_046_hint:5 spec_077:5 spec_077_view:5 spec_049_random:12 spec_049_touch:7 spec_047:5 thrown:5 free_wolf_view:4 held_bear_friend:4 names:4 nothing_hidden:4
 spec_007:4 spec_043:4 spec_013:4 spec_016_whistle:4 spec_046_day:4 walk_friend:4 acorns:3 choose:3
 finale_world:3 landscape:3 milestones:3 mouse_guide:3 spec_010:3 spec_015:3 spec_017:3
 spec_017_whistle:3 spec_043_wing:3 spec_030:3 spec_044:3 spider_chase:3 start:3 wolf_bed_view:3

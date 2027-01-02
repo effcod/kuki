@@ -39,13 +39,14 @@ func test_only_maja_sees_how_many_pushes_are_left() -> void:
 	assert_vector(_game.meadow.pushes).is_equal(Vector2i.ZERO)
 	_game.act()
 	GameFixture.run(_game, 0.3)
-	assert_vector(_game.meadow.pushes).is_equal(Vector2i(8, 0))
+	assert_vector(_game.meadow.pushes).is_equal(Vector2i(StoneQuest.NEEDED, 0))
 	GameFixture.run(_game, MeadowLevel.PUSH_SECONDS + 0.7)
-	assert_vector(_game.meadow.pushes).is_equal(Vector2i(8, 1))
+	if StoneQuest.NEEDED > 1:
+		assert_vector(_game.meadow.pushes).is_equal(Vector2i(StoneQuest.NEEDED, 1))
 	_game.chick.position = _game.map.stone + Vector2(0, 3)
 	assert_vector(_game.meadow.pushes).is_equal(Vector2i.ZERO)
 	_game.chick.position = _game.map.stone + Vector2(0, 1.1)
-	for _i in 7:
+	for _i in StoneQuest.NEEDED - 1:
 		_push()
 	assert_bool(_game.meadow.stone_quest.solved).is_true()
 	assert_vector(_game.meadow.pushes).is_equal(Vector2i.ZERO)
@@ -60,7 +61,7 @@ func test_even_juli_rolls_the_stone_away_in_a_day_and_gets_home() -> void:
 	_game.chick.position = _game.map.door
 	_game.clock.day_seconds = 210.0
 	assert_bool(GameFixture.walk_to(_game, _game.map.stone + Vector2(0, 1.1))).is_true()
-	for _i in 8:
+	for _i in StoneQuest.NEEDED:
 		_push()
 	assert_float(_game.chick.energy.value).is_greater(0.3)
 	assert_bool(GameFixture.walk_to(_game, FoodFixture.worm(_game))).is_true()
@@ -76,13 +77,13 @@ func test_even_juli_rolls_the_stone_away_in_a_day_and_gets_home() -> void:
 ## Komu při strkání dojde energie, ten strká dál.
 func test_exhausted_juli_goes_on_pushing() -> void:
 	_open(JULI)
-	_game.chick.energy.value = 0.03
-	for _i in 2:
+	_game.chick.energy.value = 0.01
+	for _i in StoneQuest.NEEDED:
+		assert_str(String(_game.context())).is_equal("push")
 		_push()
 	assert_float(_game.chick.energy.value).is_equal(0.0)
 	assert_bool(_game.is_sleeping()).is_false()
-	assert_int(_game.meadow.stone_quest.tries).is_equal(2)
-	assert_str(String(_game.context())).is_equal("push")
+	assert_bool(_game.meadow.stone_quest.solved).is_true()
 
 
 func test_the_row_is_drawn_over_the_head_of_maja_only() -> void:
@@ -103,7 +104,7 @@ func test_the_row_is_drawn_over_the_head_of_maja_only() -> void:
 		if id == MAJA:
 			var row := bubbles[1]
 			assert_str(String(row.icon)).is_equal("push")
-			assert_int(row.total).is_equal(8)
+			assert_int(row.total).is_equal(StoneQuest.NEEDED)
 			assert_int(row.done).is_equal(0)
 			assert_vector(row.place).is_equal(main._chick.position + main._chick.above_head())
 		main.free()
@@ -119,7 +120,7 @@ func test_the_stone_leaves_room_for_mother_before_and_after_she_comes() -> void:
 				_game.chick.remember(Finale.SEEN)
 			var side := Vector2.from_angle(TAU * i / 32.0) * 1.1
 			_game.chick.position = _game.map.stone + side
-			_game.meadow.stone_quest.tries = 7
+			_game.meadow.stone_quest.tries = StoneQuest.NEEDED - 1
 			_game.act()
 			GameFixture.run(_game, MeadowLevel.PUSH_SECONDS + 0.1)
 			var stone := _game.meadow.stone.position

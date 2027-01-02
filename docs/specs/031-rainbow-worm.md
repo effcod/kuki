@@ -2,6 +2,7 @@
 
 Stav: **zadáno zadavatelem** (2026-12-30, H265 a H266), podrobnosti navrhla AI a čekají na kontrolu (H267 až H269 a H289). Šance na žížalku je podle H288.
 Kameny v dalších levelech **zadal zadavatel** (2026-12-30, H375), podrobnosti jsou H376 až H384 a taky čekají na kontrolu.
+Kolik strčení je potřeba a jak důlek zaroste, **mění** [074](074-rocks-and-holes.md).
 
 Na louce v levelu 1 jsou kromě kamene s dřívkem čtyři další kameny. Každý jde odvalit.
 V levelech 2 a 3 jsou taky čtyři a v levelu 4 tři, v každé nové hře jinde.
@@ -9,12 +10,12 @@ V levelech 2 a 3 jsou taky čtyři a v levelu 4 tři, v každé nové hře jinde
 | Když | Pak |
 |---|---|
 | kuřátko stojí u kamene | tlačítko nabídne strčení |
-| kuřátko strká | kámen se pokaždé víc zakýve; v lehčí hře je nad hlavou řada, kolik strčení zbývá, v těžší ne |
-| strčí popáté (lehčí hra) nebo poosmé (těžší) | kámen se odvalí, zůstane po něm důlek a rozhodne se, jestli v něm žížalka je: v lehčí hře se 75% pravděpodobností, v těžší s 50%, u každého kamene zvlášť |
+| kuřátko strká | kámen se pokaždé víc zakýve; v lehčí hře je u větších kamenů nad hlavou řada, kolik strčení zbývá, v těžší ne |
+| strčí naposledy, podle velikosti kamene poprvé až potřetí | kámen se odvalí, zůstane po něm důlek a rozhodne se, jestli v něm žížalka je: v lehčí hře se 75% pravděpodobností, v těžší s 50%, u každého kamene zvlášť |
 | žížalka tam je | vykukuje z důlku |
 | žížalka tam není | důlek je prázdný, kuřátko nad ním zavrtí hlavou jako po marném hrabání a tlačítko hrabání nenabídne |
 | kuřátko odejde jinam, přijde o srdíčka nebo se hra načte | co pod kamenem bylo, se už nemění; stát se může, že není pod žádným |
-| jedno strčení | stojí v lehčí hře 4 % a v těžší 8 % energie, stejně jako u kamene s dřívkem; ubraný kousek na ukazateli chvíli svítí |
+| jedno strčení | stojí v lehčí hře 1,3 % a v těžší 2,7 % energie, stejně jako u kamene s dřívkem; ubraný kousek na ukazateli chvíli svítí |
 | druhé kuřátko stojí tam, kam se má kámen skutálet | uhne a počká, dokud hráč od kamene neodejde (H384) |
 | v cestě stojí někdo, kdo neuhne, třeba přivolaný vlk | kámen se jen zakýve a strčení energii nebere (H383) |
 | kámen se odvalil nebo kuřátko snědlo duhovou žížalku | hra se hned uloží (H382) |
@@ -25,7 +26,7 @@ V levelech 2 a 3 jsou taky čtyři a v levelu 4 tři, v každé nové hře jinde
 | hráč hru vypne a zase spustí, než kuřátko usne | duha i plná energie zůstanou až do spánku (H387) |
 | kuřátko pak spí | duha zmizí a počítá se, že se ten den najedlo |
 | hra se načte | odvalené kameny zůstanou odvalené a snědené žížalky snědené; strčení do neodvaleného kamene se počítají znovu |
-| začne nový den | snědená žížalka se může pod kámen vrátit, viz [063](063-logs-and-rainbow-worms.md) |
+| začne nový den | snědená žížalka se může pod kámen vrátit, viz [063](063-logs-and-rainbow-worms.md), jinak důlek zarůstá a druhé ráno zmizí |
 | kuřátko přijde v jiném levelu o všechna srdíčka | kameny i žížalky zůstanou, jak byly |
 | začne nová hra | na louce leží kameny stejně, v levelech 2 až 4 jinde |
 | hráč se vrátí do levelu nebo hru načte | leží tam, kde předtím |

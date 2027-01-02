@@ -1,6 +1,7 @@
 class_name SquirrelErrands
 extends RefCounted
-## Co má veverka na práci: napít se, dojít si pro dřívko, otevřít pařez a ukázat cestu dál.
+## Co má veverka na práci: napít se, poděkovat žaludem za vodu, dojít si pro dřívko, otevřít pařez
+## a ukázat cestu dál.
 
 const HEARD_TO := 9.0
 const PRIORITY := 50
@@ -8,10 +9,16 @@ const DRINK_SECONDS := 3.0
 const FETCH_SECONDS := 0.9
 const KNOCK_SECONDS := 1.5
 const SHOW_AFTER := 3.2
+## Za jak dlouho po nalití hodí kuřátku žalud.
+const TOSS_AFTER := 0.9
 ## Počká, až bude kuřátko nablízku, aby to hráč viděl. S pitím ale jen do poledne.
 const SEEN_FROM := 8.0
 const NOON := 0.45
 const SIDES: Array[Vector2] = [Vector2.RIGHT, Vector2.LEFT]
+## U korýtka stojí za ním čelem k hráči, vlevo, nebo vpravo. Z boku by procházela dřevem.
+const BOWL_SIDES: Array[Vector2] = [Vector2(-0.38, -0.65), Vector2(0.38, -0.53)]
+## Jak daleko od ní musí být kuřátko, aby mu neskočila na hlavu.
+const BOWL_ROOM := 0.8
 ## K pařezu běží zleva, zprava by musela skrz něj.
 const STUMP_SIDES: Array[Vector2] = [Vector2(-0.8, 0.6), Vector2(-0.8, -0.6)]
 
@@ -24,6 +31,8 @@ var _quest: AcornQuest
 var _stick: Stick
 var _stump: Stump
 var _until_show: float = SHOW_AFTER
+## Nula znamená, že nic házet nemá.
+var _until_toss: float = 0.0
 
 
 func _init(
@@ -54,9 +63,26 @@ func start_day(has_slept: bool = true) -> void:
 	if has_slept:
 		trip.go_home()
 		_squirrel.carrying = &""
-	is_thirsty = _water.solved
+	# Příběh má přednost: o další vodu si řekne, až má kuřátko srp.
+	_water.dry_out(_stump.sickle_taken)
+	is_thirsty = _water.is_full()
 	_until_show = SHOW_AFTER
+	_until_toss = 0.0
 	_squirrel.wish = _wish()
+
+
+## Kuřátko nalilo vodu. Z plného korýtka se veverka hned napije.
+func thank() -> void:
+	is_thirsty = _water.is_full()
+	_until_toss = TOSS_AFTER
+
+
+## Hodí právě teď žalud?
+func tosses(delta: float) -> bool:
+	if _until_toss <= 0.0:
+		return false
+	_until_toss -= delta
+	return _until_toss <= 0.0
 
 
 func tick(delta: float, chick: Vector2, day_time: float) -> Array[WorldEvent]:
@@ -74,7 +100,7 @@ func tick(delta: float, chick: Vector2, day_time: float) -> Array[WorldEvent]:
 
 
 func _wish() -> StringName:
-	if not _water.solved:
+	if not _water.is_full():
 		return &"thirsty"
 	return &"stick" if wants_stick() else &""
 
@@ -84,9 +110,17 @@ func _choose(chick: Vector2, day_time: float) -> void:
 		trip.start(&"fetch", _stick.position, FETCH_SECONDS, SIDES, chick, false)
 	elif _quest.has_stored and not _stump.is_open and _sees(chick, _map.stump):
 		trip.start(&"knock", _map.stump, KNOCK_SECONDS, STUMP_SIDES, chick, true)
-	elif is_thirsty and (day_time >= NOON or _sees(chick, _map.bowl)):
+	elif is_thirsty and _has_room(chick) and (day_time >= NOON or _sees(chick, _map.bowl)):
 		is_thirsty = false
-		trip.start(&"drink", _map.bowl, DRINK_SECONDS, SIDES, chick, false)
+		trip.start(&"drink", _map.bowl, DRINK_SECONDS, BOWL_SIDES, chick, false)
+
+
+## Obě místa u korýtka jsou blízko sebe. Když za ním stojí kuřátko, počká, až popojde.
+func _has_room(chick: Vector2) -> bool:
+	for side in BOWL_SIDES:
+		if chick.distance_to(_map.bowl + side * SquirrelTrip.BESIDE) >= BOWL_ROOM:
+			return true
+	return false
 
 
 func _travel(delta: float, events: Array[WorldEvent]) -> void:

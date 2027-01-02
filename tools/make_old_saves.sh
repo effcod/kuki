@@ -13,6 +13,7 @@ case "$VERSION" in
 	0.1.2) COMMIT=3fe3090 ;;
 	0.2.0) COMMIT=fbb5145 ;;
 	0.3.0) COMMIT=11390bb ;;
+	0.3.1) COMMIT=bf855a3 ;;
 	*) echo "Verzi $VERSION neznám, připiš její commit do $0."; exit 1 ;;
 esac
 OUT="$PWD/tests/saves/$VERSION"

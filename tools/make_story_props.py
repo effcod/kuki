@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vyrobí věci k veverčinu úkolu: dřívko, prkénko, otevřený pařez, jeho víko a zvuk klepání.
+"""Vyrobí věci k veverčinu úkolu: dřívko, prkénko, víko pařezu a zvuk klepání.
 
 Použití: .venv/bin/python tools/make_story_props.py
 """
@@ -88,20 +88,28 @@ def ellipse_mask(size: tuple, center: tuple, radii: tuple, blur: float) -> Image
     return mask.filter(ImageFilter.GaussianBlur(blur))
 
 
-def stump_and_lid() -> tuple[Image.Image, Image.Image]:
-    """Z obrázku zavřeného pařezu vyřízne víko a pod ním namaluje dutinu."""
-    closed = Image.open(ASSETS / "scenery/stump.png").convert("RGBA")
+def big_stump(closed: Image.Image) -> Image.Image:
     height = round(closed.height * STUMP_WIDTH / closed.width)
-    big = closed.resize((STUMP_WIDTH * SCALE, height * SCALE), Image.LANCZOS)
-    (x, y), (a, b) = TOP, TOP_RADII
-    opened = big.copy()
-    opened.paste(INK, mask=ellipse_mask(big.size, TOP, (a - 1, b - 1), 1.5))
-    # Zadní stěna dutiny je nahoře světlejší, dno se ztrácí ve tmě.
-    rows = np.clip((np.arange(big.height) / SCALE - (y - b)) / (2 * b), 0, 1)[:, None, None]
-    wall = np.array([134, 86, 50]) * (1 - rows) ** 1.3 + np.array([34, 20, 14])
-    inside = Image.fromarray(np.broadcast_to(wall, (big.height, big.width, 3)).clip(0, 255).astype("uint8"))
-    opened.paste(inside, mask=ellipse_mask(big.size, TOP, (a - 3, b - 3), 1.5))
+    return closed.resize((STUMP_WIDTH * SCALE, height * SCALE), Image.LANCZOS)
 
+
+def opened_stump(closed: Image.Image) -> Image.Image:
+    """Do obrázku zavřeného pařezu namaluje dutinu. Používá to tools/make_logs.py."""
+    opened = big_stump(closed)
+    (x, y), (a, b) = TOP, TOP_RADII
+    opened.paste(INK, mask=ellipse_mask(opened.size, TOP, (a - 1, b - 1), 1.5))
+    # Zadní stěna dutiny je nahoře světlejší, dno se ztrácí ve tmě.
+    rows = np.clip((np.arange(opened.height) / SCALE - (y - b)) / (2 * b), 0, 1)[:, None, None]
+    wall = np.array([134, 86, 50]) * (1 - rows) ** 1.3 + np.array([34, 20, 14])
+    inside = Image.fromarray(np.broadcast_to(wall, (opened.height, opened.width, 3)).clip(0, 255).astype("uint8"))
+    opened.paste(inside, mask=ellipse_mask(opened.size, TOP, (a - 3, b - 3), 1.5))
+    return opened
+
+
+def stump_lid() -> Image.Image:
+    """Z obrázku zavřeného pařezu vyřízne víko."""
+    big = big_stump(Image.open(ASSETS / "scenery/stump.png").convert("RGBA"))
+    (x, y), (a, b) = TOP, TOP_RADII
     thick = 7
     lid = Image.new("RGBA", (big.width, big.height + thick * SCALE))
     for color, grow in ((INK, 1.6), ((126, 78, 44, 255), 0.0)):
@@ -110,7 +118,7 @@ def stump_and_lid() -> tuple[Image.Image, Image.Image]:
     top = Image.new("RGBA", lid.size)
     top.paste(big)
     lid.paste(top, mask=ellipse_mask(lid.size, TOP, (a - 0.5, b - 0.5), 1.5))
-    return finish(opened), finish(lid)
+    return finish(lid)
 
 
 def knock() -> np.ndarray:
@@ -123,12 +131,10 @@ def knock() -> np.ndarray:
 
 
 def main() -> None:
-    opened, lid = stump_and_lid()
     pictures = {
         "scenery/stick": (stick(), "dřívko, které kuřátko nosí veverce", "vyrobeno pro hru"),
         "scenery/board": (board(), "prkénko před dutinou, zastaví oříšky", "vyrobeno pro hru"),
-        "scenery/stump_open": (opened, "otevřený pařez, uvnitř byl srp", "úprava obrázku scenery/stump.png"),
-        "scenery/stump_lid": (lid, "víko pařezu", "úprava obrázku scenery/stump.png"),
+        "scenery/stump_lid": (stump_lid(), "víko pařezu", "úprava obrázku scenery/stump.png"),
     }
     catalog_file = ASSETS / "catalog.json"
     catalog = json.loads(catalog_file.read_text())

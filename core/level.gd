@@ -24,6 +24,8 @@ var is_story_by_bed: bool = false
 var cuts: int = 0
 ## Lekníny a písnička, podle které se po nich skáče. Na mapě bez leknínů nedělá nic.
 var song: FrogSong
+## Kolikátý je den. Nastavuje Game.
+var day: int = 1
 ## Kdo na mapě ještě stojí a zvířata do něj nesmí vrazit, třeba přivolaný vlk. Nastavuje Game.
 var avoids: Array[ObstacleData] = []
 ## Čemu se druhé kuřátko a vlk vyhnou, i když hráče to nezastaví, třeba běžícímu medvědovi.
@@ -309,6 +311,9 @@ func _pushes() -> Vector2i:
 	if not _chick.rules.shows_pushes:
 		return Vector2i.ZERO
 	var row := _pushes_here()
+	# Kámen na jedno strčení se odvalí hned, nad ním není co počítat.
+	if row.x <= 1:
+		return Vector2i.ZERO
 	var doing := _chick.brain.current
 	var is_pushing := doing != null and doing.kind == &"push"
 	return row if is_pushing or row.y > 0 else Vector2i.ZERO

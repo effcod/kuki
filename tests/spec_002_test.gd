@@ -166,9 +166,9 @@ func test_button_changes_with_the_place() -> void:
 	assert_str(String(_game.context())).is_equal("pour")
 
 
-func test_three_beaks_of_water_make_squirrel_happy() -> void:
+func test_full_bowl_makes_squirrel_happy() -> void:
 	assert_str(String(_game.meadow.squirrel.icon())).is_equal("thirsty")
-	for trip in 3:
+	for trip in WaterQuest.NEEDED:
 		assert_bool(_game.meadow.water.solved).is_false()
 		assert_bool(GameFixture.walk_to(_game, _shore())).is_true()
 		_game.act()

@@ -123,3 +123,15 @@ func test_acorns_know_where_the_rolled_rock_is() -> void:
 		assert_float(hollow.distance_to(rock.position)).is_less(rock.radius)
 		var stopped := _acorns._find_place(rock.rolls_to[1] + below, Vector2.UP)
 		assert_float(stopped.distance_to(rock.rolls_to[1])).is_greater(rock.radius)
+
+
+## Žalud za vodu (075) leží a kutálí se stejně.
+func test_an_acorn_for_water_can_be_kicked_too() -> void:
+	_open(&"red")
+	_main._story.react(WorldEvent.new(&"acorn_tossed", Vector2(6, -3), 9.0, LIES))
+	await await_millis(1200)
+	assert_vector(_lies_at()).is_equal_approx(LIES, Vector2(0.01, 0.01))
+	_main.game.chick.position = LIES - Vector2.RIGHT
+	_step(0.3, Vector2.RIGHT)
+	await await_millis(800)
+	assert_float(_lies_at().distance_to(LIES)).is_greater(0.7)

@@ -14,10 +14,14 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
+from prepare_pictures import without_light_edge
+
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS, SHARP = ROOT / "assets", ROOT / "tools/pictures/sharp"
 # U paty mají na předloze šedou trávu, na louce musí být zelená. Číslo je výška, od které dolů se barví.
-GREY_GRASS = {"hollow_tree": 0.62, "lantern": 0.62, "mailbox": 0.62, "stump": 0.5, "stump_open": 0.5}
+GREY_GRASS = {"hollow_tree": 0.62, "lantern": 0.62, "mailbox": 0.62}
+# Od jaké světlosti je na kraji rostlin zbytek papíru. Světlejší než listy a květy na jejich kraji.
+PAPER = 150
 ENLARGED = "zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py"
 DATE = "2026-12-30"
 # Skla na obrázku lucerny: vlevo, nahoře, vpravo a dole v bodech.
@@ -54,7 +58,8 @@ def sharpened(name: str) -> Image.Image:
         rgb, alpha = without_paper(rgb, alpha, what == "mailbox")
     if what in GREY_GRASS:
         rgb = with_green_grass(rgb, GREY_GRASS[what])
-    return Image.fromarray((np.dstack([rgb, alpha]) * 255 + 0.5).astype("uint8"))
+    picture = Image.fromarray((np.dstack([rgb, alpha]) * 255 + 0.5).astype("uint8"))
+    return without_light_edge(picture, PAPER) if folder == "plants" else picture
 
 
 def dark_lantern(lantern: Image.Image) -> Image.Image:

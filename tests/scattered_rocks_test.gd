@@ -145,7 +145,7 @@ func test_every_rock_can_be_rolled_from_every_side() -> void:
 				chick.position = rock.position
 				chick.position += Vector2.from_angle(TAU * i / 24.0) * (rock.radius + 0.55)
 				var rocks := WormRocks.new(alone, chick)
-				rocks.tries[0] = chick.rules.rock_pushes - 1
+				rocks.tries[0] = WormRocks.needed(rock) - 1
 				var message := "%s %s ze strany %d" % [map, rock.position, i]
 				assert_int(rocks.rock_here()).override_failure_message(message).is_equal(0)
 				var kind := rocks.push(0, [], Vector2.INF).kind
@@ -460,11 +460,12 @@ func test_the_picture_follows_the_rock_in_every_level() -> void:
 		_stand_by(0)
 		_game.act()
 		main._process(0.03)
+		var needed := WormRocks.needed(_rocks().rocks[0])
 		var rows: Array[Bubble] = main._story.bubbles().filter(
-			func(bubble: Bubble) -> bool: return bubble.total == 5
+			func(bubble: Bubble) -> bool: return bubble.icon == &"push" and bubble.total == needed
 		)
-		assert_int(rows.size()).is_equal(1)
-		_rocks().tries[0] = 4
+		assert_int(rows.size()).is_equal(1 if needed > 1 else 0)
+		_rocks().tries[0] = needed - 1
 		GameFixture.run(_game, Level.PUSH_SECONDS + 0.2)
 		for _i in 60:
 			main._process(0.03)

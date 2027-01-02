@@ -24,7 +24,7 @@ func _start(id: StringName, has_key: bool = true, time: float = 0.3) -> void:
 	_game.visit(&"web_meadow")
 	_level = _game.level as WebLevel
 	_game.chick.deeds.assign([&"mouse_free", &"branch_cut"])
-	_level.web_cuts = 3
+	_level.web_cuts = WebLevel.WEB_CUTS
 	_level.mouse.wish = &""
 	_level.nest_shown = true
 	_level.repair.settle()

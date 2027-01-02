@@ -12,7 +12,7 @@ Navazuje na [002](002-first-impressions.md).
 | energie klesne pod 30 % | bublina s žížalkou 5 vteřin bliká, každou vteřinu se ukáže a zmizí |
 | energie klesne pod 10 % | kuřátko píská a žížalka zůstane, dokud se nenají nebo neusne |
 | energie dojde na 0 % | kuřátko chodí pomaleji ([060](060-energy-and-hunger.md)) a usne, jen když je noc ([061](061-night-without-sleep.md)) |
-| korýtko je plné | veverka seskočí, napije se a vrátí se na strom; vody neubude |
+| korýtko je plné | veverka seskočí, napije se ([078](078-squirrel-drinks.md)) a vrátí se na strom; za pár dní je korýtko prázdné ([075](075-squirrel-water.md)) |
 | začne nový den | veverka se přijde napít znovu, jakmile je kuřátko poblízku, nejpozději kolem poledne |
 | veverce padají oříšky | každý se zakutálí jinam před strom, ne do korýtka ani na místo pro stupínek |
 

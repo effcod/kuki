@@ -36,6 +36,7 @@ Jsi kuřátko, které po volné louce hledá svou rodinu. Každý, koho najdeš,
 |---|---|---|---|
 | 0.3.0 | Sytá louka a první mávnutí | vydrží děti běhat, jíst a létat bez úkolu? | **hotová ke hraní**, ověřuje se na dětech |
 | 0.3.1 | Hrabání všude a opravy po hraní | nají se dítě, kde se mu zachce? | 4 až 6 h |
+| 0.3.2 | Opravy po hraní | jde strkání, nošení vody a řezání svižněji? | 3 až 4 h |
 | 0.4.0 | Kam doletím, tam smím (předběžný návrh) | odstraní volnost zaseknutí a nudu? | určí plánování |
 | 0.5.0 | Sourozenci | chtějí najít dalšího? | 16 až 22 h |
 | 0.6.0 | Hry s rodinou | pustí si hru i po konci? | 12 až 18 h |
@@ -74,6 +75,20 @@ Obsah zadal zadavatel 1. 1. 2027 po hraní 0.3.0, rozhodnutí jsou v [decisions.
   - vzácnější broučci lépe uhýbají, dva nejvzácnější můžou utéct
 - **Pryč:** trsy jiné trávy, pírko na louce a pírko nad vchodem do levelu 2.
 - **Co sledovat:** Hrabou jen tak? Najdou malé tlačítko samy? Vzdají to, když žížalka dlouho není? Honí roháčka znovu, když uteče?
+
+## 0.3.2 Opravy po hraní
+
+Obsah zadal zadavatel 1. 1. 2027 po hraní 0.3.1, rozhodnutí jsou v [decisions.md](decisions.md#verze-032-opravy-po-hraní).
+
+- **Cíl pro hráče:** kmeny, kopretiny a kámen u veverky vypadají, jak mají, veverka pije přirozeně, strkání, nošení vody a řezání jsou kratší,
+  důlky po kamenech zarostou a přivítání s mámou jde přeskočit.
+- **Rozsah:**
+  - kmeny a pařezy bez hlíny a bílých okrajů, celé kopretiny, kámen u veverčina stromu neprobleskuje
+  - přivítání s mámou jde přeskočit
+  - kameny na jedno až tři strčení podle velikosti, prázdné důlky zarostou
+  - veverce stačí jedna voda, za 2 až 3 dny chce další a hodí žalud
+  - pavučina na dvě říznutí, veverka pije čelem k hráči za korýtkem
+- **Pryč:** dvě ze tří nádob vody, jedno ze tří říznutí a většina strčení do kamenů.
 
 ## 0.4.0 Kam doletím, tam smím
 

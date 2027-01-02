@@ -189,7 +189,8 @@ Obrazovka „Pokračování příště“ po vyzvednutí pírka je `ui/end_scree
 srdíčka (`Character.hearts`). Druhé kuřátko (`core/friend.gd`) a volný vlk (`core/free_wolf.gd`) patří hře, ne levelu.
 
 **Když vede hra:** líhnutí (`Game.hatching`), závěr (`Game.finale`) a přivítání s mámou (`Level.is_leading`) vedou postavy samy
-a den stojí. Při líhnutí hráč ťuká a hladí, jinak se jen dívá. Úvod a závěr jde přeskočit, přivítání ne.
+a den stojí. Při líhnutí hráč ťuká a hladí, jinak se jen dívá. Všechno troje jde přeskočit (`Game.skip()`):
+přivítání se při tom naráz a potichu dohraje, proto skončí stejně jako bez přeskočení ([077](specs/077-skip-the-reunion.md)).
 
 **Zranění:** level v `hits` řekne, která událost bere srdíčko a jak daleko kuřátko odhodí, zbytek udělá `core/defeat.gd`.
 Bez srdíček se hra zatmí a level začne od začátku (`Game._come_back()`): `Level.forget()` vrátí věci a skutky kuřátka,
@@ -310,7 +311,7 @@ Text pozná `check_project.py` podle háčku nebo čárky, velkého písmene na 
 
 ### Čísla na ladění
 
-Energie, den a noc, mávnutí, jídlo a broučci mají čísla pohromadě v `core/tuning.gd`, pro obě náročnosti stejná.
+Kolikrát co udělat a po kolika dnech, energie, den a noc, mávnutí, jídlo a broučci mají čísla pohromadě v `core/tuning.gd`, pro obě náročnosti stejná.
 Co se v těžší hře liší, je v datech náročnosti (níž). Číslo, které se bude ladit podle dětí, patří do jednoho z těch dvou míst, ne ke kódu.
 
 ### Náročnost
@@ -352,6 +353,9 @@ chick.energy.spend(chick.rules.push_energy)
 - Spuštění na zkoušku (`Main.TRIALS`: `--map`, `--at`, `--finale`, `--difficulty`, `--new-game`, `--smoke-test`) na disk nesahá vůbec.
   Kdo hru při práci spouští bez nich, ať jí dá vlastní `XDG_DATA_HOME`.
 - Soubor má číslo verze. Při změně obsahu zvyš `SaveData.VERSION`, nauč `from_dictionary()` číst i starší a přidej starší soubor do testů.
+- Co je hotové (první voda, odvalený kámen s dřívkem, volná myška), má v uložené hře vlastní pole nebo skutek a na počtu nezávisí (T127).
+  Počet z `core/tuning.gd` jde proto změnit bez zvednutí verze: hotové zůstane hotové a rozdělanému aspoň jedno chybí (`SaveData._so_far()`).
+  U vody se k tomu ukládá den, kdy se korýtko naplnilo, a den, kdy bude zase prázdné.
 - Hry ze starších verzí jsou v `tests/saves/<verze>/` a sady `old_saves_*test.gd` každou načtou a dohrají, společné mají
   `old_saves_suite.gd`. Vyrobila je sama stará hra, `tools/make_old_saves.sh VERZE` je umí vyrobit znovu. Po každém vydání,
   na kterém děti hrají, přidej hry i z něj.
@@ -391,7 +395,7 @@ Příkaz se ukončí, až když 4 minuty nic nevypíše. Na hodně vytíženém 
 | Sada | Co dělá |
 |---|---|
 | `playthrough_test.gd` | projde příběh od vajíčka do konce za obě kuřátka a obě náročnosti |
-| `old_saves_test.gd`, `old_saves_0_2_0_*_test.gd`, `old_saves_0_3_0_*_test.gd` | načtou a dohrají uložené hry z 0.1.2, z 0.2.0 a z 0.3.0 |
+| `old_saves_test.gd`, `old_saves_0_2_0_*_test.gd`, `old_saves_0_3_0_*_test.gd`, `old_saves_0_3_1_*_test.gd` | načtou a dohrají uložené hry z 0.1.2, z 0.2.0, z 0.3.0 a z 0.3.1 |
 | `recording_test.gd` | porovná každý krok hry se záznamem v `tests/records/` |
 
 - Hraje je `tests/story_bot.gd` (co v příběhu dělat) nad `tests/bot_player.gd` (chůze a tlačítka). Stav hry jen čte. Kdo přidá do příběhu
@@ -460,11 +464,15 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
   na ní zmenší `plants.gdshader`, oběma ji předá `Meadow.holes`. Délka pole v shaderech je `DugView.MOST` a poloměr `Tuning.DUG_RADIUS`, mění se spolu.
 - **Jídlo v kmenech:** místa jsou v `MapData.food_logs`, stav jednoho v `core/food_spot.gd`, všech na mapě v `core/food_logs.gd` (`Level.food`).
   Tiká je `Game` na všech mapách, kde už kuřátko bylo, protože dorůstají i bez něj. Náhodu si testy nastaví v `level.food.luck`.
-  Místo se musí shodovat se středem překážky druhu `log` nebo `stump`; díru v kůře kreslí `world/log_view.gd`.
+  Místo se musí shodovat se středem překážky druhu `log` nebo `stump`; žížalku v něm kreslí `world/log_view.gd`
+  ([073](specs/073-hollow-log-and-stump.md)). Její spodek zakrývá okraj díry (`log_rim`, `slit_lip`), který má přes `front_rim.gdshader` hloubku blíž ke kameře.
   Na jedné mapě může být jen jeden kmen druhu `log`, `Meadow` z jeho překážek skládá jeden obrázek.
 - **Kameny s duhovou žížalkou:** `core/worm_rocks.gd` počítá strčení, vybere, kam se kámen skutálí (`RockData.rolls_to` z mapy),
   a jednou rozhodne, jestli pod ním žížalka je. Pravděpodobnost určuje náročnost, výsledek ve skutcích. Obraz je `world/rock_view.gd`.
-  Řadu zbývajících strčení nad hlavou dává `Level.pushes`. Na louce leží kameny pořád stejně (jsou v `obstacles`), jinde je vybere
+  Kolik strčení kámen chce, říká `WormRocks.needed()` podle poloměru a čísel v `core/tuning.gd`, řadu nad hlavou dává `Level.pushes`.
+  Důlek kreslí `world/hollow_view.gd`, jak moc zarostl, říká `WormRocks.hole_left()`. Rána se počítají v `grow_back()` do skutků `rock_…_growing_…`
+  a `rock_…_gone`. Obrázky stojí všechny ve stejném sklonu, dvě věci se stejným `z` proto problikávají: po změně místa v mapě
+  to najde `rock_planes_test.gd`. Na louce leží kameny pořád stejně (jsou v `obstacles`), jinde je vybere
   `WormRocks.copy_of()` z míst v `MapData.rocks` podle čísla hry `SaveData.rocks_seed`. Každý level má proto vlastní kopii mapy.
   Kámen se ve skutcích jmenuje podle pořadí v tom seznamu, nové místo proto přidej **na konec**. Že nic nezavře a dá se odvalit
   ze všech stran, zkouší `scattered_rocks_test.gd` a `scattered_rocks_push_test.gd`. Na nové mapě bez `rocks` žádné kameny nejsou.
@@ -500,7 +508,8 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
   V noci, při scénách a při honičce zmizí (`Level.allows_beetles`). [Nový druh](#druh-broučka) je jen model a čísla.
 - **Vlk proti medvědovi:** přetahovanou řídí `core/bear_hold.gd`. Úl a včely, které medvěda vyženou, jsou `core/hive.gd`.
 - **Kláda a máma:** kláda je `core/fallen_log.gd`. Když je medvěd pryč, vlk k ní doběhne (`core/log_haul.gd`) a přivítání
-  (`core/reunion.gd`) odehraje zbytek krok po kroku. Obraz a záběry má `world/reunion_view.gd`, tělo mámy `world/mother_body.gd`.
+  (`core/reunion.gd`) odehraje zbytek krok po kroku. Krok nesmí čekat na hráče ani na obraz, přeskočení by se zaseklo.
+  Obraz a záběry má `world/reunion_view.gd`, tělo mámy `world/mother_body.gd`.
 - **Závěr** je seznam kroků v `core/finale.gd`, ukazuje ho `world/finale_view.gd`. Začne po skutku `mother_free`, skončí ráno u domečku.
   Mámu u domečku potom řídí `core/mother_home.gd`, pírko ve schránce a konec příběhu po něm `core/letter.gd`.
 - **Schování do křoví** je jen obraz (`world/hiding.gd`), v `core/` kuřátko stojí vedle. Jestli ho medvěd ztratil, rozhoduje `Bear`.
@@ -525,6 +534,7 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
   v `project.godot` prázdné `driver/depth_prepass/disable_for_vendors` (T26). Chybu z telefonu napodobí na počítači hodnota
   `driver/depth_prepass/enable=false`.
   Tenké a průsvitné věci do hloubky nepíšou, kreslí se proto až po rostlinách (`Meadow.AFTER_PLANTS`), třeba pavučina.
+- **Půlka pavučiny:** obrázky celé, poloviční a roztržené mají stejná vlákna a podle `WebLevel.loose_side` se všechny zrcadlí. Strana vychází z `SaveData.rocks_seed`, nic navíc se neukládá.
 - **Výhled skrz pavučinu:** kde by za ní byly vidět květy, sází `MeadowPlants` nízkou trávu (`WebStory.is_seen_through()`).
 - **Mapu** kreslí `world/meadow.gd` podle jejích dat, všechny čtyři: zem, věci, domeček a co se na nich mění.
   Rostliny a měkké stíny sází `world/meadow_plants.gd`, kde smí něco růst, ví `world/free_grass.gd`.
@@ -571,4 +581,4 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
   Koho už kuřátko zná, je ve skutcích (`met_<zvíře>`). Volné místo hledá `ui/name_tag.gd`, písmo je v `ui/lettering.gd`.
 - **Obrázky, modely a vlastní zvuky** vyrobí znovu `tools/build_assets.sh`, pořadí skriptů je v něm.
   Zvlášť se pouští jen závěr (`make_family_photo.sh`) a zvuky lesa (`make_forest_sounds.py`). Na co se zapomnělo, ohlásí `check_project.py`.
-  Obrázky zadavatele připravuje `tools/prepare_pictures.py`.
+  Obrázky zadavatele připravuje `tools/prepare_pictures.py`, kmen, pařez a kopretinu `tools/make_logs.py`.

@@ -16,6 +16,12 @@ SCALE = 4
 FROG = "uploaded/zaba.png"
 GRASS = "prepared/environment/grass_tiles/trava2_03.png"
 
+# Poloviční pavučina: paprsky, které míří doprava víc než takhle, jsou uříznuté.
+HALF_ENDS = 0.25
+# Volná vlákna na řezu v dílech obrázku: odkud visí, kam až dosáhnou a jak velké je očko na konci.
+LOOSE = ((0.57, 0.18, 0.66, 0.34, 0.035), (0.53, 0.33, 0.6, 0.52, 0.035), (0.505, 0.5, 0.63, 0.68, 0.04),
+         (0.54, 0.7, 0.62, 0.83, 0.03))
+
 
 def animal(source: str, right: int, width: int) -> Image.Image:
     """Zvíře z bílého pozadí. Bílá uvnitř obrysu (bříško, oči) zůstane."""
@@ -46,8 +52,9 @@ def tall_grass() -> Image.Image:
     return Image.fromarray(pixels.astype("uint8"))
 
 
-def web(torn: bool = False) -> Image.Image:
-    """Pavučina: paprsky ze středu a mezi nimi prověšená vlákna. Roztržená má uprostřed díru."""
+def web(torn: bool = False, half: bool = False) -> Image.Image:
+    """Pavučina: paprsky ze středu a mezi nimi prověšená vlákna. Roztržená má uprostřed díru,
+    z poloviční zbyla celá jen levá strana a po řezu z ní visí volná vlákna."""
     size = 320
     picture = Image.new("RGBA", (size * SCALE, size * SCALE), (255, 255, 255, 0))
     draw = ImageDraw.Draw(picture)
@@ -59,7 +66,12 @@ def web(torn: bool = False) -> Image.Image:
     def at(angle: float, out: float) -> tuple[float, float]:
         return (size / 2 + math.cos(angle) * out) * SCALE, (size / 2 + math.sin(angle) * out) * SCALE
 
-    for angle, end in zip(angles, ends):
+    def is_cut(i: int) -> bool:
+        return half and math.cos(angles[i]) > HALF_ENDS
+
+    for i, (angle, end) in enumerate(zip(angles, ends)):
+        if is_cut(i):
+            continue
         start = end * random.uniform(0.5, 0.75) if torn else 0
         draw.line([at(angle, start), at(angle, end)], fill=(255, 255, 255, 235), width=int(1.9 * SCALE))
     for ring in np.linspace(0.12, 0.9, 9):
@@ -67,6 +79,8 @@ def web(torn: bool = False) -> Image.Image:
             if torn and (ring < 0.7 or random.random() < 0.35):
                 continue
             j = (i + 1) % spokes
+            if is_cut(i) or is_cut(j):
+                continue
             a, b = at(angles[i], ends[i] * ring), at(angles[j], ends[j] * ring)
             middle = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
             center = (size / 2 * SCALE, size / 2 * SCALE)
@@ -74,6 +88,14 @@ def web(torn: bool = False) -> Image.Image:
             curve = [((1 - t) ** 2 * a[0] + 2 * t * (1 - t) * dip[0] + t * t * b[0],
                       (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * dip[1] + t * t * b[1]) for t in np.linspace(0, 1, 9)]
             draw.line(curve, fill=(255, 255, 255, 220), width=int(1.4 * SCALE), joint="curve")
+    if half:
+        for x, y, to_x, to_y, curl in LOOSE:
+            # Vlákno se prověsí dolů a na konci se stočí do očka.
+            thread = [(x + (to_x - x) * (1 - (1 - t) ** 2), y + (to_y - y) * t * t) for t in np.linspace(0, 1, 14)]
+            thread += [(to_x - curl * (1 - math.cos(t)) * (1 - t / 12), to_y + curl * math.sin(t) * (1 - t / 12))
+                       for t in np.linspace(0.3, 5.0, 16)]
+            draw.line([(a * size * SCALE, b * size * SCALE) for a, b in thread],
+                      fill=(255, 255, 255, 235), width=int(1.9 * SCALE), joint="curve")
     small = picture.resize((size, size), Image.LANCZOS)
     # Jemný tmavý obrys, aby byla vlákna vidět i na světlé louce.
     edge = small.getchannel("A").filter(ImageFilter.GaussianBlur(1.6)).point(lambda a: min(150, a * 2))
@@ -89,6 +111,7 @@ def main() -> None:
         "plants/tall_grass": (tall_grass(), "vysoká tráva, neprůchozí trs", f"obrázek zadavatele, kuratka/{GRASS}", TOOL, "vlastní"),
         "scenery/web": (web(), "pavučina", "vyrobeno pro hru", "tools/make_web_props.py", "vlastní"),
         "scenery/web_torn": (web(torn=True), "pavučina roztržená srpem", "vyrobeno pro hru", "tools/make_web_props.py", "vlastní"),
+        "scenery/web_half": (web(half=True), "pavučina s odříznutou pravou polovinou", "vyrobeno pro hru", "tools/make_web_props.py", "vlastní"),
         "animals/frog": (animal(FROG, 1024, 300), "zpívající žába", f"vyrobeno pro hru, kuratka/{FROG}", flux, "vlastní"),
     }
     catalog_file = ASSETS / "catalog.json"

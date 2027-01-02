@@ -4,6 +4,8 @@ extends Control
 
 const BAR := Rect2(84, 28, 250, 30)
 const DAY_BAR_WIDTH := 230.0
+## Za jak dlouho denní doba vyjede nahoru z obrazovky nebo se vrátí.
+const DAY_LEAVES_IN := 0.3
 const DAWN := Color("ffd9a0")
 const DAY := Color("9bdcf7")
 const SUNSET := Color("f7a067")
@@ -36,6 +38,8 @@ var energy: float = 1.0
 ## Energie dnes neubývá, kolem ukazatele proto běží duha.
 var is_rainbow: bool = false
 var day_time: float = 0.0
+## Při přivítání den stojí a na místě denní doby je tlačítko přeskočení.
+var shows_day: bool = true
 var dusk_at: float = 0.7
 var sleep_shade: float = 0.0
 var travel_shade: float = 0.0
@@ -70,10 +74,13 @@ var _joy_left: float = 0.0
 var _lost_from: float = 0.0
 var _lost_left: float = 0.0
 var _time: float = 0.0
+## Jak moc je denní doba vidět, od 0.0 do 1.0.
+var _day_shown: float = 1.0
 
 
 func _process(delta: float) -> void:
 	_time += delta
+	_day_shown = move_toward(_day_shown, 1.0 if shows_day else 0.0, delta / DAY_LEAVES_IN)
 	_shown_energy = move_toward(_shown_energy, energy, delta * 0.6)
 	_joy_left = JOY_SECONDS if energy > _last_energy + 0.001 else maxf(0.0, _joy_left - delta)
 	_lost_left = maxf(0.0, _lost_left - delta)
@@ -100,7 +107,10 @@ func _draw() -> void:
 	if is_story:
 		return
 	_draw_energy()
-	_draw_day()
+	if _day_shown > 0.0:
+		draw_set_transform(Vector2(0, -BADGE_BOTTOM * (1.0 - _day_shown)))
+		_draw_day()
+		draw_set_transform(Vector2.ZERO)
 	if shows_hearts:
 		for i in most_hearts:
 			var icon := heart if i < hearts else &"heart_empty"

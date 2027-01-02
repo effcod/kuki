@@ -34,7 +34,7 @@ func _open() -> void:
 func _hatched() -> void:
 	GameFixture.forget_everything()
 	_open()
-	_main._skip_story()
+	_main.game.skip()
 	_step(0.5)
 
 
@@ -95,7 +95,7 @@ func test_hint_comes_after_hatching_not_during_it() -> void:
 		_step(0.2)
 		assert_bool(_hint().visible).is_false()
 		assert_array(_hint().taken()).is_empty()
-	_main._skip_story()
+	_main.game.skip()
 	_step(0.5)
 	assert_bool(_hint().visible).is_true()
 	assert_float(_hint().modulate.a).is_equal(1.0)

@@ -168,13 +168,13 @@
   },
   "plants/daisy.png": {
     "description": "kopretiny",
-    "origin": "obrázek zadavatele, kuratka/prepared/environment/flowers/daisy.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
+    "origin": "obrázek zadavatele, kuratka/uploaded/priroda.jpeg",
+    "tool": "Nano Banana (Google), zvětšeno Real-ESRGAN (BSD-3), tools/make_logs.py",
     "license": "vlastní",
     "date": "2026-12-30",
     "size": [
-      352,
-      284
+      378,
+      389
     ]
   },
   "plants/fern.png": {
@@ -300,13 +300,13 @@
   },
   "scenery/log.png": {
     "description": "ležící kmen",
-    "origin": "obrázek zadavatele, kuratka/prepared/environment/zem1/zem1_13.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py",
+    "origin": "obrázek zadavatele, kuratka/uploaded/zem1.jpeg",
+    "tool": "Nano Banana (Google), zvětšeno Real-ESRGAN (BSD-3), tools/make_logs.py",
     "license": "vlastní",
     "date": "2026-12-29",
     "size": [
-      262,
-      149
+      640,
+      362
     ]
   },
   "scenery/mailbox.png": {
@@ -366,13 +366,13 @@
   },
   "scenery/stump.png": {
     "description": "pařez, veverčina tajná skrýš",
-    "origin": "obrázek zadavatele, kuratka/prepared/environment/zem1/zem1_01.png",
-    "tool": "Nano Banana (Google), výřez tools/prepare_pictures.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
+    "origin": "obrázek zadavatele, kuratka/uploaded/zem1.jpeg",
+    "tool": "Nano Banana (Google), zvětšeno Real-ESRGAN (BSD-3), tools/make_logs.py",
     "license": "vlastní",
     "date": "2026-12-30",
     "size": [
       495,
-      321
+      322
     ]
   },
   "scenery/willow.png": {
@@ -908,7 +908,7 @@
   "scenery/stump_open.png": {
     "description": "otevřený pařez, uvnitř byl srp",
     "origin": "úprava obrázku scenery/stump.png",
-    "tool": "tools/make_story_props.py, zvětšeno Real-ESRGAN (BSD-3), tools/sharpen_pictures.py",
+    "tool": "Nano Banana (Google), zvětšeno Real-ESRGAN (BSD-3), tools/make_logs.py",
     "license": "vlastní",
     "date": "2026-12-30",
     "size": [
@@ -2944,6 +2944,50 @@
     "size": [
       192,
       192
+    ]
+  },
+  "scenery/log_rim.png": {
+    "description": "okraj dutého konce kmene, kreslí se před žížalkou",
+    "origin": "výřez z obrázku scenery/log.png",
+    "tool": "tools/make_logs.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      640,
+      362
+    ]
+  },
+  "scenery/slit.png": {
+    "description": "štěrbina v pařezu, ve které bydlí žížalka",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_logs.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      92,
+      124
+    ]
+  },
+  "scenery/slit_lip.png": {
+    "description": "dolní okraj štěrbiny, kreslí se před žížalkou",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_logs.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      92,
+      124
+    ]
+  },
+  "scenery/web_half.png": {
+    "description": "pavučina s odříznutou pravou polovinou",
+    "origin": "vyrobeno pro hru",
+    "tool": "tools/make_web_props.py",
+    "license": "vlastní",
+    "date": "2026-12-29",
+    "size": [
+      320,
+      320
     ]
   }
 }

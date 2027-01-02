@@ -8,6 +8,8 @@ const LEDGE := 1.72
 const ON_LEDGE := Vector3(0.36, 0, -0.95)
 ## O kolik je na stromě před obrázkem kmene, jinak by do něj zapadl ocas.
 const BEFORE_TRUNK := 1.2
+## O kolik je při pití před obrázkem korýtka, jinak by v něm zmizely tlapky a čumák.
+const BEFORE_BOWL := 0.25
 const JUMP_ARC := 0.7
 ## Model je od čumáku po ocas dlouhý 1.9.
 const SIZE := 0.85
@@ -63,10 +65,28 @@ const GATHERED: Dictionary[StringName, Vector3] = {
 	&"tail_1": Vector3(-22, 0, 0),
 	&"tail_4": Vector3(12, 0, 0)
 }
+## Na zadních, přední tlapky na okraji korýtka a čumák u hladiny. Ocas vyvažuje.
+const DRINK: Dictionary[StringName, Vector3] = {
+	&"body": Vector3(-36, 0, 0),
+	&"chest": Vector3(48, 0, 0),
+	&"head": Vector3(46, 0, 0),
+	&"arm_l": Vector3(-40, 14, 0),
+	&"arm_r": Vector3(-40, -14, 0),
+	&"leg_l": Vector3(0, 0, 0),
+	&"leg_r": Vector3(0, 0, 0),
+	&"foot_l": Vector3(35, 0, 0),
+	&"foot_r": Vector3(35, 0, 0),
+	&"tail_1": Vector3(50, 0, 0),
+	&"tail_4": Vector3(-30, 0, 0)
+}
+## O kolik zvedne hlavu, když polyká, a jak dlouhé je jedno napití i s polknutím.
+const SWALLOW := Vector3(-45, 0, 0)
+const SIP_SECONDS := 1.5
 ## Jak vysoko nad zemí je střed modelu, když v póze stojí na tlapkách.
 const STAND_HEIGHT := 0.565
 const GLANCE_SECONDS := 1.6
 const SIT_HEIGHT := 0.31
+const DRINK_HEIGHT := 0.45
 
 ## Jak daleko je s oříškem, 0.0 až 1.0. Nastavuje příběh mapy.
 var carried: float = 0.0
@@ -81,6 +101,13 @@ var _acorn: Sprite3D
 var _height_now: float = STAND_HEIGHT
 ## Póza, ve které zrovna je. Přechází do nové plynule, vlnění a dýchání se přidává navíc.
 var _pose: Dictionary[StringName, Vector3] = {}
+## Jak moc se naklání nad korýtko, 0.0 až 1.0.
+var _over_bowl: float = 0.0
+## Sklon celého těla ve skoku, v radiánech.
+var _lean: float = 0.0
+## Skáče nahoru na strom? Pozná se podle toho, kde byla minule.
+var _is_rising: bool = false
+var _down_before: float = 0.0
 
 
 func _ready() -> void:
@@ -107,6 +134,10 @@ func glance(to: Vector2) -> void:
 func _animate(blend: float) -> void:
 	_glance_left = maxf(0.0, _glance_left - _delta)
 	var is_jumping := down > 0.0 and down < 1.0
+	# Mezi dvěma kroky hry se nezmění nic, proto si směr pamatuje.
+	if not is_equal_approx(down, _down_before):
+		_is_rising = down < _down_before
+		_down_before = down
 	var is_sitting := _sits()
 	var pose := SIT if is_sitting else STAND
 	var hop := 0.0
@@ -114,15 +145,22 @@ func _animate(blend: float) -> void:
 	if is_jumping:
 		pose = STRETCHED if down < 0.6 else GATHERED
 		# Dolů míří čumákem k zemi, nahoru ke koruně.
-		lean = 0.5 if _facing.y > 0.0 else -0.6
+		lean = -0.6 if _is_rising else 0.5
+		# U země se narovná, jinak by čumákem zajela za korýtko.
+		lean *= minf(1.0, (1.0 - down) * 3.0)
 	elif _action == &"walk":
 		var stride := fmod(_since, 0.36) / 0.36
 		pose = GATHERED if stride < 0.45 else STRETCHED
 		hop = 0.16 * absf(sin(stride * PI))
+	elif _action == &"drink":
+		pose = DRINK
 	elif _action == &"cheer":
 		hop = absf(sin(_since * 9.0)) * 0.3
 	var height := SIT_HEIGHT if is_sitting else STAND_HEIGHT
+	if pose == DRINK:
+		height = DRINK_HEIGHT
 	_height_now = lerpf(_height_now, height, blend)
+	_over_bowl = lerpf(_over_bowl, float(_action == &"drink"), blend)
 	var extras := _wanted_extras(_since)
 	for part in _pose:
 		var wanted: Vector3 = pose.get(part, Vector3.ZERO) + extras.get(part, Vector3.ZERO)
@@ -133,7 +171,8 @@ func _animate(blend: float) -> void:
 	_turn(blend, is_sitting)
 	_model.scale = Vector3.ONE * SIZE
 	_model.position.y = _height_now * SIZE
-	_model.rotation = Vector3(lean, _yaw, 0)
+	_lean = lerpf(_lean, lean, blend)
+	_model.rotation = Vector3(_lean, _yaw, 0)
 	_place(hop)
 	var blinks := _action in [&"cheer", &"sad"] or fmod(_since, 3.7) > 3.55
 	_blink(blinks)
@@ -152,7 +191,7 @@ func _place(hop: float) -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera != null:
 		var way := _tilted.global_position.direction_to(camera.global_position)
-		_tilted.global_position += way * BEFORE_TRUNK * (1.0 - down)
+		_tilted.global_position += way * (BEFORE_TRUNK * (1.0 - down) + BEFORE_BOWL * _over_bowl)
 
 
 func _holds_acorn() -> bool:
@@ -187,12 +226,13 @@ func _wanted_extras(t: float) -> Dictionary[StringName, Vector3]:
 			extras = {
 				&"arm_r": Vector3(-42.0 + 8.0 * sin(t * 14.0), 0, 0), &"head": Vector3(-8, 0, 0)
 			}
-		&"drink", &"fetch":
-			# Skloní se k vodě nebo pro dřívko, přední tlapky zůstanou na zemi.
-			var sip := 6.0 * sin(t * 14.0) if _action == &"drink" else 0.0
+		&"drink":
+			extras = {&"head": _sip(t)}
+		&"fetch":
+			# Skloní se pro dřívko, přední tlapky zůstanou na zemi.
 			extras = {
 				&"chest": Vector3(20, 0, 0),
-				&"head": Vector3(18.0 + sip, 0, 0),
+				&"head": Vector3(18, 0, 0),
 				&"arm_l": Vector3(-34, 0, 0),
 				&"arm_r": Vector3(-20, 0, 0)
 			}
@@ -211,6 +251,15 @@ func _wanted_extras(t: float) -> Dictionary[StringName, Vector3]:
 				&"head": Vector3(3.0 * breath, look, 0), &"chest": Vector3(1.5 * breath, 0, 0)
 			}
 	return extras
+
+
+## Hlava při pití: párkrát si lízne, pak ji zvedne, polkne a skloní se znovu.
+func _sip(t: float) -> Vector3:
+	var turn := fmod(t, SIP_SECONDS) / SIP_SECONDS
+	var up := smoothstep(0.58, 0.72, turn) * (1.0 - smoothstep(0.88, 1.0, turn))
+	var lick := 3.0 * sin(t * 20.0) * (1.0 - up)
+	var gulp := 5.0 * sin(t * 16.0) * up
+	return SWALLOW * up + Vector3(lick + gulp, 0, 0)
 
 
 ## Vlna běží od kořene ke špičce, proto má každá kost zpoždění.

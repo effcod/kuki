@@ -59,7 +59,8 @@ var action_icon: StringName = &""
 var jump_icon: StringName = &"jump"
 ## Kuřátko stojí v zelené trávě a může v ní hrabat.
 var offers_dig: bool = false
-## V úvodu hráč jen ťuká. Z tlačítek zůstane přeskočení, a když se dá kuřátko pohladit, i pohlazení.
+## Děj vede hra a hráč jen ťuká nebo se dívá. Z tlačítek zůstane přeskočení, a když se dá při
+## líhnutí kuřátko pohladit, i pohlazení.
 var is_story: bool = false
 var offers_pet: bool = false
 ## Kde v úvodu ťuká ukazováček, aby hráč ťukal taky. INF znamená, že nikde.
@@ -374,6 +375,8 @@ func _key_down(key: Key) -> void:
 		whistle_pressed.emit()
 	elif key == KEY_C and offers_peep:
 		_press_peep()
+	elif key == KEY_N and is_story:
+		skip_pressed.emit()
 	elif key == KEY_ESCAPE:
 		menu_pressed.emit()
 	else:

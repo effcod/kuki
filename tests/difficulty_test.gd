@@ -48,7 +48,6 @@ func test_rules_follow_the_difficulty_and_hearts_the_chick() -> void:
 			GameFixture.run(game, 1.0, Vector2.DOWN)
 			var spent := energy - game.chick.energy.value
 			assert_float(spent).is_equal_approx(0.00187 if is_hard else 0.00156, 0.0001)
-			assert_int(game.meadow.rocks.pushes(0).x).is_equal(6 if is_hard else 5)
 			game.chick.position = game.map.stone + Vector2(0, 1.1)
 			game.meadow.stone_quest.tries = 1
 			assert_bool(game.meadow.pushes == Vector2i.ZERO).is_equal(is_hard)

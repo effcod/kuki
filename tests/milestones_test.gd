@@ -120,7 +120,7 @@ func _roll_rock(index: int) -> void:
 		_game.chick.position += Vector2.from_angle(TAU * i / 24.0) * (rock.radius + 0.5)
 		if rocks.rock_here() == index and _game.context() == &"push":
 			break
-	for _i in _game.chick.rules.rock_pushes + 3:
+	for _i in WormRocks.needed(rock) + 3:
 		if not rocks.is_rolled(index):
 			_game.act()
 			GameFixture.run(_game, Level.PUSH_SECONDS + 0.1)

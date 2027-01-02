@@ -210,7 +210,7 @@ func test_animal_points_again_as_soon_as_the_step_is_done() -> void:
 			_main._process(TICK)
 	_play(0.5)
 	assert_int(_edge_bubbles()).is_equal(0)
-	_game.meadow.water.cups += 1
+	_game.chick.carrying = &"water"
 	_play(1.5)
 	assert_bool(_view.is_leading()).is_false()
 	assert_int(_edge_bubbles()).is_equal(1)

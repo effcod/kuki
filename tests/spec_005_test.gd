@@ -117,8 +117,15 @@ func test_stick_stays_in_the_beak_when_jumping_sleeping_and_after_loading() -> v
 	assert_str(String(_game.chick.icon())).is_equal("stick")
 
 
-func test_stick_waits_on_the_shore_when_chick_takes_water() -> void:
+## Jako by první vodu veverka ještě nedostala.
+func _empty_bowl() -> void:
 	_game.meadow.water.cups = 0
+	_game.meadow.water.solved = false
+	_game.meadow.water.thirsty_on = 0
+
+
+func test_stick_waits_on_the_shore_when_chick_takes_water() -> void:
+	_empty_bowl()
 	_take_stick()
 	var shore := Vector2(8, 5) + Vector2(-0.5, -2.75)
 	_game.chick.position = shore
@@ -136,7 +143,7 @@ func test_stick_waits_on_the_shore_when_chick_takes_water() -> void:
 
 
 func test_thirsty_squirrel_does_not_want_the_stick_yet() -> void:
-	_game.meadow.water.cups = 0
+	_empty_bowl()
 	_take_stick()
 	_game.chick.position = _game.map.gift
 	_run(8.0)

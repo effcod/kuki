@@ -92,9 +92,13 @@ func holes() -> PackedVector4Array:
 	return _dug.holes
 
 
-## Kuřátko v trávě vytáhne z půdy se středem ve spot žížalku.
+## Kuřátko vytáhne žížalku z kmene nebo z půdy v trávě se středem ve spot.
 func pull_worm(spot: Vector2, at: Vector2, is_rainbow: bool) -> void:
-	_dug.pull_worm(spot, at, chick, is_rainbow)
+	var hole := _logs.hole_at(spot)
+	if hole.w > 0.0:
+		_dug.pull_from(Vector3(hole.x, hole.y, hole.z), hole.w, chick, is_rainbow)
+	else:
+		_dug.pull_worm(spot, at, chick, is_rainbow)
 
 
 func show_white_feather(is_shown: bool) -> void:

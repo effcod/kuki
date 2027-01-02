@@ -66,9 +66,11 @@ func _come_so_far(mouse: StringName, wolf: StringName) -> void:
 		chick.remember(&"wolf_fed")
 	_game.visit(WEB)
 	var web := _game.level as WebLevel
-	web.web_cuts = [0, 2, 3, 3, 3][MICE.find(mouse)]
+	if mouse == &"half_cut":
+		web.web_cuts = WebLevel.WEB_CUTS - 1
+	elif mouse != &"caught":
+		web.web_cuts = WebLevel.WEB_CUTS
 	if web.is_mouse_free():
-		chick.remember(&"mouse_free")
 		web.leaves.is_gone = true
 		chick.remember(&"leaves_cleared")
 	web.nest_shown = mouse in [&"leading", &"key"]
@@ -90,7 +92,7 @@ func _act() -> void:
 ## Dohraje level 2 a po něm level 3 jen tím, co může i hráč.
 func _finish_both(message: String) -> void:
 	var web := _game.level as WebLevel
-	for _i in 3:
+	while web.web_cuts < WebLevel.WEB_CUTS:
 		_game.chick.position = _game.map.places[&"web"] + Vector2(0, 1.2)
 		assert_str(String(_game.context())).override_failure_message(message).is_equal("cut")
 		_act()

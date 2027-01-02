@@ -1,6 +1,6 @@
 5 hra: web_meadow den 1 energie 1.00 srdíčka 3/3
 5 věci: sickle
-5 skutky: 0 
+5 skutky: 1 mouse_free
 5 kuřátko: -21.03;0.25 -8° walk
 5 druhé: není
 5 vlk: není
@@ -368,7 +368,7 @@
 1170 kuřátko: -20.25;0.17 174° walk
 1175 kuřátko: -20.72;0.23 174° walk
 1180 hra: web_meadow den 1 energie 1.00 srdíčka 3/3
-1180 skutky: 1 saw_forest
+1180 skutky: 2 mouse_free
 1180 kuřátko: -21.31;0.29 -8° walk
 1180 myška: 3.05;-6.75 90° idle alert
 1180 pavouk: 8.00;-5.00 90° sleep
@@ -692,6 +692,7 @@
 1910 kuřátko: 7.98;-1.64 90° cry  výška 0.23
 1915 kuřátko: 7.98;-1.59 90° cry
 1965 hra: web_meadow den 2 energie 1.00 srdíčka 3/3
+1965 skutky: 1 saw_forest
 1965 kuřátko: -21.40;0.30 90° idle
 1965 myška: 3.05;-6.75 90° idle alert
 1965 pavouk: není

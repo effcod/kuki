@@ -10,7 +10,7 @@ příběh celého levelu je v [level-2.md](../level-2.md).
 | kuřátko přijde do levelu 2 | myška píská z pavučiny, má nad hlavou „!“ a kuřátko se za ní otočí |
 | kuřátko se k pavučině blíží, z kterékoli strany | vlákna, myšku ani pavouka nepřekrývají kytky, květy za ní nejsou vidět (H355) |
 | kuřátko se srpem stojí u pavučiny, z kterékoli strany | tlačítko nabídne sekání; bez srpu ne |
-| kuřátko třikrát sekne | myška je volná a srp kuřátku zůstane (viz [008](008-key-instead-of-iron.md)) |
+| kuřátko naposledy sekne (kolikrát a co je vidět mezi tím, říká [076](076-web-in-two-cuts.md)) | myška je volná a srp kuřátku zůstane (viz [008](008-key-instead-of-iron.md)) |
 | myška je volná | běží napřed ke schovanému hnízdu, nikdy ne přes překážku |
 | kuřátko se opozdí nebo odbočí | myška počká tak blízko, aby byla vidět, a zapíská |
 | kuřátko běží po cestě před myškou | myška nečeká; kdo je u hnízda první, za tím doběhne a klíč mu dá (H280) |

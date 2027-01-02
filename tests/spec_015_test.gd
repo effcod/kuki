@@ -61,7 +61,7 @@ func _act(seconds: float) -> void:
 
 func _free_mouse() -> void:
 	_game.chick.position = BY_WEB
-	for _i in 3:
+	for _i in WebLevel.WEB_CUTS:
 		_act(0.7)
 	# Kuřátko se z myšky raduje, chvíli nic jiného nedělá.
 	GameFixture.run(_game, 3.0)
@@ -130,7 +130,7 @@ func test_bush_first_and_the_sickle_breaks_at_the_web() -> void:
 	assert_array(_things()).contains_exactly([&"sickle", &"rod"])
 	assert_array(_seen).not_contains([&"sickle_broke"])
 	_go_back_to_web()
-	for cut in 3:
+	for cut in WebLevel.WEB_CUTS:
 		assert_array(_things()).contains([&"sickle"])
 		assert_str(String(_game.context())).is_equal("cut")
 		_act(0.7)
@@ -148,8 +148,8 @@ func test_half_cut_web_keeps_the_sickle_through_the_bush_and_a_save() -> void:
 	_watch(GameFixture.load_game())
 	assert_array(_things()).contains([&"sickle", &"rod"])
 	_go_back_to_web()
-	_act(0.7)
-	_act(0.7)
+	for _i in WebLevel.WEB_CUTS - 1:
+		_act(0.7)
 	assert_bool((_game.level as WebLevel).is_mouse_free()).is_true()
 	assert_array(_things()).contains_exactly([&"rod"])
 
@@ -159,7 +159,7 @@ func _load_with(things: Array[StringName], deeds: Array[StringName], version: in
 	saved.sickle_taken = true
 	saved.things = things
 	saved.deeds = deeds
-	saved.web_cuts = 3 if deeds.has(&"mouse_free") else 0
+	saved.web_cuts = SaveData.OLD_WEB_CUTS if deeds.has(&"mouse_free") else 0
 	var source := saved.to_dictionary()
 	source["version"] = version
 	return SaveData.from_dictionary(source)

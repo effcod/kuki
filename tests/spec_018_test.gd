@@ -29,7 +29,7 @@ func _open(game: Game) -> void:
 
 
 func _free_mouse() -> void:
-	_level.web_cuts = 3
+	_level.web_cuts = WebLevel.WEB_CUTS
 	_level.mouse.wish = &""
 	_game.chick.remember(&"mouse_free")
 

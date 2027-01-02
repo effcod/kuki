@@ -21,6 +21,11 @@ const SECONDS: Dictionary[StringName, float] = {
 }
 ## O kolik se kámen odchýlí od směru strčení, když by tam překážel. Zkouší se po řadě.
 const ROLL_TURNS: Array[float] = [0.0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2]
+## Jak daleko od kuřátka dopadne žalud a kolik místa tam musí být. Nejradši šikmo před ním na straně
+## k veverce, aby přes kuřátko neletěl, jinak se od směru ke kameře odchýlí o další z těch úhlů.
+const TOSS_BESIDE := 1.0
+const TOSS_ROOM := 0.3
+const TOSS_TURNS: Array[float] = [0.9, 1.5, 0.4, -0.4, -0.9, -1.5, 2.1, -2.1]
 
 var squirrel: Character
 var water: WaterQuest
@@ -64,12 +69,15 @@ func _init(map_data: MapData, chick: Character) -> void:
 
 func start_day(has_slept: bool = true) -> void:
 	super(has_slept)
+	water.day = day
 	errands.start_day(has_slept)
 	mother.start_day()
 
 
 func tick(delta: float, day_time: float) -> Array[WorldEvent]:
 	var events := errands.tick(delta, _chick.position, day_time) + mother.tick(day_time)
+	if errands.tosses(delta):
+		events.append_array(_toss_acorn())
 	return events + letter.tick(delta) + photo.tick(delta)
 
 
@@ -174,6 +182,9 @@ func _replies() -> Array[WorldEvent]:
 
 func perceive(event: WorldEvent) -> void:
 	squirrel.perceive(event)
+	# Na jiné mapě by kuřátko vodu nemělo kam nalít.
+	if event.kind == LEFT and _chick.carrying == &"water":
+		_carry(&"")
 
 
 ## Voda se do rána vylije, dřívko si kuřátko ohlídá i ve spánku.
@@ -185,7 +196,11 @@ func before_sleep(_at_home: bool) -> void:
 func write(data: SaveData) -> void:
 	data.quest_solved = quest.solved
 	data.water_cups = water.cups
+	data.water_done = water.solved
+	data.poured_on = water.poured_on
+	data.thirsty_on = water.thirsty_on
 	data.stone_tries = stone_quest.tries
+	data.stone_rolled = stone_quest.solved
 	data.has_stick = _chick.carrying == &"stick"
 	data.stick_given = stick.is_given
 	data.stick = stick.position
@@ -200,7 +215,11 @@ func read(data: SaveData) -> void:
 	photo.restore(data.deeds)
 	quest.solved = data.quest_solved
 	water.cups = data.water_cups
+	water.solved = data.water_done
+	water.poured_on = data.poured_on
+	water.thirsty_on = data.thirsty_on
 	stone_quest.tries = data.stone_tries
+	stone_quest.solved = data.stone_rolled
 	if stone_quest.solved:
 		_roll_stone(Vector2.UP)
 	stick.is_free = stone_quest.solved
@@ -226,9 +245,21 @@ func _offer_stick() -> StringName:
 func _finish_pour() -> WorldEvent:
 	_carry(&"")
 	water.pour()
-	errands.is_thirsty = water.solved
-	var event := &"thirst_gone" if water.solved else &"water_poured"
+	errands.thank()
+	var event := &"thirst_gone" if water.is_full() else &"water_poured"
 	return WorldEvent.new(event, map.bowl, SquirrelErrands.HEARD_TO)
+
+
+## Žalud za vodu je jen pro radost. Jádro řekne, kam letí, ale že tam leží, si nepamatuje.
+func _toss_acorn() -> Array[WorldEvent]:
+	var walls := obstacles()
+	var side := 1.0 if squirrel.position.x < _chick.position.x else -1.0
+	for turn in TOSS_TURNS:
+		var place := _chick.position + Vector2(0, TOSS_BESIDE).rotated(turn * side)
+		if _stone_walkable.is_free(place, TOSS_ROOM, walls):
+			var from := squirrel.position
+			return [WorldEvent.new(&"acorn_tossed", from, SquirrelErrands.HEARD_TO, place)]
+	return []
 
 
 func _is_by_quest_stone() -> bool:

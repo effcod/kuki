@@ -6,7 +6,7 @@ Pro každé kuřátko si vybereš, jestli má být hra lehčí, nebo těžší. 
 ## Chci si zahrát
 
 Hra je ke stažení na stránce [Releases](https://github.com/effcod/kuki/releases), zatím jako zkušební verze.
-Tenhle popis platí pro verzi 0.3.1.
+Tenhle popis platí pro verzi 0.3.2.
 
 **Telefon nebo tablet s Androidem** (7 nebo novější):
 
@@ -62,7 +62,7 @@ Kdo má rozehranou hru, má pod jménem tlačítko hrát. Vajíčko se šipkou v
 | začít znovu od vajíčka | malé tlačítko s vajíčkem pod jménem, potom Ano | šipka dolů nebo S, potom mezerník a totéž u otázky |
 | přejmenování kuřátka | ťukni na jméno s tužkou, napiš nové a potvrď fajfkou | klikni na jméno, Enter potvrdí, Esc nechá staré |
 | praskání vajíčka v úvodu, záběr při chytání ryby | ťukni kamkoli | mezerník, E nebo Enter |
-| přeskočení úvodu a závěru | dvojitá šipka vpravo nahoře | jen myší |
+| přeskočení úvodu, přivítání s mámou a závěru | dvojitá šipka vpravo nahoře | N |
 | chůze | ťukni, kam má dojít, nebo táhni prstem kdekoli | šipky nebo WASD |
 | co se hodí k místu: hrabání u kmene, voda, kámen, dřívko, pařez, sekání, brouček, prut, ryba, past, kláda, spaní | ťukni přímo na tu věc, nebo velké tlačítko, ikona ukazuje, co udělá | mezerník, E nebo Enter |
 | hrabání v trávě | malé tlačítko nad velkým; do hnědé půdy i ťuknutím na ni | E nebo Enter |

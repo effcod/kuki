@@ -12,6 +12,7 @@ Kam hra míří a v jakém pořadí, říká [roadmap.md](roadmap.md). Předchoz
 | **0.2.0** | ovládání, rada kam dál, dva jazyky a připomínky z telefonu ([zadání 040 až 053](specs/)) | hotovo, [přehled níž](#co-je-v-020) je to, co se do ní nevešlo |
 | **0.3.0** | sytá louka a první mávnutí ([zadání 060 až 067](specs/)) | hotová ke hraní, [co se odložilo](#odloženo-z-plánu-030) |
 | **0.3.1** | hrabání všude, jedno bílé pírko a opravy po hraní ([zadání 068 až 072](specs/)) | hotová ke hraní, [rozhodnutí](decisions.md#verze-031-hrabání-všude-a-opravy-po-hraní) |
+| **0.3.2** | opravy po hraní: kmeny, kameny, voda pro veverku, pavučina a přeskočení přivítání ([zadání 073 až 078](specs/)) | hotová ke hraní, [rozhodnutí](decisions.md#verze-032-opravy-po-hraní) |
 | bez verze | [zvířátka žijí vlastním životem](#hlavní-téma-030-zvířátka-žijí-vlastním-životem), k tomu N55, N56, [N59](#k-n59-pavouk-kuřátko-zamotá-a-myška-ho-vysvobodí) a N61; z [doplnění](#doplnění-po-srovnání-s-jinými-hrami) body 1, 2 a 6 | původní téma 0.3.0 (H421), nahradila ho sytá louka (H600) |
 | **0.4.0, 0.5.0 a 1.0** | [mapa světa, nové schopnosti, zmrzlý kraj a první bratr](#pořadí) | směr rozhodnutý (H424), podoba z větší části návrh AI |
 | bez verze | ostatní náměty v tomhle souboru | k probrání |
@@ -571,6 +572,8 @@ Spočítáno z velikosti obrázků a vzdálenosti kamery, na snímcích to ješt
 | domeček | vejde se bez roztažení | asi 1,5× |
 | dub, vrba, smrk, kláda | asi 1,5× až 1,7× | asi 3× |
 | bříza | asi 2,2× | asi 4,5× |
+
+Bříza má navíc mezi větvemi zbytky bílého papíru a díru v kmeni, chce nový výřez z původního listu ([073](specs/073-hollow-log-and-stump.md)).
 
 - **(AI)** Udělat větší obrázky věcí, které jsou pod dvojnásobkem rozlišení 1080p, hlavně stromů. Vzhled se nemění, jen ostrost. Nejdřív zjistit, jestli jsou větší předlohy.
 - Telefon dostane menší obrázky jako dnes, ať nepřibude paměť. Zmenšení má Godot umět při exportu, ověřit.

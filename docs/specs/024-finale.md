@@ -16,7 +16,7 @@ Stav: **postavené, čeká na vyzkoušení zadavatelem** (2026-12-30). Zadání 
 |---|---|
 | máma je zachráněná a přivítání skončilo | animace začne |
 | hráč nic nedělá | dohraje se sama, asi za minutu |
-| hráč zmáčkne » | přeskočí se rovnou na ráno |
+| hráč zmáčkne » nebo N | přeskočí se rovnou na ráno |
 | hráč hru vypne uprostřed | příště začne animace znovu |
 | animace skončila | hra se uloží a znovu se nespustí |
 | je po animaci, i po načtení | nová fotka visí v domečku vedle staré, na té svítí Juli, Maja a máma |

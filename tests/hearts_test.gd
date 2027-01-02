@@ -300,7 +300,7 @@ func test_level_decides_whether_its_gate_is_open() -> void:
 func test_freeing_the_mouse_is_remembered_everywhere() -> void:
 	var web := Levels.open(&"web_meadow", _game.chick) as WebLevel
 	_game.chick.position = web.map.places[&"web"]
-	for cut in 3:
+	for cut in WebLevel.WEB_CUTS:
 		assert_bool(_game.chick.deeds.has(&"mouse_free")).is_false()
 		web.finish(&"cut")
 	assert_int(_game.chick.deeds.count(&"mouse_free")).is_equal(1)

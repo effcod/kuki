@@ -170,9 +170,10 @@ func test_forest_is_empty_after_the_finale() -> void:
 	for id in CHICKS:
 		_open(id)
 		_run_to_end()
-		_run(TICK)
+		_run(Tuning.SKIPS_AFTER + TICK)
 		_main._controls.skip_pressed.emit()
 		_run(TICK * 2)
+		assert_object(_main.game.finale).is_null()
 		_main.game.visit(&"bear_forest")
 		_take_level()
 		_run(TICK)

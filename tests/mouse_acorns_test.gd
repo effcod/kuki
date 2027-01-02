@@ -23,7 +23,7 @@ func _start(random_seed: int) -> void:
 	_game.visit(&"web_meadow")
 	_level = _game.level as WebLevel
 	_mouse = _level.mouse
-	_level.web_cuts = 3
+	_level.web_cuts = WebLevel.WEB_CUTS
 	_level.nest_shown = true
 	_level.key_given = true
 	_level.repair.settle()

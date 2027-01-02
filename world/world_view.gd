@@ -199,7 +199,7 @@ func _may_yawn() -> bool:
 	var is_shown := _passage.shade <= 0.0 and _story.shot().w <= 0.0
 	var is_at_home := game.map.is_on_home(at) or game.level.is_at_bed
 	var is_in_trouble := game.chick.is_crying() or game.level.is_by_danger
-	return game.can_peep() and is_shown and not (is_at_home or is_in_trouble)
+	return game.can_peep and is_shown and not (is_at_home or is_in_trouble)
 
 
 func _show_darkness(darkness: float, delta: float) -> void:

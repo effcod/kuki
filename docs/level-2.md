@@ -31,7 +31,7 @@ Měří 48 × 28 m. Popis je v `content/maps/web_meadow/map.tres`.
 
 | # | Úkol | Co se stane |
 |---|---|---|
-| 1 | Myška v pavučině | Myška píská a má nad hlavou „!“. Kuřátko pavučinu třikrát sekne a myška je volná. Srp kuřátku zůstane, bude ho potřebovat v levelu 3 (H72). |
+| 1 | Myška v pavučině | Myška píská a má nad hlavou „!“. Kuřátko pavučinu dvakrát sekne (H756) a myška je volná. Srp kuřátku zůstane, bude ho potřebovat v levelu 3 (H72). |
 | 2 | Schované hnízdo | Myška běží napřed a čeká, až ji kuřátko dožene. Kdo je na cestě před ní, na toho nečeká (H280). Ukáže mu hnízdo, travnatý domeček, a dá mu schovaný klíč, kterým v levelu 3 otevře vlkovu past. Potom si žije po svém: přechází kolem hnízda, čmuchá a v noci vedle něj spí (H313). |
 | 3 | Pavouk opravář | 20 až 60 vteřin po vysvobození se pavouk spustí shora, pavučinu opraví a jde vedle spát. Kdo ho pak vyruší: v lehčí hře ustoupí stranou, v těžší vyrazí, kousne a kus cesty ho honí ([030](specs/030-difficulty.md)). |
 | 4 | Něco k snědku | Dutý kmen dole uprostřed je ucpaný listím. Když je myška volná, kuřátko ho vyhrabe a pod ním jsou žížalky (H111, H118). Myška nic nechce, chtěla jen pomoct. |

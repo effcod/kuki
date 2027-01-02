@@ -30,7 +30,7 @@ func _start(id: StringName, with_friend: bool) -> void:
 		_game.chick.deeds.append_array([&"trap_open", &"wolf_free"])
 	_game.visit(&"web_meadow")
 	_level = _game.level as WebLevel
-	_level.web_cuts = 3
+	_level.web_cuts = WebLevel.WEB_CUTS
 	_level.nest_shown = true
 	_level.key_given = true
 

@@ -25,7 +25,7 @@ func _open(id: StringName, difficulty: StringName = GameFixture.difficulty_of(id
 	_game.clock.day_seconds = 100000.0
 	_game.visit(&"web_meadow")
 	_level = _game.level as WebLevel
-	_level.web_cuts = 3
+	_level.web_cuts = WebLevel.WEB_CUTS
 	_level.key_given = true
 	_level.nest_shown = true
 	_spider = _level.spider

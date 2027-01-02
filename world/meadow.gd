@@ -20,7 +20,7 @@ const THINGS: Dictionary[StringName, Array] = {
 const WIDE_THINGS: Dictionary[StringName, Array] = {
 	&"log": ["scenery/log", 3.2],
 }
-## Místo před kmenem nebo pařezem, kam z něj spadne kůra a žížalka.
+## Místo před kmenem nebo pařezem, kam z něj spadne kůra.
 const BEFORE_LOG := Vector2(0, 0.65)
 ## Jak dlouho je nalezená žížalka vidět.
 const FOUND_SECONDS := 0.9
@@ -239,28 +239,25 @@ func show_behind_tree(at: Vector2, delta: float) -> void:
 	_tree.sorting_offset = 0.0 if is_whole else DRAW_GAP * (_plants.crowds.size() + 1)
 
 
-## Žížalka vykoukne, když ji kuřátko najde u kmene nebo v záhonu.
-func show_worm(at: Vector2, is_rainbow: bool) -> void:
-	# Hned před kmenem, v záhonu vedle kuřátka, aby byla vidět, ale pořád v hlíně.
-	var place := at + BEFORE_LOG
+## Žížalka vykoukne, když ji kuřátko najde v záhonu: vedle něj, aby byla vidět, ale pořád v hlíně.
+func show_worm(at: Vector2) -> void:
+	var place := at + Vector2(0.75, 0.3)
 	var soil := _map.soil_at(at)
 	if soil >= 0:
-		place = at + Vector2(0.75, 0.3)
 		var center := _map.soil_center(soil)
 		if center.x < at.x:
 			place.x = at.x - 0.75
 		place = center + (place - center).limit_length(_map.soils[soil].z * 0.9)
-	_peek(place, is_rainbow, FOUND_SECONDS)
+	_peek(place, FOUND_SECONDS)
 
 
 ## Žížalka sama vykoukne z hlíny, chvíli se rozhlíží a schová se.
 func peek_worm(at: Vector2) -> void:
-	_peek(at + Vector2(0, 0.2), false, WormBody.PEEK_SECONDS)
+	_peek(at + Vector2(0, 0.2), WormBody.PEEK_SECONDS)
 
 
-func _peek(at: Vector2, is_rainbow: bool, seconds: float) -> void:
+func _peek(at: Vector2, seconds: float) -> void:
 	var worm := WormBody.new(at, WORM_SIZE)
-	worm.is_rainbow = is_rainbow
 	add_child(worm)
 	var tween := worm.create_tween()
 	tween.tween_method(worm.peek_once, 0.0, 1.0, seconds)
@@ -418,7 +415,7 @@ func _place_things(from: int, to: int) -> void:
 			# Ten jde odvalit, kreslí ho RockView.
 			continue
 		elif obstacle.kind == &"rock":
-			var picture := "scenery/rock" if obstacle.radius > 0.6 else "scenery/pebble"
+			var picture := RockView.picture_of(obstacle.radius)
 			_plants.shade(obstacle.radius * 1.3, obstacle.position + Vector2(0, 0.2))
 			Picture.cast_from(Picture.stand(self, picture, at, obstacle.radius * 2.5, 0.08))
 		elif obstacle.kind == &"lantern":

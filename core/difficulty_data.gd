@@ -17,9 +17,7 @@ const ALL: Array[StringName] = [EASY, HARD]
 ## Kolik energie stojí jedno strčení do kamene a jestli je nad hlavou vidět, kolik jich zbývá.
 @export var push_energy: float = Tuning.PUSH_ENERGY
 @export var shows_pushes: bool = true
-## Kolik strčení potřebuje kámen, pod kterým je duhová žížalka.
-@export var rock_pushes: int = 5
-## S jakou pravděpodobností pod ním ta žížalka opravdu je, u každého kamene zvlášť.
+## S jakou pravděpodobností je pod kamenem duhová žížalka, u každého kamene zvlášť.
 @export var rock_worm_chance: float = 0.75
 ## Žába úplně první leknín prozradí hned a každý další po tolika chybách v jedné sloce.
 @export var is_first_pad_shown: bool = true

@@ -172,9 +172,9 @@ func test_chick_never_sleeps_in_water() -> void:
 	assert_bool(_game.is_in_water()).is_false()
 
 
-func test_stone_moves_at_the_eighth_try_and_hides_a_stick() -> void:
+func test_stone_moves_at_the_last_try_and_hides_a_stick() -> void:
 	var place := _game.meadow.stone.position
-	for _try in 7:
+	for _try in StoneQuest.NEEDED - 1:
 		_push_stone()
 	assert_array(_seen).not_contains([&"stone_rolled"])
 	assert_vector(_game.meadow.stone.position).is_equal(place)

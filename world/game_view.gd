@@ -50,6 +50,8 @@ func _show_dark() -> void:
 	_hud.travel_shade = _passage.shade
 	_footsteps.strength = _passage.steps()
 	_footsteps.goes_left = game.chick.facing.x < 0.0
+	# Po přeskočeném přivítání schová tma i ukazatele, v závěru už nejsou.
+	_hud.is_shade_over = game.finale != null and not _hud.is_story
 
 
 func _show_ui(delta: float = get_process_delta_time()) -> void:
@@ -58,7 +60,6 @@ func _show_ui(delta: float = get_process_delta_time()) -> void:
 	# Na začátku závěru zmizí ukazatele až ve tmě, jinak by bliknutím zmizely z lesa.
 	_hud.is_shade_over = game.finale != null and not game.finale.is_at_home()
 	_hud.is_story = _is_story() and not _hud.is_shade_over
-	_controls.is_story = _is_story()
 	_controls.offers_pet = game.hatching != null and game.hatching.can_pet()
 	_controls.tap_hint = _tap_hint()
 	_sounds.is_lonely = _is_quiet()
@@ -78,7 +79,7 @@ func _show_ui(delta: float = get_process_delta_time()) -> void:
 	_story.show_white_feather(game.finale == null)
 	_hud.feathers.show(game.chick.leap.feathers, game.chick.leap.flaps_left())
 	_controls.wants_taps = game.chick.is_tapped()
-	_controls.offers_peep = game.can_peep()
+	_controls.offers_peep = game.can_peep
 	_controls.things = _hud.things
 	var is_new_whistle := not game.chick.deeds.has(FreeWolf.CALLED)
 	var offered := game.nearby
@@ -112,6 +113,7 @@ func _show_ui(delta: float = get_process_delta_time()) -> void:
 	# I po konci děje, než se kamera vrátí ke kuřátku, na obrazovce nic navíc není.
 	var is_led := game.level.is_leading or _story.shot().w > 0.0
 	_show_story(is_led, delta)
+	_hud.shows_day = not is_led and game.finale == null
 	if is_led:
 		icon = &""
 	var is_dark := _hud.travel_shade > 0.0 or _hud.sleep_shade > 0.0
@@ -141,11 +143,15 @@ func _show_column() -> void:
 	column.from = _camera.unproject_position(_chick.position + Vector3(0, 0.6, 0))
 
 
-## Když postavy vede příběh, tlačítka nejsou potřeba. Srdíčko navíc letí k ukazateli.
+## Když postavy vede příběh, tlačítka se rozplynou a místo nich se vynoří to na přeskočení.
+## Srdíčko navíc letí k ukazateli.
 func _show_story(is_led: bool, delta: float) -> void:
-	var shown := 0.0 if is_led else 1.0
-	var step := delta * CONTROLS_FADE
-	_controls.modulate.a = move_toward(_controls.modulate.a, shown, step)
+	var is_story := is_led or _is_story()
+	var is_fading := is_led and not (_is_story() or _controls.is_story)
+	is_fading = is_fading and _controls.modulate.a > 0.0
+	_controls.is_story = is_story and not is_fading
+	var shown := 0.0 if is_fading else 1.0
+	_controls.modulate.a = move_toward(_controls.modulate.a, shown, delta * CONTROLS_FADE)
 	var gift := _story.gift()
 	_hud.gift = gift.w
 	_hud.gift_from = _camera.unproject_position(Vector3(gift.x, gift.y, gift.z))

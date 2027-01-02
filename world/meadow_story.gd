@@ -4,6 +4,8 @@ extends Story
 
 const HOLLOW_HEIGHT := 1.9
 const STONE_WIDTH := 1.65
+## Jak rychle se mění hladina v korýtku, plné se vyprázdní za vteřinu.
+const WATER_SPEED := 1.0
 
 var props := StoryProps.new()
 var squirrel := SquirrelBody.new()
@@ -37,9 +39,10 @@ func _ready() -> void:
 		self, "scenery/bowl_water", _map.bowl + Vector2(0, 0.294), 1.25, 0.05
 	)
 	_bowl_water.position += Vector3(0, 0.02, 0.02)
+	_bowl_water.modulate.a = _level.water.level()
 	_stone = _pivot(Vector3(_level.stone.position.x, 0, _level.stone.position.y))
 	Picture.shadow(_stone, 0.85, Vector2(0, 0.2))
-	Picture.cast_from(Picture.stand(_stone, "scenery/rock", Vector2(0, 0.42), STONE_WIDTH, 0.08))
+	Picture.cast_from(stand_stone(_stone))
 	_build_sparkle()
 	add_child(_bed)
 	_bed.build(_level.bed.at)
@@ -49,6 +52,10 @@ func _ready() -> void:
 	add_child(_butterfly)
 	add_child(_old_photo)
 	_old_photo.build(_level.photo, chick.id, _map.home)
+
+
+static func stand_stone(stone: Node3D) -> Sprite3D:
+	return Picture.stand(stone, "scenery/rock", Vector2(0, 0.42), STONE_WIDTH, 0.08)
 
 
 func refresh(darkness: float, delta: float) -> void:
@@ -62,7 +69,8 @@ func refresh(darkness: float, delta: float) -> void:
 	_old_photo.refresh()
 	var body := _level.squirrel
 	squirrel.refresh(body, delta, Vector3(body.position.x, 0, body.position.y))
-	var share := float(_level.water.cups) / WaterQuest.NEEDED
+	# Hladina klesá ráno, třeba kuřátku před očima.
+	var share := move_toward(_bowl_water.modulate.a, _level.water.level(), delta * WATER_SPEED)
 	_bowl_water.modulate.a = share
 	_bowl_water.visible = share > 0.0
 	var stone := Vector3(_level.stone.position.x, 0, _level.stone.position.y)
@@ -82,7 +90,7 @@ func react(event: WorldEvent) -> void:
 			squirrel.glance(Vector2(chick.position.x, chick.position.z))
 		&"stone_shaken":
 			if event.position == _level.stone.position:
-				RockView.swing(_stone, _level.stone_quest.progress())
+				RockView.swing(_stone, Vector2i(StoneQuest.NEEDED, _level.stone_quest.tries))
 		&"acorn_stored":
 			props.catch_acorn()
 		&"board_placed":
@@ -95,7 +103,7 @@ func react(event: WorldEvent) -> void:
 		&"acorn_fell":
 			var from := Vector3(_map.tree.x + 0.6, HOLLOW_HEIGHT, _map.tree.y)
 			_acorns.throw(from, Vector3(event.target.x, 0.0, event.target.y), 0.7)
-		&"place_shown":
+		&"place_shown", &"acorn_tossed":
 			var from := Vector3(_map.tree.x, HOLLOW_HEIGHT, _map.tree.y + 0.9)
 			_acorns.throw(from, Vector3(event.target.x, 0.0, event.target.y), 3.0)
 

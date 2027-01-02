@@ -36,6 +36,7 @@ const EVENTS: Dictionary[StringName, Array] = {
 	&"acorn_fell": ["meadow/acorn_fell.ogg", -10.0],
 	&"acorn_stored": ["music/acorn_stored.ogg", -12.0],
 	&"place_shown": ["meadow/acorn_thrown.ogg", -8.0],
+	&"acorn_tossed": ["meadow/acorn_thrown.ogg", -8.0],
 	&"acorn_led": ["meadow/acorn_thrown.ogg", -8.0],
 	&"way_shown": ["chick/alert.wav", -10.0],
 	&"worm_found": ["meadow/worm_found.ogg", -14.0],

@@ -699,7 +699,7 @@
 2770 kuřátko: -19.00;0.30 90° idle
 2770 druhé: -17.80;-0.20 90° idle
 2770 medvěd: 0.00;-1.30 180° sleep sleep
-2812 načteno: {"chick_name":"","day":2.0,"deeds":["saw_forest","mouse_free","branch_cut","wolf_fed","trap_open","wolf_free","wolf_called"],"difficulty":"hard","energy":0.28,"flight_skill":0.0,"frog_verses":0.0,"has_eaten":false,"has_stick":false,"hearts":3.0,"is_rainbow":false,"jump_skill":0.21,"key_given":false,"map":"bear_forest","meadow_cuts":0.0,"most_hearts":3.0,"nest_shown":false,"nights_outside":1.0,"quest_solved":false,"rocks_seed":1.0,"sickle_taken":true,"spider_home":false,"stick_given":false,"stick_x":-2.0,"stick_y":-3.6,"stone_tries":0.0,"stump_open":false,"things":["sickle","whistle"],"water_cups":0.0,"web_cuts":0.0}
+2812 načteno: {"chick_name":"","day":2.0,"deeds":["saw_forest","mouse_free","branch_cut","wolf_fed","trap_open","wolf_free","wolf_called"],"difficulty":"hard","energy":0.28,"flight_skill":0.0,"frog_verses":0.0,"has_eaten":false,"has_stick":false,"hearts":3.0,"is_rainbow":false,"jump_skill":0.21,"key_given":false,"map":"bear_forest","meadow_cuts":0.0,"most_hearts":3.0,"nest_shown":false,"nights_outside":1.0,"poured_on":0.0,"quest_solved":false,"rocks_seed":1.0,"sickle_taken":true,"spider_home":false,"stick_given":false,"stick_x":-2.0,"stick_y":-3.6,"stone_rolled":false,"stone_tries":0.0,"stump_open":false,"things":["sickle","whistle"],"thirsty_on":0.0,"water_cups":0.0,"water_done":false,"web_cuts":0.0}
 2815 druhé: -17.70;0.30 90° idle
 2894 ! bear_stirred 0.00;-1.30 9
 2895 medvěd: 0.00;-1.30 180° stir alert

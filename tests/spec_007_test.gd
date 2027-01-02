@@ -33,7 +33,7 @@ func _cut() -> void:
 
 func _free_mouse() -> void:
 	_game.chick.position = BY_WEB
-	for _i in 3:
+	for _i in WebLevel.WEB_CUTS:
 		_cut()
 
 
@@ -86,11 +86,11 @@ func test_mouse_calls_from_afar_only_until_the_chick_comes_near() -> void:
 	assert_vector(_game.chick.facing).is_equal(facing)
 
 
-func test_three_cuts_free_the_mouse_and_the_sickle_stays() -> void:
+func test_last_cut_frees_the_mouse_and_the_sickle_stays() -> void:
 	_game.chick.position = BY_WEB
 	assert_str(String(_game.context())).is_equal("cut")
-	_cut()
-	_cut()
+	for _i in WebLevel.WEB_CUTS - 1:
+		_cut()
 	assert_bool(_level.is_mouse_free()).is_false()
 	assert_array(_seen).not_contains([&"mouse_freed"])
 	_cut()

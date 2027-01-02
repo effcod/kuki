@@ -869,7 +869,7 @@ kind = &"rock"
 position = Vector2(-12, 3.6)
 radius = 0.7
 worm = Vector2(-11.35, 3.85)
-rolls_to = PackedVector2Array(-10.2, 3.6, -14.7, 2.5)
+rolls_to = PackedVector2Array(-10.2, 3.6, -14.7, 2.4)
 
 [sub_resource type="Resource" id="r5"]
 script = ExtResource("5")

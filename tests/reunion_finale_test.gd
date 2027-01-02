@@ -77,8 +77,7 @@ func test_forest_brightens_when_the_mother_runs_out() -> void:
 			before = now
 		_check_sunny()
 		_run_to_finale()
-		_main._controls.skip_pressed.emit()
-		_step()
+		_skip_finale()
 		_check_sunny_visit()
 		assert_bool((_main.game.level as BearLevel).is_bear_gone()).is_true()
 		_main.game._save()
@@ -98,8 +97,7 @@ func test_hug_at_dusk_is_warm() -> void:
 		assert_float(after.r - after.b).is_greater(0.3)
 		assert_float(after.get_luminance()).is_greater(before.get_luminance() + 0.1)
 		_run_to_finale()
-		_main._controls.skip_pressed.emit()
-		_step()
+		_skip_finale()
 		_visit_forest()
 		_main.game.clock.time = 0.83
 		_step()

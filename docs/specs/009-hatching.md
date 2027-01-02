@@ -31,7 +31,7 @@ Hráč má za minutu bez jediného slova pochopit: narodil jsem se, jsem tu sám
 | úvod dohraje do rána | hra se uloží, líhnutí se už neopakuje |
 | je ráno, i když hráč úvod přeskočil | na fotografii jsou všichni ve stínu a svítí jen vylíhlé kuřátko (H305), podle ní je vidět, kdo ještě chybí |
 | hráč hru vypne uprostřed úvodu | příště začne úvod znovu |
-| hráč zmáčkne malé tlačítko » v rohu | úvod se přeskočí rovnou na ráno |
+| hráč zmáčkne malé tlačítko » v rohu nebo N | úvod se přeskočí rovnou na ráno |
 | hráč nic nedělá | úvod se dohraje sám |
 | vajíčko čeká | ťuknutí kamkoli i klávesa činnosti přidá prasklinu, stačí tři |
 | nikdo 12 vteřin neťukne | prasklina přibude sama |

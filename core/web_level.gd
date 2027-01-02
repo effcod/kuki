@@ -7,7 +7,9 @@ const MOUSE := "res://content/animals/mouse/animal.tres"
 const SPIDER := "res://content/animals/spider/animal.tres"
 const FROG := "res://content/animals/frog/animal.tres"
 const WEB := &"web"
-const WEB_CUTS := 3
+## Skutek: myška je venku z pavučiny. Platí, i když se počet říznutí v ladění později zvýší.
+const MOUSE_FREE := &"mouse_free"
+const WEB_CUTS := Tuning.WEB_CUTS
 const WEB_REACH := 2.2
 ## Pavučina drží na třech kruzích vedle sebe.
 const WEB_SIDES: Array[float] = [-1.0, 0.0, 1.0]
@@ -50,7 +52,14 @@ var guide: MouseGuide
 ## Myška potom, co dala kuřátku klíč.
 var life: MouseLife
 var leaves: LeafPile
-var web_cuts: int = 0
+## Poslední říznutí myšku osvobodí.
+var web_cuts: int = 0:
+	set(value):
+		web_cuts = clampi(value, 0, WEB_CUTS)
+		if web_cuts == WEB_CUTS:
+			_chick.remember(MOUSE_FREE)
+## Která strana pavučiny padne první, -1.0 levá a 1.0 pravá. V jedné hře pořád stejná.
+var loose_side: float
 var nest_shown: bool = false
 var key_given: bool = false
 var _web: Vector2
@@ -65,8 +74,9 @@ var _bush: ObstacleData
 var _sidestep: Sidestep
 
 
-func _init(map_data: MapData, chick: Character) -> void:
+func _init(map_data: MapData, chick: Character, game_number: int = 0) -> void:
 	super(map_data, chick)
+	loose_side = 1.0 if game_number % 2 == 0 else -1.0
 	_web = map.places[WEB]
 	_nest = map.places[&"nest"]
 	_bed = map.places[BED]
@@ -94,7 +104,12 @@ func _init(map_data: MapData, chick: Character) -> void:
 
 
 func is_mouse_free() -> bool:
-	return web_cuts >= WEB_CUTS
+	return _chick.deeds.has(MOUSE_FREE)
+
+
+## Od prostředního říznutí drží už jen půlka. Kdo řeže jednou, žádnou půlku neuvidí.
+func is_web_half() -> bool:
+	return not is_mouse_free() and web_cuts * 2 >= WEB_CUTS
 
 
 func start_day(has_slept: bool = true) -> void:
@@ -169,7 +184,6 @@ func finish(what: StringName) -> Array[WorldEvent]:
 	if not is_mouse_free():
 		return [WorldEvent.new(&"web_cut", _chick.position, 0.0, _web)]
 	mouse.wish = &""
-	_chick.remember(&"mouse_free")
 	var events: Array[WorldEvent] = [WorldEvent.new(&"mouse_freed", _web, HEARD_TO)]
 	events.append_array(_break_sickle())
 	return events
@@ -240,7 +254,7 @@ func forget() -> bool:
 	if _chick.deeds.has(&"trap_open"):
 		return false
 	_chick.things.erase(&"key")
-	for deed: StringName in [&"mouse_free", &"leaves_cleared"]:
+	for deed: StringName in [MOUSE_FREE, &"leaves_cleared"]:
 		_chick.deeds.erase(deed)
 	_return_sickle()
 	return true

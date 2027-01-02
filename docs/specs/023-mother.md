@@ -14,6 +14,7 @@ Stav: **postavené, čeká na vyzkoušení zadavatelem** (2026-12-30). Zadání 
 | kuřátko má čtyři srdíčka | platí to napořád, i po načtení a po ztrátě všech |
 | je po přivítání | začne závěrečná animace (024) |
 | hráč během přivítání nic nedělá nebo zkouší chodit | přivítání se dohraje samo |
+| hráč zmáčkne » vpravo nahoře | přivítání se přeskočí a o nic se nepřijde ([077](077-skip-the-reunion.md)) |
 | kuřátko je od klády daleko | vlk u ní počká a zaštěká, k němu vede bublina s vlkem |
 | kuřátko je unavené nebo přichází noc | přivítání se nepřeruší |
 | hráč odejde do menu uprostřed a vrátí se | přivítání pokračuje od stejného místa |

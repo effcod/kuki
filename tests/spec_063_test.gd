@@ -63,7 +63,7 @@ func test_every_map_has_food_in_a_log_the_chick_can_reach() -> void:
 			var trunk: ObstacleData = wood[0]
 			assert_array([&"log", &"stump"]).contains([trunk.kind])
 			assert_float(trunk.radius).is_equal(FoodSpot.RADIUS)
-			# Zepředu, tam je v kůře díra.
+			# Zepředu, tam je díra, ze které žížalka kouká.
 			var cell := Vector2i(((place + Vector2(0, 1.2)) / GameFixture.CELL).round())
 			assert_bool(cells.has(cell)).override_failure_message(message).is_true()
 			for what: StringName in [&"leaves", &"log", &"wolf", &"bear"]:
@@ -110,13 +110,17 @@ func test_rainbow_worm_in_the_grass_works_like_the_one_under_the_rock() -> void:
 	assert_bool(_game.level.food.spots[0].is_rainbow).is_true()
 
 
-## Vrátí se jen ráno a jen se šancí, uložená hra z 0.2.0 o tom nic vědět nemusí.
+## Vrátí se jen ráno a jen se šancí, uložená hra z 0.2.0 o tom nic vědět nemusí. Kde důlek zaroste
+## hned první ráno, nemá se kam vrátit.
 func test_eaten_worm_returns_under_the_rock_in_the_morning() -> void:
+	if Tuning.HOLE_GONE_AFTER_DAYS == 1:
+		return
 	_load_old()
 	assert_bool(_game.level.rocks.is_worm_out(0)).is_false()
 	WormRocks.returns_dice = func() -> float: return Tuning.RAINBOW_RETURNS_CHANCE
 	_sleep()
 	assert_bool(_game.level.rocks.is_worm_out(0)).is_false()
+	_load_old()
 	WormRocks.returns_dice = func() -> float: return Tuning.RAINBOW_RETURNS_CHANCE - 0.01
 	_sleep()
 	assert_bool(_game.level.rocks.is_rolled(0)).is_true()
@@ -149,7 +153,9 @@ func test_eaten_worm_returns_everywhere_but_not_where_none_was() -> void:
 	assert_int(_game.clock.day).is_equal(2)
 	assert_bool(_game.is_sleeping()).is_false()
 	assert_array(_game.chick.deeds).not_contains([&"rock_web_meadow_3_eaten"])
-	assert_array(_game.chick.deeds).contains([&"rock_web_meadow_4_empty"])
+	var empty := StringName(WormRocks.EMPTY % "web_meadow_4")
+	var is_gone := Tuning.HOLE_GONE_AFTER_DAYS == 1
+	assert_bool(_game.chick.deeds.has(empty)).is_equal(not is_gone)
 
 
 ## Brouček uteče, tráva i kmen počkají. Kdo u nich doběhne broučka, kteréhokoli druhu, chytí ho.

@@ -92,9 +92,9 @@ func test_advice_repeats_only_after_another_thirty_seconds() -> void:
 
 func test_every_step_of_the_story_starts_the_waiting_again() -> void:
 	GameFixture.run(_game, 25.0)
-	_game.meadow.water.cups += 1
-	assert_float(_wait()).is_between(29.0, LONGEST_WAIT)
 	_game.meadow.water.cups = WaterQuest.NEEDED
+	assert_float(_wait()).is_between(29.0, LONGEST_WAIT)
+	_game.meadow.stone_quest.tries = StoneQuest.NEEDED
 	GameFixture.run(_game, 1.0)
 	assert_object(_game.advice.step).is_null()
 

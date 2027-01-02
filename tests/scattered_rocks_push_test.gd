@@ -68,7 +68,7 @@ func test_a_push_that_does_not_count_costs_nothing() -> void:
 			for to in rock.rolls_to:
 				level.avoids.append(ObstacleData.create(&"wolf", to, FreeWolf.RADIUS))
 			energy.value = 1.0
-			for i in _game.chick.rules.rock_pushes - 1:
+			for i in WormRocks.needed(rock) - 1:
 				level.finish(&"push")
 				assert_float(energy.value).is_equal_approx(1.0 - price * (i + 1), 0.001)
 			var left := energy.value
@@ -93,7 +93,8 @@ func test_rolling_a_rock_costs_more_in_the_harder_game_in_every_level() -> void:
 				_game.chick.energy.value = 1.0
 				_roll(index)
 				costs[id] = 1.0 - _game.chick.energy.value
-				var paid: float = _game.chick.rules.rock_pushes * _game.chick.rules.push_energy
+				var pushes := WormRocks.needed(_rocks().rocks[index])
+				var paid := pushes * _game.chick.rules.push_energy
 				assert_float(costs[id]).is_equal_approx(paid, 0.001)
 			_game.chick.energy.value = 0.2
 			_eat(0)
@@ -109,7 +110,7 @@ func test_nobody_gets_stuck_without_energy_by_a_rock() -> void:
 		_open(JULI, map)
 		_game.chick.energy.value = 0.0
 		_stand_by(0)
-		for _i in _game.chick.rules.rock_pushes:
+		for _i in WormRocks.needed(_rocks().rocks[0]):
 			_game.act()
 			GameFixture.run(_game, Level.PUSH_SECONDS + 0.2)
 		assert_bool(_rocks().is_rolled(0)).override_failure_message(str(map)).is_true()

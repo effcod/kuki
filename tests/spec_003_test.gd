@@ -196,17 +196,18 @@ func test_squirrel_drinks_around_noon_even_when_nobody_is_near() -> void:
 
 
 func test_squirrel_on_the_ground_keeps_away_from_chick_and_blocks_it() -> void:
-	for side: float in [-1.0, 1.0]:
+	for side: int in 2:
 		_game = GameFixture.new_game()
 		_game.meadow.water.cups = WaterQuest.NEEDED
 		_game.meadow.errands.is_thirsty = true
-		_game.chick.position = _game.map.bowl + Vector2(side * SquirrelTrip.BESIDE, 0)
+		_game.chick.position = _game.map.bowl + Vector2(side * 2.0 - 1.0, 0)
 		_run(SquirrelTrip.JUMP_SECONDS + 0.2)
-		assert_float(_game.meadow.squirrel.position.x - _game.map.bowl.x).is_equal_approx(
-			-side * SquirrelTrip.BESIDE, 0.01
+		var spot := SquirrelErrands.BOWL_SIDES[1 - side] * SquirrelTrip.BESIDE
+		assert_vector(_game.meadow.squirrel.position).is_equal_approx(
+			_game.map.bowl + spot, Vector2.ONE * 0.01
 		)
-		_game.chick.position = _game.meadow.squirrel.position + Vector2(0, 1.2)
-		_run(1.5, Vector2.UP)
+		_game.chick.position = _game.meadow.squirrel.position + Vector2(0, -1.2)
+		_run(1.5, Vector2.DOWN)
 		assert_float(_game.chick.position.distance_to(_game.meadow.squirrel.position)).is_greater(
 			0.69
 		)
