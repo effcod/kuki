@@ -407,6 +407,18 @@ Příkaz se ukončí, až když 4 minuty nic nevypíše. Na hodně vytíženém 
 - Skutečnou scénu od začátku do konce hrají `spec_042_play_test.gd` (jen mezerníkem a šipkami) a `spec_042_play_touch_test.gd` (jen prstem na 20 : 9).
   `tests/scene_bot.gd` hraje stejný příběh jako `StoryBot`, jen klávesami a dotyky, a mačká jen to, co je na tlačítku nakreslené.
 
+**Přehrání před vydáním** ([084](specs/084-replay.md)) není součástí `./verify.sh`, pouští ho `tools/replay.sh`. Výsledky dává do `build/replay/`.
+
+| Soubor | Co dělá |
+|---|---|
+| `tests/replay_walk.gd` | `SceneBot` projde příběh a vyfotí mapy a události ze `STORY` v `playthrough_test.gd`, nová událost se tam přidá jednou pro oba |
+| `tests/replay_mischief.gd` | pustí `tests/mischief_bot.gd`, `StoryBot`, který mezi kroky příběhu zlobí a hlídá pravidla |
+| `tests/replay_places.gd` | vyfotí místa ze seznamu `PLACES`, v každé verzi stejně |
+| `tools/replay_sheets.py` | složí snímky na listy a porovná dvě verze |
+
+Snímky dvou pokusů vyjdou na bod stejně, protože čas posouvá bot a Godot běží s `--fixed-fps`. Kdo přidá do kreslení skutečný čas
+nebo náhodu bez pevného semínka, uvidí rozdíl všude.
+
 ## Vydání
 
 Vydává GitHub podle `.github/workflows/release.yml`, když v repu přibude značka (T22):

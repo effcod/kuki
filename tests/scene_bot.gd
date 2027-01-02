@@ -1,8 +1,8 @@
 class_name SceneBot
 extends StoryBot
-## Projde příběh ve skutečné scéně: hraje jen klávesami, nebo jen prstem. Z tlačítek smí jen to
-## hlavní a mačká ho podle toho, co je na něm nakreslené. Skok, pohlazení ani píšťalku jinak nemá,
-## medvědím lesem proto projde bez vlka. Každou novou věc si vezme do křídla, jakmile to jde.
+## Projde příběh ve skutečné scéně: hraje jen klávesami, nebo jen prstem. Hlavní tlačítko mačká
+## podle toho, co je na něm nakreslené. Medvědím lesem jde bez vlka, dokud mu někdo nevypne
+## goes_quietly. Každou novou věc si vezme do křídla, jakmile to jde.
 
 enum Plays { KEYS, TOUCH }
 
@@ -113,6 +113,8 @@ func press(button: StringName) -> void:
 			_press_what(button)
 		&"pet":
 			_pet()
+		&"whistle":
+			_whistle()
 
 
 ## Tlačítko musí dělat, co je na něm nakreslené. Při líhnutí se ťuká kamkoli.
@@ -130,6 +132,17 @@ func _pet() -> void:
 		var at := main._camera.unproject_position(main._chick.position + Vector3(0, 0.6, 0))
 		_touch(at, true, 1)
 		_touch(at, false, 1)
+
+
+## Píšťalka je jen v řadě věcí a na klávese P.
+func _whistle() -> void:
+	if plays == Plays.KEYS:
+		_key(KEY_P, true)
+		_key(KEY_P, false)
+	elif main._hud.column._places.has(ChickActions.WHISTLE):
+		var at := main._hud.column._places[ChickActions.WHISTLE]
+		_touch(at, true, 2)
+		_touch(at, false, 2)
 
 
 func _may_pet() -> bool:
