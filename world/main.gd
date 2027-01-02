@@ -188,6 +188,7 @@ func _ready() -> void:
 	game.travelled.connect(_on_travelled)
 	_controls.action_pressed.connect(_unless_dark(game.act))
 	_controls.dig_pressed.connect(_unless_dark(game.act.bind(ChickActions.GRASS)))
+	_controls.dunk_pressed.connect(_unless_dark(game.act.bind(HeadDunk.KIND)))
 	_controls.jump_pressed.connect(_unless_dark(game.jump))
 	_controls.pet_pressed.connect(_unless_dark(game.pet))
 	_controls.whistle_pressed.connect(_unless_dark(game.whistle))

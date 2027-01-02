@@ -2,12 +2,15 @@ class_name Controls
 extends Control
 ## Dotyk i klávesnice. Tažení prstem kdekoli určuje směr, vpravo dole jsou tlačítka.
 ## Velké tlačítko a mezerník udělají to, co ukazuje ikona: činnost, když ji místo nabízí, jinak
-## skok. Malé tlačítko nad ním má to druhé: vedle činnosti skok, vedle skoku hrabání v trávě. Na
-## Shiftu je skok pořád a na E všechno kromě něj. Vlevo jsou věci u kuřátka, viz ThingColumn.
+## skok. Malé tlačítko nad ním má to druhé: vedle činnosti skok, vedle skoku hrabání v trávě
+## nebo na břehu chytání ryb hlavou. Na Shiftu je skok pořád a na E všechno kromě něj. Vlevo jsou
+## věci u kuřátka, viz ThingColumn.
 
 signal action_pressed
 ## Malé tlačítko s hrabáním v trávě.
 signal dig_pressed
+## Malé tlačítko s rybou.
+signal dunk_pressed
 signal jump_pressed
 signal pet_pressed
 signal whistle_pressed
@@ -40,6 +43,7 @@ const JUMPS: Array[StringName] = [&"jump", &"fly"]
 ## Co dělá malé tlačítko.
 const DIG := &"dig"
 const JUMP := &"jump"
+const DUNK := &"fish"
 ## Kdo na malé tlačítko už mířil, když se na něm vyměnilo hrabání za skok nebo naopak, nesmí
 ## zmáčknout to druhé. Nová věc proto funguje až za tuhle chvíli po tom, co zmizela stará.
 const SWAP_SECONDS := 0.35
@@ -59,6 +63,8 @@ var action_icon: StringName = &""
 var jump_icon: StringName = &"jump"
 ## Kuřátko stojí v zelené trávě a může v ní hrabat.
 var offers_dig: bool = false
+## Kuřátko stojí na břehu a může potopit hlavu pro rybu.
+var offers_dunk: bool = false
 ## Děj vede hra a hráč jen ťuká nebo se dívá. Z tlačítek zůstane přeskočení, a když se dá při
 ## líhnutí kuřátko pohladit, i pohlazení.
 var is_story: bool = false
@@ -176,13 +182,15 @@ func skip_center() -> Vector2:
 	return Vector2(size.x - 58, 54)
 
 
-## Co má být na malém tlačítku: skok, hrabání v trávě, nebo nic.
+## Co má být na malém tlačítku: skok, hrabání v trávě, ryba, nebo nic.
 func small_action() -> StringName:
 	if wants_taps:
 		return &""
 	if not action_icon.is_empty():
 		return JUMP
-	return DIG if offers_dig else &""
+	if offers_dig:
+		return DIG
+	return DUNK if offers_dunk else &""
 
 
 ## Kde na obrazovce tlačítka jsou. Bubliny a jmenovky postav se jim vyhnou. Malé tlačítko má místo
@@ -392,11 +400,11 @@ func _press_main() -> void:
 		_press_action()
 
 
-## Klávesa udělá, co místo nabízí, a v trávě hrabe.
+## Klávesa udělá, co místo nabízí, v trávě hrabe a na břehu chytá ryby hlavou.
 func _press_action() -> void:
 	if not action_icon.is_empty():
 		_pressed_glow[&"main"] = 1.0
-	elif offers_dig:
+	elif offers_dig or offers_dunk:
 		_pressed_glow[&"small"] = 1.0
 	action_pressed.emit()
 
@@ -411,6 +419,9 @@ func _press_small() -> void:
 	elif does == DIG:
 		_pressed_glow[&"small"] = 1.0
 		dig_pressed.emit()
+	elif does == DUNK:
+		_pressed_glow[&"small"] = 1.0
+		dunk_pressed.emit()
 
 
 func _press_jump() -> void:

@@ -229,13 +229,6 @@ func _go_under_the_hive() -> void:
 	_let_it_go()
 
 
-## Ťukne na myšku, kuřátko za ní jde samo.
-func _follow_the_mouse(mouse: Vector2) -> void:
-	_passes_by = true
-	super(mouse)
-	_passes_by = false
-
-
 func _in_the_bear_forest() -> void:
 	var is_by_oak := at().distance_to(place(&"hive")) < 3.0
 	if (game.level as BearLevel).is_bear_gone() and is_by_oak:
@@ -265,9 +258,12 @@ func act(_want: StringName, patience: float = 2.0) -> bool:
 ## Věc u místa, kam bot jde, se kterou se teď dá něco dělat a jde na ni ťuknout.
 func _usable() -> TapGoal:
 	var best: TapGoal = null
+	var beds: Array[StringName] = [&"home", &"nest", &"burrow"]
+	if game.chick.deeds.has(Friend.FREE):
+		beds.append(ForestLevel.BED)
 	for goal in game.tap_things:
 		var is_nearer := best == null or _gap(goal) < _gap(best)
-		if goal.what in [&"home", &"nest", &"burrow"] or _gap(goal) > NEARBY or not is_nearer:
+		if goal.what in beds or _gap(goal) > NEARBY or not is_nearer:
 			continue
 		goal.settle()
 		if goal.then == TapGoal.Then.ACT and _finger_for(goal).is_finite():

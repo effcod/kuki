@@ -40,15 +40,15 @@ func _free_mouse() -> void:
 ## Jde za myškou jako hráč: pořád k ní.
 func _follow_mouse(seconds: float) -> void:
 	for _i in int(seconds / GameFixture.TICK):
-		if _level.key_given:
+		if _level.nest_shown:
 			return
 		var gap := _level.mouse.position - _game.chick.position
 		_game.tick(GameFixture.TICK, gap.normalized() if gap.length() > 1.6 else Vector2.ZERO)
 
 
-## Počká, až kuřátko dokouká na dárek, odejde a vrátí se k pelíšku.
+## Až se kuřátko na hnízdo vynadívá, odejde a vrátí se k němu.
 func _go_to_nest() -> void:
-	GameFixture.run(_game, 3.5)
+	GameFixture.run(_game, 2.0)
 	_game.chick.position = BY_NEST + Vector2(8, -4)
 	GameFixture.run(_game, 0.1)
 	_game.chick.position = BY_NEST
@@ -97,7 +97,7 @@ func test_last_cut_frees_the_mouse_and_the_sickle_stays() -> void:
 	assert_bool(_level.is_mouse_free()).is_true()
 	assert_array(_seen).contains([&"mouse_freed"])
 	assert_bool(_game.chick.things.has(&"sickle")).is_true()
-	assert_str(String(_level.mouse.carrying)).is_empty()
+	assert_str(String(_level.mouse.carrying)).is_equal("key")
 	assert_str(String(_game.context())).is_empty()
 
 
@@ -119,38 +119,29 @@ func test_cutting_is_offered_everywhere_around_the_web_but_only_with_a_sickle() 
 	assert_str(String(_game.context())).is_empty()
 
 
-func test_mouse_leads_to_the_hidden_nest_and_gives_the_key() -> void:
+func test_mouse_gives_the_key_and_leads_to_the_hidden_nest() -> void:
 	_free_mouse()
+	GameFixture.run(_game, 1.5)
+	assert_bool(_level.key_given).is_true()
 	assert_bool(_level.nest_shown).is_false()
 	_follow_mouse(60.0)
 	assert_bool(_level.nest_shown).is_true()
-	assert_bool(_level.key_given).is_true()
 	assert_array(_game.chick.things).contains_exactly([&"sickle", &"key"])
 	assert_array(_seen).contains([&"nest_shown", &"key_given"])
 
 
-func test_chick_far_away_gets_the_key_only_after_it_returns() -> void:
-	_free_mouse()
-	for _i in 600:
-		if not _level.nest_shown:
-			_follow_mouse(0.1)
-	assert_bool(_level.nest_shown).is_true()
-	_game.chick.position = BY_WEB
-	GameFixture.run(_game, 10.0)
-	assert_array(_game.chick.things).contains_exactly([&"sickle"])
-	assert_str(String(_level.mouse.carrying)).is_equal("key")
-	_follow_mouse(20.0)
-	assert_array(_game.chick.things).contains_exactly([&"sickle", &"key"])
-
-
+## Kdo s ní nejde, na toho chvíli čeká. Pak ke hnízdu doběhne sama.
 func test_mouse_waits_and_squeaks_when_the_chick_stays_behind() -> void:
 	_free_mouse()
 	_seen.clear()
-	GameFixture.run(_game, 20.0)
+	GameFixture.run(_game, 4.0 + Tuning.MOUSE_WAITS)
 	assert_float(_level.mouse.position.distance_to(_game.chick.position)).is_less(6.0)
-	assert_str(String(_level.mouse.icon())).is_equal("alert")
+	assert_str(String(_level.mouse.icon())).is_empty()
 	assert_array(_seen).contains([&"mouse_squeaks"])
 	assert_bool(_level.nest_shown).is_false()
+	GameFixture.run(_game, 20.0)
+	assert_vector(_game.chick.position).is_equal(BY_WEB)
+	assert_bool(_level.nest_shown).is_true()
 
 
 func test_mouse_never_runs_through_an_obstacle() -> void:

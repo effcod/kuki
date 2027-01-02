@@ -39,6 +39,7 @@ var _pressed_left: float = 0.0
 var _is_by_soil: bool = false
 ## Hrabání v trávě se právě nabízí, viz GRASS_EDGE.
 var _is_in_grass: bool = false
+var _dunk: HeadDunk
 ## Kolikrát dnes ještě pohlazení přidá energii.
 var _pets_left: int = PETS_A_DAY
 
@@ -47,6 +48,7 @@ func _init(chick: Character, walk: ChickWalk, night: Night) -> void:
 	_chick = chick
 	_walk = walk
 	_night = night
+	_dunk = HeadDunk.new(chick)
 
 
 ## Co tady kuřátko může udělat, prázdné znamená nic zvláštního. Za letu a při skoku na určité
@@ -89,17 +91,29 @@ static func offer_at(level: Level, chick: Character, at: Vector2, faces: Vector2
 
 ## Smí se tu hrabat v trávě? Jen když kuřátko stojí na zemi a místo nenabízí nic jiného.
 func may_dig_grass(level: Level) -> bool:
-	if _chick.leap.is_airborne() or _chick.is_tapped() or _night.is_sleeping():
+	if not _is_idle_place(level):
 		return false
-	if level.is_leading or level.is_hunted or _is_hopping(level):
-		return false
-	if not offer(level).is_empty():
-		return false
-	var needs := 0.0 if _is_in_grass else GRASS_EDGE
+	# Na břehu, kde se dá chytat hlavou, kraj trávy patří rybě.
+	var holds_on := _is_in_grass and not _dunk.is_by_water(level)
+	var needs := 0.0 if holds_on else GRASS_EDGE
 	var spot := level.dug.near(_chick.position)
 	if spot and not spot.is_empty:
 		needs = -MISSES
 	return level.dug.room(level, _chick.position) >= needs
+
+
+## Smí tu kuřátko potopit hlavu a chytat ryby? Kde se dá hrabat, má přednost hrabání.
+func may_dunk(level: Level) -> bool:
+	return _dunk.is_by_water(level) and _is_idle_place(level) and not may_dig_grass(level)
+
+
+## Stojí kuřátko na zemi, hráč ho řídí a místo nenabízí nic, co patří na velké tlačítko?
+func _is_idle_place(level: Level) -> bool:
+	if _chick.leap.is_airborne() or _chick.is_tapped() or _night.is_sleeping():
+		return false
+	if level.is_leading or level.is_hunted or _is_hopping(level):
+		return false
+	return offer(level).is_empty()
 
 
 ## Hrábne do trávy, nebo do hnědé půdy, která už tu je. Kdo běžel, kvůli tomu se zastaví.
@@ -117,12 +131,27 @@ func dig_grass(level: Level) -> void:
 	_chick.brain.start(Intent.new(&"dig", Level.ACT_PRIORITY, DIG_SECONDS))
 
 
-## Udělá to, co nabízí místo. Když nenabízí nic, kuřátko hrabe v trávě, je-li tu nějaká.
+## Potopí hlavu do vody, u které stojí.
+func dunk(level: Level) -> void:
+	if not may_dunk(level):
+		return
+	if _chick.brain.is_holding():
+		if _doing != HeadDunk.KIND:
+			_remember_press(HeadDunk.KIND)
+		return
+	_doing = HeadDunk.KIND
+	happened.emit(_dunk.start(level))
+
+
+## Udělá to, co nabízí místo. Když nenabízí nic, kuřátko hrabe v trávě nebo na břehu potopí hlavu.
 func act(level: Level) -> void:
 	var what := offer(level)
 	if what.is_empty():
 		_night.notice_press(level)
-		dig_grass(level)
+		if may_dunk(level):
+			dunk(level)
+		else:
+			dig_grass(level)
 		return
 	if _chick.brain.is_holding() or _chick.leap.is_airborne():
 		# Dvojí ťuknutí nesmí udělat totéž dvakrát.
@@ -187,6 +216,8 @@ func finish(what: StringName, level: Level) -> Array[WorldEvent]:
 	if what == &"gaze":
 		# Dlouhý pohled na pírko není dvojí ťuknutí, stejný stisk po něm je nový.
 		_doing = &""
+	if what == HeadDunk.KIND:
+		return _finish_dunk(level)
 	return _finish_dig(level) if what == &"dig" else level.finish(what)
 
 
@@ -259,6 +290,13 @@ func _finish_dig(level: Level) -> Array[WorldEvent]:
 	level.worms[soil] -= 1
 	_eat_worm()
 	return [WorldEvent.new(&"worm_found", _chick.position, 0.0, spot)]
+
+
+## Ryba, kterou kuřátko nesnědlo, se jako jídlo nepočítá.
+func _finish_dunk(level: Level) -> Array[WorldEvent]:
+	var events := _dunk.finish(level)
+	_night.has_eaten = _night.has_eaten or events[0].kind == HeadDunk.EATEN
+	return events
 
 
 func _dig_in_grass(level: Level) -> Array[WorldEvent]:

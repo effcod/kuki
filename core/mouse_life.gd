@@ -1,6 +1,6 @@
 class_name MouseLife
 extends RefCounted
-## Myška, která už kuřátku dala klíč, žije po svém: pobíhá kolem travnatého domečku, čmuchá,
+## Myška, která už odhrnula hnízdo, žije po svém: pobíhá kolem travnatého domečku, čmuchá,
 ## sbírá a jí žaludy, hraje si, přes den si zdřímne, ohlédne se po kuřátku a na noc jde spát.
 ## Kde má být, je dané denní dobou, nic se neukládá.
 

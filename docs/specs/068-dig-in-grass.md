@@ -13,10 +13,27 @@ Jídlo se nehledá na vyznačených místech. Kuřátko hrabe, kde v trávě zro
 | najde ji | vytáhne ji a sní, s šancí 0,1 je duhová; místo přestane hrabání nabízet a zaroste |
 | na hnědou půdu hráč ťukne | kuřátko k ní dojde a jednou hrábne; ťuknutí na trávu dál jen chodí |
 | místo nabízí činnost (kámen, voda, brouček, spaní, kmen) | nabízí ji velké tlačítko a nad ním je malý skok; hrabání není |
+| kuřátko stojí na břehu těsně u vody a místo nenabízí nic jiného | na malém tlačítku je ryba, viz [Chytání ryb hlavou](#chytání-ryb-hlavou) |
 | kuřátko je na cestě, v domečku, ve vodě, na leknínu nebo u něj, ve vysoké trávě, těsně u překážky nebo u postele | hrabání se nenabízí |
 | letí, skáče, honí ho medvěd nebo běží scéna | hrabání se nenabízí |
 | má hlad | rada nad hlavou ukáže žížalku a tlačítko hrabání pulzuje; mimo trávu a u jiné činnosti ho rada pošle do nejbližší trávy, kde se hrabat dá |
 | malé tlačítko se má změnit | stará ikona nejdřív zmizí a stisk do té doby dělá to staré, nová platí až chvíli po ní |
+
+## Chytání ryb hlavou
+
+Od 0.3.4 (H789 až H791).
+
+| Když | Pak |
+|---|---|
+| kuřátko stojí na břehu rybníka, tůně nebo jezera a nic jiného se nenabízí | do 0,2 m od vody je na malém tlačítku ryba, i když přišlo z trávy nebo ťuknutím; kde se hrabat nedá, až do 0,35 m; na velkém zůstává skok |
+| stojí tam na místě, které už rozhrabalo | nejdřív ho smí dohrabat, pak se nabídne ryba |
+| hráč ji zmáčkne, nebo klávesu E | kuřátko se otočí k vodě a na 0,9 s potopí hlavu, kolem jsou kruhy a šplouchne to |
+| nic nechytí | zvedne hlavu a oklepe se, může hned znovu |
+| chytí rybu a vlk v pasti na té mapě má hlad | nese ji vlkovi ([015](015-rod-and-fish.md)), další se zatím nenabízí |
+| chytí ji jinde, nebo když už vlk jedl | ryba mu vyskočí do zobáku, sní ji a přibude energie jako po žížalce |
+| má v lese prut, nebo má veverka žízeň | na velkém tlačítku je prut nebo nabírání vody, hlavou se neloví |
+| je ve vodě, skáče, nese něco v zobáku, spí, honí ho někdo, nebo kouká na leknín, na který doskočí | ryba se nenabízí |
+| ťukne na vodu | nic nového, kuřátko dojde na břeh jako dřív |
 
 ## Čísla
 
@@ -27,6 +44,7 @@ Jídlo se nehledá na vyznačených místech. Kuřátko hrabe, kde v trávě zro
 | velikost hnědého místa | poloměr 0,45 m | `DUG_RADIUS` |
 | zarůstá bez hrabání, po vytažené žížalce | za 60 s, za 5 s | `DUG_OVERGROWS_AFTER`, `DUG_OVERGROWS_AFTER_WORM` |
 | hnědých míst na mapě | 8, s dalším zarůstá nejstarší | `DUG_SPOTS_MAX` |
+| šance na rybu, energie z ní, cena potopení | 0,4, 0,66, 0,0067 | `DUNK_FISH_CHANCE`, `FISH_ENERGY`, `DUNK_ENERGY` |
 | okraj trávy, aby tlačítko neblikalo | 0,15 m | `GRASS_EDGE` v `core/chick_actions.gd` |
 | mezera mezi starou a novou ikonou | 0,35 s | `SWAP_SECONDS` v `ui/controls.gd` |
 

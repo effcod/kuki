@@ -26,10 +26,10 @@ func _free_mouse(game: Game) -> void:
 func _follow_mouse(game: Game) -> void:
 	var level := game.level as WebLevel
 	for _i in 1800:
-		if level.key_given:
+		if level.nest_shown:
 			return
-		# Klíč má myška až od hnízda, cestou nic nenese.
-		var carried := &"key" if level.nest_shown else &""
+		# Klíč dá kuřátku hned u pavučiny, cestou nic nenese.
+		var carried := &"" if level.key_given else &"key"
 		assert_str(String(level.mouse.carrying)).is_equal(String(carried))
 		var gap := level.mouse.position - game.chick.position
 		game.tick(GameFixture.TICK, gap.normalized() if gap.length() > 1.6 else Vector2.ZERO)
@@ -43,11 +43,11 @@ func test_both_chicks_get_the_key_keep_the_sickle_and_the_save_remembers() -> vo
 		game.clock.day_seconds = 100000.0
 		_free_mouse(game)
 		assert_array(game.chick.things).contains_exactly([&"sickle"])
-		_follow_mouse(game)
+		GameFixture.run(game, 1.5)
 		assert_array(game.chick.things).contains_exactly([&"sickle", &"key"])
 		assert_str(String(game.chick.icon())).is_equal("key")
+		_follow_mouse(game)
 		assert_str(String((game.level as WebLevel).mouse.carrying)).is_empty()
-		GameFixture.run(game, 3.5)
 		game.chick.position = game.map.places[&"bed"]
 		game.act()
 		GameFixture.run(game, Game.SLEEP_SECONDS + 0.3)

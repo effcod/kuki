@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Druhé kuřátko nad vodou, řádky zadání docs/specs/051-friend-over-water.md.
+## Druhé kuřátko nad vodou a v ní, řádky zadání docs/specs/051-friend-over-water.md.
 
 ## Odkud (x, y) a kterým směrem (z, w) se na každé mapě s vodou letí.
 ## Chybí-li nová mapa, řekne to první test.
@@ -45,6 +45,11 @@ func _take_off(flight: Vector4, skill: float) -> void:
 
 func _gap() -> float:
 	return _friend.position.distance_to(_game.chick.position)
+
+
+## Stojí na nohou ve vodě vedle hráče.
+func _is_wading() -> bool:
+	return _is_over_water() and not _friend.leap.is_airborne()
 
 
 func _is_over_water() -> bool:
@@ -103,7 +108,7 @@ func test_flies_smoothly_on_every_map() -> void:
 				assert_float(_gap()).override_failure_message(what).is_less(3.0)
 
 
-func test_flutters_in_one_place_when_the_player_stands_in_water() -> void:
+func test_stands_in_the_water_next_to_the_standing_player() -> void:
 	for map in MIDDLE:
 		_open(map, MIDDLE[map])
 		_turns(2.0, Vector2.ZERO)
@@ -111,7 +116,47 @@ func test_flutters_in_one_place_when_the_player_stands_in_water() -> void:
 		_turns(6.0, Vector2.ZERO)
 		assert_vector(_friend.position).is_equal(place)
 		assert_float(_gap()).is_between(1.0, 2.6)
-		assert_bool(_friend.leap.is_airborne() or not _is_over_water()).is_true()
+		assert_bool(_is_wading()).is_true()
+
+
+func test_flutters_above_the_lake_where_the_current_would_carry_it_away() -> void:
+	_open(&"web_meadow", Vector2(14.3, 3.0))
+	_turns(2.0, Vector2.ZERO)
+	assert_bool(_is_over_water()).is_true()
+	assert_bool(_friend.leap.is_airborne()).is_true()
+
+
+## Přeletí k hráči z dálky a vedle něj dosedne do vody.
+func test_flies_to_the_player_far_in_the_water_and_lands_there() -> void:
+	_open(&"meadow", Vector2(4.6, 5.0))
+	_game.chick.position = Vector2(9.2, 5.0)
+	var has_flown := false
+	for _i in roundi(3.0 / GameFixture.TICK):
+		_turns(GameFixture.TICK, Vector2.ZERO)
+		has_flown = has_flown or (_is_over_water() and _friend.leap.is_airborne())
+	assert_bool(has_flown).is_true()
+	assert_bool(_is_wading()).is_true()
+
+
+## Mezi kuřátka v rybníku vejde vlk. Než odejde, hráč zastaví, druhé ho nevidí a stopa vede
+## jen vodou.
+func test_reaches_the_standing_player_after_the_wolf_got_in_the_way() -> void:
+	_open(&"meadow", Vector2(9.56, 5.23))
+	_friend.position = Vector2(11.87, 4.54)
+	_game.friend.resume()
+	_game.chick.remember(FreeWolf.FREE)
+	_game.wolf.phase = &"staying"
+	_game.wolf.stays_left = 20.0
+	while _game.chick.position.x > 8.47:
+		_game.wolf.character.position = Vector2(11.82, 5.64)
+		_game.wolf.character.facing = Vector2(-0.99, -0.15)
+		_game.wolf.character.walking = false
+		_turns(GameFixture.TICK, Vector2.LEFT)
+	assert_bool(_game.friend._trail.sees).is_false()
+	_game.wolf.character.position = Vector2(3.0, 0.0)
+	_turns(3.0, Vector2.ZERO)
+	assert_bool(_is_wading()).is_true()
+	assert_float(_gap()).is_less(2.6)
 
 
 func test_a_jump_in_the_water_does_not_send_it_ashore() -> void:
@@ -119,6 +164,7 @@ func test_a_jump_in_the_water_does_not_send_it_ashore() -> void:
 	_turns(2.0, Vector2.ZERO)
 	assert_int(_turns(1.5, Vector2.RIGHT, 0.0)).is_less_equal(1)
 	assert_float(_gap()).is_less(2.6)
+	assert_bool(_is_wading()).is_true()
 
 
 func test_lands_on_dry_ground_when_the_player_stops_on_the_shore() -> void:

@@ -232,7 +232,7 @@ func test_danger_takes_the_picture_away() -> void:
 			assert_str(String(_game.chick.icon())).is_equal("alert")
 
 
-# --- žába a myška
+# --- žába
 
 
 ## Žába nerozsvítí jiný leknín, než na který rada vede: nejdřív dozpívá a potom počká.
@@ -256,16 +256,3 @@ func test_frog_is_quiet_while_the_advice_leads_to_a_pad() -> void:
 				assert_bool(level.song.is_singing()).is_false()
 				_game.tick(TICK)
 		assert_int(sang).is_greater(30)
-
-
-## Kruh nezůstane tam, odkud myška utekla.
-func test_advice_ends_when_the_mouse_runs_away() -> void:
-	_open(&"red", &"web_meadow")
-	var level := _game.level as WebLevel
-	level.web_cuts = WebLevel.WEB_CUTS
-	level.mouse.position = _game.chick.position + Vector2(6, 0)
-	_wait()
-	assert_str(String(_game.advice.step.kind)).is_equal("mouse")
-	level.mouse.position = _game.advice.step.place + Vector2(Advice.RAN_AWAY + 0.5, 0)
-	GameFixture.run(_game, 1.0)
-	assert_object(_game.advice.step).is_null()

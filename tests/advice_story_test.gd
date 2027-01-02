@@ -97,7 +97,6 @@ static func _expected(bot: StoryBot, goal: String) -> Vector2:
 	elif game.level is WebLevel:
 		# Před pavučinu, za ní by kuřátko nebylo vidět.
 		moving["pavučina"] = bot.place(&"web") + Vector2(0, 1.5)
-		moving["za myškou"] = (game.level as WebLevel).mouse.position
 		if not game.level.song.is_over():
 			moving["písnička"] = bot._pad(game.level.song.next_pad())
 	elif game.level is ForestLevel:

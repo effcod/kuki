@@ -14,6 +14,7 @@ Kam hra míří a v jakém pořadí, říká [roadmap.md](roadmap.md). Předchoz
 | **0.3.1** | hrabání všude, jedno bílé pírko a opravy po hraní ([zadání 068 až 072](specs/)) | hotová ke hraní, [rozhodnutí](decisions.md#verze-031-hrabání-všude-a-opravy-po-hraní) |
 | **0.3.2** | opravy po hraní: kmeny, kameny, voda pro veverku, pavučina a přeskočení přivítání ([zadání 073 až 078](specs/)) | hotová ke hraní, [rozhodnutí](decisions.md#verze-032-opravy-po-hraní) |
 | **0.3.3** | mámino pírko, vysvobození druhého kuřátka, medvěd, úl a kláda ([zadání 079 až 082](specs/)) | hotová ke hraní, [rozhodnutí](decisions.md#verze-033-level-4-dává-smysl-a-druhé-kuřátko-si-hráč-najde-sám) |
+| **0.3.4** | drobné opravy po hraní: přechody, myška, ryby hlavou, druhé kuřátko ve vodě a spaní v roští | hotová ke hraní, [rozhodnutí](decisions.md#verze-034) |
 | bez verze | [zvířátka žijí vlastním životem](#hlavní-téma-030-zvířátka-žijí-vlastním-životem), k tomu N56, [N59](#k-n59-pavouk-kuřátko-zamotá-a-myška-ho-vysvobodí) a N61; z [doplnění](#doplnění-po-srovnání-s-jinými-hrami) body 1, 2 a 6 | původní téma 0.3.0 (H421), nahradila ho sytá louka (H600) |
 | **0.4.0, 0.5.0 a 1.0** | [mapa světa, nové schopnosti, zmrzlý kraj a první bratr](#pořadí) | směr rozhodnutý (H424), podoba z větší části návrh AI |
 | bez verze | ostatní náměty v tomhle souboru | k probrání |

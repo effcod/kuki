@@ -2,7 +2,7 @@
 
 Stav: **zadáno zadavatelem** (2026-12-31), podrobnosti navrhla AI a čekají na kontrolu (H535 až H541, T95).
 Děti si chtěly s kuřátky lehnout do křovin s dírou, ve kterých se schovávají před medvědem ([020](020-feather-and-bear.md)).
-Je to stejné jako v travnatém domečku v levelu 2 (H260, H262).
+Je to stejné jako v travnatém domečku v levelu 2 (H260, H262). Od 0.3.4 se stejně spí i v roští ve vlčím lese, odkud hráč vysvobodil druhé kuřátko (H787, H788).
 
 | Když | Pak |
 |---|---|

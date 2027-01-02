@@ -1,5 +1,6 @@
 extends GdUnitTestSuite
-## Myška po předání klíče žije vlastním životem u travnatého domečku (H313 až H316), za obě kuřátka.
+## Myška po odhrnutí hnízda žije vlastním životem u travnatého domečku (H313 až H316).
+## Za obě kuřátka.
 
 const TICK := GameFixture.TICK
 const CHICKS: Array[StringName] = [&"red", &"rainbow"]
@@ -18,7 +19,7 @@ func after() -> void:
 	GameFixture.forget_save()
 
 
-func _start(id: StringName, has_key: bool = true, time: float = 0.3) -> void:
+func _start(id: StringName, time: float = 0.3) -> void:
 	GameFixture.forget_save()
 	_open(id)
 	_game.visit(&"web_meadow")
@@ -30,7 +31,7 @@ func _start(id: StringName, has_key: bool = true, time: float = 0.3) -> void:
 	_level.repair.settle()
 	_level.guide._next = _level.map.trails[&"to_nest"].size()
 	_level.mouse.position = Vector2(-9.7, 9.7)
-	_level.key_given = has_key
+	_level.key_given = true
 	_level.life._random.seed = 4
 	_level.life.acorns._random.seed = 4
 	_game.clock.time = time
@@ -74,16 +75,9 @@ func _leave_and_come_back(time: float) -> void:
 	_game.tick(TICK)
 
 
-func test_the_mouse_walks_around_only_after_it_gave_the_key() -> void:
+func test_the_mouse_walks_around_the_nest() -> void:
 	for id in CHICKS:
-		_start(id, false)
-		GameFixture.run(_game, 20.0)
-		assert_vector(_level.mouse.position).is_equal(Vector2(-9.7, 9.7))
-		_game.chick.position = Vector2(-9.7, 11.0)
-		GameFixture.run(_game, 2.0)
-		assert_array(_seen).contains([&"key_given"])
-		_seen.clear()
-		_game.chick.position = FAR
+		_start(id)
 		var walkable := Walkable.new(_level.map)
 		var visited: Array[Vector2] = []
 		var sniffed := 0.0
@@ -152,7 +146,7 @@ func test_the_mouse_looks_back_at_a_chick_that_comes_near() -> void:
 
 func test_in_the_evening_it_goes_home_sleeps_and_gets_up_in_the_morning() -> void:
 	for id in CHICKS:
-		_start(id, true, 0.6)
+		_start(id, 0.6)
 		_level.mouse.position = Vector2(-3.8, 9.9)
 		GameFixture.run(_game, 1.0)
 		assert_bool(_is_asleep()).is_false()
@@ -175,7 +169,7 @@ func test_in_the_evening_it_goes_home_sleeps_and_gets_up_in_the_morning() -> voi
 func test_the_mouse_sleeps_when_the_chick_does_but_not_in_its_bed() -> void:
 	for id in CHICKS:
 		for place: Vector2 in [BED, HOME, HOME + Vector2(0.4, 0.3)]:
-			_start(id, true, 0.4)
+			_start(id, 0.4)
 			_level.mouse.position = Vector2(-5, 9.5)
 			_game.chick.position = place
 			GameFixture.fall_asleep(_game)
@@ -227,7 +221,7 @@ func test_after_loading_the_mouse_gets_up_at_home() -> void:
 ## Uhne i ze spaní, kuřátko projde a myška si jde zase lehnout.
 func test_the_sleeping_mouse_makes_way_and_lies_down_again() -> void:
 	for id in CHICKS:
-		_start(id, true, 0.75)
+		_start(id, 0.75)
 		_level.life.start_day()
 		assert_bool(_is_asleep()).is_true()
 		_game.chick.position = HOME + Vector2(2.0, 0.0)
@@ -262,7 +256,7 @@ func test_after_losing_all_hearts_the_mouse_is_caught_again() -> void:
 
 
 func test_the_sleeping_mouse_has_closed_eyes() -> void:
-	_start(&"red", true, 0.75)
+	_start(&"red", 0.75)
 	var body: MouseBody = auto_free(MouseBody.new())
 	add_child(body)
 	body.is_caught = false

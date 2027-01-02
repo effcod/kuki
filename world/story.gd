@@ -17,6 +17,7 @@ var _white_feather: WhiteFeatherView
 var _dug: DugView
 var _logs: LogView
 var _family_feather: FamilyFeatherView
+var _dunk: DunkView
 var _any_level: Level
 
 
@@ -32,6 +33,8 @@ func _init(level: Level) -> void:
 	add_child(_logs)
 	_family_feather = FamilyFeatherView.new()
 	add_child(_family_feather)
+	_dunk = DunkView.new(self)
+	add_child(_dunk)
 
 
 static func open(level: Level) -> Story:
@@ -94,6 +97,7 @@ func _drop_leaves(top: Vector3, spread: float, count: int, tint: Color = Color.W
 func react(event: WorldEvent) -> void:
 	_rocks.react(event)
 	_logs.react(event)
+	_dunk.react(event)
 
 
 ## Nakreslí ve tmě to, co se na mapě objeví až při hraní, viz DugView.rehearse().

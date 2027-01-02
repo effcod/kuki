@@ -383,7 +383,7 @@ func _behind_the_grass() -> void:
 		if walk_to(place(&"web") + Vector2(0, 1.5), 0.3):
 			act(&"cut")
 	elif not level.key_given:
-		_follow_the_mouse(level.mouse.position)
+		wait(0.3)
 	elif not level.leaves.is_gone:
 		_aim("listí")
 		var by_leaves := func(there: Vector2) -> bool: return level.leaves.is_by(there, 0.38)
@@ -405,16 +405,6 @@ func _take_the_white_feather() -> void:
 	_aim("bílé pírko")
 	if _cross_to(game.map.white_feather):
 		walk_to(game.map.white_feather, 0.3)
-
-
-func _follow_the_mouse(mouse: Vector2) -> void:
-	if _goal != "za myškou":
-		_aim("za myškou")
-	if at().distance_to(mouse) <= 1.9:
-		wait(0.3)
-		return
-	var beside := func(there: Vector2) -> bool: return there.distance_to(mouse) > 0.9
-	walk_to(spot(mouse, beside, 4.0), 0.5, 1.2)
 
 
 ## Kdo ještě skáče podle žáby, je na druhé straně, až když písničku dokončí.

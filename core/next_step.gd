@@ -14,7 +14,6 @@ const KINDS: Array[StringName] = [
 	&"sickle",
 	&"grass",
 	&"web",
-	&"mouse",
 	&"song",
 	&"bush",
 	&"rod",
@@ -277,9 +276,6 @@ static func _behind_the_grass(level: WebLevel, chick: Character) -> NextStep:
 		var before := level.map.places[WebLevel.WEB] + Vector2(0, BEFORE_WEB)
 		var there := _across_the_lake(level, chick, before)
 		return NextStep.new(&"web", there, &"cut", &"cut", level.web_cuts)
-	if not level.key_given:
-		var mouse := _across_the_lake(level, chick, level.mouse.position)
-		return NextStep.new(&"mouse", mouse, &"mouse")
 	var song := level.song
 	if not song.is_over():
 		var pad := level.map.pads[song.next_pad()]

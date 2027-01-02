@@ -3011,5 +3011,16 @@
       85,
       238
     ]
+  },
+  "scenery/walnut.png": {
+    "description": "vlašský ořech",
+    "origin": "nakresleno kódem",
+    "tool": "tools/make_walnut.py",
+    "license": "vlastní",
+    "date": "2027-01-02",
+    "size": [
+      171,
+      178
+    ]
   }
 }

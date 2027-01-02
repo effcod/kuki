@@ -37,7 +37,7 @@ Co kuřátko získá, je na obrazovce vlevo. Klepnutím si to vezme do křídla.
 
 ## Kolik věcí může být najednou
 
-Dnes nejvýš čtyři: mámino pírko z louky, klíč, prut a ryba, nebo místo klíče srp, když kuřátko ještě neosvobodilo myšku. V levelu 4 jsou dvě, píšťalka a pírko.
+Dnes nejvýš čtyři: mámino pírko z louky, klíč, prut a ryba, nebo místo klíče srp, když kuřátko ještě neosvobodilo myšku. V levelu 4 jsou dvě, píšťalka a pírko, a srp tomu, kdo vlka nakrmil bez prutu ([015](015-rod-and-fish.md)).
 Tři pírka sourozenců (H406) to zvednou na sedm. Místo je na devět.
 
 ## Kde co je

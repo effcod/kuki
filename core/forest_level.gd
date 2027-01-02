@@ -1,8 +1,13 @@
 class_name ForestLevel
 extends Level
-## Les s vlkem v pasti. Z keře je dřívko na prut, v tůni ryba pro vlka.
+## Les s vlkem v pasti. Z keře je dřívko na prut, v tůni ryba pro vlka. Kdo má štěstí, chytí ji
+## hlavou, a prut pak nepotřebuje, viz HeadDunk.
 ## V houští je druhé kuřátko, dokud ho hráč nevysvobodí, viz FriendRescue.
 
+## Houští s dírou. Když je druhé kuřátko venku, dá se v něm spát.
+const BED := &"thicket"
+## Díra je mezi větvemi, stojí se kousek před ní.
+const BEFORE_BED := Vector2(0, 0.5)
 const PEEKS_AT := 4.0
 ## Kuřátko musí nejdřív odejít takhle daleko, aby houští zašustilo znovu.
 const LEAVES_AT := 5.0
@@ -41,6 +46,8 @@ var fishing: Fishing
 var rescue: FriendRescue
 ## Vlk, dokud je v pasti. Po jejím otevření tu není.
 var wolf: TrappedWolf
+## Kuřátko si lehlo do roští, protože to hráč chtěl. Kdo usne sám, spí venku (H538).
+var sleeps_in_shelter: bool = false
 var _casts: Array[Vector2] = _ways_to_cast()
 var _is_by_thicket: bool = false
 var _until_bush: float = 0.0
@@ -83,7 +90,8 @@ func tick_animals(delta: float) -> void:
 	wolf.character.brain.tick(delta)
 
 
-func before_sleep(_at_home: bool) -> void:
+func before_sleep(at_home: bool) -> void:
+	sleeps_in_shelter = at_home
 	wolf.calm_down()
 
 
@@ -91,7 +99,7 @@ func before_sleep(_at_home: bool) -> void:
 func offer() -> StringName:
 	if is_fishing():
 		return &"bite" if fishing.is_biting() else &""
-	if _is_by_bush() and not is_bush_cut() and _has_sickle():
+	if _is_by_bush() and _may_cut_bush():
 		return &"cut"
 	var is_by_branch := _chick.position.distance_to(map.places[&"branch"]) <= BRANCH_REACH
 	if is_branch_lying() and (is_by_branch or _is_by_bush()):
@@ -111,8 +119,7 @@ func help() -> bool:
 		return true
 	_news.append(WorldEvent.new(what, fishing.spot))
 	if what == &"fish_caught":
-		_chick.things.append(&"fish")
-		_rejoice(&"fish", FISH_SECONDS)
+		_take_fish()
 	return true
 
 
@@ -148,6 +155,10 @@ func finish(what: StringName) -> Array[WorldEvent]:
 			events.append_array(_break_sickle())
 		&"take":
 			events.append(_make_rod())
+		HeadDunk.KIND when not is_wolf_fed() and not is_trap_open():
+			# Dokud má vlk v pasti hlad, patří ryba jemu.
+			_take_fish()
+			events.append(WorldEvent.new(&"fish_caught", _chick.position))
 		&"throw":
 			events.append(_feed_wolf())
 		&"open":
@@ -187,6 +198,17 @@ func forget() -> bool:
 	return true
 
 
+## Druhé kuřátko už roští nepotřebuje. Co se dá dělat hned vedle, má přednost.
+func _nest_place() -> Vector2:
+	var is_free := rescue.is_done() and not rescue.is_showing_way()
+	return map.places[BED] if is_free and offer().is_empty() else Vector2.INF
+
+
+func _is_at_bed() -> bool:
+	var gap := _chick.position.distance_to(map.places[BED])
+	return rescue.is_done() and gap <= WebLevel.NEST_REACH
+
+
 func is_trap_open() -> bool:
 	return _chick.deeds.has(&"trap_open")
 
@@ -206,6 +228,11 @@ func _is_by_danger() -> bool:
 
 func is_bush_cut() -> bool:
 	return _chick.deeds.has(&"branch_cut")
+
+
+## Nakrmený vlk už rybu nechce, prut by nebyl k ničemu.
+func _may_cut_bush() -> bool:
+	return _has_sickle() and not is_bush_cut() and not is_wolf_fed()
 
 
 ## Dřívko leží u keře, když už je uříznuté, prut z něj ale kuřátko nemá a ještě ho potřebuje.
@@ -235,7 +262,7 @@ func _rustle_bush(delta: float, events: Array[WorldEvent]) -> void:
 	_until_bush = maxf(0.0, _until_bush - delta)
 	var bush := map.places[&"bush"]
 	var is_near := _chick.position.distance_to(bush) <= BUSH_RUSTLES_AT and not _is_by_bush()
-	if is_near and _until_bush <= 0.0 and not is_bush_cut() and _has_sickle():
+	if is_near and _until_bush <= 0.0 and _may_cut_bush():
 		_until_bush = BUSH_RUSTLES_EVERY
 		events.append(WorldEvent.new(&"bush_rustled", bush, HEARD_TO))
 
@@ -254,6 +281,15 @@ func _make_rod() -> WorldEvent:
 	_chick.things.append(&"rod")
 	_rejoice(&"rod", ROD_SECONDS)
 	return WorldEvent.new(&"rod_made", _chick.position)
+
+
+func _take_fish() -> void:
+	_chick.things.append(&"fish")
+	_rejoice(&"fish", FISH_SECONDS)
+
+
+func _allows_dunk() -> bool:
+	return not _chick.things.has(&"rod")
 
 
 ## Kuřátko má novou věc a ukazuje ji hráči.

@@ -33,13 +33,13 @@ const NEST_WALLS: Array[Vector3] = [
 	Vector3(-1.35, -0.15, 0.3),
 	Vector3(1.35, -0.15, 0.3)
 ]
-const GIFT_REACH := 2.6
-const GIFT_AFTER := 1.5
+## Jak dlouho po vysvobození dá myška kuřátku klíč.
+const GIFT_AFTER := 1.4
 const SQUEAK_EVERY := 6.0
 const HEARD_TO := 11.0
 ## Myška volá až ke vchodu, dokud k ní kuřátko poprvé nepřijde na doslech. Pak už ho zdaleka neruší.
 const CALLS_TO := 30.0
-## Když se myška raduje nebo dává klíč za kuřátkem, poodejde takhle stranou, aby byla vidět.
+## Když se myška raduje za kuřátkem, poodejde takhle stranou, aby byla vidět.
 const ASIDE := 1.15
 const ASIDE_SPEED := 2.6
 
@@ -49,7 +49,7 @@ var repair: SpiderRepair
 ## Pavouk po opravě pavučiny, když už bydlí v pelíšku.
 var den: SpiderDen
 var guide: MouseGuide
-## Myška potom, co dala kuřátku klíč.
+## Myška potom, co je hnízdo odhrnuté.
 var life: MouseLife
 var leaves: LeafPile
 ## Poslední říznutí myšku osvobodí.
@@ -114,7 +114,7 @@ func is_web_half() -> bool:
 
 func start_day(has_slept: bool = true) -> void:
 	super(has_slept)
-	if key_given and has_slept:
+	if _lives_by_nest() and has_slept:
 		life.start_day()
 
 
@@ -127,21 +127,24 @@ func tick(delta: float, day_time: float) -> Array[WorldEvent]:
 	events.append_array(leaves.tick(delta))
 	life.acorns.tick(delta, _chick, obstacles())
 	_look_around_mouse()
-	if key_given and not mouse.brain.is_holding():
+	if not key_given:
+		_until_gift -= delta
+		if _until_gift <= 0.0:
+			_give_key()
+			events.append(WorldEvent.new(&"key_given", mouse.position, HEARD_TO))
+	if mouse.brain.is_holding() or not key_given:
+		_step_aside(delta)
+		mouse.position = _sidestep.give_way(mouse.position, MouseGuide.SPEED * delta)
+	elif nest_shown:
 		life.tick(delta * mouse.tempo, day_time, _chick.position)
 	else:
-		if mouse.brain.is_holding() or guide.is_there():
-			_step_aside(delta)
-		if mouse.brain.is_holding() or guide.is_there() or guide.is_waiting():
-			mouse.position = _sidestep.give_way(mouse.position, MouseGuide.SPEED * delta)
+		_lead(delta, events)
 	if repair.phase != &"asleep":
 		events.append_array(repair.tick(delta, _is_in(_web_wall), _is_in([den.obstacle])))
 	else:
 		events.append_array(den.tick(delta, _around_spider()))
 		if not hits.is_empty():
 			hits[&"spider_bit"] = den.throws()
-	if not key_given and not mouse.brain.is_holding():
-		_lead(delta, events)
 	return events
 
 
@@ -154,7 +157,7 @@ func tick_animals(delta: float) -> void:
 		return
 	if repair.phase == &"asleep":
 		den.go_home(delta, _around_spider())
-	if key_given:
+	if _lives_by_nest():
 		_look_around_mouse()
 		# Než se rozední, musí to stihnout, proto běží.
 		life.go_to_bed(delta * mouse.tempo, MouseGuide.SPEED)
@@ -184,6 +187,7 @@ func finish(what: StringName) -> Array[WorldEvent]:
 	if not is_mouse_free():
 		return [WorldEvent.new(&"web_cut", _chick.position, 0.0, _web)]
 	mouse.wish = &""
+	mouse.carrying = &"key"
 	var events: Array[WorldEvent] = [WorldEvent.new(&"mouse_freed", _web, HEARD_TO)]
 	events.append_array(_break_sickle())
 	return events
@@ -196,12 +200,11 @@ func obstacles() -> Array[ObstacleData]:
 	return others
 
 
-## Myška volná a v klidu, i když čmuchá nebo si po předání klíče někam jde. Žába až po písničce.
+## Myška volná a v klidu, i když čmuchá nebo běží ke hnízdu. Žába až po písničce.
 ## Pavouk si pípání nevšímá.
 func _replies() -> Array[WorldEvent]:
 	var those: Array[WorldEvent] = []
-	var has_to_lead := not key_given and mouse.walking
-	if is_mouse_free() and not has_to_lead and life.is_idle():
+	if is_mouse_free() and life.is_idle():
 		those.append(WorldEvent.new(&"mouse_answered", mouse.position, Peeping.LOUD))
 	if song.is_over() and song.frog.brain.current == null:
 		those.append(WorldEvent.new(&"frog_answered", song.frog.position, Peeping.LOUD))
@@ -213,8 +216,8 @@ func perceive(event: WorldEvent) -> void:
 	song.frog.perceive(event)
 	if event.kind == LEFT and repair.phase == &"asleep":
 		den.settle()
-	if event.kind == LEFT and key_given:
-		life.lose()
+	if event.kind == LEFT and is_mouse_free():
+		_settle_mouse()
 
 
 func _is_alarmed() -> bool:
@@ -242,6 +245,8 @@ func before_sleep(_at_home: bool) -> void:
 		var aside := Vector2(BESIDE, 0)
 		beds.append(_bed - aside if _chick.deeds.has(Friend.FREE) else _bed)
 		beds.append(_bed + aside)
+	# Myška ke hnízdu doběhne, než bude ráno.
+	nest_shown = nest_shown or key_given
 
 
 func start_place() -> Vector2:
@@ -272,14 +277,12 @@ func read(data: SaveData) -> void:
 	web_cuts = data.web_cuts
 	nest_shown = data.nest_shown
 	key_given = data.key_given
-	is_story_by_bed = nest_shown and not key_given
 	song.verses = mini(data.frog_verses, map.songs.size())
 	if data.spider_home:
 		repair.settle()
 	if is_mouse_free():
 		mouse.wish = &""
-	if key_given:
-		life.lose()
+		_settle_mouse()
 
 
 ## Překážky kromě pavouka.
@@ -352,28 +355,33 @@ func _squeak(delta: float, events: Array[WorldEvent], heard_to: float) -> void:
 		events.append(WorldEvent.new(&"mouse_squeaks", mouse.position, heard_to))
 
 
-## Dovede kuřátko ke hnízdu, rozhrne trávu, vytáhne z něj schovaný klíč a dá mu ho.
-func _lead(delta: float, events: Array[WorldEvent]) -> void:
-	guide.tick(delta * mouse.tempo, _chick.position)
-	mouse.wish = &"alert" if guide.is_waiting() else &""
-	if guide.is_waiting():
-		_squeak(delta, events, HEARD_TO)
-	if not guide.is_there():
-		return
-	mouse.look_at(_chick.position)
-	if not nest_shown:
-		nest_shown = true
-		is_story_by_bed = true
-		mouse.carrying = &"key"
-		events.append(WorldEvent.new(&"nest_shown", mouse.position, HEARD_TO, _nest))
-	mouse.wish = &"key"
-	if _chick.position.distance_to(mouse.position) > GIFT_REACH:
-		return
-	_until_gift -= delta
-	if _until_gift <= 0.0:
-		key_given = true
-		is_story_by_bed = false
-		mouse.carrying = &""
-		mouse.wish = &""
+func _lives_by_nest() -> bool:
+	return key_given and nest_shown
+
+
+func _give_key() -> void:
+	key_given = true
+	mouse.carrying = &""
+	if not _chick.things.has(&"key"):
 		_chick.things.append(&"key")
-		events.append(WorldEvent.new(&"key_given", mouse.position, HEARD_TO))
+
+
+## Kuřátko na mapě není. Než přijde, myška všechno dodělá: klíč mu dá a hnízdo odhrne.
+func _settle_mouse() -> void:
+	if not key_given:
+		_give_key()
+	nest_shown = true
+	life.lose()
+
+
+## Běží ke hnízdu, i když s ní kuřátko nejde, a rozhrne nad ním trávu.
+func _lead(delta: float, events: Array[WorldEvent]) -> void:
+	guide.tick(delta, _chick.position)
+	if guide.is_waiting():
+		mouse.position = _sidestep.give_way(mouse.position, MouseGuide.SPEED * delta)
+	if guide.is_chick_late():
+		_squeak(delta, events, HEARD_TO)
+	if guide.is_there():
+		mouse.look_at(_chick.position)
+		nest_shown = true
+		events.append(WorldEvent.new(&"nest_shown", mouse.position, HEARD_TO, _nest))

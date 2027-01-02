@@ -7,8 +7,8 @@ Dřív byl mezerník vždycky skok a činnost měla vlastní tlačítko a kláve
 | Když | Pak |
 |---|---|
 | místo nabízí činnost | velké tlačítko ukáže její ikonu; tlačítko, mezerník i E ji udělají |
-| nikde nic k dělání není | na velkém tlačítku je skok, v rozběhu let; E zkusí hrabat jako dřív |
-| na velkém tlačítku je činnost | nad ním je malé tlačítko skoku; jinde malé není |
+| nikde nic k dělání není | na velkém tlačítku je skok, v rozběhu let; E hrabe, nebo u vody chytá ryby hlavou ([068](068-dig-in-grass.md)) |
+| na velkém tlačítku je činnost | nad ním je malé tlačítko skoku; jinde je na malém hrabání nebo ryba ([068](068-dig-in-grass.md)), nebo není |
 | hráč zmáčkne Shift | kuřátko vyskočí nebo z rozběhu vzlétne, ať je na velkém tlačítku cokoli |
 | ikona na velkém tlačítku se změní | nová je na něm hned celá; když přibude nebo zmizí činnost, tlačítko na 0,3 vteřiny povyroste, mezi skokem a letem ne |
 | hráč tlačítko zmáčkne, zrovna když se ikona mění | stane se to, co na něm v tu chvíli je nakreslené; malý skok platí, i když právě mizí |
@@ -23,10 +23,10 @@ Dřív byl mezerník vždycky skok a činnost měla vlastní tlačítko a kláve
 | kuřátko je v domečku | spaní se nabídne do 1,3 m od hnízda, tedy tam, kam dojde samo; u dveří a u fotografie se skáče |
 | kuřátko je v levelu 2 u travnatého domečku | spaní se nabídne také až do 1,3 m od místa na spaní |
 | kuřátko je v medvědím lese před dírou do křoví | spaní se nabídne také do 1,3 m, jen když medvěd leží aspoň 8 m daleko nebo už v lese není ([052](052-sleep-in-the-burrow.md)) |
-| myška u travnatého domečku ukáže hnízdo a dá kuřátku klíč | dokud klíč nemá, je na velkém tlačítku ve dne skok; s klíčem se spaní nabídne, jakmile u místa na spaní chvíli klidně stojí, ve dne i v noci ([070](070-grass-house-and-morning.md)) |
-| hra se načte po ukázání hnízda, ale před klíčem | platí to stejně |
-| kuřátko u hnízda s klíčem přespí | ráno stačí z hnízda vyjít a vrátit se |
-| hra se načte a kuřátko stojí v travnatém domečku s klíčem | na velkém tlačítku je skok, spaní se nabídne, až když kuřátko vyjde ven a vrátí se |
+| kuřátko je ve vlčím lese před roštím, ze kterého už je druhé kuřátko venku | spaní se nabídne také do 1,3 m (H787) |
+| myška u travnatého domečku ukáže hnízdo | spaní se nabídne, jakmile kuřátko u místa na spaní chvíli klidně stojí, ve dne i v noci ([070](070-grass-house-and-morning.md)) |
+| kuřátko u hnízda přespí | ráno stačí z hnízda vyjít a vrátit se |
+| hra se načte a kuřátko stojí v travnatém domečku | na velkém tlačítku je skok, spaní se nabídne, až když kuřátko vyjde ven a vrátí se |
 | kuřátko u hnízda chodí nebo poskakuje | na velkém tlačítku zůstane skok; spaní se nabídne, až když půl vteřiny klidně stojí, po skoku, hrabání a stisku E naprázdno až po vteřině a půl |
 | hráč u hnízda skáče v rytmu a přestane do půl vteřiny po tom, co se objeví měsíc | kuřátko neusne |
 | kuřátko usne samo, v noci nebo únavou | v celém domečku a do 2,3 m od travnatého spí jako doma, stejně jako dřív |

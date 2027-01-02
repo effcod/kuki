@@ -109,7 +109,8 @@ func react(event: WorldEvent) -> void:
 			_acorns.throw(from, Vector3(event.target.x, 0.0, event.target.y), 0.7)
 		&"place_shown", &"acorn_tossed":
 			var from := Vector3(_map.tree.x, HOLLOW_HEIGHT, _map.tree.y + 0.9)
-			_acorns.throw(from, Vector3(event.target.x, 0.0, event.target.y), 3.0)
+			var nut := Acorns.WALNUT if event.kind == &"acorn_tossed" else Acorns.ACORN
+			_acorns.throw(from, Vector3(event.target.x, 0.0, event.target.y), 3.0, nut)
 
 
 func bubbles() -> Array[Bubble]:

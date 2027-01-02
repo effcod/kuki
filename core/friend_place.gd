@@ -6,7 +6,7 @@ extends RefCounted
 ## Kolik směrů kolem hráče zkouší.
 const WAYS := 16
 
-## Hráč se brodí nebo letí nad vodou. Za ním se dá zůstat i nad ní, jinak se musí dosednout.
+## Hráč se brodí nebo letí nad vodou. Za ním se dá zůstat i v ní, jinak se musí na sucho.
 var is_player_in_water: bool = false
 var _chick: Character
 var _player: Character
@@ -72,7 +72,7 @@ func fits(place: Vector2) -> bool:
 	return _walkable.is_free(place, _chick.data.radius, _extra, true)
 
 
-## Smí tu zůstat: stát, nebo se třepotat vedle hráče, který je sám ve vodě.
+## Smí tu zůstat: stát, nebo být ve vodě či nad ní vedle hráče, který je v ní taky.
 func stays(place: Vector2) -> bool:
 	return stands(place) or (is_player_in_water and fits(place))
 

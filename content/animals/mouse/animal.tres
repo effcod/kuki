@@ -17,8 +17,8 @@ script = ExtResource("2")
 event = &"key_given"
 intent = &"cheer"
 priority = 50
-seconds = 3.0
-hold_seconds = 3.0
+seconds = 1.6
+hold_seconds = 1.6
 icon = &"joy"
 
 [resource]

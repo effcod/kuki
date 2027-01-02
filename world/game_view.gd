@@ -95,6 +95,7 @@ func _show_ui(delta: float = get_process_delta_time()) -> void:
 	var can_act := not game.is_sleeping() and game.finale == null
 	_controls.action_icon = game.main_action if can_act else &""
 	_controls.offers_dig = can_act and offered == ChickActions.GRASS
+	_controls.offers_dunk = can_act and offered == HeadDunk.KIND
 	_show_column()
 	var leap := game.chick.leap
 	_controls.jump_icon = &"fly" if leap.flying or game.will_fly else &"jump"

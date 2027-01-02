@@ -38,6 +38,7 @@ Jsi kuřátko, které po volné louce hledá svou rodinu. Každý, koho najdeš,
 | 0.3.1 | Hrabání všude a opravy po hraní | nají se dítě, kde se mu zachce? | 4 až 6 h |
 | 0.3.2 | Opravy po hraní | jde strkání, nošení vody a řezání svižněji? | 3 až 4 h |
 | 0.3.3 | Level 4 dává smysl a druhé kuřátko si hráč najde sám | najde dítě druhé kuřátko samo a pozná, proč se v medvědím lese co stalo? | 4 až 6 h |
+| 0.3.4 | Drobné opravy po hraní | nezdržuje hra dítě a najde si u vody a v roští něco nového? | 2 až 4 h |
 | 0.4.0 | Kam doletím, tam smím (předběžný návrh) | odstraní volnost zaseknutí a nudu? | určí plánování |
 | 0.5.0 | Sourozenci | chtějí najít dalšího? | 16 až 22 h |
 | 0.6.0 | Hry s rodinou | pustí si hru i po konci? | 12 až 18 h |
@@ -104,6 +105,21 @@ Obsah zadal zadavatel 2. 1. 2027 po hraní 0.3.2, rozhodnutí jsou v [decisions.
   - medvědí les je ve dne světlý
 - **Pryč:** pírko na trní, vlk, který sám odtáhne kládu, šero v medvědím lese a převádění her ze starších verzí, dokud je verze 0.x.
 - **Co sledovat:** Jdou za pípáním a za pírkem? Projdou kolem medvěda potichu, nebo strkají hned? Zkusí píšťalku? Poznají, proč se medvěd vzbudil?
+
+## 0.3.4 Drobné opravy po hraní
+
+Obsah zadal zadavatel 2. 1. 2027 po hraní 0.3.3, rozhodnutí jsou v [decisions.md](decisions.md#verze-034).
+
+- **Cíl pro hráče:** přechody a myška dítě nezdržují a u vody a v roští je co dělat.
+- **Rozsah:**
+  - přechody mezi mapami v celé šířce cesty
+  - myška dá klíč hned po vysvobození, jít za ní je dobrovolné
+  - ryby jde chytat hlavou, i pro hladového vlka
+  - druhé kuřátko jde za hráčem do vody
+  - v roští ve vlčím lese se dá spát
+  - žížalky u kmenů vykouknou jen občas, za vodu je vlašský ořech
+- **Pryč:** nutnost prutu k nakrmení vlka, čekání na klíč u hnízda a létání druhého kuřátka nad rybníkem.
+- **Co sledovat:** Všimnou si rybky na malém tlačítku? Jdou za myškou, i když nemusí?
 
 ## 0.4.0 Kam doletím, tam smím
 

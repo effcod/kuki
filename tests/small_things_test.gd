@@ -62,19 +62,13 @@ func test_mouse_steps_out_from_behind_the_chick() -> void:
 			_game.act()
 			GameFixture.run(_game, 0.3)
 		GameFixture.run(_game, 0.7)
+		assert_bool(level.key_given).is_false()
 		assert_bool(level.mouse.brain.is_holding()).is_true()
 		assert_bool(_hides(_game.chick, level.mouse)).is_false()
-		# A totéž u hnízda, kde kuřátku dává klíč.
-		var trail := level.map.trails[&"to_nest"]
-		level.mouse.brain.stop()
-		level.mouse.position = trail[-1]
-		level.guide._next = trail.size()
-		_game.chick.position = trail[-1] + Vector2(0.1, 1.2)
-		GameFixture.run(_game, 0.6)
-		assert_bool(level.key_given).is_false()
-		assert_bool(_hides(_game.chick, level.mouse)).is_false()
-		GameFixture.run(_game, 2.0)
+		# A totéž, když už mu klíč dala.
+		GameFixture.run(_game, 1.0)
 		assert_bool(level.key_given).is_true()
+		assert_bool(_hides(_game.chick, level.mouse)).is_false()
 
 
 func test_bubble_of_an_animal_never_covers_the_one_above_the_chick() -> void:

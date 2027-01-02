@@ -142,9 +142,7 @@ func thrown(
 
 
 func _is_in_gate(place: Vector2) -> bool:
-	return _map.gates.any(
-		func(gate: GateData) -> bool: return place.distance_to(gate.place) <= gate.reach + GATE_GAP
-	)
+	return _map.gates.any(func(gate: GateData) -> bool: return gate.distance(place) <= GATE_GAP)
 
 
 func _is_home(point: Vector2) -> bool:

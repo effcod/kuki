@@ -383,7 +383,8 @@ func _look_at_walls(from: Vector2) -> void:
 	var all := _level.map.obstacles + _level.obstacles() + _level.avoids
 	all.append_array(_dangers())
 	for gate in _level.map.gates:
-		all.append(ObstacleData.create(&"gate", gate.place, gate.reach + FROM_GATE))
+		for at in gate.circles(_level.map.half_size.x):
+			all.append(ObstacleData.create(&"gate", at, GateData.COVER + FROM_GATE))
 	_walls.clear()
 	for wall in all:
 		var gap := wall.position.distance_to(from) - wall.radius - _keeps_from_walls()

@@ -399,7 +399,7 @@ static func _fitting(count: int, most: int) -> int:
 
 ## Kterým směrem průchod z mapy vede.
 static func out_of(gate: GateData) -> Vector2:
-	return Vector2(signf(gate.place.x), 0.0)
+	return gate.out()
 
 
 ## Stromy, kameny a další věci, kterými se nedá projít.

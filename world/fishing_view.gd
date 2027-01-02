@@ -7,12 +7,10 @@ const BOBBER_WIDTH := 0.5
 const FLOATS := 0.4
 const DIVE := 0.36
 const DIVE_SPEED := 14.0
-const FISH_WIDTH := 1.0
 const LINE_WIDTH := 0.03
 const LINE_PARTS := 12
 const LINE_SAG := 0.35
 const RINGS := 3
-const DROPS := 9
 ## Natočení prutu v radiánech: při nahození, při záběru, po škubnutí a kdy se nic neděje.
 const ROD_BACK := 1.3
 const ROD_DOWN := -0.3
@@ -28,7 +26,6 @@ var _line := MeshInstance3D.new()
 var _strip := ImmediateMesh.new()
 var _paint := StandardMaterial3D.new()
 var _rings: Array[Node3D] = []
-var _random := RandomNumberGenerator.new()
 var _time: float = 0.0
 var _cast: float = 0.0
 var _dive: float = 0.0
@@ -82,16 +79,16 @@ func react(event: WorldEvent) -> void:
 			_scare = 0.0
 		&"fish_bites":
 			_time = 0.0
-			_splash(event.position)
+			DunkView.splash(_story, event.position)
 		&"fish_missed":
 			_scare = 1.0
 		&"fish_tugged":
 			_pull = 1.0
-			_splash(event.position)
+			DunkView.splash(_story, event.position)
 			_leap(event.position, 0.35 + 0.35 * _level.fishing.tugs)
 		&"fish_caught":
-			_splash(event.position)
-			_fly_to_beak(event.position)
+			DunkView.splash(_story, event.position)
+			DunkView.fly_to_beak(_story, event.position)
 
 
 ## Tři rybky nad kuřátkem, za každé klepnutí včas se jedna vybarví. Při nahození by překážely prutu.
@@ -154,29 +151,11 @@ func _draw_line() -> void:
 	_strip.surface_end()
 
 
-func _splash(at: Vector2) -> void:
-	for _i in DROPS:
-		var drop := Picture.dot(_story, _random.randf_range(0.07, 0.15), Color("d6f3ff"))
-		var from := Vector3(at.x, 0.1, at.y)
-		var way := Vector3(_random.randf_range(-0.8, 0.8), 0.0, _random.randf_range(-0.5, 0.5))
-		Picture.fly(drop, from, from + way, _random.randf_range(0.4, 0.9), 0.5)
-		drop.create_tween().tween_callback(drop.queue_free).set_delay(0.5)
-
-
 ## Ryba se brání: vyskočí nad hladinu, podruhé výš, a spadne zpátky.
 func _leap(at: Vector2, height: float) -> void:
-	var fish := Picture.stand(_story, "scenery/fish", at, FISH_WIDTH, 0.5)
+	var fish := Picture.stand(_story, "scenery/fish", at, DunkView.FISH_WIDTH, 0.5)
 	var from := Vector3(at.x - 0.35, -0.3, at.y)
 	Picture.fly(fish, from, from + Vector3(0.9, 0, 0), height + 0.3, 0.7)
 	var tween := fish.create_tween()
 	tween.tween_property(fish, "rotation:z", -0.9, 0.7).from(0.9)
-	tween.tween_callback(fish.queue_free)
-
-
-func _fly_to_beak(at: Vector2) -> void:
-	var fish := Picture.stand(_story, "scenery/fish", at, FISH_WIDTH, 0.5)
-	var to := _chick.position + Vector3(0, 0.95, 0.6)
-	Picture.fly(fish, Vector3(at.x, 0, at.y), to, 0.9, ChickBody.FISH_FLIES)
-	var tween := fish.create_tween()
-	tween.tween_property(fish, "rotation:z", 0.0, ChickBody.FISH_FLIES).from(TAU)
 	tween.tween_callback(fish.queue_free)

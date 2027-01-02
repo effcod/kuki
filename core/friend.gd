@@ -2,8 +2,8 @@ class_name Friend
 extends RefCounted
 ## Druhé kuřátko, to nevybrané. Vězí v roští, dokud ho hráč nevysvobodí, a potom chodí s námi.
 ## Kde hráče vidí, jde rovnou za ním, jinak po jeho stopě. Projde proto všude, kudy prošel on.
-## Nad vodou letí s ním a dosedne až na suchu. Nejí, neunaví se, nejde mu ublížit a hráči nic
-## nebere ani nedává (H116).
+## Do rybníka za ním vleze a nad vodou letí jen s ním, nebo když ho dohání. V proudu letí vždycky.
+## Nejí, neunaví se, nejde mu ublížit a hráči nic nebere ani nedává (H116).
 ## Tady je, co zrovna dělá. Kde smí stát, je ve FriendPlace, hráčova stopa ve FriendTrail.
 
 const CHICKS: Array[StringName] = [&"red", &"rainbow"]
@@ -69,6 +69,8 @@ var _is_steady: bool = true
 var _steady_place: Vector2 = Vector2.INF
 var _until_check: float = 0.0
 var _stuck: float = 0.0
+## Je s hráčem ve vodě po svých, neletí nad ní.
+var _wades: bool = false
 var _has_detoured: bool = false
 
 
@@ -172,7 +174,7 @@ func tick(delta: float) -> Array[WorldEvent]:
 			_still = 0.0
 		if _gap() > STARTS or not chick.brain.is_holding() or not _is_steady:
 			_accompany(delta)
-	_stay_dry(delta)
+	_mind_water(delta)
 	return _meet() if _can_meet() else []
 
 
@@ -270,6 +272,7 @@ func _follow(delta: float) -> void:
 	# sem a tam.
 	var starts := HURRIES if _level.rocks.rock_here() >= 0 or not _is_steady else STARTS
 	var may_stay := _is_steady or _place.is_player_in_water
+	var may_cross := _place.may_cross_water()
 	if not _is_following and _gap() <= starts and may_stay:
 		return
 	var target := Vector2.INF
@@ -283,8 +286,8 @@ func _follow(delta: float) -> void:
 		if last >= 0:
 			target = crumbs[0]
 			left = chick.position.distance_to(target) + CRUMB * last
-		elif not crumbs.is_empty() and _place.is_clear(chick.position, crumbs[0], false):
-			# Po souši se dá zastavit kdekoli, na dalekou stopu čekat nemusí.
+		elif not crumbs.is_empty() and _place.is_clear(chick.position, crumbs[0], may_cross):
+			# Zastavit se dá kdekoli, na dalekou stopu čekat nemusí. Přes vodu, jen když smí nad ni.
 			target = crumbs[0]
 			left = _gap() - STOPS
 		elif may_stay and not crumbs.is_empty() and _gap() > HURRIES and _until_search <= 0.0:
@@ -396,11 +399,14 @@ func _move(target: Vector2, speed: float, delta: float) -> void:
 	chick.walking = chick.position.distance_to(before) > motion.length() * 0.1
 
 
-## Nad vodou se drží ve vzduchu a vzlétne kousek před ní. S letícím hráčem letí taky.
-func _stay_dry(delta: float) -> void:
+## Vedle hráče v rybníku se brodí, jinak se nad vodou drží ve vzduchu a vzlétne kousek před ní.
+## S letícím hráčem letí taky.
+func _mind_water(delta: float) -> void:
 	var height := 0.0
 	var is_wet := _place.is_over_water(chick.position)
-	if is_wet or (chick.walking and _place.is_over_water(chick.position + chick.facing * CRUMB)):
+	_wades = _may_wade(is_wet)
+	var is_by_water := chick.walking and _place.is_over_water(chick.position + chick.facing * CRUMB)
+	if (is_wet or is_by_water) and not _wades:
 		height = FLUTTER
 	if _player.leap.flying and _is_following:
 		height = maxf(height, 0.8 * _player.leap.height)
@@ -411,6 +417,16 @@ func _stay_dry(delta: float) -> void:
 	# Překážka mohla vyrůst až teď, třeba odvalený kámen.
 	if not chick.walking and not _is_steady:
 		chick.position = _place.step(Vector2.ZERO)
+
+
+## Proud by ho odnesl, v jezeře proto jen létá. Kdo už je ve vodě, ten z ní za hráčem vyjde po svých
+## a vzlétne, až když mu hráč uteče.
+func _may_wade(is_wet: bool) -> bool:
+	if _level.map.has_current or _player.leap.flying:
+		return false
+	if not _place.is_player_in_water and not (is_wet and _wades):
+		return false
+	return _gap() <= (FARTHEST if _wades else HURRIES)
 
 
 func _mind_being_stuck(delta: float) -> void:

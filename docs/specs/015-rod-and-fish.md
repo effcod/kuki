@@ -1,17 +1,19 @@
 # 015 Prut a ryba
 
-Stav: **postavené, čeká na vyzkoušení zadavatelem** (2026-12-30). Zadání navrhla AI. Šestá část [levelu 3](../level-3.md), podle H68, H72, H77, H80, H132 a H310.
+Stav: **postavené, čeká na vyzkoušení zadavatelem** (2026-12-30). Zadání navrhla AI. Šestá část [levelu 3](../level-3.md), podle H68, H72, H77, H80, H132 a H310. Od 0.3.4 jde rybu chytit i bez prutu (H790).
 
 | Když | Pak |
 |---|---|
-| kuřátko se srpem stojí u keře | tlačítko nabídne sekání; po seknutí má kuřátko prut a keř je ustřižený |
-| kuřátko se srpem přijde ke keři blíž než 5,5 m a prut ještě nemá | keř zašustí a spadne z něj pár lístků, dokud je blízko, opakuje se to každých 5 vteřin |
+| kuřátko se srpem stojí u keře a vlk ještě nejedl | tlačítko nabídne sekání; po seknutí má kuřátko prut a keř je ustřižený |
+| kuřátko se srpem přijde ke keři blíž než 5,5 m, prut ještě nemá a vlk nejedl | keř zašustí a spadne z něj pár lístků, dokud je blízko, opakuje se to každých 5 vteřin |
 | je myška volná a dřívko uříznuté, v jakémkoli pořadí | srp se zlomí a zmizí |
 | myška ještě volná není | srp po uříznutí dřívka zůstane a zlomí se až u pavučiny |
 | starší hra: srp chybí a dřívko uříznuté není | kuřátko srp zase má |
 | kuřátko přišlo v levelu 3 o všechna srdíčka | keř je zase celý a kuřátko má srp, prut si uřízne znovu |
 | starší hra: keř je uříznutý, ale prut kuřátko nemá | u keře leží dřívko, stačí ho sebrat |
 | kuřátko s prutem stojí u tůně a vlk ještě nejedl | tlačítko nabídne prut; po stisku nahodí a na hladině je splávek |
+| kuřátko bez prutu stojí těsně u vody a vlk má v pasti hlad | na malém tlačítku je ryba; kuřátko potopí hlavu a se šancí 0,4 chytí rybu pro vlka, stejnou jako prutem ([068](068-dig-in-grass.md)) |
+| vlka nakrmilo rybou chycenou hlavou | keř už nic nenabízí ani nešustí, srp zůstane a hra jde dohrát i po uložení, načtení a ztrátě srdíček |
 | kuřátko čeká na záběr | velké tlačítko není vidět, nad kuřátkem jsou tři bledé rybky |
 | kuřátko chytá a má hlad nebo je večer | bublina s jídlem ani měsíček se neukáže, dokud nedochytá |
 | splávek se potopí | je to vidět i slyšet, prut se ohne, objeví se tlačítko (ikona nad kuřátkem ne) a hráč má 0,9 vteřiny na klepnutí kamkoli |

@@ -6,7 +6,7 @@ Pro každé kuřátko si vybereš, jestli má být hra lehčí, nebo těžší. 
 ## Chci si zahrát
 
 Hra je ke stažení na stránce [Releases](https://github.com/effcod/kuki/releases), zatím jako zkušební verze.
-Tenhle popis platí pro verzi 0.3.3.
+Tenhle popis platí pro verzi 0.3.4.
 
 **Telefon nebo tablet s Androidem** (7 nebo novější):
 
@@ -29,8 +29,8 @@ Potom si vyber kuřátko: ťukni na něj, nebo ho zvol šipkami (či A a D) a po
 Kuřátko, za které ještě nehraješ, se zeptá, jak těžká hra to má být: nízký kopeček je lehčí, vysoká hora těžší.
 
 Hra se ukládá sama, každému kuřátku zvlášť: na začátku každého levelu, s každou důležitou věcí a po spánku
-v domečku, v hnízdě nebo v úkrytu. Po načtení je ráno a kuřátko stojí u vchodu do levelu,
-ve kterém bylo, ve druhém levelu v hnízdě, když už ho našlo.
+v domečku, v hnízdě, v roští nebo v úkrytu. Po načtení je ráno a kuřátko stojí u vchodu do levelu,
+ve kterém bylo, ve druhém levelu v hnízdě, když už má klíč od myšky.
 Kdo má rozehranou hru, má pod jménem tlačítko hrát. Vajíčko se šipkou vedle něj začne po potvrzení úplně znovu.
 
 ## Jak se hraje
@@ -43,6 +43,7 @@ Kdo má rozehranou hru, má pod jménem tlačítko hrát. Vajíčko se šipkou v
   skok: kuřátko mávne a doletí dál nebo výš. Bílé pírko je zatím jedno, ve druhém levelu na břehu za lekníny.
 - **Rezavohnědé pírko je po mamince.** Kuřátko ho najde v trávě na konci louky. Když je blízko někdo z rodiny, koho ještě nenašlo,
   pírko se chvěje a svítí, čím blíž, tím víc.
+- **Myška** dá klíč hned, jak ji kuřátko vysvobodí z pavučiny. Jít s ní k hnízdu je dobrovolné, kdo nejde, tomu ho odhrne sama.
 - **Druhé kuřátko** vězí ve třetím levelu v roští a pípá. Když je vlk venku z pasti, odtáhni tři větve a kuřátko vyskočí.
   Samo pak ukáže cestu k medvědovi.
 - **Medvěda vyženou včely.** Třikrát vyskoč pod úlem, jde to, i když medvěd spí. Kolem spícího choď bez skákání a pípání, a když otevře oko, zastav se.
@@ -52,11 +53,14 @@ Kdo má rozehranou hru, má pod jménem tlačítko hrát. Vajíčko se šipkou v
 - **Jídlo** je kdekoli v trávě: kuřátko hrabe malým tlačítkem nebo klávesou E, napoprvé nenajde nic, potom žížalka vyleze zhruba na každé třetí
   hrábnutí. Žije i v pařezech a ve spadlých kmenech, tam je za minutu a půl nová. Po duhové žížalce se do rána neunaví. Ve dne běhá po cestě brouček, toho musí chytit.
   Vzácnější broučci líp uhýbají a dva nejvzácnější po delší honičce zalezou do trávy, potom vyběhne jiný.
+- **Ryby** jde chytat i hlavou: na břehu se na malém tlačítku ukáže rybka a kuřátko potopí hlavu. Nevyjde to pokaždé.
+  Hladovému vlkovi v pasti rybu donese, i bez prutu, jinak ji sní.
 - **Energie** vydrží kolem deseti minut chůze. Když dochází, ukáže se nad kuřátkem žížalka. Bez energie chodí pomaleji, ale ve dne neusne.
 - **Věci, které kuřátko má,** jsou vlevo pod sebou. Ťuknutím si je vezme do křídla, píšťalka přitom zapíská.
 - **Nevíš, co dál?** Chvíli počkej, asi půl minuty. Kuřátko nebo veverka poradí a na zemi se rozzáří stopy, které ukazují směr.
   Kdo od kuřátka něco chce a není vidět, má u okraje obrazu bublinu se šipkou.
-- **Spát** jde v domečku, v hnízdě ve druhém levelu a ve čtvrtém levelu v křoví s dírou, když medvěd leží daleko nebo už v lese není.
+- **Spát** jde v domečku, v hnízdě ve druhém levelu, ve třetím levelu v roští, až je druhé kuřátko venku, a ve čtvrtém levelu
+  v křoví s dírou, když medvěd leží daleko nebo už v lese není.
   První ťuknutí tam kuřátko dovede, druhé po chvilce ho uspí.
 - **V noci se spát nemusí.** Den i s nocí trvá deset minut, před setměním kuřátko zívne. Ráno přijde i bez spaní.
   Samo usne jen v noci, když je hodně unavené a zůstane stát.
@@ -75,6 +79,7 @@ Kdo má rozehranou hru, má pod jménem tlačítko hrát. Vajíčko se šipkou v
 | chůze | ťukni, kam má dojít, nebo táhni prstem kdekoli | šipky nebo WASD |
 | co se hodí k místu: hrabání u kmene, voda, kámen, dřívko, pařez, sekání, brouček, prut, ryba, past, větve v roští, kláda, spaní | ťukni přímo na tu věc, nebo velké tlačítko, ikona ukazuje, co udělá | mezerník, E nebo Enter |
 | hrabání v trávě | malé tlačítko nad velkým; do hnědé půdy i ťuknutím na ni | E nebo Enter |
+| potopit hlavu pro rybu (na břehu) | malé tlačítko s rybkou nad velkým | E nebo Enter |
 | skok, v běhu let | velké tlačítko, když na něm je šipka nebo křídla, jinak malé nad ním | Shift, a kde není co dělat, i mezerník |
 | mávnutí za letu, když má kuřátko bílé pírko | ještě jednou totéž tlačítko | Shift nebo mezerník |
 | pohlazení | ruka na hlavičce kuřátka, nebo ťukni na kuřátko | H nebo Q |

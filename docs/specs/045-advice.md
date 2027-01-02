@@ -26,7 +26,6 @@ Kdo jen stojí nebo bloudí, dostane do 35 vteřin radu, co a kde má dělat dá
 | kuřátko je od medvěda dál a medvěd nespí | stopy do 8 m od něj nejsou vidět, ostatní ano |
 | žába zpívá | rada k leknínu počká, až dozpívá, a žába pak mlčí, dokud stopy vedou |
 | kuřátko při radě nebo po ní skočí na špatný leknín | rada hned skončí, žába zpívá znovu a svítí jen její lekníny |
-| myška z místa, kam rada vede, odběhne | rada skončí |
 | medvěda je potřeba zahnat a kuřátko už kládu zkusilo | rada vede k úlu, ať medvěd spí, nebo ho drží vlk ([081](081-bear-and-hive.md)) |
 | hráč při radě odejde na úvodní obrazovku a vrátí se | stopy, kruh i oříšek pokračují tam, kde přestaly |
 | hráč krok udělá, i jen jeho část (jedna voda, jedno strčení, jeden leknín) | stopy i oříšek zmizí a čeká se znovu od nuly |
@@ -56,7 +55,7 @@ Pořadí je v `core/next_step.gd` a nikde jinde.
 | Mapa | Kroky |
 |---|---|
 | louka | nabrat vodu, nalít ji, odvalit kámen, vzít dřívko, dát ho veverce, vrátit se k ní, srp z pařezu, posekat trávu, odejít; po závěru schránka |
-| level 2 | pavučina, za myškou, písnička na leknínech, přes jezero a odejít |
+| level 2 | pavučina, písnička na leknínech, přes jezero a odejít |
 | level 3 | prut, ryba, nakrmit vlka, odemknout past, odejít |
 | level 4 | kláda, úl a zase kláda |
 

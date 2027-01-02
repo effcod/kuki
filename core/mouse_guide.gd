@@ -1,7 +1,8 @@
 class_name MouseGuide
 extends RefCounted
 ## Myška vede kuřátko: běží napřed, a když se jí kuřátko ztratí, počká a zapíská.
-## Kdo běží po správné cestě před ní, na toho nečeká, jen ho dohání.
+## Kdo běží po správné cestě před ní, na toho nečeká, jen ho dohání. Kdo s ní nejde moc dlouho,
+## od toho odběhne a doběhne sama.
 
 const SPEED := 3.4
 ## Dál než takhle kuřátku po cestě neuteče a dokud nedojde blíž, nerozběhne se znovu.
@@ -17,6 +18,10 @@ var _trail: PackedVector2Array
 var _sidestep: Sidestep
 var _next: int = 0
 var _is_waiting: bool = false
+## Kuřátko je za ní moc daleko, ať na ně čeká, nebo už ne.
+var _is_late: bool = false
+## Kolik vteřin už čekala.
+var _waited: float = 0.0
 
 
 func _init(mouse: Character, trail: PackedVector2Array, sidestep: Sidestep) -> void:
@@ -33,17 +38,25 @@ func is_waiting() -> bool:
 	return _is_waiting
 
 
+func is_chick_late() -> bool:
+	return _is_late
+
+
 func tick(delta: float, chick: Vector2) -> void:
 	_mouse.walking = false
 	if is_there():
 		return
 	var limit := RUNS_AGAIN if _is_waiting else WAITS_FROM
 	var is_beside := _mouse.position.distance_to(chick) <= BESIDE
-	_is_waiting = not is_beside and _behind(chick) > limit
+	_is_late = not is_beside and _behind(chick) > limit
+	_is_waiting = _is_late and _waited < Tuning.MOUSE_WAITS
 	if _is_waiting:
+		_waited += delta
 		_mouse.look_at(chick)
 		return
-	if _sidestep.walk(_mouse, _trail[_next], SPEED * delta):
+	if not _is_late:
+		_waited = 0.0
+	if _sidestep.walk(_mouse, _trail[_next], SPEED * _mouse.tempo * delta):
 		_next += 1
 
 

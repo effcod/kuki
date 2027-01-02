@@ -6,7 +6,7 @@ Stav: **zadáno zadavatelem** (H632, H634, H635), podrobnosti navrhla AI a čeka
 |---|---|
 | kuřátko stojí u kmene nebo pařezu s jídlem | hlavní tlačítko nabízí hrabání, ťuknout jde i přímo na kmen |
 | kuřátko hrábne | odpadne kousek kůry a díra je větší; žížalku poprvé nenajde, podruhé ji najde s poloviční šancí a potřetí vždy |
-| žížalka v kmeni je | každých 5 vteřin z díry vykoukne; vyjedená díra zůstane 90 vteřin prázdná |
+| žížalka v kmeni je | náhodně za 25 až 50 vteřin z díry vykoukne (`Tuning.FOOD_WORM_PEEKS_EVERY`, H783), u každého kmene jindy; vyjedená díra zůstane 90 vteřin prázdná |
 | v kmeni doroste žížalka | s šancí 0,1 je duhová a duhová i vykukuje |
 | kuřátko sní duhovou z kmene nebo vyhrabanou z trávy ([068](068-dig-in-grass.md)) | má plnou energii až do rána, stejně jako po té zpod kamene |
 | začne nový den, i beze spánku | každá snědená duhová žížalka pod kamenem se s šancí 0,4 vrátí, i na mapách, kde kuřátko zrovna není; jen dokud je po ní důlek, tedy jen první ráno ([074](074-rocks-and-holes.md)) |

@@ -18,6 +18,7 @@ func before_test() -> void:
 	_level = _game.level as WebLevel
 	_trail = _level.map.trails[&"to_nest"]
 	_level.web_cuts = WebLevel.WEB_CUTS
+	_level.key_given = true
 	_level.mouse.wish = &""
 
 
@@ -64,8 +65,8 @@ func test_the_mouse_runs_on_while_the_chick_is_ahead() -> void:
 		assert_float(stood).override_failure_message("%.0f m" % ahead).is_less(0.1)
 
 
-## Kuřátko doběhlo k cíli samo. Myška za ním doběhne, ukáže domeček a dá mu klíč.
-func test_who_waits_at_the_end_gets_the_key() -> void:
+## Kuřátko doběhlo k cíli samo. Myška za ním doběhne a ukáže domeček.
+func test_the_mouse_comes_to_who_waits_at_the_end() -> void:
 	for at: Vector2 in [
 		_trail[-1], _trail[-1] + Vector2(-1.0, 0.6), _trail[-1] + Vector2(0.5, -0.4)
 	]:
@@ -73,10 +74,10 @@ func test_who_waits_at_the_end_gets_the_key() -> void:
 		_game.chick.position = at
 		for _i in roundi((_length() / 3.4 + 8.0) / TICK):
 			_game.tick(TICK)
-			if not _game.chick.leap.is_airborne():
-				assert_float(_gap()).is_greater(TOUCH - 0.02)
+			if _level.nest_shown:
+				break
+			assert_float(_gap()).is_greater(TOUCH - 0.02)
 		assert_bool(_level.nest_shown).is_true()
-		assert_array(_game.chick.things).contains([&"key"])
 
 
 ## Kdo zůstal vzadu nebo odbočil, na toho myška počká.
@@ -88,7 +89,7 @@ func test_the_mouse_waits_for_who_stayed_behind_or_turned_off() -> void:
 		_game.chick.position = at
 		GameFixture.run(_game, 3.0)
 		assert_bool(_level.guide.is_waiting()).override_failure_message(str(at)).is_true()
-		assert_str(String(_level.mouse.icon())).is_equal("alert")
+		assert_str(String(_level.mouse.icon())).is_empty()
 
 
 ## Ať kuřátko stojí na cestě kdekoli, i v nejužším místě, myška ho obejde a běží dál.

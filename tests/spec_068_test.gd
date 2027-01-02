@@ -156,6 +156,35 @@ func test_button_does_not_flicker_at_the_edge_of_the_grass() -> void:
 	assert_array(offered).is_equal([false, false, true, true, true, true, false, false])
 
 
+## Ťuknutím na vodu kuřátko přijde z trávy až na břeh a může chytat. Kdo už rybu nese, hrabe dál.
+func test_tap_on_the_water_leads_to_the_fish_and_else_to_digging() -> void:
+	# Mapa, co je na ní navíc, a co má břeh nabídnout.
+	for shore: String in [
+		"meadow,,dunk",
+		"wolf_forest,,dunk",
+		"wolf_forest,fish,dig_grass",
+	]:
+		var parts := shore.split(",")
+		_open(StringName(parts[0]))
+		_game.meadow.water.cups = WaterQuest.NEEDED
+		if not parts[1].is_empty():
+			_chick().things.append(StringName(parts[1]))
+		var is_water := func(goal: TapGoal) -> bool: return goal.what == &"water"
+		var water: TapGoal = _game.tap_things.filter(is_water)[0]
+		var away := Vector2(-5, 0) if parts[0] == "meadow" else Vector2(0, -5)
+		_put(_game.level.nearest_shore(water.place + away))
+		_step(0.5)
+		assert_str(String(_game.nearby)).is_equal("dig_grass")
+		water.settle()
+		assert_bool(_game.go(water)).is_true()
+		_step(4.0)
+		(
+			assert_str(String(_game.nearby))
+			. override_failure_message(shore + " " + _game.nearby)
+			. is_equal(parts[2])
+		)
+
+
 ## Ani kdo se pořád vrací k nejstaršímu místu, nemá rozhrabanou celou louku.
 func test_only_a_few_places_stay_dug() -> void:
 	var dug := DugGround.new(RandomNumberGenerator.new())

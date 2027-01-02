@@ -212,10 +212,12 @@ static func random_walk(game: Game) -> String:
 	return ""
 
 
-## Stojí druhé kuřátko tam, kde smí? Ve vzduchu smí být i nad vodou, v překážce nikdy.
+## Stojí druhé kuřátko tam, kde smí? Ve vzduchu smí být i nad vodou a s hráčem se v rybníku brodí,
+## v překážce ani v proudu nestojí nikdy.
 static func is_friend_well_placed(game: Game) -> bool:
 	var friend := game.friend.chick
 	var flies := friend.leap.is_airborne() or game.level.song.holds(friend.position)
+	flies = flies or (game.friend._wades and not game.map.has_current)
 	var walls := game.level.obstacles()
 	return Walkable.new(game.map).is_free(friend.position, 0.38, walls, flies)
 

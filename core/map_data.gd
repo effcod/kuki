@@ -177,7 +177,7 @@ func grass_room(point: Vector2) -> float:
 	for circle: Vector3 in soils + home_ramp + home_floor:
 		room = minf(room, _gap(point, Vector2(circle.x, circle.y), circle.z))
 	for gate in gates:
-		room = minf(room, _gap(point, gate.place, gate.reach))
+		room = minf(room, gate.distance(point) - Tuning.DUG_RADIUS)
 	return room
 
 

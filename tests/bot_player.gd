@@ -87,10 +87,17 @@ func _can_dig() -> bool:
 	return game.nearby == ChickActions.GRASS
 
 
-## Zmáčkne tlačítko: act, dig, jump, pet nebo whistle.
+## Je na malém tlačítku ryba?
+func _can_dunk() -> bool:
+	return game.nearby == HeadDunk.KIND
+
+
+## Zmáčkne tlačítko: act, dig, dunk, jump, pet nebo whistle.
 func press(button: StringName) -> void:
 	if button == &"dig":
 		game.act(ChickActions.GRASS)
+	elif button == &"dunk":
+		game.act(HeadDunk.KIND)
 	else:
 		game.call(button)
 

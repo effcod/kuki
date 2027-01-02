@@ -53,7 +53,7 @@ func room(level: Level, at: Vector2) -> float:
 	for thing in level.obstacles():
 		left = minf(left, at.distance_to(thing.position) - thing.radius - Tuning.DUG_RADIUS)
 	for place in level.map.places:
-		if place == WebLevel.BED or place.begins_with(Bear.BURROW):
+		if place in [WebLevel.BED, ForestLevel.BED] or place.begins_with(Bear.BURROW):
 			left = minf(left, at.distance_to(level.map.places[place]) - Night.BED_REACH)
 	var spot := near(at)
 	if spot == null or spot.is_empty:

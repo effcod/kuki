@@ -151,4 +151,4 @@ func test_every_gate_of_every_map_leads_somewhere_safe() -> void:
 			var walkable := Walkable.new(there.map)
 			assert_bool(walkable.is_free(gate.arrives_at, 0.4, there.obstacles())).is_true()
 			for back in there.map.gates:
-				assert_float(gate.arrives_at.distance_to(back.place)).is_greater(back.reach + 0.3)
+				assert_float(back.distance(gate.arrives_at)).is_greater(0.5)

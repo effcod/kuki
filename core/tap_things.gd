@@ -131,9 +131,9 @@ func _everywhere() -> void:
 			_flat(&"pad", pad, MapData.PAD_RADIUS, func(goal: TapGoal) -> void: _hop(goal))
 	for gate in map.gates:
 		if _level.is_gate_open(gate):
-			# Ťuká se i na cestu za okrajem mapy.
-			var beyond := gate.place + Vector2(signf(gate.place.x), 0.0)
-			_flat(&"gate", beyond, gate.reach + 1.0).goes_to(gate.place)
+			# Ťuká se i na cestu za okrajem mapy, v celé její šířce.
+			var middle := Vector2(0.0, (Tuning.GATE_DOWN - Tuning.GATE_UP) / 2.0)
+			_flat(&"gate", gate.place + gate.out() + middle, gate.reach + 1.0).goes_to(gate.place)
 		elif gate.is_overgrown:
 			var size := Vector2(1.6, 1.7)
 			var grass := _use(&"grass", gate.place, size, [&"cut"], gate.reach, Level.CUT_REACH)
@@ -214,9 +214,14 @@ func _in_the_wolf_forest(level: ForestLevel) -> void:
 	bush.lifted = BUSH_DOWN
 	if level.is_branch_lying():
 		_use(&"branch", places[&"branch"], Vector2(0.7, 0.7), offers, 0.0, 0.9)
-	var branches: Array[StringName] = [FriendRescue.OFFER]
-	var near := FriendRescue.REACH - _chick.data.radius
-	_use(&"thicket", places[&"thicket"], Vector2(2.8, 2.8), branches, 0.0, near)
+	var thicket := places[ForestLevel.BED]
+	if level.rescue.is_done():
+		var front := level.nearest_shore(thicket + ForestLevel.BEFORE_BED)
+		_bed(ForestLevel.BED, front, Vector2(2.8, 2.8))
+	else:
+		var branches: Array[StringName] = [FriendRescue.OFFER]
+		var near := FriendRescue.REACH - _chick.data.radius
+		_use(ForestLevel.BED, thicket, Vector2(2.8, 2.8), branches, 0.0, near)
 	if not level.is_trap_open():
 		var who := level.wolf.character
 		# Rybu mu jde hodit zdálky, klíčem se odemyká zblízka.

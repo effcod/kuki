@@ -13,8 +13,6 @@ const PRIORITY := 16
 const SECONDS := 5.0
 ## Jak dlouho vedou stopy po zemi.
 const LASTS := 6.5
-## Kdo má jít za myškou, toho přestane vést k místu, odkud už utekla takhle daleko.
-const RAN_AWAY := 1.2
 ## Veverku je vidět a slyšet přes celou louku.
 const KNOWN_TO := 60.0
 ## Stav příběhu stačí číst občas.
@@ -45,8 +43,6 @@ var _mark: String = ""
 var _seen: Dictionary[String, bool] = {}
 var _next: NextStep
 var _was_walking: bool = false
-## Kam rada poslala.
-var _goal: Vector2
 ## Radu přerušilo nebezpečí. Až bude klid, přijde hned ještě jednou, víckrát ne.
 var _comes_back: bool = false
 var _is_second: bool = false
@@ -98,7 +94,7 @@ func tick(delta: float, level: Level, is_bedtime: bool, context: Callable) -> Ar
 	if _next.kind == &"song" and level.song.is_singing():
 		return []
 	_start_over()
-	# Mezi dvěma pohledy se mohlo ledacos pohnout, třeba myška.
+	# Mezi dvěma pohledy se mohlo ledacos pohnout, třeba vlk.
 	var came_back := _comes_back
 	_look(level)
 	if _next == null or came_back != _comes_back:
@@ -164,9 +160,8 @@ func _look(level: Level) -> void:
 	elif step and step.kind == NextStep.FOOD:
 		step = step if _is_hungry() else null
 	elif step and step.kind != NextStep.BED:
-		var ran_away := step.kind == &"mouse" and _next.place.distance_to(_goal) > RAN_AWAY
 		# Vlk přiběhl: pořád jde o úl, ale píšťalka už potřeba není.
-		step = _next if step.kind == _next.kind and not ran_away else null
+		step = _next if step.kind == _next.kind else null
 
 
 ## Medvěd se vrtí nebo pavouk běží: teď se má stát nebo utíkat, ne jít po stopách.
@@ -186,7 +181,6 @@ func _show(level: Level, offered: StringName, is_bedtime: bool) -> WorldEvent:
 	var is_story := step == null
 	if is_story:
 		step = _next
-	_goal = step.place
 	age = 0.0
 	_is_second = _comes_back
 	_comes_back = false

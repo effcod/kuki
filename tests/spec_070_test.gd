@@ -86,47 +86,26 @@ func _goes_clean(from: Vector2, target: Vector2, flies: bool) -> bool:
 	return true
 
 
-## Myška dovedla kuřátko k hnízdu a dala mu klíč. Stačí chvíli stát a je den, nebo noc.
-func test_the_moon_comes_right_after_the_key_by_day_and_by_night() -> void:
+## Myška dovedla kuřátko k hnízdu. Stačí chvíli stát a je den, nebo noc.
+func test_the_moon_comes_right_after_the_nest_by_day_and_by_night() -> void:
 	for time: float in [0.3, 0.8]:
 		_open()
 		_game.clock.time = time
 		_game.chick.energy.value = 1.0
 		for _i in ceili(90.0 / TICK):
-			if _level.key_given:
+			if _level.nest_shown:
 				break
-			var aim := _bed + Vector2(0, 0.6) if _level.nest_shown else _level.mouse.position
-			_game.chick.position = aim if _level.nest_shown else aim + Vector2(0, 1.2)
+			_game.chick.position = _level.mouse.position + Vector2(0, 1.2)
 			_game.tick(TICK)
-			if time < 0.5:
-				assert_str(String(_game.main_action)).is_not_equal("sleep")
-		assert_bool(_level.key_given).is_true()
+			assert_str(String(_game.main_action)).is_not_equal("sleep")
+		assert_bool(_level.nest_shown).is_true()
+		_game.chick.position = _bed + Vector2(0, 0.6)
 		GameFixture.run(_game, Night.AFTER_JUMP + 1.0)
 		assert_str(String(_game.main_action)).is_equal("sleep")
 		_game.act()
 		GameFixture.run(_game, Game.SLEEP_SECONDS + 0.2)
 		assert_bool(_game.is_sleeping()).is_false()
 		assert_int(_game.clock.day).is_equal(2)
-
-
-## Kdo hru načetl v hnízdě dřív, než klíč dostal, taky nemusí nejdřív ven.
-func test_who_loads_the_game_in_the_nest_sleeps_after_the_key() -> void:
-	_open()
-	_level.nest_shown = true
-	_game._save()
-	_game = GameFixture.load_game()
-	_level = _game.level as WebLevel
-	_game.clock.day_seconds = 100000.0
-	assert_bool(_level.nest_shown and not _level.key_given).is_true()
-	assert_vector(_game.chick.position).is_equal_approx(_bed, Vector2(0.1, 0.1))
-	for _i in ceili(30.0 / TICK):
-		if _level.key_given:
-			break
-		_game.tick(TICK)
-		assert_str(String(_game.main_action)).is_not_equal("sleep")
-	assert_bool(_level.key_given).is_true()
-	GameFixture.run(_game, Night.AFTER_JUMP + 1.0)
-	assert_str(String(_game.main_action)).is_equal("sleep")
 
 
 func test_nobody_gets_in_through_the_walls_but_the_front_is_open() -> void:

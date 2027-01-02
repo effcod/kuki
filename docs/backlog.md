@@ -127,7 +127,6 @@ Nic z toho nebrání hraní ani dohrání. Našly je kontroly 1. 1. 2027.
 | Rychlé svítání | Kdo usne už za šera, tomu se rozední asi za 0,4 vteřiny. |
 | Denní čas se neukládá | Po každém spuštění hry je ráno téhož dne. Kdo hraje méně než 7 minut, noc nikdy neuvidí. Bylo to tak i dřív. |
 | Pípnutí po příchodu domů | Hned po příchodu s druhým kuřátkem odpoví jen vlk, kuřátko se zrovna raduje. Jindy odpovídá. |
-| Osvobození myšky | Samo se neukládá (chybí v `milestones` v `core/web_level.gd`). Kdo hru zavře dřív, než mu myška dá klíč, stříhá pavučinu znovu. Bylo to tak i v 0.2.0. |
 
 **Zvuky, které nikdo neposlouchal**
 
@@ -174,15 +173,13 @@ Nic z toho nebrání hraní ani dohrání. Našly je kontroly 1. 1. 2027.
 | Pírko u tlačítka skoku | Od leknínů je pírko nejdřív vidět těsně nad tlačítkem skoku. |
 | Pírko přes žábu | Na displeji 20 : 9 letí pírko při sebrání přes žábu a srdíčka jsou přes ni hůř vidět. |
 | Kytky v díře | Ve vlčím lese rostou uprostřed díry u cesty žluté kytky. |
-| Pomalé mačkání po klíči | Kdo po klíči mačká velké tlačítko jednou za 2 až 3 vteřiny, prospí den. Na tlačítku přitom už svítí měsíc. |
-| Klíč od myšky z dálky | Kdo po načtení hry stojí v domečku u levé stěny, přes 2,6 m od myšky, klíč nedostane, dokud se nepohne (6 ze 120 pokusů). Bylo to tak i dřív. |
+| Pomalé mačkání u hnízda | Kdo u odhrnutého hnízda mačká velké tlačítko jednou za 2 až 3 vteřiny, prospí den. Na tlačítku přitom už svítí měsíc. |
 | Vypnutí těsně po činu | Kdo hru zavře hned po přestřižení pavučiny nebo odhrabání listí, udělá ten krok znovu. Bylo to tak i dřív. |
 
 **Kód a testy**
 
 | Co | Poznámka |
 |---|---|
-| Rada u hnízda po klíči | Nemá vlastní test, ten zmizel s pravidlem 5 metrů. |
 | Zadní stěna domečku | Místo `BEHIND` (0; −4,2) ve `spec_070_test.gd` leží ve vysoké trávě, zadní stěna se tak nezkouší. Hra je v pořádku, volno je na (±2,7; −3,6). |
 | Komentář u `_is_hopping()` | V `core/chick_actions.gd` nad ní zůstal komentář o chycení broučka, který patří k `_beetle_here()`. |
 
@@ -216,6 +213,19 @@ Nic z toho nebrání hraní ani dohrání. Zapsali je autoři a kontrola 2. 1. 2
 | Ikona otazníku | `assets/ui/question.svg` je psaná ručně. Ostatní ikony vyrábí `tools/make_icons.py`, patří tam taky. |
 | Smrky by se mohly znovu zavřít | Jen podezření z kódu: kdyby přivítání s druhým kuřátkem skončilo až po otevření cesty náhradním čekáním 10 s, smrky by se na chvíli zavřely (`_plan_way()` v `core/friend_rescue.gd`). Ve hře přišlo vždy do 1 s. |
 | Víc než tři větve v roští | Jen podezření z kódu: obrázky větví jsou tři. S `Tuning.FRIEND_BRANCHES` nad 3 by první odtažené nebylo vidět odlétat. |
+
+## Drobnosti z verze 0.3.4
+
+Nic z toho nebrání hraní ani dohrání. Našly je závěrečná kontrola a autoři 2. 1. 2027.
+
+| Co | Poznámka |
+|---|---|
+| Druhé kuřátko u kraje rybníka | Když hráč stojí ve vodě těsně u kraje, druhé může zůstat na břehu 1,9 m od něj (1 z 18 vstupů). |
+| Žížalky u kmenů naráz | Jen podezření, neověřeno: na třech mapách vykoukly ve stejných časech. |
+| Srp po krmení bez prutu | Kdo vlka nakrmí rybou chycenou hlavou a prut nepoužil, tomu srp zůstane napořád, i v levelu 4. |
+| Hlavičky v noci | Uprostřed noci kryje hlavičky ve všech postelích tmavý závěs s měsícem (`ui/hud.gd`). V roští a v úkrytech by mohly být vidět celou noc. |
+| Zvuky rybaření hlavou | Potopení hlavy a snědená ryba mají dosavadní nahrávky, ve hře je nikdo neposlouchal. |
+| Cesty z počítače ve veřejném repu | Jsou v [prompts/level-4.md](prompts/level-4.md), nahradit obecnými, nebo soubor smazat. |
 
 ## Do verze 1.0
 

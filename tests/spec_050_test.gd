@@ -35,7 +35,10 @@ const USED: Array[Array] = [
 
 ## Kde se spí jako doma.
 const BEDS: Array[Array] = [
-	[&"meadow", &"home"], [&"web_meadow", &"nest"], [&"bear_forest", &"burrow"]
+	[&"meadow", &"home"],
+	[&"web_meadow", &"nest"],
+	[&"wolf_forest", &"thicket"],
+	[&"bear_forest", &"burrow"]
 ]
 
 ## Za čím by kuřátko nebylo vidět.
@@ -276,6 +279,8 @@ func _open_by_bed(map: StringName, what: StringName) -> void:
 		(_game.level as WebLevel).nest_shown = true
 		(_game.level as WebLevel).key_given = true
 		(_game.level as WebLevel).web_cuts = WebLevel.WEB_CUTS
+	if map == &"wolf_forest":
+		_chick().deeds.append_array([&"trap_open", Friend.FREE] as Array[StringName])
 	if map == &"bear_forest":
 		(_game.level as BearLevel).bear.leave()
 	var bed := _thing(what).seen_at()
@@ -291,7 +296,7 @@ func _tap_bed(what: StringName, beside: Vector2 = Vector2.ZERO) -> void:
 			bed = _game.map.nest() + TapThings.NEST_AT_HOME.get_center()
 		&"nest":
 			bed = _game.level.nest
-		&"burrow":
+		&"burrow", &"thicket":
 			bed = _thing(what, _chick().position).seen_at()
 	var best: TapGoal = null
 	for goal in _game.tap_things:

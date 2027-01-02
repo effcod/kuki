@@ -1,27 +1,22 @@
 extends MainButtonSuite
-## Klíč od myšky dostane kuřátko přímo u hnízda. Dokud tam kvůli němu stojí, nesmí omylem prospat
-## den (docs/specs/042-main-button.md). Každé kuřátko hraje jinou náročnost.
+## Myška kuřátku ukáže hnízdo. Kdo u ní jen poskakuje, nesmí v něm omylem prospat den
+## (docs/specs/042-main-button.md). Každé kuřátko hraje jinou náročnost.
 
 
-## Dojde s myškou k hnízdu a stojí tam, dokud nedostane klíč. Vrátí, co přitom bylo na tlačítku.
-func _get_the_key(id: StringName, from_bed: Vector2) -> Array[StringName]:
+## Dojde s myškou ke hnízdu a zůstane na místě from_bed od něj.
+func _find_the_nest(id: StringName, from_bed: Vector2) -> void:
 	_open(&"web_meadow", id)
 	var level := _web()
 	level.web_cuts = WebLevel.WEB_CUTS
 	level.mouse.wish = &""
-	var shown: Array[StringName] = []
 	for _i in ceili(90.0 / TICK):
-		if level.key_given:
-			return shown
 		if level.nest_shown:
 			_put(_bed() + from_bed)
-		else:
-			_put(level.mouse.position + Vector2(0, 1.2))
+			_step()
+			return
+		_put(level.mouse.position + Vector2(0, 1.2))
 		_step()
-		if level.nest_shown and not shown.has(_controls()._shown_main):
-			shown.append(_controls()._shown_main)
-	fail("Myška klíč nedala.")
-	return shown
+	fail("Myška hnízdo neukázala.")
 
 
 func _web() -> WebLevel:
@@ -38,11 +33,11 @@ func _check(icon: String, seconds: float) -> void:
 		assert_str(String(_controls()._shown_main)).is_equal(icon)
 
 
-## Kdo u myšky poskakuje a tluče do tlačítka i ve chvíli, kdy klíč dostane, ten den neprospí.
-func test_who_keeps_pressing_while_getting_the_key_only_jumps() -> void:
+## Kdo u myšky poskakuje a tluče do tlačítka i ve chvíli, kdy hnízdo ukáže, ten den neprospí.
+func test_who_keeps_pressing_by_the_new_nest_only_jumps() -> void:
 	for id in CHICKS:
 		for way: String in ["mezerník", "velké tlačítko", "E"]:
-			assert_array(_get_the_key(id, Vector2(0, 1.0))).is_equal([&"jump"])
+			_find_the_nest(id, Vector2(0, 1.0))
 			for _i in 12:
 				_press_main_by(way)
 				_step(0.6)
@@ -51,11 +46,11 @@ func test_who_keeps_pressing_while_getting_the_key_only_jumps() -> void:
 			assert_bool(_seen.has(&"jumped")).is_equal(way != "E")
 
 
-## Klíč dostane i ten, kdo stojí o kus dál a k hnízdu dojde až s ním. Odcházet nikdo nemusí (H715).
-func test_who_has_the_key_and_stands_still_may_sleep_by_day() -> void:
+## Spát jde hned po odhrnutí, stačí chvíli klidně stát. Odcházet nikdo nemusí (H715, H786).
+func test_who_stands_still_by_the_new_nest_may_sleep_by_day() -> void:
 	for id in CHICKS:
 		for from_bed: Vector2 in [Vector2(0, 1.0), Vector2(3.4, 0.6)]:
-			assert_array(_get_the_key(id, from_bed)).is_equal([&"jump"])
+			_find_the_nest(id, from_bed)
 			_step()
 			_put(_bed() + Vector2(0, 1.0))
 			_check("jump", Night.STANDS - 0.1)
@@ -65,53 +60,10 @@ func test_who_has_the_key_and_stands_still_may_sleep_by_day() -> void:
 			assert_bool(_game.is_sleeping()).is_true()
 
 
-## Uložená hra, ve které myška hnízdo už ukázala, ale klíč ještě nedala.
-func test_loaded_game_still_waits_for_the_key_by_the_nest() -> void:
-	for id in CHICKS:
-		var data: CharacterData = load("res://content/chicks/%s/chick.tres" % id)
-		GameFixture.forget_everything()
-		var file := SaveFile.new(GameFixture.save_path())
-		var saved := Game.new(data, file, GameFixture.difficulty_of(id))
-		saved.visit(&"web_meadow")
-		(saved.level as WebLevel).web_cuts = WebLevel.WEB_CUTS
-		(saved.level as WebLevel).nest_shown = true
-		saved._save()
-		_open(LOADED, id)
-		assert_bool(_web().nest_shown and not _web().key_given).is_true()
-		_put(_bed() + Vector2(0, 3.0))
-		_step()
-		_put(_bed() + Vector2(0, 1.0))
-		_check("jump", 2.0)
-		_game.clock.time = 0.70
-		_step(0.6)
-		assert_str(String(_controls()._shown_main)).is_equal("sleep")
-
-
-## Kdo odešel dřív, než klíč dostal, a vrací se pro něj, ten ho u hnízda nesmí prospat.
-func test_who_leaves_without_the_key_does_not_sleep_after_the_return() -> void:
-	for id in CHICKS:
-		_open(&"web_meadow", id)
-		_web().web_cuts = WebLevel.WEB_CUTS
-		_web().mouse.wish = &""
-		while not _web().nest_shown:
-			_put(_web().mouse.position + Vector2(0, 1.2))
-			_step()
-		assert_bool(_web().key_given).is_false()
-		_put(_bed() + Vector2(9, -4))
-		_step(1.0)
-		assert_bool(_web().key_given).is_false()
-		_put(_bed() + Vector2(0, 1.0))
-		var waited := 0.0
-		while not _web().key_given and waited < 6.0:
-			_check("jump", TICK)
-			waited += TICK
-		assert_bool(_web().key_given).is_true()
-
-
-## Kdo tu přespal hned po klíči, tomu ráno stačí z hnízda vyjít a vrátit se (H262).
+## Kdo tu hned přespal, tomu ráno stačí z hnízda vyjít a vrátit se (H262).
 func test_after_a_night_in_the_nest_it_is_enough_to_go_out() -> void:
 	for id in CHICKS:
-		_get_the_key(id, Vector2(0, 1.0))
+		_find_the_nest(id, Vector2(0, 1.0))
 		_step(3.0)
 		_game.clock.time = 0.70
 		_step(0.6)

@@ -5,6 +5,8 @@ extends Story
 
 const WIDTH := 6.4
 const LEAVES := 10
+## Kde v roští spí hráčovo a kde druhé kuřátko. Díra je větší než v křoví u medvěda.
+const INSIDE: Array[Vector3] = [Vector3(-0.28, -0.8, -0.3), Vector3(0.46, -0.72, -0.6)]
 const BUSH_WIDTH := 2.9
 const BRANCH_WIDTH := 1.35
 ## Z podzimního lístku udělá zelený.
@@ -28,6 +30,7 @@ const HOLE_REACHES := Vector3(0, 0, 0.9)
 
 var _level: ForestLevel
 var _thicket: Thicket
+var _bed := BushBed.new()
 var _bush: Sprite3D
 var _cut_bush: Sprite3D
 var _branch: Sprite3D
@@ -59,6 +62,10 @@ func _ready() -> void:
 	_open_trap = Picture.stand(self, "scenery/trap_open", _wolf.trap_at, OPEN_TRAP_WIDTH)
 
 
+func _exit_tree() -> void:
+	BushBed.let_out([chick, friend])
+
+
 func refresh(darkness: float, delta: float) -> void:
 	super(darkness, delta)
 	_bush.visible = not _level.is_bush_cut()
@@ -68,14 +75,14 @@ func refresh(darkness: float, delta: float) -> void:
 	_wolf.refresh(delta)
 	_open_trap.visible = _level.is_trap_open()
 	_thicket.refresh(_level.rescue.closed(), delta)
+	_sleep_in_thicket(delta)
 
 
 func react(event: WorldEvent) -> void:
 	super(event)
 	match event.kind:
 		&"thicket_rustled", &"friend_came_out":
-			_shake(_thicket)
-			_drop_leaves(_thicket.position + Vector3(0, 1.5, -0.6), 1.9, LEAVES)
+			_rustle_thicket()
 		&"friend_peeped", &"friend_peeped_near":
 			_shake(_thicket)
 		&"branch_pulled":
@@ -117,6 +124,21 @@ func _build_thicket() -> void:
 	Picture.shadow(self, WIDTH * 0.5, at + Vector2(0, -0.55))
 	_thicket = Thicket.new(at + Vector2(0, -0.15), WIDTH)
 	add_child(_thicket)
+
+
+func _rustle_thicket() -> void:
+	_shake(_thicket)
+	_drop_leaves(_thicket.position + Vector3(0, 1.5, -0.6), 1.9, LEAVES)
+
+
+func _sleep_in_thicket(delta: float) -> void:
+	if chick == null or chick.who == null:
+		return
+	var was_used := _bed.is_used
+	_bed.watch(chick.who, _level.sleeps_in_shelter, _level.rescue.is_showing_way())
+	if _bed.is_used != was_used:
+		_rustle_thicket()
+	BushBed.move_both(chick, friend, _thicket if _bed.is_used else null, INSIDE, delta)
 
 
 ## Odtažená větev odletí obloukem stranou, každá na druhou než ta před ní, a na zemi zmizí.

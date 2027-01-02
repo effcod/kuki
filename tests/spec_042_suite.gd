@@ -197,6 +197,10 @@ func _set_up(place: StringName) -> void:
 		&"thicket":
 			_chick().remember(&"trap_open")
 			_put(map.places[&"thicket"] + Vector2(0, 1.5))
+		&"empty_thicket":
+			_chick().remember(&"trap_open")
+			_chick().remember(Friend.FREE)
+			_put(map.places[&"thicket"] + Vector2(0, 0.7))
 		&"log", &"tried_log":
 			_chick().things = [&"whistle"]
 			if place != &"log":
@@ -205,7 +209,7 @@ func _set_up(place: StringName) -> void:
 		_:
 			fail("Místo „%s“ neumím připravit." % place)
 	# U hnízda se spánek nabídne, až když tam kuřátko chvíli stojí.
-	_step(0.6 if place in [&"nest", &"bed", &"shelter"] else TICK)
+	_step(0.6 if place in [&"nest", &"bed", &"shelter", &"empty_thicket"] else TICK)
 	# Kuřátko se smí nejdřív rozhlédnout, třeba po mámě v dutém stromě.
 	for _i in 200:
 		if not _chick().brain.is_holding() or place == &"float":

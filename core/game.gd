@@ -72,12 +72,15 @@ var can_peep: bool:
 		var is_story := hatching != null or finale != null
 		var is_awake := not is_story and not is_sleeping() and not is_defeated()
 		return is_awake and not chick.is_tapped() and level.allows_peep
-## Všechno, co se tady dá dělat, i hrabání v trávě. To má malé tlačítko nad velkým.
+## Všechno, co se tady dá dělat, i hrabání v trávě a chytání ryb hlavou. Ta mají malé tlačítko nad
+## velkým.
 var nearby: StringName:
 	get:
 		var is_busy := hatching or finale or is_defeated()
 		if not is_busy and _actions.may_dig_grass(level):
 			return ChickActions.GRASS
+		if not is_busy and _actions.may_dunk(level):
+			return HeadDunk.KIND
 		return context()
 ## Vzlétne kuřátko, když teď hráč stiskne skok?
 var will_fly: bool:
@@ -245,8 +248,8 @@ func _arrive() -> void:
 		act()
 
 
-## Udělá to, co nabízí místo. Když nenabízí nic, kuřátko hrabe v trávě, je-li tu nějaká. S only
-## udělá jedině to, a jen když se to nabízí, třeba hrabání v trávě.
+## Udělá to, co nabízí místo. Když nenabízí nic, kuřátko hrabe v trávě nebo chytá hlavou ryby.
+## S only udělá jedině to, a jen když se to nabízí, třeba hrabání v trávě.
 func act(only: StringName = &"") -> void:
 	_tap_walk.stop()
 	if not only.is_empty() and only != nearby:

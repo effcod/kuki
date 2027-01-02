@@ -1,12 +1,16 @@
 class_name Acorns
 extends Node3D
-## Oříšky spadlé pod veverčiným stromem. Kdo do nějakého vejde, odkopne ho kousek dál.
+## Žaludy spadlé pod veverčiným stromem a vlašské ořechy, které veverka hodila za vodu. Kdo do
+## nějakého vejde, odkopne ho kousek dál.
 ## Je to jen obraz: nic se tím nesbírá, úkoly o něm nevědí a neukládá se.
 
 const MOST := 6
-const WIDTH := 0.34
-## Střed oříšku leží nad zemí. Otáčí se kolem něj.
-const UP := 0.16
+const ACORN := "scenery/acorn"
+const WALNUT := "scenery/walnut"
+## Jak je který široký.
+const WIDTHS: Dictionary[String, float] = {ACORN: 0.34, WALNUT: 0.41}
+## Střed oříšku leží nad zemí, v podílu jeho šířky. Otáčí se kolem něj.
+const UP := 0.47
 ## Odkud ho kuřátko nohou trefí, jak daleko se odkutálí a za jak dlouho.
 const TOUCH := 0.5
 const ROLL := 1.4
@@ -33,12 +37,12 @@ func _init(level: Level) -> void:
 
 
 ## Oříšek přiletí obloukem z místa from a zůstane ležet.
-func throw(from: Vector3, to: Vector3, height: float) -> void:
-	var acorn := Picture.stand(self, "scenery/acorn", Vector2.ZERO, WIDTH)
+func throw(from: Vector3, to: Vector3, height: float, picture: String = ACORN) -> void:
+	var acorn := Picture.stand(self, picture, Vector2.ZERO, WIDTHS[picture])
 	acorn.centered = true
 	acorn.offset = Vector2.ZERO
 	acorn.rotation.z = _random.randf_range(-0.8, 0.8)
-	var up := Vector3(0, UP, 0)
+	var up := Vector3(0, WIDTHS[picture] * UP, 0)
 	var seconds := 0.55 if height < 1.0 else 1.1
 	Picture.fly(acorn, from + up, to + up, height, seconds)
 	_let_move(acorn, seconds)
@@ -86,11 +90,12 @@ func _roll(acorn: Sprite3D, from: Vector2, to: Vector2) -> void:
 	if far < STEP:
 		return
 	var turned := acorn.rotation.z
-	var spin := far / UP * (-1.0 if to.x >= from.x else 1.0)
+	var up := acorn.pixel_size * acorn.texture.get_width() * UP
+	var spin := far / up * (-1.0 if to.x >= from.x else 1.0)
 	var seconds := ROLL_SECONDS * maxf(0.4, far / ROLL)
 	var move := func(t: float) -> void:
 		var at := from.lerp(to, t)
-		acorn.position = Vector3(at.x, UP + 0.1 * absf(sin(t * TAU)) * (1.0 - t), at.y)
+		acorn.position = Vector3(at.x, up + 0.1 * absf(sin(t * TAU)) * (1.0 - t), at.y)
 		acorn.rotation.z = turned + spin * t
 	var tween := acorn.create_tween()
 	tween.tween_method(move, 0.0, 1.0, seconds).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)

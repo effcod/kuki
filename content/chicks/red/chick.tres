@@ -406,10 +406,27 @@ seconds = 1.2
 hold_seconds = 0.8
 icon = &"beetle"
 
+[sub_resource type="Resource" id="fish_eaten"]
+script = ExtResource("2")
+event = &"fish_eaten"
+intent = &"eat"
+priority = 40
+seconds = 1.7
+hold_seconds = 1.1
+icon = &"fish"
+
+[sub_resource type="Resource" id="fish_slipped"]
+script = ExtResource("2")
+event = &"fish_slipped"
+intent = &"shake_off"
+priority = 40
+seconds = 0.8
+hold_seconds = 0.0
+
 [resource]
 script = ExtResource("1")
 id = &"red"
 radius = 0.4
 walk_speed = 2.8
 heart = &"heart"
-reactions = Array[ExtResource("2")]([SubResource("r0"), SubResource("r1"), SubResource("r2"), SubResource("r3"), SubResource("r4"), SubResource("r5"), SubResource("r6"), SubResource("r7"), SubResource("r8"), SubResource("r9"), SubResource("r10"), SubResource("r11"), SubResource("r12"), SubResource("r13"), SubResource("r14"), SubResource("r15"), SubResource("r16"), SubResource("r17"), SubResource("r18"), SubResource("r19"), SubResource("r20"), SubResource("r21"), SubResource("r22"), SubResource("r23"), SubResource("r24"), SubResource("r25"), SubResource("r26"), SubResource("r27"), SubResource("r28"), SubResource("feather_sung"), SubResource("r29"), SubResource("r30"), SubResource("r31"), SubResource("r32"), SubResource("r33"), SubResource("r34"), SubResource("r35"), SubResource("r36"), SubResource("r40"), SubResource("green_feather"), SubResource("white_feather"), SubResource("r50"), SubResource("r51"), SubResource("r52"), SubResource("beetle")])
+reactions = Array[ExtResource("2")]([SubResource("r0"), SubResource("r1"), SubResource("r2"), SubResource("r3"), SubResource("r4"), SubResource("r5"), SubResource("r6"), SubResource("r7"), SubResource("r8"), SubResource("r9"), SubResource("r10"), SubResource("r11"), SubResource("r12"), SubResource("r13"), SubResource("r14"), SubResource("r15"), SubResource("r16"), SubResource("r17"), SubResource("r18"), SubResource("r19"), SubResource("r20"), SubResource("r21"), SubResource("r22"), SubResource("r23"), SubResource("r24"), SubResource("r25"), SubResource("r26"), SubResource("r27"), SubResource("r28"), SubResource("feather_sung"), SubResource("r29"), SubResource("r30"), SubResource("r31"), SubResource("r32"), SubResource("r33"), SubResource("r34"), SubResource("r35"), SubResource("r36"), SubResource("r40"), SubResource("green_feather"), SubResource("white_feather"), SubResource("r50"), SubResource("r51"), SubResource("r52"), SubResource("beetle"), SubResource("fish_eaten"), SubResource("fish_slipped")])

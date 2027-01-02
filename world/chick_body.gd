@@ -76,7 +76,7 @@ const WEEPS_AFTER: Array[float] = [0.95, 0.4]
 
 ## Jak hluboko stojí ve vodě v metrech. Nastavuje hlavní scéna.
 var depth: float = 0.0
-## Schovává se v křoví, jinak null. Nastavuje BurrowView.
+## Schovává se v křoví, jinak null. Nastavuje BushBed.
 var hiding: Hiding
 ## Jméno kuřátka z content/chicks/.
 var id: StringName
@@ -109,7 +109,8 @@ var _head: BoneAttachment3D
 var _ripple := Node3D.new()
 var _sunk: float = 0.0
 ## Natočení částí těla v radiánech, squash je svislé smáčknutí a lift nadskočení v metrech.
-## Ocásek se perkem zvedá a sklápí, wagem vrtí do stran.
+## Ocásek se perkem zvedá a sklápí, wagem vrtí do stran. Reach je o kolik metrů se celé natáhne
+## dopředu.
 var _pose: Dictionary[StringName, float] = {
 	&"nod": 0.0,
 	&"shake": 0.0,
@@ -119,7 +120,8 @@ var _pose: Dictionary[StringName, float] = {
 	&"wag": 0.0,
 	&"perk": 0.0,
 	&"squash": 1.0,
-	&"lift": 0.0
+	&"lift": 0.0,
+	&"reach": 0.0
 }
 
 
@@ -296,7 +298,8 @@ func _animate(blend: float) -> void:
 	_stick.visible = _carrying == &"stick" and in_wing != &"stick" and not _whistle.visible
 	_key.visible = _action == &"open"
 	var is_landing := _icon == &"fish" and _since < FISH_FLIES
-	_fish.visible = _things.has(&"fish") and _carrying.is_empty() and not is_landing
+	var has_fish := _things.has(&"fish") or (_action == &"eat" and _icon == &"fish")
+	_fish.visible = has_fish and _carrying.is_empty() and not is_landing
 	_fish.visible = _fish.visible and in_wing != &"fish" and not _whistle.visible
 	_turn(blend)
 	_sunk = lerpf(_sunk, depth, minf(1.0, blend * PLUNGE_SPEED / BLEND_SPEED))
@@ -308,7 +311,9 @@ func _animate(blend: float) -> void:
 	_model.scale = Vector3(wide, squash, wide) * SIZE
 	_model.position.y = FEET * SIZE * squash
 	_model.rotation = Vector3(_pose[&"lean"], _yaw, 0)
-	_tilted.position.y = Picture.LIFT + _height + _pose[&"lift"] - _sunk
+	var ahead := Vector3(sin(_yaw), 0, cos(_yaw)) * _pose[&"reach"]
+	ahead.y = Picture.LIFT + _height + _pose[&"lift"] - _sunk
+	_tilted.position = ahead
 	var peep := absf(sin(TAU * _reply_left / REPLY_SECONDS))
 	_bend(&"head", Vector3(_pose[&"nod"] - PEEPS_UP * peep - YAWNS_UP * yawn, _pose[&"shake"], 0))
 	var holder := -1 if in_wing.is_empty() else _hand
@@ -450,6 +455,19 @@ func _wanted_pose(t: float) -> Dictionary[StringName, float]:
 			pose = {&"nod": 0.25 + 0.3 * sin(t * 15.0), &"lean": 0.15, &"flap": 0.15}
 		&"drink":
 			pose = {&"lean": 0.55, &"nod": 0.45 + 0.1 * sin(t * 16.0), &"flap": 0.2}
+		HeadDunk.KIND:
+			# Nakloní se nad vodu, hlavu má pod ní a ocásek nahoře, na konci se narovná.
+			var down := smoothstep(0.0, 0.2, t) * (1.0 - smoothstep(0.75, 0.9, t))
+			pose = {
+				&"lean": 1.5 * down,
+				&"nod": (0.6 + 0.08 * sin(t * 22.0)) * down,
+				&"shake": 0.12 * sin(t * 14.0) * down,
+				&"flap": 0.45 * down,
+				&"wag": 0.35 * sin(t * 20.0),
+				&"perk": 0.5 * down,
+				&"lift": -0.5 * down,
+				&"reach": 0.5 * down
+			}
 		&"open":
 			pose = {&"lean": 0.5, &"nod": 0.3, &"shake": 0.3 * sin(t * 12.0), &"flap": 0.3}
 		&"take", &"give":

@@ -49,7 +49,7 @@ obejít. V těžší hře ale zavrčí i na cestě ([030](specs/030-difficulty.m
 | 1 | Hladový vlk | Vlk kňučí a nad hlavou má rybu. Kdo jde blíž bez ryby, na toho zavrčí. Kdo přijde až k němu, toho kousne: ubude srdíčko a kuřátko odskočí. |
 | 2 | Dřívko z keře | Kuřátko u keře použije srp a uřízne dřívko. Když už je i myška volná, srp se přitom zlomí. |
 | 3 | Prut | Kuřátko si ze dřívka hned vyrobí prut, přibude jako ikona. |
-| 4 | Ryba | U tůně kuřátko nahodí prut. Hráč klepne, když se splávek potopí, celkem třikrát. Postup ukazují tři rybky nad kuřátkem. Klepnutí jindy nic nepokazí. |
+| 4 | Ryba | U tůně kuřátko nahodí prut. Hráč klepne, když se splávek potopí, celkem třikrát. Postup ukazují tři rybky nad kuřátkem. Klepnutí jindy nic nepokazí. Od 0.3.4 jde ryba chytit i hlavou bez prutu (H790). |
 | 5 | Krmení | Kousek od vlka tlačítko nabídne hodit rybu. Vlk ji sní, uklidní se a už nekouše. |
 | 6 | Past | Kuřátko otevře past klíčem od myšky. Vlk vyskočí a má radost. |
 | 7 | Maja | Pípá v houští, drží ji tři větve. Kuřátko je odtáhne, Maja vyskočí, přivítají se a ona od té chvíle chodí s námi. Při příštím návratu domů se rozsvítí na rodinné fotografii (H305). |

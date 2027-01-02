@@ -8,12 +8,11 @@ mění [007](007-mouse-in-the-web.md).
 | Když | Pak |
 |---|---|
 | kuřátko vysvobodí myšku | srp mu zůstane, nezlomí se |
+| myška je volná | drží klíč a do 1,5 vteřiny ho kuřátku dá; vlevo nahoře je vidět srp i klíč (H785) |
 | myška běží ke hnízdu | nic nenese |
-| myška doběhne ke hnízdu | tráva se rozhrne, myška drží klíč a má ho i nad hlavou |
-| kuřátko přijde k myšce | dostane klíč, vlevo nahoře vidí srp i klíč |
 | hráč uloží a spustí hru znovu | srp i klíč zůstanou |
 | hráč načte starší hru, ve které má železo | místo železa má klíč a srp se mu vrátí |
-| hráč načte starší hru, kde je myška volná, ale železo ještě nedala | srp se mu vrátí a myška mu dá klíč |
+| hráč načte starší hru, kde je myška volná, ale železo ještě nedala | srp se mu vrátí a klíč má hned |
 | hraje se za Maju | všechno je stejné |
 
 ## Co tu ještě není

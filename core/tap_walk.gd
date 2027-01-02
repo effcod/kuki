@@ -237,9 +237,11 @@ func _finder(is_careful: bool) -> Pathfinder:
 func _other_gates(to: Vector2) -> Array[ObstacleData]:
 	var those: Array[ObstacleData] = []
 	for gate in _level.map.gates:
-		if to.distance_to(gate.place) > gate.reach:
-			var radius := gate.reach + SPARE - _chick.data.radius
-			those.append(ObstacleData.create(&"gate", gate.place, radius))
+		if not _level.is_gate_open(gate) or gate.has(to):
+			continue
+		for at in gate.circles(_level.map.half_size.x):
+			var radius := GateData.COVER + SPARE - _chick.data.radius
+			those.append(ObstacleData.create(&"gate", at, radius))
 	return those
 
 

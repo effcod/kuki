@@ -7,7 +7,7 @@ Stav: **zadáno zadavatelem** pro 0.3.2 (H751, H752), podrobnosti navrhla AI (H7
 | Když | Pak |
 |---|---|
 | kuřátko poprvé nalije vodu | korýtko je plné, žízeň zmizí a příběh pokračuje |
-| po každém nalití | veverka se zaraduje a hodí žalud, který dopadne metr od kuřátka a dá se kutálet; z plného korýtka se napije |
+| po každém nalití | veverka se zaraduje a hodí vlašský ořech (H784), který dopadne metr od kuřátka a dá se kutálet; z plného korýtka se napije |
 | přijde každé další ráno | hladina je nižší |
 | přijde 2. nebo 3. ráno od nalití | korýtko je prázdné, veverka má nad sebou žízeň a volá jako na začátku |
 | veverka ještě chce dřívko nebo otevřít pařez | příběh má přednost, trocha vody v korýtku zůstane; o další si řekne ráno potom, co má kuřátko srp |
@@ -22,12 +22,12 @@ Stav: **zadáno zadavatelem** pro 0.3.2 (H751, H752), podrobnosti navrhla AI (H7
 |---|---|
 | zobáčků na plné korýtko | 1 (`Tuning.WATER_CUPS`, 1 až 10) |
 | které ráno po nalití má zase žízeň | 2. nebo 3., náhodně (`Tuning.THIRSTY_AFTER_DAYS`) |
-| žalud letí za | 0,9 s po nalití |
+| ořech letí za | 0,9 s po nalití |
 
 ## Uložené hry
 
-Ze starší hry, kde byla nanesená aspoň jedna voda, je první voda hotová a korýtko plné, o další si veverka řekne za 2 až 3 dny. Den další žádosti se uloží hned s nalitím. Žalud se neukládá.
+Ze starší hry, kde byla nanesená aspoň jedna voda, je první voda hotová a korýtko plné, o další si veverka řekne za 2 až 3 dny. Den další žádosti se uloží hned s nalitím. Ořech se neukládá.
 
 ## Co se nedělá
 
-- Počítadlo žaludů, jídlo nebo odměna ze žaludu, nic zlého, když kuřátko vodu nepřinese.
+- Počítadlo ořechů, jídlo nebo odměna z ořechu, nic zlého, když kuřátko vodu nepřinese.

@@ -330,7 +330,7 @@ chick.energy.spend(chick.rules.push_energy)
 
 ## Ukládání
 
-- Ukládá se po líhnutí, při každém příchodu do levelu přechodem, po spánku v domečku, v hnízdě nebo v úkrytu, po ztrátě všech srdíček,
+- Ukládá se po líhnutí, při každém příchodu do levelu přechodem, po spánku v domečku, v hnízdě, v úkrytu nebo v roští, po ztrátě všech srdíček,
   po závěru a po milníku příběhu. Milníky jsou události v `Level.milestones`, nový tam stačí připsat (H343, H382, H385, H386).
   Kameny, duhové žížalky pod nimi a bílé pírko v nich jsou na každé mapě, level přidává svoje přes `append_array()`.
   Předání píšťalky ukládá `Game` na každé mapě. Místo ani denní doba se neukládají, po načtení je ráno a kuřátko stojí
@@ -495,7 +495,7 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
   Stěny jsou kruhy `WebLevel.NEST_WALLS` podle obrázku ([070](specs/070-grass-house-and-morning.md)). Vepředu kolem nich vede cesta myšky:
   kdo je zvětší, ať pustí `mouse_guide_test.gd`, mezi stěnou a trávou musí myška obejít stojící kuřátko.
 - **Myška a pavouk:** ke hnízdu vede `core/mouse_guide.gd`, kuřátka cestou obchází přes `core/sidestep.gd`.
-  Po předání klíče žije podle `core/mouse_life.gd` (místa jsou v mapě, trasa `mouse`, na prvním spí). Žaludy, které sbírá,
+  Když je hnízdo odhrnuté, žije podle `core/mouse_life.gd` (místa jsou v mapě, trasa `mouse`, na prvním spí). Žaludy, které sbírá,
   má `core/mouse_acorns.gd` a kreslí je `world/fallen_acorns.gd`. Kde pod dubem kvůli nim nic neroste, ví `MouseAcorns.is_among()`. Na rozdíl od oříšků na louce o nich logika ví. Pavučinu opravuje `core/spider_repair.gd`.
   Pavouka v pelíšku, který polehává, ustupuje, nebo kouše a honí, řídí `core/spider_den.gd`.
   Listí v dutém kmeni je `core/leaf_pile.gd`.
@@ -525,18 +525,20 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
 - **Závěr** je seznam kroků v `core/finale.gd`, ukazuje ho `world/finale_view.gd`. Začne po skutku `mother_free`, skončí ráno u domečku.
   Mámu u domečku potom řídí `core/mother_home.gd`, pírko ve schránce a konec příběhu po něm `core/letter.gd`.
 - **Schování do křoví** je jen obraz (`world/hiding.gd`), v `core/` kuřátko stojí vedle. Jestli ho medvěd ztratil, rozhoduje `Bear`.
-  Stejně si do něj kuřátka vlezou spát ([052](specs/052-sleep-in-the-burrow.md)), jen je tam pošle `BearLevel.sleeps_in_shelter`.
+  Stejně si do něj kuřátka vlezou spát ([052](specs/052-sleep-in-the-burrow.md)), jen je tam pošle `BearLevel.sleeps_in_shelter`, do roští ve vlčím lese
+  `ForestLevel.sleeps_in_shelter`. Obraz spaní v křoví mají společný ve `world/bush_bed.gd`.
 - **Kde se dá spát**, říká `Level.nest`, INF znamená, že teď nikde. `Night` podle něj nabídne spánek a `Level.is_at_bed` pozná,
-  že kuřátko ráno ještě neodešlo. `Level.is_story_by_bed` ve dne spánek zdrží, dokud myška nedá klíč. `Level.can_sleep()` je něco jiného: kde se spí jako doma, i když kuřátko usne samo.
-  Rada do postele vede jen kuřátko, které je `Game.is_sleepy`. `Level.nest` nečte, `NextStep.bed()` zná jen domeček a hnízdo v levelu 2. Do úkrytu u medvěda proto nevede.
+  že kuřátko ráno ještě neodešlo. `Level.can_sleep()` je něco jiného: kde se spí jako doma, i když kuřátko usne samo.
+  Rada do postele vede jen kuřátko, které je `Game.is_sleepy`. `Level.nest` nečte, `NextStep.bed()` zná jen domeček a hnízdo v levelu 2. Do úkrytu u medvěda ani do roští ve vlčím lese proto nevede.
 - **Průchod do medvědího lesa** zavírají stromy z `GateData.trees`, zmizí po skutcích `wolf_free` a `friend_free`. Kdy přesně, říká `FriendRescue.is_way_open()`, po ukázání cesty.
 - **Píp** je `core/peeping.gd`: kdo smí odpovědět, říká `Level.replies`, kde se pípat nedá, `Level.allows_peep`. Mozky postav nemění.
 - **Zábava stojícího kuřátka** (`world/pastime.gd`), **lucerna** (`world/lantern.gd`) a **motýl** (`world/meadow_butterfly.gd`) jsou jen obraz.
   Kdy se kuřátko smí bavit, říká `Game.is_carefree()`.
 - **Chytání ryby** řídí `core/fishing.gd`, splávek a vlasec kreslí `world/fishing_view.gd`. Při něm platí klepnutí kamkoli (`Intent.is_tapped`).
+- **Chytání ryb hlavou** je v `core/head_dunk.gd`, obraz ve `world/dunk_view.gd`. Kdo na mapě rybu potřebuje víc než kuřátko, tomu ji nechá `Level.finish()`, v lese `ForestLevel` vlkovi.
 - **Druhé kuřátko** vězí v houští, pípání, větve a ukázání cesty řídí `core/friend_rescue.gd` ([080](specs/080-rescue.md)). Přidá se po skutku `friend_free` a pak chodí po stopě hráče (`core/friend.gd`, obraz `world/company.gd`).
   Co zrovna dělá, rozhoduje `friend.gd`. Kde smí stát a kde hráči překáží, ví `core/friend_place.gd`, stopu a cestu k hráči
-  má `core/friend_trail.gd`. Nad vodou smí zůstat, jen dokud je v ní hráč (`FriendPlace.is_player_in_water`, [051](specs/051-friend-over-water.md)).
+  má `core/friend_trail.gd`. Ve vodě a nad ní smí zůstat, jen dokud je v ní hráč (`FriendPlace.is_player_in_water`, [051](specs/051-friend-over-water.md)).
   Když ho vede příběh, patří to do souboru příběhu (jako `core/reunion.gd`), nakonec se zavolá `Friend.resume()`.
 
 ### Obraz a zvuk

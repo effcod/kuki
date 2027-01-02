@@ -78,12 +78,14 @@ func test_pads_with_gaps_lead_only_to_the_first_one() -> void:
 
 
 func test_chick_does_not_cross_to_another_map_on_the_way() -> void:
-	_open(&"web_meadow")
-	_game.chick.position = Vector2(-22.7, -1.3)
-	_go(Vector2(-22.7, 1.3))
-	var nearest := _arrive(Vector2(-23.3, 0))
-	assert_float(nearest).is_greater(0.8)
-	assert_float(_game.chick.position.distance_to(Vector2(-22.7, 1.3))).is_less(0.6)
+	_open(&"wolf_forest")
+	var here := _game.map
+	# Rovně by to bylo přes přechod, zabírá celou šířku cesty.
+	_game.chick.position = Vector2(-18.9, -2.0)
+	_go(Vector2(-18.9, 3.1))
+	_arrive()
+	assert_bool(_game.map == here).is_true()
+	assert_float(_game.chick.position.distance_to(Vector2(-18.9, 3.1))).is_less(0.6)
 
 
 func test_chick_walks_into_the_house_and_out_without_going_to_sleep() -> void:

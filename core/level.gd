@@ -18,8 +18,6 @@ var map: MapData
 var worms: Array[int] = []
 ## Na kypré půdě ještě něco leží. Není vidět a žížalky se z ní vyhrabat nedají.
 var is_soil_covered: bool = false
-## U postele se zrovna odehrává kus příběhu. Kdo tam kvůli němu stojí, nechce prospat den.
-var is_story_by_bed: bool = false
 ## Kolikrát už kuřátko seklo do trávy v zarostlém přechodu.
 var cuts: int = 0
 ## Lekníny a písnička, podle které se po nich skáče. Na mapě bez leknínů nedělá nic.
@@ -73,6 +71,9 @@ var replies: Array[WorldEvent]:
 ## Pípat jde kdykoli, jen ne při ději, který vede hra, při honičce, a dokud žába zpívá.
 var allows_peep: bool:
 	get = _allows_peep
+## Smí tu kuřátko chytat ryby hlavou? Kde je na to prut, tam ne.
+var allows_dunk: bool:
+	get = _allows_dunk
 ## Broučci se před dějem, který vede hra, a před honičkou schovají.
 var allows_beetles: bool:
 	get = _allows_beetles
@@ -213,9 +214,8 @@ func is_open() -> bool:
 ## Přechod, ke kterému kuřátko právě došlo, jinak null.
 func gate_here() -> GateData:
 	for gate in map.gates:
-		if _chick.position.distance_to(gate.place) <= gate.reach:
-			if is_gate_open(gate):
-				return gate
+		if gate.has(_chick.position) and is_gate_open(gate):
+			return gate
 	return null
 
 
@@ -281,6 +281,10 @@ func _replies() -> Array[WorldEvent]:
 
 func _allows_peep() -> bool:
 	return not is_leading and not is_alarmed and not song.is_on()
+
+
+func _allows_dunk() -> bool:
+	return true
 
 
 func _allows_beetles() -> bool:

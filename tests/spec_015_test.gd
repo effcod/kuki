@@ -118,10 +118,10 @@ func test_bush_cannot_be_cut_from_afar_or_without_the_sickle() -> void:
 
 func test_mouse_first_and_the_sickle_breaks_at_the_bush() -> void:
 	_free_mouse()
-	assert_array(_things()).contains_exactly([&"sickle"])
+	assert_array(_things()).contains_exactly([&"sickle", &"key"])
 	_go_to_bush()
 	_act(0.7)
-	assert_array(_things()).contains_exactly([&"rod"])
+	assert_array(_things()).contains_exactly([&"key", &"rod"])
 	assert_int(_seen.count(&"sickle_broke")).is_equal(1)
 
 
@@ -159,14 +159,13 @@ func test_broken_sickle_stays_broken_after_loading() -> void:
 	_make_rod()
 	_game._save()
 	_watch(GameFixture.load_game())
-	assert_array(_things()).contains_exactly([&"rod"])
+	assert_array(_things()).contains_exactly([&"key", &"rod"])
 	assert_bool(_forest().is_bush_cut()).is_true()
 	assert_bool(_forest().is_branch_lying()).is_false()
 
 
 func test_after_losing_all_hearts_a_new_branch_lies_by_the_bush() -> void:
 	_free_mouse()
-	_things().append(&"key")
 	_make_rod()
 	_cast()
 	_catch_fish()

@@ -157,7 +157,9 @@ func _close_and_open() -> void:
 	for name in _had:
 		if not after.has(name):
 			report("po načtení chybí uložené %s" % name)
-	if where() != map:
+	# Závěr po nalezení mámy se po načtení schválně pouští doma na louce, ať se zavřelo kdekoli.
+	var is_finale_at_home := game.finale != null and where() == Levels.FIRST
+	if where() != map and not is_finale_at_home:
 		report("po načtení je jiná mapa")
 	_unchecked.assign(_progress_on.keys())
 	_check_maps()

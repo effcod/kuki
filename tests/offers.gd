@@ -53,6 +53,7 @@ const PLACES: Array[Array] = [
 	[&"wolf_forest", &"hungry_wolf", &"fish"],
 	[&"wolf_forest", &"trap", &"key"],
 	[&"wolf_forest", &"thicket", &"stick"],
+	[&"wolf_forest", &"empty_thicket", &"sleep"],
 	[&"wolf_forest", &"rock", &"push"],
 	[&"wolf_forest", &"food_log", &"dig"],
 	[&"wolf_forest", &"beetle", &"beetle"],

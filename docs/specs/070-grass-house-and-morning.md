@@ -1,20 +1,18 @@
 # 070 Travnatý domeček a ráno
 
-Stav: **zadáno zadavatelem** pro 0.3.1 (H717, H718), podrobnosti navrhla AI a čekají na kontrolu (H715, H716, H719).
+Stav: **zadáno zadavatelem** pro 0.3.1 (H717, H718), podrobnosti navrhla AI a čekají na kontrolu (H715, H716, H786).
 
 **Účel:** když myška kuřátko k domečku přivede, jde se v něm rovnou vyspat. Domeček má stěny a noc v posteli nikomu nic nevezme.
 
 | Když | Pak |
 |---|---|
-| myška dá kuřátku klíč a kuřátko u místa na spaní chvíli klidně stojí | na velkém tlačítku je měsíc, ve dne i v noci; odcházet nikam nemusí |
+| myška odhrne hnízdo a kuřátko u místa na spaní chvíli klidně stojí | na velkém tlačítku je měsíc, ve dne i v noci; odcházet nikam nemusí |
 | kuřátko se u myšky prochází, poskakuje nebo hrabe | měsíc nepřijde, dokud se nezastaví |
-| myška hnízdo ukázala, ale klíč ještě nedala | ve dne se spánek nenabízí, od šera ano |
-| hra se načte v domečku před klíčem | po klíči přijde měsíc taky hned |
 | kuřátko v domečku přespalo | ráno kouká ven a spánek se nabídne, až když vyjde a vrátí se (H262) |
 | kuřátko jde nebo letí na domeček zboku nebo zezadu | stěna ho nepustí, sveze se podél ní |
 | jde nebo letí zepředu otvorem | dojde až k místu na spaní |
 | druhé kuřátko, vlk nebo myška jdou kolem | stěny obejdou |
-| kuřátko spí v posteli (domeček, travnatý domeček, úkryt v lese) a ten den jedlo | ráno má plnou energii |
+| kuřátko spí v posteli (domeček, travnatý domeček, úkryt nebo roští v lese) a ten den jedlo | ráno má plnou energii |
 | spí v posteli a nejedlo | ráno má tolik, s kolika usnulo, nejméně 30 % |
 | spí venku | jako dřív: 50 %, bez jídla nebo další noc za sebou 30 % |
 

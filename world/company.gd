@@ -53,7 +53,16 @@ func refresh(delta: float, meadow: Meadow) -> void:
 	if not friend.is_out():
 		place.y = lerpf(CROUCHED, PEEKING, friend.peeking())
 	_friend.may_play = may_play and friend.is_out() and friend.chick.icon().is_empty()
+	_friend.depth = _friend_depth()
 	_friend.refresh(friend.chick, delta, place)
+
+
+## Jak hluboko ve vodě druhé kuřátko stojí. Nad vodou letí a na leknínu ho voda nenamočí.
+func _friend_depth() -> float:
+	var chick := _game.friend.chick
+	if chick.leap.is_airborne() or _game.level.song.holds(chick.position):
+		return 0.0
+	return _game.map.water_depth(chick.position)
 
 
 func bubbles() -> Array[Bubble]:

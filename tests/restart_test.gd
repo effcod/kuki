@@ -12,7 +12,7 @@ const BY_POND := Vector2(-4.6, 5.4)
 const WOLF := Vector2(3.2, -1.5)
 
 ## Jak daleko je kuřátko s myškou a s vlkem.
-const MICE: Array[StringName] = [&"caught", &"half_cut", &"free", &"leading", &"key"]
+const MICE: Array[StringName] = [&"caught", &"half_cut", &"free", &"leading", &"nest"]
 const WOLVES: Array[StringName] = [&"unseen", &"seen", &"bush_cut", &"rod", &"fish", &"fed"]
 
 var _game: Game
@@ -73,8 +73,8 @@ func _come_so_far(mouse: StringName, wolf: StringName) -> void:
 	if web.is_mouse_free():
 		web.leaves.is_gone = true
 		chick.remember(&"leaves_cleared")
-	web.nest_shown = mouse in [&"leading", &"key"]
-	if mouse == &"key":
+	web.nest_shown = mouse == &"nest"
+	if mouse in [&"leading", &"nest"]:
 		web.key_given = true
 		web.repair.settle()
 		chick.things.append(&"key")
@@ -124,7 +124,9 @@ func _finish_both(message: String) -> void:
 	_act()
 	GameFixture.run(_game, 2.0)
 	assert_bool(woods.is_trap_open()).override_failure_message(message).is_true()
-	assert_array(_game.chick.things).not_contains([&"key", &"sickle"])
+	assert_array(_game.chick.things).not_contains([&"key"])
+	# Kdo prut nepotřeboval, tomu srp zůstane.
+	assert_bool(_game.chick.things.has(&"sickle")).is_not_equal(woods.is_bush_cut())
 
 
 func _catch_fish(woods: ForestLevel) -> void:
@@ -139,6 +141,33 @@ func _catch_fish(woods: ForestLevel) -> void:
 		_game.act()
 		_game.tick(TICK)
 	GameFixture.run(_game, 3.0)
+
+
+## Dojde ze břehu až k vodě a potopí hlavu, jednou naprázdno a jednou pro rybu.
+func _catch_with_the_head() -> void:
+	_game.chick.position = BY_POND
+	GameFixture.run(_game, 1.0, Vector2.DOWN)
+	for luck: float in [Tuning.DUNK_FISH_CHANCE, 0.0]:
+		assert_array(_game.chick.things).not_contains([&"fish"])
+		assert_str(String(_game.nearby)).is_equal("dunk")
+		_game._actions._dunk.luck = func() -> float: return luck
+		_act()
+		GameFixture.run(_game, 3.0)
+	assert_array(_game.chick.things).contains([&"sickle", &"fish"]).not_contains([&"rod"])
+	assert_str(String(_game.nearby)).is_empty()
+
+
+## Nakrmený vlk už rybu nechce, kuřátko ji sní samo.
+func _eat_with_the_head() -> void:
+	_game.chick.position = BY_POND
+	GameFixture.run(_game, 1.0, Vector2.DOWN)
+	_game._actions._dunk.luck = func() -> float: return 0.0
+	_game._night.has_eaten = false
+	_game.chick.energy.value = 0.2
+	_act()
+	assert_float(_game.chick.energy.value).is_greater(0.8)
+	assert_bool(_game._night.has_eaten).is_true()
+	assert_array(_game.chick.things).not_contains([&"fish"])
 
 
 ## Srp celý i zlomený, klíč v ruce, uříznutý keř, prut i ryba, poprvé i po návratu z levelu 3,
@@ -167,10 +196,41 @@ func test_second_level_can_be_finished_again_from_any_state() -> void:
 				_finish_both(message)
 
 
+## Rybu pro vlka chytil hlavou a prut nikdy neměl. S rybou hru načetl, nebo po ní přišel o srdíčka.
+## Keř pak po něm nic nechce a na klíč a past to nemá vliv (H790).
+func test_wolf_fed_without_a_rod_never_blocks_the_story() -> void:
+	for loses_with: StringName in [&"", &"fish", &"fed"]:
+		_start(JULI)
+		_game.visit(WOODS)
+		_catch_with_the_head()
+		if loses_with == &"fish":
+			_lose_all_hearts()
+			_catch_with_the_head()
+		_load(JULI)
+		assert_array(_game.chick.things).contains_exactly_in_any_order([&"sickle", &"fish"])
+		_game.chick.position = WOLF + Vector2.LEFT * 4.4
+		_act()
+		GameFixture.run(_game, 5.0)
+		assert_bool((_game.level as ForestLevel).is_wolf_fed()).is_true()
+		var seen: Array[StringName] = []
+		_game.happened.connect(func(event: WorldEvent) -> void: seen.append(event.kind))
+		for away: float in [2.0, 0.0]:
+			_game.chick.position = BY_BUSH + Vector2.DOWN * away
+			GameFixture.run(_game, 1.0)
+			assert_str(String(_game.context())).is_empty()
+		assert_array(seen).not_contains([&"bush_rustled"])
+		_eat_with_the_head()
+		if loses_with == &"fed":
+			_lose_all_hearts()
+			assert_bool((_game.level as ForestLevel).is_wolf_fed()).is_false()
+		_game.visit(WEB)
+		_finish_both("srdíčka ztratí s: %s" % loses_with)
+
+
 ## Klíčem už otevřel past. Myška je volná dál, jinak by přišel o klíč, který už nepotřebuje.
 func test_second_level_stays_done_when_the_trap_is_open() -> void:
 	_start(JULI)
-	_come_so_far(&"key", &"fed")
+	_come_so_far(&"nest", &"fed")
 	_game.chick.things.erase(&"key")
 	for deed: StringName in [&"trap_open", &"wolf_free"]:
 		_game.chick.remember(deed)
@@ -193,7 +253,7 @@ func test_second_level_stays_done_when_the_trap_is_open() -> void:
 func test_only_the_lost_level_starts_again() -> void:
 	for id in CHICKS:
 		_start(id)
-		_come_so_far(&"key", &"unseen")
+		_come_so_far(&"nest", &"unseen")
 		var web := _game.level
 		_game.visit(WOODS)
 		var woods := _game.level

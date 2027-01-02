@@ -105,10 +105,16 @@ func _can_dig() -> bool:
 	return controls()._small == Controls.DIG and controls()._small_size >= 1.0
 
 
+func _can_dunk() -> bool:
+	return controls()._small == Controls.DUNK and controls()._small_size >= 1.0
+
+
 func press(button: StringName) -> void:
 	match button:
 		&"dig":
-			_press_small()
+			_press_small(ChickActions.GRASS)
+		&"dunk":
+			_press_small(HeadDunk.KIND)
 		&"act", &"jump":
 			_press_what(button)
 		&"pet":
@@ -161,9 +167,9 @@ func _press_main() -> void:
 		_touch(controls().main_center(), false, 1)
 
 
-## Hrabání v trávě má malé tlačítko a klávesu E.
-func _press_small() -> void:
-	pressed[ChickActions.GRASS] = pressed.get(ChickActions.GRASS, 0) + 1
+## Hrabání v trávě a chytání hlavou mají malé tlačítko a klávesu E.
+func _press_small(what: StringName) -> void:
+	pressed[what] = pressed.get(what, 0) + 1
 	if plays == Plays.KEYS:
 		_key(KEY_E, true)
 		_key(KEY_E, false)

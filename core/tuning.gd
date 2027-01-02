@@ -37,12 +37,16 @@ const FLIGHT_ENERGY := 0.01
 const JUMP_ENERGY := 0.0033
 ## Kolik energie stojí jedno hrábnutí.
 const DIG_ENERGY := 0.0067
+## Kolik energie stojí jedno potopení hlavy. 0 až 0.05.
+const DUNK_ENERGY := 0.0067
 ## Kolik energie stojí strčení do kamene v lehčí hře. Těžší má push_energy v difficulties/hard/.
 const PUSH_ENERGY := 0.0133
 ## Kolik energie stojí jedno mávnutí za letu.
 const FLAP_ENERGY := 0.0
 ## Kolik energie dá obyčejná žížalka.
 const WORM_ENERGY := 0.66
+## Kolik energie dá ryba, kterou kuřátko chytí hlavou a sní. 0.1 až 1.
+const FISH_ENERGY := 0.66
 ## Kolikrát pomaleji chodí kuřátko, kterému energie úplně došla. Dokud nějakou má, nezpomaluje.
 const EMPTY_SPEED := 0.5
 ## Pod touhle energií se nad hlavou ukáže žížalka.
@@ -84,18 +88,22 @@ const NIGHT_FLIGHT_HEIGHT := 0.5
 ## Kolik bílých pírek je v celé hře. Každé dá jedno mávnutí.
 const WHITE_FEATHERS := 1
 
-# Jídlo u kmenů a pod kameny
+# Jídlo u kmenů, pod kameny a ve vodě
 
 ## Nejméně tolik kmenů nebo pařezů s jídlem má mít každá mapa. Místa sama jsou v content/maps/.
 const FOOD_LOGS_MIN := 1
 ## Za kolik vteřin po snědení je u kmene nová žížalka.
 const FOOD_REGROWS_AFTER := 90.0
+## Za kolik vteřin žížalka u kmene zase vykoukne, náhodně od do. 5 až 120, smí být stejná.
+const FOOD_WORM_PEEKS_EVERY := Vector2(25.0, 50.0)
 ## Šance, že žížalku u kmene najde první, druhé a třetí hrábnutí.
 const DIG_CHANCES: Array[float] = [0.0, 0.5, 1.0]
 ## Šance, že je žížalka u kmene nebo v trávě duhová.
 const RAINBOW_WORM_CHANCE := 0.1
 ## Šance, že se snědená duhová žížalka pod kamenem ráno zase objeví.
 const RAINBOW_RETURNS_CHANCE := 0.4
+## Šance, že kuřátko chytí rybu, když na břehu potopí hlavu. 0.1 až 1.
+const DUNK_FISH_CHANCE := 0.4
 
 # Hrabání v zelené trávě
 
@@ -189,6 +197,17 @@ const BEETLE_WEIGHTS: Dictionary[StringName, int] = {
 	&"dark": 2,
 	&"stag": 1,
 }
+
+# Přechody a myška
+
+## Jak široký je konec cesty, kterým se přechází na další mapu: kolik metrů nahoru od středu cesty.
+## 0.8 až 1.5, nakreslená cesta sahá 1.0 nahoru.
+const GATE_UP := 1.2
+## Kolik metrů dolů od středu cesty. 0.8 až 2.6, nakreslená cesta sahá 2.2 dolů.
+const GATE_DOWN := 2.4
+## Kolik vteřin myška cestou ke hnízdu čeká na kuřátko, které s ní nejde. Pak doběhne sama.
+## 0 až 60, 0 znamená, že nečeká nikdy.
+const MOUSE_WAITS := 6.0
 
 # Rodina a medvěd
 
