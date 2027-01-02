@@ -27,7 +27,7 @@ func _start(id: StringName, with_friend: bool) -> void:
 	_game.clock.day_seconds = 100000.0
 	_game.chick.deeds.assign([&"mouse_free", &"branch_cut"])
 	if with_friend:
-		_game.chick.deeds.append_array([&"trap_open", &"wolf_free"])
+		_game.chick.deeds.append_array([&"trap_open", Friend.FREE, &"wolf_free"])
 	_game.visit(&"web_meadow")
 	_level = _game.level as WebLevel
 	_level.web_cuts = WebLevel.WEB_CUTS

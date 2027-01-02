@@ -25,6 +25,7 @@ func _open(map: StringName, at: Vector2, chick: String = "red") -> void:
 	_game = GameFixture.open(load("res://content/chicks/%s/chick.tres" % chick) as CharacterData)
 	_game.clock.day_seconds = 100000.0
 	_game.chick.remember(&"trap_open")
+	_game.chick.remember(Friend.FREE)
 	_game.visit(map)
 	_game.chick.position = at
 	_friend = _game.friend.chick

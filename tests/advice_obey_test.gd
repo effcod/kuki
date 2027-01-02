@@ -27,7 +27,7 @@ func _open(chick: StringName, map: StringName = &"meadow") -> void:
 	GameFixture.go_out(_game)
 	if map == &"bear_forest":
 		BearLevel.prepare(_game.chick)
-		_game.chick.remember(BearLevel.FEATHER)
+		_game.chick.remember(FamilyFeather.FOUND)
 	elif map != &"meadow":
 		_game.chick.things.append(&"sickle")
 	if map != &"meadow":
@@ -79,7 +79,7 @@ func _try_from_everywhere(kind: StringName) -> void:
 				continue
 			tried += 1
 			chick.position = from
-			var step := NextStep.find(_game.level, chick, _game.wolf)
+			var step := NextStep.find(_game.level, chick)
 			assert_str(String(step.kind)).is_equal(String(kind))
 			var way := ways.find(chick, step.place, _game.level)
 			var last := way[-1].move_toward(way[-2], SHORT_OF)
@@ -170,7 +170,7 @@ func test_advice_cut_before_a_defeat_does_not_come_back() -> void:
 	_game.tick(TICK)
 	assert_object(_game.advice.step).is_null()
 	var before := _shown()
-	_game.chick.deeds.erase(BearLevel.FEATHER)
+	_game.chick.remember(FallenLog.TRIED)
 	GameFixture.run(_game, 1.0)
 	bear.settle()
 	GameFixture.run(_game, 10.0)
@@ -181,9 +181,9 @@ func _shown() -> int:
 	return _heard.filter(func(event: WorldEvent) -> bool: return event.kind == Advice.SHOWN).size()
 
 
-## Kdo zapíská u klády, kam ho rada poslala, a potom běží k úlu, kam ukáže vlk, úl shodí na první
-## zavolání a medvěd mu nic neudělá.
-func test_whistling_by_the_log_really_helps() -> void:
+## Kdo zkusil kládu a potom běží k úlu, kam ho poslala rada, úl shodí i bez vlka a medvěd mu nic
+## neudělá.
+func test_hive_falls_to_who_goes_there_from_the_log() -> void:
 	for chick in CHICKS:
 		for dice in 6:
 			_open(chick, &"bear_forest")
@@ -193,19 +193,13 @@ func test_whistling_by_the_log_really_helps() -> void:
 			_game.chick.position = _game.map.places[&"log"] + Vector2(-0.2, 1.05)
 			var hearts := _game.chick.hearts.value
 			_wait()
-			assert_str(String(_game.advice.step.kind)).is_equal("call")
-			assert_str(String(_game.advice.button(_game.context()))).is_equal("whistle")
-			assert_str(String(_game.main_action)).is_equal("whistle")
-			_game.whistle()
-			var target := Vector2.INF
+			assert_str(String(_game.advice.step.kind)).is_equal("hive")
+			var target := _game.advice.step.place
 			for _i in roundi(40.0 / TICK):
-				for event in _heard:
-					if event.kind == &"bear_held":
-						target = event.target
 				var way := Vector2.ZERO
-				if target.is_finite() and _game.chick.position.distance_to(target) > 1.0:
+				if _game.chick.position.distance_to(target) > 1.0:
 					way = _game.chick.position.direction_to(target)
-				elif target.is_finite() and not _game.chick.leap.is_airborne():
+				elif not _game.chick.leap.is_airborne():
 					_game.jump()
 				_game.tick(TICK, way)
 				if not level.hive.is_there():

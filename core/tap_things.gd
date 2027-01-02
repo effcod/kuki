@@ -214,7 +214,9 @@ func _in_the_wolf_forest(level: ForestLevel) -> void:
 	bush.lifted = BUSH_DOWN
 	if level.is_branch_lying():
 		_use(&"branch", places[&"branch"], Vector2(0.7, 0.7), offers, 0.0, 0.9)
-	_use(&"thicket", places[&"thicket"], Vector2(2.8, 2.8), [])
+	var branches: Array[StringName] = [FriendRescue.OFFER]
+	var near := FriendRescue.REACH - _chick.data.radius
+	_use(&"thicket", places[&"thicket"], Vector2(2.8, 2.8), branches, 0.0, near)
 	if not level.is_trap_open():
 		var who := level.wolf.character
 		# Rybu mu jde hodit zdálky, klíčem se odemyká zblízka.
@@ -230,14 +232,8 @@ func _in_the_bear_forest(level: BearLevel) -> void:
 	var places := level.map.places
 	_use(&"mother_tree", places[&"tree"], Vector2(2.6, 6.4), [])
 	if level.trunk.is_there():
-		var offers: Array[StringName] = [&"push", ChickActions.WHISTLE]
 		var radius := FallenLog.RADIUS
-		_use(&"log", places[&"log"], Vector2(1.7, 1.6), offers, radius, FallenLog.REACH)
-	if not level.has_feather():
-		# Pírko si kuřátko vezme samo, jakmile je u něj.
-		var feather := _flat(&"feather", places[&"feather"], 1.1).goes_to(places[&"feather"])
-		feather.tall = 2.2
-		feather.near = BearLevel.FEATHER_REACH - BESIDE
+		_use(&"log", level.trunk.center(), Vector2(1.7, 1.6), [&"push"], radius, FallenLog.REACH)
 	if level.hive.is_there():
 		# Pod úl se jen dojde, vyskočit musí hráč sám.
 		var at := Vector2(level.hive.place.x, places[&"hive_tree"].y)

@@ -19,7 +19,7 @@ func before_test() -> void:
 	_game = GameFixture.open(juli)
 	_game.clock.day_seconds = 1000000.0
 	BearLevel.prepare(_game.chick)
-	_game.chick.remember(BearLevel.FEATHER)
+	_game.chick.remember(FamilyFeather.FOUND)
 	_game.visit(&"bear_forest")
 	_level = _game.level as BearLevel
 	_bear = _level.bear
@@ -46,6 +46,7 @@ func _is_held() -> bool:
 
 func _hold_from(at: Vector2) -> void:
 	_game._appear_at(at)
+	_bear._wake(_bear._news)
 	_game.whistle()
 	assert_float(_wait_until(_is_held, 10.0)).override_failure_message(str(at)).is_less(8.0)
 
@@ -273,9 +274,11 @@ func test_night_during_the_hold_puts_the_bear_back_to_sleep() -> void:
 	_wait_until(func() -> bool: return not _game.is_sleeping())
 	assert_bool(_game.is_sleeping()).is_false()
 	_check_sleeping_bear()
-	assert_str(String(_wolf.character.wish)).is_not_equal("hive")
+	# Medvěd je pořád v lese, vlk proto ukazuje úl, dokud neodejde.
+	assert_str(String(_wolf.character.wish)).is_equal("hive")
 	# Ráno se dá zavolat znovu.
 	_wait_until(func() -> bool: return not _wolf.is_shown(), 40.0)
+	_bear._wake(_bear._news)
 	_game.whistle()
 	assert_float(_wait_until(_is_held, 10.0)).is_less(8.0)
 

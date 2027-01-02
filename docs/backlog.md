@@ -21,7 +21,6 @@ Nic z toho nebrání dohrání. Našly je kontroly 31. 12. 2026, oprava by před
 
 | Co | Poznámka |
 |---|---|
-| Přenesení po osvobození vlka | Kdo do půl vteřiny po odemčení pasti ťukne na vlka, uvidí druhé kuřátko přeskočit asi o 10 m během jediného snímku. Je to horší, než popisuje H546, podle něj se to ale neopravuje, nahradí to záchrana z roští (H412). Podezření: `Friend._mind_being_stuck()` nebo `_take_shortcut()` zavolá `arrive()`. |
 | Trhnutí na leknínech | Když hráč druhé kuřátko přeskočil, jednou poskočilo asi o 0,3 m stranou. Viděno jednou. |
 | Poskakování na suchu | Druhé kuřátko poskakuje asi o 10 cm, když hráč klouže podél překážky. |
 | Zákryt u jezera | V levelu 2 druhé kuřátko nad vodou hráče asi na půl vteřiny zakryje. |
@@ -39,7 +38,6 @@ Nic z toho nebrání dohrání. Našly je kontroly 31. 12. 2026, oprava by před
 | Bublina u okraje | Po ťuknutí se nijak nepohne, je vidět jen to, že kuřátko vyrazilo. |
 | Veverka nezazáří | Záře ťuknuté veverky leží na zemi za kmenem a není vidět. |
 | Kláda v levelu 4 | Z místa (19; −6) ťuknutí na ni nic neudělá, kuřátko je tam v uzavřené kapse. |
-| Pírko na trní | Kdo na něj ťukne zezadu, dostane ho, ale kuřátko zůstane za trním. |
 | Hned po přechodu | Do vteřiny po příchodu na mapu může ťuknutí na stejné místo obrazovky nic neudělat (`Main._last` se nemaže). |
 | Kolem tlačítek | Těsně vedle nich jsou místa, kde ťuknutí nic neudělá. |
 | Bubnování do hlíny | Kuřátko hrabe za každé ťuknutí znovu. |
@@ -51,7 +49,6 @@ Nic z toho nebrání dohrání. Našly je kontroly 31. 12. 2026, oprava by před
 | Co | Poznámka |
 |---|---|
 | Úkryty | Rada do nich ani unavené kuřátko nevede (`NextStep.bed()`) a zdálky nic neukazuje, že se v nich dá spát. |
-| Kláda | Stojí-li kuřátko správně a pulzuje píšťalka, svítí vedle ještě jedna stopa: krok `call` v `NextStep` nemá činnost. |
 | Poslední stopy u pavučiny | Asi 3 m od ní leží tak blízko, že ťuknutí na ně kuřátko pohladí a dál nejde. Ťuknutí na pavučinu funguje. |
 | Pata stromu s úlem | Když kuřátko stojí těsně před stromem, ťuknutí na zem u jeho paty s ním skoro nehne. |
 | Cíl těsně nad kuřátkem | Na 1,6 až 2,5 m ho ukazuje jen jedna stopa a kruh za kuřátkem. |
@@ -71,7 +68,7 @@ Nic z toho nebrání dohrání. Našly je kontroly 31. 12. 2026, oprava by před
 | Co | Poznámka |
 |---|---|
 | Přejmenování klávesnicí | Kuřátko jde na počítači přejmenovat jen myší (`world/choose.gd`). |
-| Listí a kláda po vypnutí | Kdo hru vypne po rozhrabání listí v levelu 2 nebo po pokusu o kládu v levelu 4, dělá to znovu. Rozhrabané listí by mohlo být milník. |
+| Listí po vypnutí | Kdo hru vypne po rozhrabání listí v levelu 2, dělá to znovu. Mohl by to být milník. |
 | Okraj posledního leknínu v těžší hře | V levelu 2 na (18,8; 0,6) nejde kuřátko doprava ani dolů, jen doleva a nahoru. V lehčí hře je to opravené ([048](specs/048-easier-pads.md)), v těžší se lekníny měnit nesmějí (H423). |
 | „Hrát dál“ a Zpět naráz | V jednom snímku na konci příběhu odvede tlačítko Zpět na telefonu do výběru. Nic se neztratí. |
 | Předchozí hra, kterou nejde přečíst | Když je poslední hra poškozená a předchozí (`.old`) z novější verze, `.old` se neodloží a druhé uložení ji přepíše (`SaveFile._keep_last()`). |
@@ -116,7 +113,7 @@ Nic z toho nebrání hraní ani dohrání. Našly je kontroly 1. 1. 2027.
 | Konec dlouhého kmene | U konců třímetrového kmene je na tlačítku skok místo hrabání. Ťuknutí na kmen funguje. |
 | Žížalka s plnou energií | Kuřátko ji sní, i když mu nic nepřidá. Bylo to tak i dřív. |
 | Duhová žížalka a ukládání | Ta, která se za svítání bez spánku vrátí pod kámen, se neuloží hned. V kmeni a pařezu se o duhové hází při každém spuštění hry znovu, jde ji tak získat opakovaným spouštěním. |
-| Brouček v medvědím lese | Na tmavé trávě je vidět nejhůř, na cestě dobře. |
+| Brouček v medvědím lese | Na tmavé trávě byl vidět nejhůř, na cestě dobře. Les je od 0.3.3 ve dne světlejší, posoudit znovu. |
 | Podoba broučků | Chroust a tmavý brouk mají stejný tvar, liší se jen barvou. Na tlačítku je pro všechny druhy modrý roháček. |
 | Brouček u kamene | Vedle kamene je při honičce na tlačítku strkání kamene, ne brouček. Je to podle zadání, dítě to ale může zmást. |
 
@@ -142,7 +139,6 @@ Hrabání v trávě, odloupnutí kůry, brouček (i když zaleze do trávy), má
 |---|---|
 | Robot a přechod mapy | Když `StoryBot` k přechodu doletí, `go_to()` spotřebuje ve vzduchu všechny pokusy a vzdá se. Hra po dopadu přejde normálně. |
 | Komentář u `EMPTY_SPEED` | V `core/tuning.gd` je „kolikrát pomaleji chodí“, číslo je ale násobek rychlosti (0,5 = polovina). |
-| Mez u starých her | `LONGEST` v `tests/old_saves_suite.gd` je 4000 vteřin, hry přitom končí do 450. Uváznutí, které spraví až noc, tak projde. Stačilo by 1500. |
 | Tlačítko na broučka | `spec_067_test.gd` zkouší chycení hlavním tlačítkem jen na louce. |
 | Co záznamy nehlídají | V `tests/records/` jsou broučci vypnutí a není v nich duhová žížalka z trávy, kmeny ani spánek u pavouka v těžší hře. Mají jen vlastní testy. |
 
@@ -180,13 +176,12 @@ Nic z toho nebrání hraní ani dohrání. Našly je kontroly 1. 1. 2027.
 | Kytky v díře | Ve vlčím lese rostou uprostřed díry u cesty žluté kytky. |
 | Pomalé mačkání po klíči | Kdo po klíči mačká velké tlačítko jednou za 2 až 3 vteřiny, prospí den. Na tlačítku přitom už svítí měsíc. |
 | Klíč od myšky z dálky | Kdo po načtení hry stojí v domečku u levé stěny, přes 2,6 m od myšky, klíč nedostane, dokud se nepohne (6 ze 120 pokusů). Bylo to tak i dřív. |
-| Vypnutí těsně po činu | Kdo hru zavře hned po přestřižení pavučiny, odhrabání listí nebo prvním zatlačení do klády, udělá ten krok znovu. Bylo to tak i dřív. |
+| Vypnutí těsně po činu | Kdo hru zavře hned po přestřižení pavučiny nebo odhrabání listí, udělá ten krok znovu. Bylo to tak i dřív. |
 
 **Kód a testy**
 
 | Co | Poznámka |
 |---|---|
-| Převod pírek v testu starých her | `tests/old_saves_suite.gd` převádí starý skutek vlastním kódem místo `WhiteFeather.merge_old()`. |
 | Rada u hnízda po klíči | Nemá vlastní test, ten zmizel s pravidlem 5 metrů. |
 | Zadní stěna domečku | Místo `BEHIND` (0; −4,2) ve `spec_070_test.gd` leží ve vysoké trávě, zadní stěna se tak nezkouší. Hra je v pořádku, volno je na (±2,7; −3,6). |
 | Komentář u `_is_hopping()` | V `core/chick_actions.gd` nad ní zůstal komentář o chycení broučka, který patří k `_beetle_here()`. |
@@ -206,6 +201,21 @@ Nic z toho nebrání hraní ani dohrání. Našly je závěrečné kontroly a au
 | Kámen u rybníka | Při jednom náhodném rozložení (číslo 30310) bot u rybníka stál tam, kde tlačítko nabízí prut, a kámen neodvalil. Kontrola kódu našla u každého zkoušeného kamene místo, odkud strčit jde, tohle rozložení ale zvlášť nezkoušela. |
 | Návrat duhové žížalky | S `HOLE_GONE_AFTER_DAYS` na 1 se snědená do důlku nevrátí nikdy, důlek zmizí dřív. S dnešní dvojkou se vrátit může. |
 | Rychlost na telefonu | Neměřil se snímek po přeskočení přivítání, které se v něm dohraje celé naráz, ani vstup na mapu s větším obrázkem kmene. |
+
+## Drobnosti z verze 0.3.3
+
+Nic z toho nebrání hraní ani dohrání. Zapsali je autoři a kontrola 2. 1. 2027.
+
+| Co | Poznámka |
+|---|---|
+| Zvuky, které nikdo neposlouchal | Písnička po nálezu pírka, pípání z roští, prasknutí větve, šustění smrků, leknutí medvěda a zavrzání, prasknutí a povolení klády. Poslechnout je i na telefonu. |
+| Stisk po nálezu pírka | Kdo do 2,5 s po nálezu pírka zmáčkne tlačítko jen jednou, tomu stisk propadne, i když na tlačítku svítí srp (`act()` v `core/chick_actions.gd`). Další stisk projde. Totéž se ze stejné příčiny stane u jednoho stisku hned po zavrzání klády (zkoušeno 0,1 a 0,35 s po něm), po 1,4 s už projde. |
+| Ťukání na kládu | Kuřátko před každým strčením odběhne od konce klády dopředu a zase zpátky, i když už u ní stojí. Trvá to asi o 1 s déle (`core/tap_things.gd`). |
+| Ťuknutí na úl | Kuřátko pod něj jen dojde a nevyskočí, i když je teď úl hlavní cesta, jak medvěda vyhnat (`core/tap_things.gd`). |
+| Od úlu ke kládě ťukáním | Kládu odtud zakrývá dub a ťuknutí patří jemu. Musí se ťuknout na bublinu s kládou, nebo dub obejít. |
+| Ikona otazníku | `assets/ui/question.svg` je psaná ručně. Ostatní ikony vyrábí `tools/make_icons.py`, patří tam taky. |
+| Smrky by se mohly znovu zavřít | Jen podezření z kódu: kdyby přivítání s druhým kuřátkem skončilo až po otevření cesty náhradním čekáním 10 s, smrky by se na chvíli zavřely (`_plan_way()` v `core/friend_rescue.gd`). Ve hře přišlo vždy do 1 s. |
+| Víc než tři větve v roští | Jen podezření z kódu: obrázky větví jsou tři. S `Tuning.FRIEND_BRANCHES` nad 3 by první odtažené nebylo vidět odlétat. |
 
 ## Do verze 1.0
 
@@ -228,8 +238,8 @@ Celý postup a seznam úkolů je v [release-google-play.md](release-google-play.
 | Projít licence | Rozhodnout, jestli grafika, zvuky a příběh zůstanou pod GPL jako kód (T18), nebo dostanou přísnější licenci. Změna platí jen pro nové verze, už zveřejněné zůstanou pod GPL. |
 | Uvést cizí autory ve hře | Hra pro Linux má texty licencí a [autory](../CREDITS.md) v balíčku vedle sebe. V APK jsou uvnitř, hráč se k nim ale nedostane, zatím na ně odkazuje jen popis vydání. Závěrečné titulky autory jmenují, licence v nich nejsou. Zbývá obrazovka s autory a licencemi přímo ve hře. |
 | Odchod z hry při načítání mapy | Kdo na Androidu přepnul do jiné aplikace zrovna ve chvíli, kdy se stavěla mapa, a hned se vrátil, uviděl černou obrazovku. Spravil ji další odchod a návrat, hra běžela dál. Zjištěno jen v emulátoru, kde stavba mapy trvala přes 10 s v jednom kuse. Od 0.2.0 se staví po krátkých kusech a hra mezi nimi na odchod i návrat odpoví (T70). V emulátoru ani na telefonu to po změně nikdo nezkoušel: ověřit a řádek smazat, nebo opravit. |
-| Plynulost na telefonu | Oprava trávy (T26) kreslí rostliny dvakrát. Na telefonu zkusit louku a jezero, hlavně na starším. Kdyby se hra cukala, změřit, a teprve potom zjednodušovat. Nový vzhled krajiny (H360) přidal práci grafice a na telefonu měřený není (T37). Na notebooku nejvíc ušetří vypnuté vyhlazování hran (MSAA, asi polovinu práce karty), potom kreslení světa na 75 % rozlišení (asi čtvrtinu) a půlka trávy. Dál jde ubrat druhá vrstva vlnek na vodě a stíny mraků v `ground.gdshader`, potom stíny stromů, kytky navíc (`Meadow.STRAYS`, `HEM_TUFTS`) a pyl. Z 0.3.0 změřit noc na louce u lucerny, šero na všech mapách a medvědí les s broučkem i při honičce. |
-| Zkouška na telefonu s dítětem | Verzi 0.1.2 děti na telefonu hrály a jejich připomínky vyřešila 0.2.0 (H543 až H548). Nové ovládání ťuknutím, velikost tlačítek a stopy na telefonu ještě nikdo nezkoušel, ani mávnutí, honění broučka a tmavší noc z 0.3.0, ani hrabání malým tlačítkem z 0.3.1. Co u dětí sledovat, je v [roadmap.md](roadmap.md#030-sytá-louka-a-první-mávnutí). |
+| Plynulost na telefonu | Oprava trávy (T26) kreslí rostliny dvakrát. Na telefonu zkusit louku a jezero, hlavně na starším. Kdyby se hra cukala, změřit, a teprve potom zjednodušovat. Nový vzhled krajiny (H360) přidal práci grafice a na telefonu měřený není (T37). Na notebooku nejvíc ušetří vypnuté vyhlazování hran (MSAA, asi polovinu práce karty), potom kreslení světa na 75 % rozlišení (asi čtvrtinu) a půlka trávy. Dál jde ubrat druhá vrstva vlnek na vodě a stíny mraků v `ground.gdshader`, potom stíny stromů, kytky navíc (`Meadow.STRAYS`, `HEM_TUFTS`) a pyl. Z 0.3.0 změřit noc na louce u lucerny, šero na všech mapách a medvědí les s broučkem i při honičce, z 0.3.3 zlaté světlo při přivítání: asi 8 vteřin přes celou obrazovku dvě průhledné vrstvy. |
+| Zkouška na telefonu s dítětem | Verzi 0.1.2 děti na telefonu hrály a jejich připomínky vyřešila 0.2.0 (H543 až H548). Nové ovládání ťuknutím, velikost tlačítek a stopy na telefonu ještě nikdo nezkoušel, ani mávnutí, honění broučka a tmavší noc z 0.3.0, ani hrabání malým tlačítkem z 0.3.1, ani větve v roští a strkání do klády z 0.3.3. Co u dětí sledovat, je v [roadmap.md](roadmap.md#030-sytá-louka-a-první-mávnutí). |
 
 ## Další verze
 

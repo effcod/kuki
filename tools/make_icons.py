@@ -24,6 +24,7 @@ MORE_COLORS = {
     "wolf": ("#7d8798", "#434a59"), "muzzle": ("#c3cad4", "#8b94a3"), "bear": ("#b9794a", "#7a4725"),
     "tan": ("#f3d3a0", "#cf9d62"), "mouse": ("#c9c6ce", "#8b8794"),
     "snow": ("#ffffff", "#dbe6f7"), "beetle": ("#6fa8f5", "#2450b0"),
+    "rust": ("#d9803c", "#98481c"),
 }
 
 
@@ -197,9 +198,9 @@ whistle = ('<g transform="translate(5 0) scale(.92) rotate(-10 60 60)">' + strok
            + shine("M20 74 q2 -13 14 -19", 5) + "</g>")
 feather = ('<g transform="rotate(38 60 60)">' + stroke("M60 84 C60 98 57 108 52 118", 9)
            + shape("M70 0 C88 20 92 44 85 62 L74 60 L82 71 C80 78 77 82 73 86 C78 92 72 98 66 94 C62 101 53 99 53 92 "
-                   "C45 95 40 88 45 82 C41 79 39 75 38 71 L48 66 L36 61 C32 38 46 12 70 0 Z", "beige")
-           + '<path d="M69 4 C78 14 84 25 86 36 Q76 27 65 30 Q53 28 42 38 C46 23 56 11 69 4 Z" fill="#a8683a" fill-opacity=".45"/>'
-           + '<path d="M68 14 C62 36 60 60 60 88" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/></g>')
+                   "C45 95 40 88 45 82 C41 79 39 75 38 71 L48 66 L36 61 C32 38 46 12 70 0 Z", "rust")
+           + '<path d="M69 4 C78 14 84 25 86 36 Q76 27 65 30 Q53 28 42 38 C46 23 56 11 69 4 Z" fill="#5e2810" fill-opacity=".5"/>'
+           + '<path d="M68 14 C62 36 60 60 60 88" fill="none" stroke="#ffd9a8" stroke-width="5" stroke-linecap="round"/></g>')
 feather_green = (stroke("M32 92 C30 102 26 110 20 116", 9)
                  + shape("M18 86 C2 42 34 2 78 5 C102 7 116 26 115 58 C108 46 101 39 92 36 L95 50 L82 37 C75 37 70 40 66 45 "
                          "L68 58 L58 53 C53 61 50 69 49 77 L41 74 L46 88 C47 95 40 99 35 95 C28 100 20 95 18 86 Z", "teal")
@@ -385,7 +386,7 @@ NAMES = {
     "jump": "skok", "fly": "let", "drink": "nabrat vodu", "pour": "nalít vodu do korýtka", "water": "voda v zobáčku",
     "thirsty": "žízeň", "sad": "smutek, smutný smajlík se slzou", "skip": "přeskočit úvod", "play": "hrát dál", "leave": "odejít na úvodní obrazovku", "alert": "pozor, něco se děje", "eye": "medvěd má otevřené oko", "worm": "žížalka", "rainbow_worm": "duhová žížalka",
     "heart_empty": "ztracené srdíčko", "joy": "radost, usměvavé kuřátko", "fish": "ryba", "rod": "prut",
-    "bite": "splávek se potápí, teď klepnout", "mouse": "myška", "beetle": "brouček", "whistle": "píšťalka", "feather": "béžové pírko od mámy",
+    "bite": "splávek se potápí, teď klepnout", "mouse": "myška", "beetle": "brouček", "whistle": "píšťalka", "feather": "rezavohnědé pírko po mamince",
     "white_feather": "bílé pírko, jedno mávnutí za letu",
     "feather_green": "zelené pírko z ocasu kohouta", "mailbox": "otevřít schránku", "photo": "fotografie s mámou", "photo_father": "fotografie s tátou",
     "hive": "úl s včelou", "leaf": "listí", "wolf": "vlk", "bear": "medvěd",

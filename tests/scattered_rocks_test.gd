@@ -375,30 +375,6 @@ func test_losing_all_hearts_keeps_the_rocks_where_they_are() -> void:
 		assert_bool(_rocks().is_rolled(0)).is_true()
 
 
-## Hra z verze 11 kameny neznala. Načte se, má je taky a při každém načtení na stejném místě.
-func test_older_game_without_rocks_gets_them() -> void:
-	var older := SaveData.new().to_dictionary()
-	older.erase("rocks_seed")
-	older["version"] = 11
-	older["map"] = "wolf_forest"
-	older["day"] = 6
-	older["things"] = ["rod"]
-	older["deeds"] = ["mouse_free", "branch_cut"]
-	var file := FileAccess.open(GameFixture.save_path(), FileAccess.WRITE)
-	file.store_string(JSON.stringify(older))
-	file.close()
-	_game = GameFixture.load_game()
-	assert_int(_game.clock.day).is_equal(6)
-	assert_array(_game.chick.things).contains([&"rod"])
-	var places := _where(_rocks())
-	assert_int(places.size()).is_equal(4)
-	_game = GameFixture.load_game()
-	assert_array(_where(_rocks())).is_equal(places)
-	_game._save()
-	_game = GameFixture.load_game()
-	assert_array(_where(_rocks())).is_equal(places)
-
-
 func _open_main(map: StringName, number: int) -> Main:
 	Game.rocks_dice = func() -> int: return number
 	Main.chosen = MAJA

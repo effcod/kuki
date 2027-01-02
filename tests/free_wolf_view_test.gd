@@ -99,6 +99,7 @@ func test_wolf_shows_the_whistle_and_drops_it_when_the_body_does() -> void:
 ## Nové tlačítko pulzuje, dokud ho hráč nezkusí.
 func test_new_whistle_button_calls_for_the_first_press() -> void:
 	_main.game.chick.remember(&"trap_open")
+	_main.game.chick.remember(Friend.FREE)
 	_main.game.visit(&"meadow")
 	_step()
 	assert_bool(_main._hud.column.hinted == &"whistle").is_true()
@@ -110,6 +111,7 @@ func test_new_whistle_button_calls_for_the_first_press() -> void:
 
 func test_the_same_body_comes_on_every_map() -> void:
 	_main.game.chick.remember(&"trap_open")
+	_main.game.chick.remember(Friend.FREE)
 	var body: WolfBody = null
 	for map: StringName in [&"meadow", &"web_meadow", &"wolf_forest"]:
 		_main.game.visit(map)

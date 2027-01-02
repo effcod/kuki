@@ -17,7 +17,6 @@ const RADIUS := 0.42
 ## Radost po otevření pasti a po přivítání kuřátek. Když se nepřivítají, déle nečeká.
 const JOY_SECONDS := 2.6
 const BARKS_AFTER := 0.8
-const LONGEST_JOY := 8.0
 ## Předání píšťalky: nejdřív ji v tlamě ukazuje. Kdy ji pustí, předvádí stejně WolfBody.
 const SHOWS_SECONDS := 0.9
 ## Dosáhne z každého místa WolfWalk.BESIDE, jinak by na nejvzdálenějším čekal pořád.
@@ -35,8 +34,8 @@ const MAKES_WAY := 1.7
 const BY_BED := 0.1
 
 ## Co právě dělá: trapped, rejoicing, giving, coming, staying, holding (drží medvěda),
-## hauling (běží odtáhnout kládu), leaving, sleeping (v pelíšku) nebo away (je doma a kuřátko
-## na jiné mapě).
+## hauling (běží ke kládě, čeká u ní nebo táhne), leaving, sleeping (v pelíšku) nebo away (je doma
+## a kuřátko na jiné mapě).
 var phase: StringName = &"trapped"
 ## Jak dlouho ještě u kuřátka zůstane.
 var stays_left: float = 0.0
@@ -50,7 +49,7 @@ var _hold: BearHold
 var _haul: LogHaul
 var _since: float = 0.0
 ## Kdy se přestane radovat a půjde dát píšťalku.
-var _rejoices_to: float = LONGEST_JOY
+var _rejoices_to: float = Tuning.WOLF_WAITS_FOR_CHICKS
 var _news: Array[WorldEvent] = []
 
 
@@ -91,6 +90,7 @@ func enter(level: Level) -> void:
 	_bed = (level as MeadowLevel).bed if level is MeadowLevel else null
 	_hold = null
 	_haul = null
+	character.wish = &""
 	if level is BearLevel:
 		_hold = BearHold.new(character, _chick, level as BearLevel)
 		_haul = LogHaul.new(character, _chick, level as BearLevel)
@@ -139,7 +139,7 @@ func perceive(event: WorldEvent) -> void:
 			character.position = event.position
 			character.facing = TrappedWolf.FACING
 			_enter_phase(&"rejoicing")
-			_rejoices_to = LONGEST_JOY
+			_rejoices_to = Tuning.WOLF_WAITS_FOR_CHICKS
 			_start(&"cheer", JOY_SECONDS)
 		&"friend_met":
 			if phase == &"rejoicing":
@@ -167,6 +167,8 @@ func tick(delta: float) -> Array[WorldEvent]:
 	if _hold:
 		_mind_bear()
 		_mind_log()
+		var may_help := phase in [&"coming", &"staying", &"leaving", &"hauling"]
+		(_level as BearLevel).has_wolf_to_help = may_help and _haul.is_close()
 	match phase:
 		&"rejoicing":
 			if before < BARKS_AFTER and _since >= BARKS_AFTER:
@@ -189,6 +191,10 @@ func tick(delta: float) -> Array[WorldEvent]:
 		&"away":
 			if _bed and _bed.is_ready:
 				_vanish()
+	if _hold and phase in [&"coming", &"staying", &"leaving"]:
+		# Dokud je medvěd v lese, ukazuje na úl, i když medvěd hvizd neslyšel a spí.
+		var shows_hive := phase != &"leaving" and _hold.is_hive_there()
+		character.wish = &"hive" if shows_hive else &""
 	if is_shown() and _walk.is_in_danger():
 		_walk.step_aside(delta)
 	return events
@@ -205,7 +211,8 @@ func _mind_bear() -> void:
 	_hold.start(is_urgent)
 
 
-## Medvěd je pryč a vchod do stromu zavalený. Kdo je v lese, běží ke kládě, i když už odcházel.
+## Medvěd je pryč a vchod do stromu zavalený, nebo se do klády opřelo kuřátko. Kdo je v lese, běží
+## ke kládě, i když už odcházel.
 func _mind_log() -> void:
 	if phase in [&"coming", &"staying", &"leaving"] and _haul.is_needed():
 		_walk.stop()

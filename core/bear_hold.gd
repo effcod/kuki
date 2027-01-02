@@ -45,6 +45,11 @@ func is_needed() -> bool:
 	return _bear.is_hunting() or _has_bear()
 
 
+## Medvěda jde ještě vyhnat.
+func is_hive_there() -> bool:
+	return _level.hive.is_there()
+
+
 ## Medvěd je tak blízko, že vlk běží rovnou na něj, ne nejdřív ke kuřátku.
 func is_urgent() -> bool:
 	return _bear.is_hunting() and _bear.distance() <= _bear.data.gives_up_from

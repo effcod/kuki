@@ -37,7 +37,7 @@ func _open(id: StringName) -> void:
 	var chick := _main.game.chick
 	BearLevel.prepare(chick)
 	chick.remember(FreeWolf.CALLED)
-	chick.remember(BearLevel.FEATHER)
+	chick.remember(FamilyFeather.FOUND)
 	_main.game.visit(&"bear_forest")
 	_take_level()
 	_level.hive.drop()
@@ -76,7 +76,22 @@ func _run(seconds: float) -> void:
 		_main._show_ui()
 
 
+## Kuřátko se opře do klády a strká, dokud nepovolí. Kdo je jinde, objeví se u ní.
+func _push_the_log() -> void:
+	if _reunion.is_on() or _reunion.is_over():
+		return
+	if not _level.trunk.is_by(_main.game.chick):
+		_main.game._appear_at(BY_LOG)
+	for _i in 400:
+		if _reunion.is_on():
+			return
+		_run(TICK)
+		if _main.game.context() == &"push":
+			_main.game.act()
+
+
 func _run_to(step: StringName, passed: float = 0.0) -> void:
+	_push_the_log()
 	for _i in 900:
 		if _reunion.has_reached(step) and (_reunion.step() != step or _reunion.passed >= passed):
 			return
@@ -85,6 +100,7 @@ func _run_to(step: StringName, passed: float = 0.0) -> void:
 
 
 func _run_to_end() -> void:
+	_push_the_log()
 	for _i in 900:
 		if _reunion.is_over():
 			return

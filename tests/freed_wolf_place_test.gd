@@ -48,6 +48,8 @@ func _open_trap(id: StringName, side: Vector2) -> void:
 	game.happened.connect(func(event: WorldEvent) -> void: _seen.append(event.kind))
 	game.act()
 	_play_until(&"trap_opened")
+	# Větve odtahuje spec_080, tady se kuřátka přivítají hned u vlka.
+	game.chick.remember(Friend.FREE)
 
 
 func _play(seconds: float) -> void:

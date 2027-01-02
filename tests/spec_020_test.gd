@@ -58,25 +58,6 @@ func _start_chase(place: Vector2 = NEAR) -> void:
 	_wait_for([&"chasing"])
 
 
-func test_feather_from_the_thorns_reminds_the_chick_of_mother() -> void:
-	for id in CHICKS:
-		_enter_bear_forest(id)
-		GameFixture.run(_game, 1.0)
-		assert_array(_game.chick.things).not_contains([&"feather"])
-		var thorns := _game.map.places[&"feather"]
-		for _i in 90:
-			if _game.chick.things.has(&"feather"):
-				break
-			_game.tick(TICK, _game.chick.position.direction_to(thorns))
-		assert_array(_game.chick.things).contains([&"feather"])
-		assert_str(String(_game.chick.icon())).is_equal("photo")
-		assert_vector(_game.chick.facing).is_equal(Vector2.DOWN)
-		assert_bool(_game.chick.deeds.has(&"feather_found")).is_true()
-		GameFixture.run(_game, 5.0, Vector2.UP)
-		assert_int(_seen.count(&"feather_found")).is_equal(1)
-		assert_int(_game.chick.things.count(&"feather")).is_equal(1)
-
-
 func test_both_chicks_tiptoe_half_as_fast_within_seven_meters() -> void:
 	for id in CHICKS:
 		_enter_bear_forest(id)
@@ -376,18 +357,20 @@ func test_after_the_last_heart_the_chick_is_back_at_the_edge_and_the_bear_sleeps
 func test_defeat_takes_only_what_was_done_in_the_dark_forest() -> void:
 	for id in CHICKS:
 		_enter_bear_forest(id)
-		_game._appear_at(_game.map.places[&"feather"] + Vector2(0, 1.5))
-		GameFixture.run(_game, 3.0)
 		_game.chick.remember(FallenLog.TRIED)
-		assert_array(_game.chick.things).contains([&"feather"])
 		_get_defeated()
 		GameFixture.run(_game, 3.0)
 		assert_bool(_game.is_defeated()).is_false()
-		assert_array(_game.chick.things).contains([&"whistle"]).not_contains([&"feather"])
-		assert_array(_game.chick.deeds).not_contains([&"feather_found", &"log_tried"])
-		assert_bool((_game.level as BearLevel).has_feather()).is_false()
+		assert_array(_game.chick.things).contains([&"whistle", &"feather"])
+		assert_array(_game.chick.deeds).not_contains([FallenLog.TRIED])
 		assert_bool(_game.friend.is_out()).is_true()
 		for deed: StringName in [
-			&"mouse_free", &"branch_cut", &"wolf_fed", &"trap_open", &"wolf_free"
+			&"mouse_free",
+			&"branch_cut",
+			&"wolf_fed",
+			&"trap_open",
+			Friend.FREE,
+			&"wolf_free",
+			FamilyFeather.FOUND
 		]:
 			assert_bool(_game.chick.deeds.has(deed)).override_failure_message(deed).is_true()

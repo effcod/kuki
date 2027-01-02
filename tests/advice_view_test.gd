@@ -116,7 +116,7 @@ func test_chick_stretches_towards_the_step() -> void:
 ## Zdálky rada vede dál, ale ne kolem medvěda, který nespí.
 func test_no_footprint_leads_by_the_bear_who_is_awake() -> void:
 	BearLevel.prepare(_game.chick)
-	_game.chick.remember(BearLevel.FEATHER)
+	_game.chick.remember(FamilyFeather.FOUND)
 	_game.visit(&"bear_forest")
 	_main._show_map()
 	var bear := (_game.level as BearLevel).bear

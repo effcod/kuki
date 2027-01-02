@@ -153,6 +153,7 @@ func test_after_a_mistake_the_current_brings_the_chick_ashore_and_it_can_start_a
 
 func test_the_other_chick_does_not_start_the_verse() -> void:
 	_game.chick.remember(&"trap_open")
+	_game.chick.remember(Friend.FREE)
 	_game.chick.position = Vector2(9.6, 0.0)
 	GameFixture.run(_game, 0.5)
 	for _i in 60:

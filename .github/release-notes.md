@@ -1,17 +1,18 @@
 Hra o kuřátku, které hledá svou rodinu. Má čtyři levely, od líhnutí z vajíčka po shledání s mámou.
-Tohle je **zkušební vydání** pro rodinu. Tentokrát jsou hlavně opravy: strkání, nošení vody a řezání jsou kratší a veverka pije, jak má.
+Tohle je **zkušební vydání** pro rodinu. Tentokrát druhé kuřátko hledáš a vysvobozuješ ty a v medvědím lese je vidět, proč se co stalo.
+
+**Rozehraná hra z 0.3.2 začne od začátku.** Dohrát se dá za pár minut.
 
 ## Co je nového
 
-- **Kmeny a pařezy** se žížalkou už na sobě nemají hlínu ani bílé okraje. Žížalka vykukuje z dutého kmene a ze štěrbiny v pařezu.
-- **Kopretiny** mají celé květy.
-- **Kámen u veverčina stromu** po odvalení neproblikává.
-- **Přivítání s mámou** jde přeskočit tlačítkem vpravo nahoře, na klávesnici klávesou N. O nic tím nepřijdeš.
-- **Kameny** se odvalí podle velikosti: malý na jedno strčení, střední na dvě a velký na tři. Kámen s dřívkem chce dvě.
-- **Veverce** stačí jedna voda. Za pár dní si řekne o další a za každou hodí kuřátku žalud na hraní.
-- **Pavučinu** stačí říznout dvakrát. Po prvním říznutí jedna půlka spadne.
-- **Veverka pije** přirozeně: opře se tlapkami o okraj korýtka a lízá vodu.
-- **Prázdné důlky** po kamenech do dvou dnů zarostou trávou. Důlek, ve kterém čeká žížalka, zůstane.
+- **Pírko po mamince** je rezavohnědé a kuřátko ho najde už v trávě na konci louky. Když je blízko někdo z rodiny, koho ještě nenašlo, pírko se chvěje a svítí, čím blíž, tím víc.
+- **Druhé kuřátko** po otevření pasti nevyběhne samo. Je v roští a pípá, vysvobodíš ho třemi odtaženými větvemi.
+- **Cestu k medvědovi** ukáže druhé kuřátko, až bude venku ono i vlk.
+- **Úl** jde shodit vždycky, i když medvěd spí a vlk tu není. Stačí pod ním třikrát vyskočit a včely medvěda vyženou.
+- **Píšťalka** vzbudí medvěda jen zblízka. Kdo píská od úlu, nechá ho spát. Pípnutí kousek od medvěda mu ale otevře oko.
+- **Kládu** u máminy dutiny odstrčí kuřátka samy šesti strčeními, s vlkem jedním. Od třetího strčení praská a medvěda vzbudí, s vlkem hned. Povolí, až když je medvěd pryč. Vlk sám ji neodtáhne, jen u ní počká.
+- **Medvědí les** je ve dne světlý jako ostatní mapy. Když vyběhne máma, na chvíli ho zalije zlaté světlo.
+- **Kdo přijde o všechna srdíčka,** tomu mámino pírko zůstane.
 
 ## Jak na to
 
@@ -19,6 +20,7 @@ Tohle je **zkušební vydání** pro rodinu. Tentokrát jsou hlavně opravy: str
 |---|---|---|
 | jít | ťukni, kam má dojít, nebo táhni prstem | šipky nebo WASD |
 | něco udělat | ťukni na tu věc, nebo na velké tlačítko | mezerník |
+| odtáhnout větev, strčit do klády | ťukni na ni, nebo na velké tlačítko | mezerník |
 | hrabat v trávě | malé tlačítko nad velkým | E nebo Enter |
 | skočit, v běhu letět | tlačítko se šipkou nebo s křídly | Shift |
 | mávnout za letu, když má kuřátko bílé pírko | totéž tlačítko ještě jednou | Shift nebo mezerník |
@@ -43,7 +45,7 @@ Stáhni soubor končící `-linux-x86_64.tar.gz`, rozbal ho a spusť `kuki.x86_6
 
 ## Než začneš hrát
 
-- **Rozehraná hra z verzí 0.3.1, 0.3.0, 0.2.0 a 0.1.2 pokračuje.** Ještě starší verze postup neukládaly, po nich hra začne líhnutím.
+- **Rozehraná hra z 0.3.2 a starších verzí nepokračuje,** kuřátko se znovu vylíhne. Jména a vybraný jazyk zůstanou.
 - Hra se ukládá sama, každému kuřátku zvlášť: na začátku každého levelu, s každou důležitou věcí a po spánku v domečku, v hnízdě nebo v úkrytu.
 - Když hru zavřeš, vrátíš se k poslednímu uložení. Kuřátko pak začíná ráno u vchodu do levelu, ve kterém bylo, nebo v hnízdě ve druhém levelu.
 - Smazáním aplikace z telefonu zmizí i uložená hra.

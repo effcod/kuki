@@ -23,7 +23,7 @@ func _open(id: StringName, with_friend: bool = false) -> void:
 	GameFixture.forget_save()
 	_load(id)
 	if with_friend:
-		_game.chick.remember(Friend.JOINS_AFTER)
+		_game.chick.remember(Friend.FREE)
 	_game.visit(&"web_meadow")
 	_song = _game.level.song
 	_seen.clear()

@@ -207,32 +207,13 @@ func test_cleared_leaves_do_not_come_back_after_loading() -> void:
 	assert_array(_seen).not_contains([&"leaves_raked", &"worm_peeked"])
 
 
-## Hra z verze 8 o listí nic neví. S volnou myškou jde hned vyhnat, s chycenou ne.
-func test_older_games_have_the_log_blocked() -> void:
-	for cuts: int in [3, 2]:
-		var old := {"version": 8, "day": 4, "quest_solved": true, "map": "web_meadow"}
-		old["things"] = ["sickle"]
-		old["web_cuts"] = cuts
-		old["nest_shown"] = cuts == 3
-		var file := FileAccess.open(GameFixture.save_path(), FileAccess.WRITE)
-		file.store_string(JSON.stringify(old))
-		file.close()
-		_open(GameFixture.load_game())
-		assert_int(_game.clock.day).is_equal(4)
-		assert_bool(_level.is_soil_covered).is_true()
-		_put(BY_LEAVES)
-		assert_str(String(_game.context())).is_equal("dig" if cuts == 3 else "")
-		for _i in 3:
-			_dig()
-		assert_bool(_level.leaves.is_gone).is_equal(cuts == 3)
-
-
 ## Chodí a skáče kolem kmene, chvíli s listím a chvíli bez něj. Nikdo se nezasekne.
 func test_random_walk_around_the_log_never_gets_stuck() -> void:
 	var random := RandomNumberGenerator.new()
 	random.seed = 18
 	_free_mouse()
 	_game.chick.remember(&"trap_open")
+	_game.chick.remember(Friend.FREE)
 	_put(Vector2(-1.0, 9.6))
 	_game.friend.arrive()
 	for is_cleared: bool in [false, true]:

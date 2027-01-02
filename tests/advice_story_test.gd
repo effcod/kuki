@@ -23,6 +23,7 @@ const PRESSED: Array[StringName] = [
 	&"rod",
 	&"feed",
 	&"trap",
+	&"friend",
 	&"log",
 	&"mailbox"
 ]
@@ -32,19 +33,17 @@ const NOT_STEPS: Array[String] = ["ven z domečku", "listí", "bílé pírko", "
 const PLACES: Dictionary[String, StringName] = {
 	"nakrmit vlka": &"wolf",
 	"odemknout past": &"wolf",
-	"pírko": &"feather",
+	"vysvobodit kuřátko": &"thicket",
 	"kláda": &"log",
-	"vlk ke kládě": &"log",
-	"zavolat vlka": &"log",
+	"kláda podruhé": &"log",
+	"zavolat vlka": &"hive",
 	"úl": &"hive"
 }
 ## Tady hráč na chvíli čeká na někoho jiného. Počítá se až od chvíle, kdy je zase na řadě.
 const WAITS_FOR_OTHERS: Array[String] = ["srp z pařezu"]
 const LONGEST_FOR_OTHERS := 45.0
-## Vlk vezme kládu sám, když u kuřátka ještě je. Příběh tu pokračuje i tomu, kdo jen stojí.
-const GOES_ON_ITSELF: Array[String] = ["vlk ke kládě"]
 ## Do těchhle kroků se bot nedostane, každý má vlastní test v next_step_test.gd.
-const TESTED_ALONE: Array[StringName] = [&"board", &"haul"]
+const TESTED_ALONE: Array[StringName] = [&"board"]
 
 
 func after_test() -> void:
@@ -149,7 +148,7 @@ class StandingBot:
 		if event.kind in [Advice.SHOWN, Advice.THROWN, &"place_shown", &"bear_held"]:
 			_shown = event.target
 			_told_by = event.kind
-			var next := NextStep.find(game.level, game.chick, game.wolf)
+			var next := NextStep.find(game.level, game.chick)
 			if next and not next.kind in kinds:
 				kinds.append(next.kind)
 
@@ -179,14 +178,12 @@ class StandingBot:
 		var for_others := 0.0
 		while waited <= LONGEST_WAIT and not _shown.is_finite() and is_free():
 			step()
-			if name in WAITS_FOR_OTHERS and NextStep.find(level, game.chick, game.wolf) == null:
+			if name in WAITS_FOR_OTHERS and NextStep.find(level, game.chick) == null:
 				for_others += TICK
 				waited = 0.0
 			waited += TICK
 			if for_others > LONGEST_FOR_OTHERS:
 				break
-		if name in GOES_ON_ITSELF and not is_free():
-			return
 		if not _shown.is_finite():
 			problems.append("%s: rada nepřišla" % key)
 			return

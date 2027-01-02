@@ -3,7 +3,6 @@ extends GdUnitTestSuite
 
 const MAPS: Array[StringName] = [&"meadow", &"web_meadow", &"wolf_forest", &"bear_forest"]
 const EATEN := &"rock_0_eaten"
-const SAVE := "res://tests/saves/0.2.0/2_meadow_evening.json"
 
 var _game: Game
 var _seen: Array[StringName] = []
@@ -35,9 +34,12 @@ func _dig(luck: float) -> void:
 	GameFixture.run(_game, Game.DIG_SECONDS + 0.5)
 
 
-## Uložená hra z 0.2.0, ve které je kámen na louce odvalený a žížalka pod ním snědená.
-func _load_old() -> void:
-	DirAccess.copy_absolute(SAVE, GameFixture.save_path())
+## Uložená hra, ve které je kámen na louce odvalený a žížalka pod ním snědená.
+func _load_eaten() -> void:
+	var saved := SaveData.new()
+	saved.deeds = [StringName(WormRocks.ROLLED % [0, 1]), EATEN]
+	saved.rocks_seed = StorySaves.ROCKS_SEED
+	StorySaves.put(saved)
 	_start(GameFixture.load_game())
 
 
@@ -110,17 +112,16 @@ func test_rainbow_worm_in_the_grass_works_like_the_one_under_the_rock() -> void:
 	assert_bool(_game.level.food.spots[0].is_rainbow).is_true()
 
 
-## Vrátí se jen ráno a jen se šancí, uložená hra z 0.2.0 o tom nic vědět nemusí. Kde důlek zaroste
-## hned první ráno, nemá se kam vrátit.
+## Vrátí se jen ráno a jen se šancí. Kde důlek zaroste hned první ráno, nemá se kam vrátit.
 func test_eaten_worm_returns_under_the_rock_in_the_morning() -> void:
 	if Tuning.HOLE_GONE_AFTER_DAYS == 1:
 		return
-	_load_old()
+	_load_eaten()
 	assert_bool(_game.level.rocks.is_worm_out(0)).is_false()
 	WormRocks.returns_dice = func() -> float: return Tuning.RAINBOW_RETURNS_CHANCE
 	_sleep()
 	assert_bool(_game.level.rocks.is_worm_out(0)).is_false()
-	_load_old()
+	_load_eaten()
 	WormRocks.returns_dice = func() -> float: return Tuning.RAINBOW_RETURNS_CHANCE - 0.01
 	_sleep()
 	assert_bool(_game.level.rocks.is_rolled(0)).is_true()
@@ -137,7 +138,7 @@ func test_eaten_worm_returns_under_the_rock_in_the_morning() -> void:
 ## Načtením ani přechodem na jinou mapu se nehází, jinak by stačilo hru pořád zapínat.
 func test_eaten_worm_does_not_return_by_loading() -> void:
 	WormRocks.returns_dice = func() -> float: return 0.0
-	_load_old()
+	_load_eaten()
 	_game.visit(&"web_meadow")
 	_game._save()
 	_start(GameFixture.load_game())

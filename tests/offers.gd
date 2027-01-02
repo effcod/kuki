@@ -4,7 +4,7 @@ extends RefCounted
 ## ve skutečné scéně. Podle seznamu se hlídá i každá nabídka, na kterou při hře narazí boti.
 
 ## Všechno, co se na tlačítku může objevit, a co potom kuřátko začne dělat (Intent.kind).
-## Píšťalka a záběr činnost nezačínají, ty se poznají podle události a podle chycených klepnutí.
+## Záběr činnost nezačíná, pozná se podle chycených klepnutí.
 const ALL: Dictionary[StringName, StringName] = {
 	&"sleep": &"sleep",
 	&"dig": &"dig",
@@ -21,7 +21,6 @@ const ALL: Dictionary[StringName, StringName] = {
 	&"bite": &"",
 	&"fish": &"throw",
 	&"key": &"open",
-	&"whistle": &"",
 	&"beetle": &"eat",
 }
 ## Místa, na kterých se nabídka zkouší: mapa, místo pro _set_up() ve spec_042_suite a co se
@@ -53,6 +52,7 @@ const PLACES: Array[Array] = [
 	[&"wolf_forest", &"float", &"bite"],
 	[&"wolf_forest", &"hungry_wolf", &"fish"],
 	[&"wolf_forest", &"trap", &"key"],
+	[&"wolf_forest", &"thicket", &"stick"],
 	[&"wolf_forest", &"rock", &"push"],
 	[&"wolf_forest", &"food_log", &"dig"],
 	[&"wolf_forest", &"beetle", &"beetle"],
@@ -60,7 +60,7 @@ const PLACES: Array[Array] = [
 	[&"bear_forest", &"beetle", &"beetle"],
 	[&"bear_forest", &"shelter", &"sleep"],
 	[&"bear_forest", &"log", &"push"],
-	[&"bear_forest", &"tried_log", &"whistle"],
+	[&"bear_forest", &"tried_log", &"push"],
 ]
 
 

@@ -3,8 +3,7 @@ extends RefCounted
 ## Ukládání a načítání: přenáší postup mezi hrou, která běží, a uloženou hrou. Kdy se ukládá,
 ## rozhoduje Game. Co v uložené hře je, popisuje SaveData, na disk ji píše SaveFile.
 
-## Skutek kuřátka, které se vylíhlo a hráč s ním ještě nevykročil. Hry ze starších verzí ho nemají,
-## tam už hráč chodit umí.
+## Skutek kuřátka, které se vylíhlo a hráč s ním ještě nevykročil.
 const NOT_WALKED := &"not_walked"
 
 ## Naposledy uložená hra. Mapy si z ní berou svůj postup, až když se otevřou.
@@ -28,7 +27,8 @@ func _init(
 	var found := file.read()
 	is_new = found == null
 	data = found if found else SaveData.new()
-	data.difficulty = difficulty if is_new else (chick.data as ChickData).difficulty_in(data)
+	if is_new:
+		data.difficulty = difficulty
 
 
 ## Vrátí do hry, co neleží na mapách. Ty si svůj postup čtou samy v Level.read().
@@ -40,9 +40,6 @@ func restore() -> void:
 	_chick.energy.is_rainbow = data.is_rainbow
 	_chick.things = data.things.duplicate()
 	_chick.deeds = data.deeds.duplicate()
-	if _chick.deeds.has(BearLevel.MOTHER):
-		# Hra uložená dřív, než ho kuřátko mámě začalo dávat, ho ještě má.
-		Reunion.give_feather(_chick)
 	_chick.hearts.most = data.most_hearts
 	_chick.hearts.value = data.hearts
 	_chick.nickname = data.chick_name

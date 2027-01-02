@@ -155,7 +155,7 @@ func test_wet_chick_shakes_itself_once_out_of_the_water() -> void:
 func test_the_other_chick_plays_too_but_never_at_the_same_time() -> void:
 	for chick in CHICKS:
 		_open(chick)
-		_game.chick.remember(Friend.JOINS_AFTER)
+		_game.chick.remember(Friend.FREE)
 		_game.friend.arrive()
 		var friend := _main._company.friend_body()
 		var both := 0

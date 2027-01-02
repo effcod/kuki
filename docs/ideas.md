@@ -13,7 +13,8 @@ Kam hra míří a v jakém pořadí, říká [roadmap.md](roadmap.md). Předchoz
 | **0.3.0** | sytá louka a první mávnutí ([zadání 060 až 067](specs/)) | hotová ke hraní, [co se odložilo](#odloženo-z-plánu-030) |
 | **0.3.1** | hrabání všude, jedno bílé pírko a opravy po hraní ([zadání 068 až 072](specs/)) | hotová ke hraní, [rozhodnutí](decisions.md#verze-031-hrabání-všude-a-opravy-po-hraní) |
 | **0.3.2** | opravy po hraní: kmeny, kameny, voda pro veverku, pavučina a přeskočení přivítání ([zadání 073 až 078](specs/)) | hotová ke hraní, [rozhodnutí](decisions.md#verze-032-opravy-po-hraní) |
-| bez verze | [zvířátka žijí vlastním životem](#hlavní-téma-030-zvířátka-žijí-vlastním-životem), k tomu N55, N56, [N59](#k-n59-pavouk-kuřátko-zamotá-a-myška-ho-vysvobodí) a N61; z [doplnění](#doplnění-po-srovnání-s-jinými-hrami) body 1, 2 a 6 | původní téma 0.3.0 (H421), nahradila ho sytá louka (H600) |
+| **0.3.3** | mámino pírko, vysvobození druhého kuřátka, medvěd, úl a kláda ([zadání 079 až 082](specs/)) | hotová ke hraní, [rozhodnutí](decisions.md#verze-033-level-4-dává-smysl-a-druhé-kuřátko-si-hráč-najde-sám) |
+| bez verze | [zvířátka žijí vlastním životem](#hlavní-téma-030-zvířátka-žijí-vlastním-životem), k tomu N56, [N59](#k-n59-pavouk-kuřátko-zamotá-a-myška-ho-vysvobodí) a N61; z [doplnění](#doplnění-po-srovnání-s-jinými-hrami) body 1, 2 a 6 | původní téma 0.3.0 (H421), nahradila ho sytá louka (H600) |
 | **0.4.0, 0.5.0 a 1.0** | [mapa světa, nové schopnosti, zmrzlý kraj a první bratr](#pořadí) | směr rozhodnutý (H424), podoba z větší části návrh AI |
 | bez verze | ostatní náměty v tomhle souboru | k probrání |
 
@@ -22,7 +23,8 @@ duhová žížalka ([031](specs/031-rainbow-worm.md)), kopání do oříšků (H
 myška a pavouk ve 3D (H400), myška, která v levelu 2 žije po svém (H401), celá hra anglicky ([047](specs/047-two-languages.md)),
 věci, které si kuřátko vezme do křídla ([043](specs/043-things-in-hand.md)), mávnutí za letu a bílé pírko ([064](specs/064-wing-flap.md),
 [071](specs/071-one-white-feather.md)), žížalky kdekoli v trávě a v kmenech ([068](specs/068-dig-in-grass.md), [063](specs/063-logs-and-rainbow-worms.md)),
-broučci ([067](specs/067-beetle.md)) a noc, ve které se nemusí spát ([061](specs/061-night-without-sleep.md)).
+broučci ([067](specs/067-beetle.md)), noc, ve které se nemusí spát ([061](specs/061-night-without-sleep.md)), mámino pírko ([079](specs/079-family-feather.md))
+a vysvobození druhého kuřátka ([080](specs/080-rescue.md)).
 
 Značky v tabulkách:
 
@@ -43,15 +45,15 @@ Hotové části z tabulky zmizely, popis je v zadáních 040 až 053. Kde je v t
 | 3 | hudba v každém levelu | každá mapa má svou, plynule se prolnou, občas je půl minuty jen příroda | H32 |
 | 3 | oslavy | veverka, myška, žába a vlk mají každý svou znělku. Při velkém úspěchu se kamera přiblíží a létají pírka, nejvýš 2 vteřiny. | |
 | 3 | viditelný trénink | skok i let mají tři stupně, nový stupeň se oslaví | H29 |
-| 3 | vlk odvalí kládu hlavou | tlačí z druhé strany, kuřátka mu pomáhají | H419 |
+| 3 | vlk odvalí kládu hlavou | tlačí z druhé strany. Kuřátka ji od 0.3.3 strkají, vlk ji ale pořád táhne. | H419 |
 | 4 | věci na hraní | oříšek, šiška a kamínek jdou postrkovat, odrážejí se a padají do vody. Oříšek a šišku jde vzít a položit. | Z3, N2 |
 | 4 | louka se mění | pošlapaná tráva a utržená kytka | N37, N38 |
 | 4 | veverka si pamatuje | oříšek, na kterém záleží, a dárek ve schránce | N7, N28, H417 |
-| 5 | záchrana druhého kuřátka, déšť a duha | části A, B a D, k tomu společný základ počasí | [N58](#k-n58-záchrana-druhého-kuřátka-déšť-a-nachlazení), H412, H413, H415, H420 |
-| 6 | nachlazení a čaj | část C | [N58](#k-n58-záchrana-druhého-kuřátka-déšť-a-nachlazení), H414 |
+| 5 | déšť a duha | část B, k tomu společný základ počasí | [N58](#k-n58-déšť-duha-a-nachlazení), H413, H420 |
+| 6 | nachlazení a čaj | část C | [N58](#k-n58-déšť-duha-a-nachlazení), H414 |
 | 7 | schovávaná | v levelu 4 po útěku medvěda | [N60](#k-n60-hra-na-schovávanou), H416 |
 | 7 | žabí kapela | po dokončené písničce je každý leknín tón, žába poslední melodii zopakuje | N18 |
-| 7 | pírka sourozenců | louka modré, level 2 bílé, level 3 žluté. Dosáhne na ně jen natrénovaný skok nebo let, doma se připnou k fotografii a sourozenec zapípá. Od 0.3.0 jsou bílá pírka něco jiného: přidávají mávnutí (H652), sourozenec v levelu 2 proto potřebuje jinou barvu. | N53 |
+| 7 | pírka sourozenců | louka modré, level 2 bílé, level 3 žluté. Dosáhne na ně jen natrénovaný skok nebo let, doma se připnou k fotografii a sourozenec zapípá. Od 0.3.0 jsou bílá pírka něco jiného: přidávají mávnutí (H652), sourozenec v levelu 2 proto potřebuje jinou barvu. Nesmí se plést ani s rezavohnědým máminým (H763). | N53 |
 | 7 | poklad v hlíně | šest pokladů, doma jsou vidět na poličce | N54, N30 |
 | 7 | Maja čaruje | kámen nadnese kouzlem: méně pokusů, víc energie za pokus, celkem stejně jako Juli | N33 |
 
@@ -243,16 +245,12 @@ Zadavatel je chce, do které verze patří, říká sloupec Kdy. Podrobnosti se 
 | # | Námět | Náročnost | Kdy |
 |---|---|---|---|
 | N54 ♥ | **Poklad v hlíně.** Hrabání občas najde něco zajímavého, třeba poklad. Nález by se hodil na poličku (N30). | střední | 0.2.0 |
-| N55 ♥ | **Mámino pírko.** Na začátku občas letí kolem domečku nebo stromu v levelu 1 pírko. Chytit ho jde, jen když kuřátko trénovalo, a vrací se, dokud ho nechytí. Připomene mu maminku: kuřátko je pak smutné, dokud ho hráč nepohladí nebo dokud neusne. | střední | 0.3.0 |
 | N56 ♥ | **Druhá veverka a závod o oříšek.** Oříšek občas spadne ze stromu sám a běží pro něj obě veverky. Každé trvá stejně náhodně 20 až 45 vteřin, než si ho všimne. Druhá veverka s ním uteče do vysoké trávy a zmizí. Která přijde pozdě, vrátí se na strom, nebo do trávy. | střední | 0.3.0 |
-| N58 ♥ | **Záchrana druhého kuřátka, déšť a nachlazení.** Druhé kuřátko v levelu 3 samo nevyběhne, hlavní ho vysvobodí z roští. Pak se rozprší a obě spěchají domů, jinak druhé onemocní a potřebuje čaj s medem. Vedlejší mise, celý popis je [níž](#k-n58-záchrana-druhého-kuřátka-déšť-a-nachlazení). | náročné, jde po třech krocích | 0.2.0 |
+| N58 ♥ | **Déšť, duha a nachlazení.** Po vysvobození druhého kuřátka ([080](specs/080-rescue.md)) se rozprší a obě spěchají domů, jinak druhé onemocní a potřebuje čaj s medem. Vedlejší mise, celý popis je [níž](#k-n58-déšť-duha-a-nachlazení). | náročné, jde po dvou krocích | – |
 | N59 ♥ | **Pavouk kuřátko zamotá a myška ho vysvobodí.** Kdo u pavouka přijde o poslední srdíčko, zůstane v pavučině a pípá, dokud nepřiběhne myška. Celý popis je [níž](#k-n59-pavouk-kuřátko-zamotá-a-myška-ho-vysvobodí). | střední | 0.3.0 |
 | N60 ♥ | **Hra na schovávanou.** V levelu 4 si po útěku medvěda kuřátka hrají na schovávanou v úkrytech z křoví a střídají se. Výhra vrátí jedno srdíčko. Celý popis je [níž](#k-n60-hra-na-schovávanou). | střední | 0.2.0 |
 | N61 ♥ | **Myška žije svým životem i na louce.** V levelu 2 už žije po svém (H401). Do levelu 1 si chodí pro spadlé žaludy. Kuřátko jí je může vzít, schovat, nebo odhodit kousek dál. **(AI)** Myšky opravdu žaludy jedí a vysoká tráva mezi levely je už posekaná, takže má kudy chodit. Potřebuje to věci, které jdou vzít a položit (Z3), a denní plán (Z4). Pozor na spor s veverkou, může z něj být hezká honička (N17). Příbuzné jsou N2, N7 a N13. | střední | 0.3.0 |
-
-**K N55:** mámino pírko už visí na trní na začátku levelu 4 ([020](specs/020-feather-and-bear.md)) a kuřátku se nad ním ukáže fotografie
-s mámou. Obě chvíle musí ladit dohromady: stejné béžové pírko, stejná fotografie, a v levelu 4 je to pírko druhé, ne to samé.
-Ladit musí i s pírky rodiny (N53).
+| N92 ♥ | **Tma jen mezi stromy a sluneční paprsky.** V medvědím lese je louka světlá, tmavší jsou jen stromy na okraji a pruh trávy u nich s měkkým přechodem. Mezi stromy padají jemné paprsky, které při příchodu mámy zesílí. Podrobnosti jsou [níž](#k-n92-tma-jen-mezi-stromy-a-sluneční-paprsky). | střední | – |
 
 ## 9. Nové náměty na cestě k 1.0 (2026-12-30)
 
@@ -581,7 +579,7 @@ Bříza má navíc mezi větvemi zbytky bílého papíru a díru v kmeni, chce n
 
 ## K N4: počasí
 
-Námět zadavatele z 30. 12. 2026 pro některou z dalších verzí (každé ráno něco nového), **teď se nedělá**. Společný základ je rozhodnutý (H420), zbytek přijde podle [cesty k 1.0](#pořadí) až za prvním bratrem, sníh s ním. Déšť, cesta domů a duha vzniknou už v 0.2.0 ([N58](#k-n58-záchrana-druhého-kuřátka-déšť-a-nachlazení)).
+Námět zadavatele z 30. 12. 2026 pro některou z dalších verzí (každé ráno něco nového), **teď se nedělá**. Společný základ je rozhodnutý (H420), zbytek přijde podle [cesty k 1.0](#pořadí) až za prvním bratrem, sníh s ním. Déšť, cesta domů a duha jsou zvlášť ([N58](#k-n58-déšť-duha-a-nachlazení)).
 
 - **(Z)** řekl zadavatel
 - **(AI)** navrhuje AI, potvrdí se, až se to bude dělat
@@ -600,7 +598,7 @@ Co má přibýt:
 
 Na co myslet (AI):
 
-- Počasí nikdy nezavře cestu v příběhu ani nevezme srdíčko. Prudký déšť z [N58](#k-n58-záchrana-druhého-kuřátka-déšť-a-nachlazení) je výjimka jen tím, že kuřátka spěchají.
+- Počasí nikdy nezavře cestu v příběhu ani nevezme srdíčko. Prudký déšť z [N58](#k-n58-déšť-duha-a-nachlazení) je výjimka jen tím, že kuřátka spěchají.
 - Nejdřív, než se začne: kdy smí které počasí přijít. Sníh uprostřed zelené louky potřebuje důvod, třeba zimu jako období po konci příběhu.
 - Sníh mění vzhled všech map, stromů, domečku i vody. Je to nejpracnější část a na telefonu nejdražší na kreslení.
 - Zvířata by na něj měla reagovat: medvěd v zimě spí, veverka má zásoby, žába není.
@@ -651,20 +649,13 @@ Zadavatel ho napsal k N32 (oblékání), popisem patří k N31 (zahrádka).
 | Které svítí? | Jeden vzácný tvar. Večer by kolem něj mohli lézt broučci, dnes jsou venku jen ve dne. |
 | Vrátí se po vykopání žížalky? | Ano, druhý den ráno. |
 
-## K N58: záchrana druhého kuřátka, déšť a nachlazení
+## K N58: déšť, duha a nachlazení
 
-**Staví se v 0.2.0** (H412 až H415): části A, B a D společně, část C hned po nich. Mění H75, H125 a [zadání 013](specs/013-second-chick.md).
+Hledání a vysvobození druhého kuřátka je ve hře ([080](specs/080-rescue.md)). Tady zůstává, co může přijít potom (H413, H414), jestli se to postaví, čeká na H612. Písmena částí jsou původní, odkazují na ně rozhodnutí.
 Zadavatel schválil celý popis i s návrhy AI, podrobnosti se doladí po zahrání. Kde je Maja, platí to pro lehčí hru, kde Juli, pro těžší (H340).
 
 - **(Z)** řekl nebo odsouhlasil zadavatel
 - **(AI)** navrhla AI, zadavatel schválil
-
-### A. Schované kuřátko v levelu 3
-
-- **(Z)** Druhé kuřátko je v roští. Hraje-li se za Maju, jednou vykoukne a potom už při průchodu jen pípne. Hraje-li se za Juli, neukáže se nikdy, jen pípá.
-- **(Z)** Pípání je i vidět: kuřátko, které hledá, má nad sebou otazník, nebo se zatřese keř. Nad keřem žádná bublina není, bylo by to moc snadné.
-- **(AI)** U Maji obojí, u Juli jen zatřesení keře.
-- **(Z)** Samo už nevyběhne. Po osvobození vlka ho hlavní kuřátko vysvobodí zobáčkem: **(AI)** odtáhne tři větve. Srp v tu chvíli už nemá.
 
 ### B. Déšť a cesta domů
 
@@ -682,18 +673,12 @@ Zadavatel schválil celý popis i s návrhy AI, podrobnosti se doladí po zahrá
 - **(AI)** Med se po výměně nosí mezi věcmi jako klíč, zobáček je volný na vodu. Kytičky rostou i v levelu 4.
 - **(AI)** Prosba o med musí jít před shozením úlu na medvěda i po něm. Včelky na kuřátko nikdy neútočí.
 - **(AI)** Než se kuřátko uzdraví, leží doma a s hlavním nechodí. Level 4 proto musí jít dohrát i bez něj.
-
-### D. Když ho hráč nevysvobodí
-
-- **(Z)** Nic se nestane, neprší a hra je stejná jako dnes, jen bez druhého kuřátka. Na závěr ho přivede vlk, kdy přesně, to nechal zadavatel na AI.
-- **(AI)** Přivede ho po vysvobození mámy a před závěrečnou animací: máma vyjde, zavolá, z lesa se ozve pípnutí a vlk kuřátko přivede. Přivítají se všichni a teprve potom začne závěr, na fotce tak jsou obě.
-- **(AI)** Je-li v tu chvíli druhé kuřátko doma nachlazené, závěr začne až doma u něj a máma mu čaj uvaří sama.
+- **(AI)** Je-li druhé kuřátko na konci hry doma nachlazené, závěr začne až doma u něj a máma mu čaj uvaří sama.
 
 ### Pořadí práce
 
-1. Schovávání, vysvobození a vlk na závěr.
-2. Déšť a cesta domů.
-3. Nachlazení a čaj.
+1. Déšť a cesta domů.
+2. Nachlazení a čaj.
 
 Každý krok jde vydat samostatně.
 
@@ -748,8 +733,17 @@ Co přinese a co k ní patří:
 
 - **(AI, odsouhlaseno)** Při hře stojí čas i energie a nikdo o nic nepřijde.
 - **(AI, odsouhlaseno)** Výhra vrátí jedno ztracené srdíčko, třeba jednou za den. Je to vedlejší příběh, kde se dá srdíčko získat, a proto by měla vyjít dřív než [N59](#k-n59-pavouk-kuřátko-zamotá-a-myška-ho-vysvobodí), nebo spolu s ním.
-- **(AI)** Je potřeba druhé kuřátko. Kdo ho podle [N58](#k-n58-záchrana-druhého-kuřátka-déšť-a-nachlazení) ještě nevysvobodil nebo ho má doma nachlazené, hrát zatím nemůže.
+- **(AI)** Je potřeba druhé kuřátko. Kdo ho ještě nevysvobodil ([080](specs/080-rescue.md)) nebo ho má doma nachlazené ([N58](#k-n58-déšť-duha-a-nachlazení)), hrát zatím nemůže.
 - **(AI)** Příbuzný námět N20, schovávaná s myškou, může použít stejný základ.
+
+## K N92: tma jen mezi stromy a sluneční paprsky
+
+Zadavateli se zkušební obrázek moc líbil (2. 1. 2027), do 0.3.3 se nevešel. Ve hře je zatím celý les světlý (H766).
+
+- Tma drží ve světě, ne na obrazovce: shader země a rostlin čte malý obrázek „kde je les“, připravený předem z mapy.
+- Paprsky jsou asi dvacet průsvitných pruhů mezi stromy. Večer musí zeslábnout.
+- Stíny korun na trávě se nedělají, na zkoušku vypadaly jako skvrny.
+- Na telefonu se musí změřit, kolik to stojí.
 
 ## K Z10: jak hru rozšiřovat a aktualizovat
 

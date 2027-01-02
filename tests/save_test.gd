@@ -78,11 +78,12 @@ func _full_save() -> SaveData:
 	saved.key_given = true
 	saved.spider_home = true
 	saved.frog_verses = 2
-	saved.deeds = [&"mouse_free", &"leaves_cleared"]
+	# V těžší hře kouše i pavouk, srdíčka jsou proto vidět už u jezera.
+	saved.deeds = [&"mouse_free", &"leaves_cleared", &"saw_forest"]
 	saved.hearts = 2
 	saved.most_hearts = 4
 	saved.chick_name = "Žofie"
-	saved.difficulty = &"easy"
+	saved.difficulty = &"hard"
 	saved.rocks_seed = 123456789
 	return saved
 
@@ -121,7 +122,7 @@ func test_progress_of_the_last_levels_survives_loading() -> void:
 	saved.map = &"bear_forest"
 	saved.things = [&"whistle", &"feather"]
 	saved.deeds = BearLevel.DONE_BEFORE.duplicate()
-	saved.deeds.append_array([&"wolf_called", &"saw_forest", &"feather_found"])
+	saved.deeds.append_array([&"wolf_called", &"saw_forest"])
 	var file := SaveFile.new(GameFixture.save_path())
 	assert_bool(file.write(saved)).is_true()
 	var game := GameFixture.load_game()
@@ -147,21 +148,6 @@ func test_training_and_the_spider_at_home_survive_loading() -> void:
 	var again := GameFixture.load_game()
 	assert_float(again.chick.leap.jump_skill).is_equal(0.75)
 	assert_float(again.chick.leap.flight_skill).is_equal(1.0)
-
-
-## Hra uložená dřív, než se jídlo a duhová žížalka ukládaly.
-func test_save_without_the_food_still_loads() -> void:
-	var source := _full_save().to_dictionary()
-	for key: String in ["has_eaten", "nights_outside", "is_rainbow"]:
-		assert_bool(source.erase(key)).is_true()
-	_put(JSON.stringify(source).to_utf8_buffer())
-	var game := GameFixture.load_game()
-	assert_bool(game.is_new).is_false()
-	assert_int(game.clock.day).is_equal(5)
-	assert_float(game.chick.energy.value).is_equal(0.75)
-	assert_bool(game.has_eaten).is_false()
-	assert_int(game.nights_outside).is_equal(0)
-	assert_bool(game.chick.energy.is_rainbow).is_false()
 
 
 ## Prázdný, useknutý, binární, jinak tvarovaný a z novější hry.
@@ -229,6 +215,39 @@ func test_damaged_save_falls_back_to_the_one_before() -> void:
 		# Další uložení poškozenou odloží a tu před ní nezahodí.
 		GameFixture.load_game()._save()
 		assert_int(file.read().day).is_equal(5)
+		assert_array(FileAccess.get_file_as_bytes(path + ".bak")).is_equal(content)
+
+
+## Hra ze starší verze se nepřevádí (H781): zmizí i s tou předchozí a hráč začne novou bez hlášky.
+## Poškozená a novější vedle ní zůstanou, jak byly.
+func test_save_from_an_older_version_is_deleted_and_nothing_else() -> void:
+	var path := GameFixture.save_path()
+	var outdated: Array[PackedByteArray] = []
+	for version: int in [1, SaveData.VERSION - 1]:
+		var older := _full_save().to_dictionary()
+		older["version"] = version
+		outdated.append(JSON.stringify(older).to_utf8_buffer())
+	for content in outdated:
+		_clean()
+		_put(content)
+		DirAccess.copy_absolute(path, path + ".old")
+		# Hned první otázka smí být, jestli se hra ztratila.
+		assert_bool(SaveFile.new(path).is_unreadable()).is_false()
+		assert_array(_files()).is_empty()
+		var game := GameFixture.load_game()
+		assert_bool(game.is_new).is_true()
+		game._save()
+		game._save()
+		assert_int(_files().size()).is_equal(2)
+		assert_bool(GameFixture.load_game().is_new).is_false()
+	for content in _unreadable():
+		_clean()
+		_put(outdated[-1])
+		DirAccess.rename_absolute(path, path + ".old")
+		_put(content)
+		assert_bool(SaveFile.new(path).is_unreadable()).is_true()
+		assert_array(_files()).is_equal([path.get_file()])
+		GameFixture.load_game()._save()
 		assert_array(FileAccess.get_file_as_bytes(path + ".bak")).is_equal(content)
 
 

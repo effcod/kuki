@@ -30,7 +30,7 @@ Dřív byl mezerník vždycky skok a činnost měla vlastní tlačítko a kláve
 | kuřátko u hnízda chodí nebo poskakuje | na velkém tlačítku zůstane skok; spaní se nabídne, až když půl vteřiny klidně stojí, po skoku, hrabání a stisku E naprázdno až po vteřině a půl |
 | hráč u hnízda skáče v rytmu a přestane do půl vteřiny po tom, co se objeví měsíc | kuřátko neusne |
 | kuřátko usne samo, v noci nebo únavou | v celém domečku a do 2,3 m od travnatého spí jako doma, stejně jako dřív |
-| příběh v levelu 4 potřebuje vlka a kuřátko stojí u klády | velké tlačítko nabídne píšťalku místo dalšího strčení, jakmile kládu jednou zkusilo |
+| kuřátko stojí u klády v levelu 4 | velké tlačítko pokaždé strčí ([082](082-log.md)) |
 | vlka je potřeba a kuřátko je jinde | na velkém tlačítku zůstane skok; na píšťalku upozorní bublina a pulzující píšťalka mezi věcmi ([043](043-things-in-hand.md)), zapískat jde i klávesou P |
 | kuřátko chytá ryby a čeká na záběr | velké ani malé tlačítko není vidět, se záběrem se velké objeví (H132) |
 | hráč má jen mezerník a šipky, nebo jen prst | projde celou hru od vajíčka po konec příběhu |

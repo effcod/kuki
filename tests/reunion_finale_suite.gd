@@ -36,14 +36,14 @@ func _turn_on(id: StringName) -> void:
 	_main.set_process(false)
 
 
-## Medvěd je pryč, vlk i kuřátka jsou u klády. day_time je denní doba.
+## Medvěd je pryč, vlk i kuřátka jsou u klády a strčí do ní. day_time je denní doba.
 func _open(id: StringName, day_time: float = 0.3) -> void:
 	GameFixture.forget_save()
 	_turn_on(id)
 	var game := _main.game
 	BearLevel.prepare(game.chick)
 	game.chick.remember(FreeWolf.CALLED)
-	game.chick.remember(BearLevel.FEATHER)
+	game.chick.remember(FamilyFeather.FOUND)
 	game.clock.time = day_time
 	_visit_forest()
 	var level := game.level as BearLevel
@@ -54,6 +54,11 @@ func _open(id: StringName, day_time: float = 0.3) -> void:
 	game.wolf.phase = &"staying"
 	game.wolf.stays_left = 20.0
 	game.wolf.character.position = BY_LOG + Vector2(-1.8, 1.0)
+	var is_on := func() -> bool:
+		if game.context() == &"push":
+			game.act()
+		return level.reunion.is_on()
+	_run_until(is_on, 20.0)
 
 
 func _visit_forest() -> void:

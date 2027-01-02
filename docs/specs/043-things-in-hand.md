@@ -12,13 +12,13 @@ Co kuřátko získá, je na obrazovce vlevo. Klepnutím si to vezme do křídla.
 | hráč na ni klepne podruhé | kuřátko ji schová a kruh zmizí |
 | hráč klepne na jinou | v křídle je ta nová, nejvýš jedna |
 | hráč klepne na píšťalku | kuřátko ji dá do zobáčku, zapíská a 0,8 vteřiny potom ji má v křídle; druhé klepnutí zapíská zase a schová ji |
-| hráč zmáčkne P nebo píšťalku na velkém tlačítku | kuřátko zapíská a v křídle mu zůstane, co tam bylo |
+| hráč zmáčkne P | kuřátko zapíská a v křídle mu zůstane, co tam bylo |
 | hráč zmáčkne na klávesnici 1 až 9 | stejné jako klepnutí na první až devátou věc |
 | kuřátko dostane novou věc | za 0,8 vteřiny přiletí od něj na své místo |
 | kuřátko o věc přijde | věc se v řadě s paprsky rozplyne, z křídla zmizí hned a ostatní se posunou |
 | hráč klepne, zatímco se řada posouvá | platí věc, kterou na tom místě zrovna vidí; kde věc mizí, nestane se nic; prázdné místo, kam nová věc teprve letí, už platí za ni |
 | změnilo se to ve tmě, při přechodu nebo po porážce | nic nelétá ani se neblýská, věci jsou rovnou na svých místech |
-| hráč píšťalku ještě nezkusil, nebo příběh či rada ([045](045-advice.md)) potřebuje vlka | píšťalka v řadě pulzuje a svítí; u klády, kde ji nabízí velké tlačítko, pulzuje jen to |
+| hráč píšťalku ještě nezkusil (mimo medvědí les a jen do přivítání), nebo kláda už praskla a kuřátko je u ní, nebo ho medvěd honí ([082](082-log.md)) | píšťalka v řadě pulzuje a svítí |
 | prst při klepnutí na věc ujede o méně než 45 bodů | pořád je to klepnutí; kuřátko se nerozejde ani neskočí |
 | hráč z věci táhne dál | kuřátko jde, věc zůstane, jak byla |
 | prst leží na věci a začne tma, chytání ryb, obrazovka konce nebo hráč přepne do jiné aplikace | zvednutí prstu už nic neudělá |
@@ -37,8 +37,8 @@ Co kuřátko získá, je na obrazovce vlevo. Klepnutím si to vezme do křídla.
 
 ## Kolik věcí může být najednou
 
-Dnes nejvýš tři: klíč, prut a ryba, nebo místo klíče srp, když kuřátko ještě neosvobodilo myšku. S píšťalkou a pírkem z levelu 4 jsou dvě.
-Tři pírka sourozenců (H406) to zvednou na šest. Místo je na devět.
+Dnes nejvýš čtyři: mámino pírko z louky, klíč, prut a ryba, nebo místo klíče srp, když kuřátko ještě neosvobodilo myšku. V levelu 4 jsou dvě, píšťalka a pírko.
+Tři pírka sourozenců (H406) to zvednou na sedm. Místo je na devět.
 
 ## Kde co je
 

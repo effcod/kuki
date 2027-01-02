@@ -46,6 +46,11 @@ func _open_trap(id: StringName) -> void:
 	assert_bool(_wait_for(&"trap_opened", 2.0)).is_true()
 
 
+## Jak se druhé kuřátko vysvobodí, zkouší 080.
+func _free_friend() -> void:
+	_game.chick.remember(Friend.FREE)
+
+
 func _forest() -> ForestLevel:
 	return _game.level as ForestLevel
 
@@ -135,15 +140,17 @@ func test_wolf_who_is_still_eating_is_not_offered_the_key() -> void:
 	assert_str(String(_game.context())).is_equal("key")
 
 
-func test_after_opening_the_key_is_gone_the_wolf_is_happy_and_the_friend_runs_out() -> void:
+func test_after_opening_the_key_is_gone_the_wolf_is_happy_and_the_friend_stays() -> void:
 	for id in CHICKS:
 		_open_trap(id)
 		assert_array(_game.chick.things).not_contains([&"key"])
 		assert_vector(_wolf().character.position).is_equal(TRAP)
 		assert_str(String(_wolf().character.action())).is_equal("cheer")
+		assert_bool(_wait_for(&"wolf_cheered", 1.5)).is_true()
+		assert_bool(_game.friend.is_out()).is_false()
+		_free_friend()
 		assert_bool(_wait_for(&"friend_came_out", 0.5)).is_true()
 		assert_str(String(_game.friend.chick.data.id)).is_not_equal(String(id))
-		assert_bool(_wait_for(&"wolf_cheered", 1.0)).is_true()
 		assert_bool(_wait_for(&"friend_met", 6.0)).is_true()
 		assert_str(String(_wolf().character.action())).is_equal("cheer")
 		assert_str(String(_game.friend.chick.action())).is_equal("enjoy")
@@ -159,6 +166,7 @@ func test_open_trap_blocks_nothing() -> void:
 func test_after_greeting_the_wolf_gives_the_whistle_the_game_is_saved_and_he_runs_home() -> void:
 	for id in CHICKS:
 		_open_trap(id)
+		_free_friend()
 		assert_bool(_wait_for(&"friend_met", 8.0)).is_true()
 		assert_array(_game.chick.things).not_contains([&"whistle"])
 		assert_bool(_wait_for(&"whistle_given", 8.0)).is_true()
@@ -203,7 +211,9 @@ func test_loaded_game_has_the_free_wolf_the_whistle_and_the_friend() -> void:
 		# Uložená hned po otevření pasti i až s píšťalkou.
 		for event: StringName in [&"trap_opened", &"whistle_given"]:
 			_open_trap(id)
+			_free_friend()
 			assert_bool(_wait_for(event, 15.0)).is_true()
+			_game._save()
 			_load(id)
 			assert_array(_game.chick.deeds).contains([&"trap_open", &"wolf_free"])
 			assert_array(_game.chick.things).contains_exactly([&"whistle"])
@@ -217,6 +227,7 @@ func test_loaded_game_has_the_free_wolf_the_whistle_and_the_friend() -> void:
 ## Druhé kuřátko nikdy nestojí ve vlkovi, který stojí.
 func test_friend_does_not_stand_in_the_wolf() -> void:
 	_open_trap(&"red")
+	_free_friend()
 	_wait_for(&"friend_met", 8.0)
 	for _i in 100:
 		_game.tick(GameFixture.TICK)

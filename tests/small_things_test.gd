@@ -166,7 +166,7 @@ func test_nobody_stands_in_the_feeder() -> void:
 		assert_bool(map.is_in_home(feeder)).is_false()
 	for place: StringName in [&"room_right", &"room_left", &"room_photo", &"room_door"]:
 		assert_bool(map.is_on_home(map.places[place])).override_failure_message(place).is_true()
-	_game.chick.remember(Friend.JOINS_AFTER)
+	_game.chick.remember(Friend.FREE)
 	for at: Vector2 in [Vector2(-10.05, -5.0), Vector2(-9.6, -4.7), Vector2(-9.3, -4.5)]:
 		_game.chick.position = at
 		_game.friend.arrive()

@@ -72,6 +72,8 @@ func _show_ui(delta: float = get_process_delta_time()) -> void:
 	if game.finale:
 		_hud.travel_shade = maxf(_passage.shade, game.finale.shade())
 	_hud.things = game.chick.belongings()
+	if _story.family_feather().is_flying():
+		_hud.things.erase(Reunion.FEATHER)
 	_hud.shows_hearts = game.chick.deeds.has(&"saw_forest")
 	_hud.hearts = game.chick.hearts.value
 	_hud.heart = (game.chick.data as ChickData).heart
@@ -81,12 +83,12 @@ func _show_ui(delta: float = get_process_delta_time()) -> void:
 	_controls.wants_taps = game.chick.is_tapped()
 	_controls.offers_peep = game.can_peep
 	_controls.things = _hud.things
-	var is_new_whistle := not game.chick.deeds.has(FreeWolf.CALLED)
+	# V medvědím lese radí, kdy pískat, kláda a medvěd. Po přivítání už píšťalka potřeba není.
+	var knows_whistle := game.level is BearLevel or game.chick.deeds.has(BearLevel.MOTHER)
+	var is_new_whistle := not knows_whistle and not game.chick.deeds.has(FreeWolf.CALLED)
 	var offered := game.nearby
 	var advised := game.advice.button(offered)
-	_controls.hints_whistle = (
-		is_new_whistle or game.level.hints.has(&"whistle") or advised == &"whistle"
-	)
+	_controls.hints_whistle = is_new_whistle or game.level.hints.has(&"whistle")
 	_controls.hints_jump = game.level.hints.has(&"jump") or advised == &"jump"
 	_controls.hints_action = advised == &"action"
 	_controls.hints_dig = advised == &"dig"
@@ -140,6 +142,8 @@ func _show_column() -> void:
 	column.held = game.chick.in_wing
 	column.touched = _controls.touched
 	column.hinted = &"whistle" if _controls.is_whistle_hinted() else &""
+	column.feather_pull = _story.family_feather().pull
+	column.feather_sway = _story.family_feather().sway
 	column.from = _camera.unproject_position(_chick.position + Vector3(0, 0.6, 0))
 
 

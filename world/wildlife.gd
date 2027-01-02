@@ -39,7 +39,7 @@ func _init(half_size: Vector2) -> void:
 	_blow_seeds()
 
 
-## darkness je tma i přítmí lesa, motýlci v ní spí.
+## darkness je tma, motýlci v ní spí.
 func refresh(delta: float, chick: Vector2, darkness: float) -> void:
 	_time += delta
 	_seeds.speed_scale = 1.0 if delta > 0.0 else 0.0

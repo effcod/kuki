@@ -30,8 +30,8 @@ var never_sleeps: bool = false
 var restarts_after: StringName = &""
 ## Má kuřátko po načtení všechno, co mělo, když hráč hru zavřel?
 var kept_after_restart: bool = false
-## Píská jen u klády, kde píšťalku nabízí hlavní tlačítko. Jinak kdekoli.
-var whistles_by_log: bool = false
+## Medvědím lesem projde potichu a bez vlka. Jinak si ho zavolá k úlu i ke kládě.
+var goes_quietly: bool = false
 ## Vezme si bílé pírko za lekníny? Příběh ho nepotřebuje.
 var takes_white_feather: bool = true
 ## Kolikrát kde spalo a kolikrát kde přišlo o všechna srdíčka.
@@ -520,11 +520,8 @@ func _in_the_wolf_forest() -> void:
 	var level := game.level as ForestLevel
 	var things := game.chick.things
 	var wolf := place(&"wolf")
-	if level.is_wolf_free():
-		go_to(&"bear_forest")
-	elif level.is_trap_open():
-		_aim("počkat na píšťalku")
-		wait(1.0)
+	if level.is_trap_open():
+		_with_the_trap_open(level)
 	elif loses_on == where() and things.has(&"rod"):
 		lose_all(wolf, 1.65)
 	elif level.is_wolf_fed():
@@ -549,6 +546,19 @@ func _in_the_wolf_forest() -> void:
 				act(&"stick")
 		elif walk_to(place(&"bush") + Vector2(0, 1.6), 0.25):
 			act(&"cut")
+
+
+## Nejdřív vysvobodí druhé kuřátko, potom počká na píšťalku a na rozestoupené smrky.
+func _with_the_trap_open(level: ForestLevel) -> void:
+	if level.rescue.is_needed():
+		_aim("vysvobodit kuřátko")
+		if walk_to(place(&"thicket") + Vector2(0, 1.4), 0.3):
+			act(&"stick")
+	elif level.rescue.is_way_open():
+		go_to(&"bear_forest")
+	else:
+		_aim("počkat na píšťalku")
+		wait(1.0)
 
 
 func _fish(fishing: Fishing) -> void:
@@ -640,37 +650,31 @@ func _in_the_bear_forest() -> void:
 	var level := game.level as BearLevel
 	var bear := level.bear
 	var hive := place(&"hive")
-	if not level.has_feather():
-		_aim("pírko")
-		if walk_to(spot_by(place(&"feather"), 1.6), 0.15):
-			wait(0.5)
-	elif sleeps_on == where():
-		_sleep_outside()
-	elif loses_on == where():
-		lose_all(Vector2.ZERO, 1.9)
-	elif bear.is_gone():
-		_aim("vlk ke kládě")
-		if not game.wolf.is_shown():
-			if not whistles_by_log or walk_to(_by_log(), 0.15):
-				press(&"whistle")
-				wait(1.0)
-		elif at().distance_to(place(&"log")) > 6.0:
-			walk_to(place(&"log") + Vector2(-2.5, 3.5), 0.5, 20.0)
-		else:
-			wait(0.5)
+	if bear.is_gone():
+		_aim("kláda podruhé")
+		if not goes_quietly and not game.wolf.is_shown():
+			press(&"whistle")
+			wait(1.0)
+		elif walk_to(_by_log(), 0.15):
+			if goes_quietly or level.has_wolf_to_help:
+				act(&"push")
+			else:
+				wait(0.5)
 	elif not game.chick.deeds.has(FallenLog.TRIED):
 		_aim("kláda")
 		if walk_to(_by_log(), 0.15):
 			act(&"push")
+	elif sleeps_on == where():
+		_sleep_outside()
+	elif loses_on == where():
+		lose_all(Vector2.ZERO, 1.9)
 	elif bear.is_fleeing():
 		wait(0.5)
-	elif game.wolf.is_shown():
+	elif game.wolf.is_shown() or (goes_quietly and bear.is_lying()):
 		if _goal != "úl":
 			_aim("úl")
 		if at().distance_to(hive) > 1.2:
-			walk_to(hive + Vector2(-0.3, 0.6), 0.5, 12.0)
-		elif bear.is_lying():
-			wait(0.3)
+			_go_under_the_hive()
 		else:
 			jump_and_land()
 			wait(0.3)
@@ -678,11 +682,14 @@ func _in_the_bear_forest() -> void:
 		wait(0.5)
 	else:
 		_aim("zavolat vlka")
-		var from := _by_log() if whistles_by_log else spot_by(place(&"burrow_6"), 3.0)
-		if walk_to(from, 0.15 if whistles_by_log else 0.4):
+		if walk_to(spot_by(place(&"burrow_6"), 3.0), 0.4):
 			press(&"whistle")
 			wait(0.5)
 
 
+func _go_under_the_hive() -> void:
+	walk_to(place(&"hive") + Vector2(-0.3, 0.6), 0.5, 12.0)
+
+
 func _by_log() -> Vector2:
-	return place(&"log") + Vector2(-0.2, 1.05)
+	return (game.level as BearLevel).trunk.center() + Vector2(-0.2, 1.05)

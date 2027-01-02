@@ -6,9 +6,7 @@ extends RefCounted
 
 const LIT := &"photo_lit"
 ## Na koho kuřátko čeká a po kterém skutku je ten u něj.
-const FOUND: Dictionary[StringName, StringName] = {
-	&"friend": Friend.JOINS_AFTER, &"mother": Finale.SEEN
-}
+const FOUND: Dictionary[StringName, StringName] = {&"friend": Friend.FREE, &"mother": Finale.SEEN}
 ## Kdo se rozzáří při které události závěru.
 const IN_FINALE: Dictionary[StringName, StringName] = {
 	&"face_lit_1": &"hero", &"face_lit_2": &"friend", &"face_lit_3": &"mother"

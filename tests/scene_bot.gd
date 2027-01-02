@@ -1,8 +1,8 @@
 class_name SceneBot
 extends StoryBot
 ## Projde příběh ve skutečné scéně: hraje jen klávesami, nebo jen prstem. Z tlačítek smí jen to
-## hlavní a mačká ho podle toho, co je na něm nakreslené. Skok, pohlazení ani píšťalku jinak nemá.
-## Každou novou věc si vezme do křídla, jakmile to jde.
+## hlavní a mačká ho podle toho, co je na něm nakreslené. Skok, pohlazení ani píšťalku jinak nemá,
+## medvědím lesem proto projde bez vlka. Každou novou věc si vezme do křídla, jakmile to jde.
 
 enum Plays { KEYS, TOUCH }
 
@@ -29,7 +29,7 @@ var _finger := Vector2.INF
 func _init(parent: Node, how: Plays) -> void:
 	_parent = parent
 	plays = how
-	whistles_by_log = true
+	goes_quietly = true
 
 
 func controls() -> Controls:
@@ -111,10 +111,6 @@ func press(button: StringName) -> void:
 			_press_small()
 		&"act", &"jump":
 			_press_what(button)
-		&"whistle":
-			# Píšťalku nabízí hlavní tlačítko jen u klády, když je potřeba.
-			if offered() == &"whistle":
-				_press_main()
 		&"pet":
 			_pet()
 

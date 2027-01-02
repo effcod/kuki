@@ -1,6 +1,7 @@
 # 040 Záchranná síť
 
 Stav: **postavené** (2026-12-30). Hráč nic nepozná. Testy hlídají, že se hra při úpravách kódu nezačala chovat jinak.
+Hry ze starších verzí se od 0.3.3 nezkoušejí (H781).
 
 | Když | Pak |
 |---|---|
@@ -11,11 +12,7 @@ Stav: **postavené** (2026-12-30). Hráč nic nepozná. Testy hlídají, že se 
 | kuřátko spí | pokaždé jinde: v domečku, v hnízdě, ve vlčím a v medvědím lese |
 | kuřátko přijde o všechna srdíčka | u pavouka, u vlka v pasti a dvakrát u medvěda; co má level od začátku, musí udělat podruhé |
 | hra se zavře a načte | po klíči, po srpu, po otevření pasti a po pírku; nic nechybí |
-| načte se hra z verze 0.1.2, 0.2.0 nebo 0.3.0 | nic se v ní neztratilo, jde dohrát a potom projít všechny čtyři mapy tam a zpátky |
-| hry z 0.1.2 | první ráno, uprostřed levelu 2, po otevření pasti, po útěku medvěda, těsně před závěrem a ráno po závěru |
-| hry z 0.2.0 | před prvním krokem, večer na louce se snědenou duhovou žížalkou a vyjedenými záhony, skoro bez energie uprostřed písničky, usnulé únavou u vlka s jedním srdíčkem, po porážce od medvěda a dohraná; čtyři mají natrénovaný skok i let |
-| hry z 0.3.0 | louka s prvním pírkem po probdělé noci, travnatý domeček dřív, než myška dala klíč, obě pírka a klíč ráno v domečku, u vlka v pasti bez energie s posledním srdíčkem, po porážce od medvěda s oběma pírky a dohraná bez pírka; z pírek zbude jedno a mávne se jednou za let |
-| starou hru dohrává hráč, který nejí, bílé pírko mine a sám spát nechodí | dojde do konce taky |
+| hraje někdo, kdo nejí, nehladí kuřátko a spát nechodí | i těžší hru dohraje |
 | hra se chová jinak než v záznamu | test řekne první odlišný krok, co mělo být a co je teď |
 | změní se drobnost, kterou záznam nevidí | pozná to malý test v `small_moments_test.gd` nebo `wolf_moments_test.gd`: pavouk, medvěd, vlk, druhé kuřátko, pořadí v kroku hry a noci venku |
 | náhoda i hráč jsou stejní | záznam vyjde pokaždé stejně |

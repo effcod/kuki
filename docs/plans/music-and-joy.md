@@ -14,22 +14,22 @@ Podklady: H406, H419, H32, H29.
 | 2 | **Znělky a oslavy** (3) | Veverka, myška, žába a vlk mají každý svou znělku, drobné úspěchy kratší a tišší. Při velkém úspěchu se kamera na chvíli přiblíží a létají pírka nebo lístky, nejvýš 2 vteřiny a dá se během nich odejít. |
 | 3 | **Viditelný trénink** (6) | Skok i let mají tři stupně, počítají se z dosavadního tréninku. Nový stupeň oslaví zvuk, pírka a hvězdičky u tlačítka. Kdo má uloženou hru natrénovanou, vidí stupně hned a bez oslavy. |
 | 4 | **Chybějící zvuky** | Pád do vody dostane skutečné šplouchnutí. Projdi všechny události ve hře a najdi ty němé nebo se zvukem, který se k nim nehodí (kopnutí do oříšku je dnes potichu). Připrav i zvuky pro další části: kutálení, trhání kytky, déšť na trávě, kýchnutí, zalití čaje, kouzlo, kroky v listí, hlasy tří sourozenců. Kdo je bude potřebovat, je v ostatních souborech v `docs/plans/`. |
-| 5 | **Vlk odvalí kmen hlavou** | Scéna v levelu 4 před přivítáním s mámou, zadání zadavatele z 30. 12. 2026. Podrobně níže. |
+| 5 | **Vlk odvalí kmen hlavou** | Strkání do kmene v levelu 4, než vyběhne máma, zadání zadavatele z 30. 12. 2026. Podrobně níže. |
 
-**Vlk a kmen podrobně.** Vlk dnes kmen odtahuje, ale nemá ho za co držet. Chce: vlk jde z druhé strany a **tlačí hlavou**, má to působit
-opravdově, a kuřátka mu možná pomůžou. Dnes to řídí `core/reunion.gd` (`GRIPS`, kroky `strain`, `drag`, `drop`), `core/fallen_log.gd` (`AWAY`),
-`core/log_haul.gd` a póza `pull` ve `world/wolf_body.gd`.
+**Vlk a kmen podrobně.** Od 0.3.3 kmen odstrčí hráč s oběma kuřátky, vlk jen pomáhá a být u toho nemusí ([082](../specs/082-log.md), H778).
+Kuřátka se opírají o pravý konec, vlk ale pořád táhne za levý a nemá ho za co držet. Zbývá: vlk jde na stranu kuřátek a **tlačí hlavou** s nimi,
+má to působit opravdově. Dnes to řídí `core/fallen_log.gd` (`AWAY`, `HOLDS_TO`, `PUSHES_FROM`), `core/log_haul.gd`, `GRIPS` v `core/reunion.gd`
+a póza `pull` ve `world/wolf_body.gd`. Přivítání začíná, až když kmen povolí.
 
 - Vlk obejde kmen na opačnou stranu, než kam se odvalí, skloní hlavu, opře čelo **o kmen** a zapře se zadníma nohama. Čelo se kmene dotýká celou dobu, nesmí být v něm ani kus od něj.
-- Kmen se nejdřív jen zhoupne a vrátí. Potom přiběhnou kuřátka, opřou se vedle vlka a teprve společně to jde. Dělají to, co už u klády zkoušela sama (H203), jen teď s vlkem.
+- Vlk tlačí zároveň s kuřátky, při jejich strčení. Sám nezačne. Bez něj musí strkání vypadat stejně dobře jako dnes.
 - Kmen se **odvalí**, neklouže: je vidět, že má váhu, otáčí se, drhne o zem, zvedne trochu prachu a listí a na konci dosedne. Vlk si oddechne a oklepe se.
 - Kmen je dnes jeden plochý obrázek (`scenery/fallen_log`), na kterém by otáčení vypadalo falešně. Nejdřív zkus jednoduchý 3D kmen se stejnou kresbou kůry, letokruhy, větví a mechem.
   Na pohled musí ležet na místě stejně jako teď. Když to nevyjde hezky, použij několik nakreslených fází.
-- Když druhé kuřátko s námi není (po [záchraně](rescue-rain-rainbow.md) to tak může být), pomáhá jen hlavní a vypadá to stejně dobře.
 - Všichni musí být při tlačení vidět, vlk nesmí zmizet za kmenem ani ve stromu a nikdo neprojde druhým. Když strana, ze které se tlačí, není vidět, smí se kmen odvalit na jinou stranu.
-  Kde nakonec leží, ať nepřekáží vchodu, příchodu mámy ani uložené hře z 0.1.2, kde už odtažený je.
-- Scéna zůstane nejvýš o 3 vteřiny delší než dnes a na ni navazuje ticho a máma beze změny. Rozhodnutí o odtahování (H230, H234 a zadání 021 a 023) uprav.
-- Ověř ji na sérii snímků po čtvrt vteřině z herní kamery, s oběma kuřátky a s každým zvlášť. Hráč v review odpoví hlavně na otázku, jestli je věřit, že tam ten kmen má váhu.
+  Kde nakonec leží, ať nepřekáží vchodu ani příchodu mámy.
+- Poslední strčení zůstane nejvýš o 3 vteřiny delší než dnes a na ně navazuje ticho a máma beze změny. H234, H778 a zadání 082 uprav.
+- Ověř to na sérii snímků po čtvrt vteřině z herní kamery, s vlkem i bez něj. Hráč v review odpoví hlavně na otázku, jestli je věřit, že tam ten kmen má váhu.
 
 ## Pozor na
 
@@ -43,7 +43,7 @@ opravdově, a kuřátka mu možná pomůžou. Dnes to řídí `core/reunion.gd` 
 - na každé mapě hraje jiná hudba, prolnutí ani návrat z honičky neudělá díru nebo skok hlasitosti (změřeno z nahrávky)
 - hlasitost nových zvuků sedí k dnešním a nic nepřebuzuje
 - žádná oslava nikdy nezablokuje ovládání ani neskryje důležitou bublinu
-- vlk se kmene při tlačení opravdu dotýká a scéna projde s jedním i se dvěma kuřátky
+- vlk se kmene při tlačení opravdu dotýká a strkání projde s vlkem i bez něj
 - velikost hry pro Android nenaroste o víc než 15 MB
 
 ## Podrobnosti z přípravy
@@ -59,4 +59,4 @@ Návrhy AI, kterých se drž, dokud zadavatel neřekne jinak.
 
 - Hra se od 0.2.0 ovládá i ťuknutím. Každá nová věc, se kterou se dá něco dělat, na ně musí reagovat stejně jako na hlavní tlačítko.
 - V medvědím lese se dá spát v úkrytech.
-- Druhé kuřátko po otevření pasti zatím vyběhne samo, jen pomaleji.
+- Druhé kuřátko po otevření pasti zůstane v roští a hráč ho vysvobodí ([080](../specs/080-rescue.md)).

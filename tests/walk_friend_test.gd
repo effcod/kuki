@@ -16,6 +16,7 @@ func test_random_walk_never_loses_the_friend() -> void:
 		var game := GameFixture.new_game()
 		game.clock.day_seconds = 100000.0
 		game.chick.remember(&"trap_open")
+		game.chick.remember(Friend.FREE)
 		game.chick.leap.flight_skill = 0.8
 		game.visit(map)
 		if game.level.song.frog:

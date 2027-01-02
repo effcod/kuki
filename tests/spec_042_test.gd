@@ -10,8 +10,6 @@ func _check(offer: StringName, message: String) -> void:
 	var is_jumping := _seen.has(&"jumped") or _seen.has(&"took_off")
 	assert_bool(is_jumping).override_failure_message(message + " skočilo").is_false()
 	match offer:
-		&"whistle":
-			assert_array(_seen).override_failure_message(message).contains([&"whistled"])
 		&"bite":
 			var tugs := (_game.level as ForestLevel).fishing.tugs
 			assert_int(tugs).override_failure_message(message).is_equal(1)
@@ -50,9 +48,8 @@ func test_space_and_the_big_button_do_what_every_place_offers() -> void:
 ## tohle nevidí, tu najde až test_every_offer_met_on_the_maps_is_tried a boti.
 func test_no_offer_written_in_the_code_is_forgotten() -> void:
 	var found: Array[StringName] = []
-	var names := {"Letter.MAILBOX": Letter.MAILBOX, "WHISTLE": ChickActions.WHISTLE}
-	names["Beetle.OFFER"] = Beetle.OFFER
-	names["ChickActions.WHISTLE"] = ChickActions.WHISTLE
+	var names := {"Letter.MAILBOX": Letter.MAILBOX, "Beetle.OFFER": Beetle.OFFER}
+	names["FriendRescue.OFFER"] = FriendRescue.OFFER
 	var literal := RegEx.create_from_string('^(?:&"(\\w+)"|((?:[A-Z]\\w+\\.)?[A-Z_]{3,}))$')
 	for file in DirAccess.get_files_at("res://core"):
 		if not file.ends_with(".gd"):

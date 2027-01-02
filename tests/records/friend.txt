@@ -1,7 +1,7 @@
-0 načteno: {"chick_name":"","day":2.0,"deeds":["mouse_free","leaves_cleared","saw_forest","branch_cut","wolf_fed","trap_open"],"difficulty":"easy","energy":0.92,"flight_skill":0.0,"frog_verses":3.0,"has_eaten":false,"has_stick":false,"hearts":3.0,"is_rainbow":false,"jump_skill":0.36,"key_given":true,"map":"wolf_forest","meadow_cuts":3.0,"most_hearts":3.0,"nest_shown":true,"nights_outside":0.0,"quest_solved":true,"rocks_seed":20120.0,"sickle_taken":true,"spider_home":true,"stick_given":true,"stick_x":6.0,"stick_y":-2.4,"stone_tries":8.0,"stump_open":true,"things":[],"water_cups":3.0,"web_cuts":3.0}
+0 načteno: {"chick_name":"","day":2.0,"deeds":["feather_found","mouse_free","leaves_cleared","saw_forest","branch_cut","wolf_fed","trap_open","friend_free"],"difficulty":"easy","energy":0.92,"flight_skill":0.0,"frog_verses":3.0,"has_eaten":false,"has_stick":false,"hearts":3.0,"is_rainbow":false,"jump_skill":0.36,"key_given":true,"map":"wolf_forest","meadow_cuts":3.0,"most_hearts":3.0,"nest_shown":true,"nights_outside":0.0,"poured_on":2.0,"quest_solved":true,"rocks_seed":20120.0,"sickle_taken":true,"spider_home":true,"stick_given":true,"stick_x":6.0,"stick_y":-2.4,"stone_rolled":true,"stone_tries":2.0,"stump_open":true,"things":["feather"],"thirsty_on":4.0,"water_cups":1.0,"water_done":true,"web_cuts":2.0}
 5 hra: wolf_forest den 2 energie 0.92 srdíčka 3/3
-5 věci: whistle
-5 skutky: 7 wolf_free
+5 věci: feather whistle
+5 skutky: 9 wolf_free
 5 kuřátko: -17.40;0.30 90° idle
 5 druhé: -16.20;-0.20 90° idle
 5 vlk: není
@@ -115,8 +115,8 @@
 585 kuřátko: -16.12;6.24 82° walk
 590 kuřátko: -16.09;6.43 82° walk
 595 kuřátko: -16.06;6.63 82° walk
+600 hra: wolf_forest den 2 energie 0.90 srdíčka 3/3
 600 kuřátko: -16.04;6.83 82° walk
-605 hra: wolf_forest den 2 energie 0.90 srdíčka 3/3
 605 kuřátko: -16.01;7.02 82° walk
 610 kuřátko: -16.11;6.95 -145° walk
 615 kuřátko: -16.22;6.88 -145° walk
@@ -164,9 +164,9 @@
 730 druhé: -15.11;7.21 -129° walk
 735 kuřátko: -16.32;5.86 130° walk
 735 druhé: -15.22;7.08 -132° walk
+740 hra: wolf_forest den 2 energie 0.89 srdíčka 3/3
 740 kuřátko: -16.38;5.94 130° walk
 740 druhé: -15.29;7.01 -135° idle
-745 hra: wolf_forest den 2 energie 0.89 srdíčka 3/3
 745 kuřátko: -16.65;5.85 -156° walk
 750 kuřátko: -17.06;5.67 -156° walk
 750 druhé: -15.50;6.85 -143° walk
@@ -213,7 +213,7 @@
 875 kuřátko: -18.18;4.71 96° jump  výška 0.40
 880 kuřátko: -18.18;4.71 96° jump  výška 0.68
 884 ! whistled -18.18;4.71 0
-885 skutky: 8 wolf_called
+885 skutky: 10 wolf_called
 885 kuřátko: -18.18;4.71 96° jump note výška 0.71
 885 vlk: -1.90;4.51 179° run
 890 kuřátko: -18.18;4.71 96° jump note výška 0.49
@@ -421,7 +421,7 @@
 1430 hra: wolf_forest den 2 energie 0.85 srdíčka 3/3
 1459 ! rock_rolled -13.85;2.73 0
 1460 hra: wolf_forest den 2 energie 0.84 srdíčka 3/3
-1460 skutky: 9 rock_wolf_forest_16_rolled_0
+1460 skutky: 11 rock_wolf_forest_16_rolled_0
 1460 nabídka: 
 1460 kuřátko: -13.85;2.73 -48° enjoy rainbow_worm
 1480 kuřátko: -13.68;2.66 -24° walk rainbow_worm
@@ -443,7 +443,7 @@
 1510 druhé: -13.68;2.96 -35° idle
 1523 ! rainbow_worm_found -12.41;2.08 0
 1525 hra: wolf_forest den 2 energie 1.00 srdíčka 3/3
-1525 skutky: 10 rock_wolf_forest_16_eaten
+1525 skutky: 12 rock_wolf_forest_16_eaten
 1525 nabídka: 
 1525 kuřátko: -12.41;2.08 -24° eat rainbow_worm
 1550 kuřátko: -12.59;2.02 -163° walk rainbow_worm
@@ -492,7 +492,7 @@
 1625 kuřátko: 21.19;0.92 106° walk
 1630 kuřátko: 21.07;1.37 106° walk
 1631 ! white_feather_found 21.04;1.46 8
-1635 skutky: 11 white_feather_web_meadow
+1635 skutky: 13 white_feather_web_meadow
 1635 kuřátko: 21.04;1.46 90° enjoy joy
 1635 druhé: 22.60;0.70 132° enjoy
 1650 kuřátko: 20.94;1.82 106° walk joy
@@ -2042,7 +2042,7 @@
 5460 vlk: 14.09;0.16 -155° calm
 5481 ! stone_shaken 12.20;-1.90 0
 5512 ! rock_rolled 12.49;-0.60 0
-5515 skutky: 12 rock_2_rolled_1
+5515 skutky: 14 rock_2_rolled_1
 5515 nabídka: dig
 5515 kuřátko: 12.49;-0.60 -103° enjoy rainbow_worm
 5535 kuřátko: 12.55;-0.97 -81° walk rainbow_worm
@@ -2058,7 +2058,7 @@
 5560 druhé: 11.68;-0.45 -114° walk
 5565 druhé: 11.44;-1.00 -114° idle
 5569 ! rainbow_worm_found 12.63;-1.52 0
-5570 skutky: 13 rock_2_eaten
+5570 skutky: 15 rock_2_eaten
 5570 nabídka: 
 5570 kuřátko: 12.63;-1.52 -31° eat rainbow_worm
 5595 kuřátko: 12.54;-1.50 165° walk rainbow_worm
@@ -2192,7 +2192,7 @@
 5860 kuřátko: 1.43;-2.49 -15° fly  výška 0.52
 5860 druhé: -0.74;-1.49 -25° fly  výška 0.42
 5863 ! flapped 1.74;-2.57 0
-5865 skutky: 14 flapped
+5865 skutky: 16 flapped
 5865 kuřátko: 2.20;-2.69 -15° fly  výška 0.73
 5865 druhé: -0.08;-1.77 -22° fly  výška 0.59
 5870 kuřátko: 2.96;-2.90 -15° fly  výška 0.89
@@ -2433,7 +2433,7 @@
 6480 kuřátko: 12.68;1.01 -127° walk
 6485 kuřátko: 12.64;0.95 -127° walk
 6490 hra: meadow den 3 energie 1.00 srdíčka 3/3
-6490 skutky: 16 rock_2_growing_1
+6490 skutky: 18 rock_2_growing_1
 6490 kuřátko: 12.60;0.89 -127° walk
 6495 kuřátko: 12.59;0.88 -127° idle
 6539 ! jumped 12.59;0.88 0
@@ -2623,11 +2623,11 @@
 6990 druhé: -8.87;-4.37 -90° walk
 6995 druhé: -8.87;-4.49 -90° sleep
 7095 hra: meadow den 4 energie 1.00 srdíčka 3/3
-7095 skutky: 14 rock_2_gone
+7095 skutky: 16 rock_2_gone
 7095 kuřátko: -9.98;-4.96 -151° idle
 7095 druhé: -8.87;-4.49 -90° idle
 7095 veverka: 6.00;-3.05 90° idle thirsty
-7227 načteno: {"chick_name":"","day":4.0,"deeds":["mouse_free","leaves_cleared","saw_forest","branch_cut","wolf_fed","trap_open","wolf_free","wolf_called","rock_wolf_forest_16_rolled_0","white_feather_web_meadow","rock_2_rolled_1","flapped","rock_wolf_forest_16_gone","rock_2_gone"],"difficulty":"easy","energy":1.0,"flight_skill":0.15,"frog_verses":3.0,"has_eaten":false,"has_stick":false,"hearts":3.0,"is_rainbow":false,"jump_skill":1.0,"key_given":true,"map":"meadow","meadow_cuts":3.0,"most_hearts":3.0,"nest_shown":true,"nights_outside":0.0,"poured_on":0.0,"quest_solved":true,"rocks_seed":20120.0,"sickle_taken":true,"spider_home":true,"stick_given":true,"stick_x":6.0,"stick_y":-2.4,"stone_rolled":true,"stone_tries":2.0,"stump_open":true,"things":["whistle"],"thirsty_on":0.0,"water_cups":0.0,"water_done":true,"web_cuts":2.0}
+7227 načteno: {"chick_name":"","day":4.0,"deeds":["feather_found","mouse_free","leaves_cleared","saw_forest","branch_cut","wolf_fed","trap_open","friend_free","wolf_free","wolf_called","rock_wolf_forest_16_rolled_0","white_feather_web_meadow","rock_2_rolled_1","flapped","rock_wolf_forest_16_gone","rock_2_gone"],"difficulty":"easy","energy":1.0,"flight_skill":0.15,"frog_verses":3.0,"has_eaten":false,"has_stick":false,"hearts":3.0,"is_rainbow":false,"jump_skill":1.0,"key_given":true,"map":"meadow","meadow_cuts":3.0,"most_hearts":3.0,"nest_shown":true,"nights_outside":0.0,"poured_on":0.0,"quest_solved":true,"rocks_seed":20120.0,"sickle_taken":true,"spider_home":true,"stick_given":true,"stick_x":6.0,"stick_y":-2.4,"stone_rolled":true,"stone_tries":2.0,"stump_open":true,"things":["feather","whistle"],"thirsty_on":0.0,"water_cups":0.0,"water_done":true,"web_cuts":2.0}
 7230 kuřátko: -7.13;-1.75 -11° walk
 7230 druhé: -5.95;-1.12 75° walk
 7235 kuřátko: -6.67;-1.84 -11° walk

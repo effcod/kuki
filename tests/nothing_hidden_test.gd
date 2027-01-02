@@ -211,7 +211,7 @@ func _wolf_covers(chick: Vector3) -> bool:
 func test_wolf_waits_beside_the_door_and_not_in_it() -> void:
 	for id in CHICKS:
 		_open(id)
-		_main.game.chick.deeds = [&"mouse_free", &"branch_cut", &"trap_open"]
+		_main.game.chick.deeds = [&"mouse_free", &"branch_cut", &"trap_open", Friend.FREE]
 		_show_map(&"meadow", GameFixture.nest(_main.game) + Vector2(0.8, 0.6))
 		_main.game.whistle()
 		for _i in 240:
@@ -234,7 +234,7 @@ func test_wolf_waits_beside_the_door_and_not_in_it() -> void:
 func test_wolf_makes_way_for_a_chick_hopping_to_him() -> void:
 	var game := GameFixture.new_game()
 	game.clock.day_seconds = 100000.0
-	game.chick.deeds = [&"mouse_free", &"branch_cut", &"trap_open"]
+	game.chick.deeds = [&"mouse_free", &"branch_cut", &"trap_open", Friend.FREE]
 	game.visit(&"web_meadow")
 	game.level.song.finish()
 	game._appear_at(Vector2(12.44, -1.58))

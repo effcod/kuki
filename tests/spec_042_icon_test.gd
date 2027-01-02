@@ -82,22 +82,22 @@ func _press_and_see(icon: StringName) -> String:
 		is_right = was_flying or was_wet or _seen.has(event)
 		is_right = is_right or (was_busy and actions._pressed == &"jump")
 	else:
-		is_right = _seen.has(&"whistled") if icon == &"whistle" else actions._doing == icon
-		is_right = is_right or actions._pressed == icon
+		is_right = actions._doing == icon or actions._pressed == icon
 		is_right = is_right and _seen.count(&"jumped") + _seen.count(&"took_off") == 0
 	var now := "%s, dělá %s, čeká %s, stalo se %s" % [icon, _doing(), actions._pressed, _seen]
 	return "" if is_right else "%s na %s" % [now, _chick().position]
 
 
-## Vlka je v levelu 4 potřeba, ale píšťalku nabízí hlavní tlačítko jen u klády. Jinde skáče (H437).
-func test_whistle_is_on_the_big_button_only_by_the_log() -> void:
+## U klády se hlavním tlačítkem vždycky strká, jinde skáče. Ani nevyzkoušená píšťalka přitom
+## nepulzuje, dokud kláda nepraskne (082).
+func test_big_button_by_the_log_pushes_and_never_whistles() -> void:
 	_open(&"bear_forest")
 	_set_up(&"tried_log")
-	assert_str(String(_controls()._shown_main)).is_equal("whistle")
+	assert_str(String(_controls()._shown_main)).is_equal("push")
 	for place: StringName in [&"burrow_6", &"burrow_3", &"wolf_from"]:
 		_put(_game.map.places[place])
 		_step()
-		assert_bool(_controls().hints_whistle).is_true()
+		assert_bool(_controls().hints_whistle).is_false()
 		assert_str(String(_controls()._shown_main)).override_failure_message(place).is_equal("jump")
 
 

@@ -26,4 +26,4 @@ Překážky platí i ve vzduchu, let proto přeskočí jen vodu, ať je jakkoli 
 | level 1 | nic: tůňka jde obejít, vysoká tráva v přechodu drží i ve vzduchu |
 | level 2 | nic nového: jezero (a s ním písničku) přeletí natrénované kuřátko už dnes (H62). S pírky na to ale stačí kratší trénink: bez pírka 70 %, s jedním 40 %. Pírko ale leží až za jezerem ([071](071-one-white-feather.md)), pomůže tedy jen při návratu |
 | level 3 | nic: tůň jde obejít, past, houští i smrky v přechodu drží |
-| level 4 | nic: voda tu není, kláda u stromu drží; medvědovi uteče, kdo létá, i bez pírek |
+| level 4 | nic: voda tu není, kládu odstrčí i kuřátko bez pírek; medvědovi uteče, kdo létá, i bez pírek |

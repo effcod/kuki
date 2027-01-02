@@ -126,8 +126,7 @@ func test_whistle_in_the_column_beats_when_it_is_needed() -> void:
 	assert_bool(_main._controls.is_main_hinted()).is_true()
 
 
-## Samostatné tlačítko píšťalka nemá, v levelu 4 proto musí pulzovat mezi věcmi.
-func test_whistle_in_the_column_beats_in_level_four_until_the_wolf_is_called() -> void:
+func test_whistle_in_the_column_beats_by_the_log_that_cracked_until_the_wolf_is_called() -> void:
 	for id in CHICKS:
 		_open(id, [])
 		BearLevel.prepare(_chick())
@@ -135,40 +134,24 @@ func test_whistle_in_the_column_beats_in_level_four_until_the_wolf_is_called() -
 		_chick().remember(FreeWolf.CALLED)
 		_game.visit(&"bear_forest")
 		_main._show_map()
+		var there := _chick().position
 		_step()
 		assert_str(String(_column().hinted)).is_empty()
-		_chick().remember(FallenLog.TRIED)
+		(_game.level as BearLevel).trunk.has_cracked = true
 		_step()
-		assert_str(String(_column().hinted)).is_equal("whistle")
-		assert_bool(_main._controls.is_main_hinted()).is_false()
-		var there := _chick().position
+		# U vchodu by mátla, rada vede k úlu.
+		assert_str(String(_column().hinted)).is_empty()
 		_game._appear_at(_game.map.places[&"log"] + Vector2(0, 1.2))
 		_step()
-		assert_str(String(_main._controls.action_icon)).is_equal("whistle")
-		assert_str(String(_column().hinted)).is_empty()
-		assert_bool(_main._controls.is_main_hinted()).is_true()
-		_game._appear_at(there)
-		_step()
+		# Na hlavním tlačítku zůstává strčení, pulzuje píšťalka mezi věcmi.
+		assert_str(String(_main._controls.action_icon)).is_equal("push")
 		assert_str(String(_column().hinted)).is_equal("whistle")
+		assert_bool(_main._controls.is_main_hinted()).is_false()
 		_tap(1)
 		_step(0.5)
 		assert_array(_seen).contains([&"whistled"])
 		assert_str(String(_column().hinted)).is_empty()
-
-
-func test_whistle_in_the_column_beats_when_the_advice_wants_it() -> void:
-	_open(&"red", [&"key", &"whistle"])
-	_chick().remember(FreeWolf.CALLED)
-	_step()
-	assert_str(String(_column().hinted)).is_empty()
-	for kind: StringName in [&"call", &"haul"]:
-		_game.advice.step = NextStep.new(kind, _chick().position, &"whistle")
-		_main._show_ui()
-		assert_str(String(_column().hinted)).is_equal("whistle")
-		assert_bool(_main._controls.is_main_hinted()).is_false()
-		_game.advice.step = null
-		_main._show_ui()
-		assert_str(String(_column().hinted)).is_empty()
+		_game._appear_at(there)
 
 
 # --- prst

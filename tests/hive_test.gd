@@ -21,7 +21,7 @@ func before_test() -> void:
 	_game = GameFixture.open(juli)
 	_game.clock.day_seconds = 1000000.0
 	BearLevel.prepare(_game.chick)
-	_game.chick.remember(BearLevel.FEATHER)
+	_game.chick.remember(FamilyFeather.FOUND)
 	_game.visit(&"bear_forest")
 	_level = _game.level as BearLevel
 	_bear = _level.bear
@@ -58,6 +58,7 @@ func _start_again(at: Vector2, energy: float = 1.0, time: float = 0.0) -> void:
 
 
 func _hold(energy: float = 1.0) -> void:
+	_bear._wake(_bear._news)
 	_game.whistle()
 	for _i in roundi(12.0 / TICK):
 		if _bear.phase == &"held":
@@ -140,7 +141,7 @@ func test_jump_under_the_hive_is_never_a_flight_and_lands_under_it() -> void:
 						break
 					_game.tick(TICK, -side)
 				assert_float(_game.chick.position.distance_to(HIVE)).is_less(0.15)
-				assert_array(_seen).contains([&"hive_shaken" if is_awake else &"hive_swayed"])
+				assert_array(_seen).contains([&"hive_shaken"])
 				assert_array(_seen).not_contains([&"took_off"])
 
 
@@ -151,7 +152,7 @@ func test_jump_elsewhere_is_an_ordinary_one() -> void:
 	GameFixture.run(_game, 0.5, Vector2.LEFT)
 	assert_float(_game.chick.position.x).is_less(HIVE.x - 2.6)
 	GameFixture.run(_game, 0.5)
-	assert_array(_seen).not_contains([&"hive_swayed", &"hive_shaken"])
+	assert_array(_seen).not_contains([&"hive_shaken"])
 	# Když úl spadl, dá se pod dubem skákat a létat jako jinde.
 	_level.hive.drop()
 	_start_again(HIVE)
@@ -161,10 +162,10 @@ func test_jump_elsewhere_is_an_ordinary_one() -> void:
 	assert_array(_level.hints).is_empty()
 
 
-func test_jump_button_pulses_only_under_the_hive_when_the_bear_is_up() -> void:
+func test_jump_button_pulses_only_under_the_hive() -> void:
 	_start_again(HIVE)
 	_game.tick(TICK)
-	assert_array(_level.hints).is_empty()
+	assert_array(_level.hints).is_equal([&"jump"])
 	_hold()
 	_game.tick(TICK)
 	assert_array(_level.hints).is_equal([&"jump"])
@@ -186,7 +187,7 @@ func test_bear_finds_the_way_out_from_anywhere() -> void:
 		Vector2(20.2, -1.6),
 	]:
 		_start_again(HIVE)
-		_level.hive.hits = 2
+		_level.hive.hits = Tuning.HIVE_JUMPS - 1
 		_bear.character.position = Walkable.new(_game.map).nearest_free(
 			at, 1.1, _level.trunk.obstacles
 		)
@@ -201,7 +202,7 @@ func test_night_and_leaving_during_the_escape_finish_it() -> void:
 	for is_night: bool in [true, false]:
 		before_test()
 		_start_again(HIVE)
-		_level.hive.hits = 2
+		_level.hive.hits = Tuning.HIVE_JUMPS - 1
 		_hold()
 		_game.jump()
 		_wait_until(func() -> bool: return _seen.has(&"bear_stung"))
@@ -219,10 +220,10 @@ func test_night_and_leaving_during_the_escape_finish_it() -> void:
 ## Noc výskoky nechá, po ztrátě všech srdíček začíná level od začátku.
 func test_hits_stay_after_the_night_but_not_after_defeat() -> void:
 	_start_again(HIVE)
-	_level.hive.hits = 2
+	_level.hive.hits = Tuning.HIVE_JUMPS - 1
 	_game._night.fall_asleep(_game.level, false)
 	_wait_until(func() -> bool: return not _game.is_sleeping())
-	assert_int(_level.hive.hits).is_equal(2)
+	assert_int(_level.hive.hits).is_equal(Tuning.HIVE_JUMPS - 1)
 	_game.chick.hearts.value = 1
 	_game._hurt(_game.chick.position + Vector2.LEFT, 2.0)
 	_wait_until(func() -> bool: return not _game.is_defeated())
@@ -238,12 +239,12 @@ func test_jump_interrupted_by_the_night_is_forgotten() -> void:
 	_game._night.fall_asleep(_game.level, false)
 	_wait_until(func() -> bool: return not _game.is_sleeping())
 	GameFixture.run(_game, 2.0)
-	assert_array(_seen).not_contains([&"hive_swayed", &"hive_shaken"])
+	assert_array(_seen).not_contains([&"hive_shaken"])
 
 
 func test_wolf_stays_and_cheers_when_the_bees_fly_out() -> void:
 	_start_again(HIVE)
-	_level.hive.hits = 2
+	_level.hive.hits = Tuning.HIVE_JUMPS - 1
 	_hold()
 	GameFixture.run(_game, 15.0)
 	_game.jump()
@@ -258,28 +259,14 @@ func test_wolf_stays_and_cheers_when_the_bees_fly_out() -> void:
 	assert_str(String(_wolf.phase)).is_equal("hauling")
 
 
-## 021: medvěd je zahnaný a vlk tu není. Píšťalka ho přivede, nic ho už nezdrží.
+## 082: medvěd je zahnaný a vlk tu není. Píšťalka ho přivede ke kládě, nic ho už nezdrží.
 func test_wolf_can_be_called_when_the_bear_is_gone() -> void:
 	_start_again(HIVE)
 	_bear.leave()
 	_level.hive.drop()
 	_game.tick(TICK)
-	assert_array(_level.hints).is_equal([&"whistle"])
+	assert_array(_level.hints).is_empty()
 	assert_str(String(_game.chick.wish)).is_empty()
 	_game.whistle()
-	assert_float(_wait_until(func() -> bool: return _seen.has(&"log_gripped"))).is_less(5.0)
-	_game.tick(TICK)
-	assert_array(_level.hints).is_empty()
+	assert_float(_wait_until(func() -> bool: return _seen.has(LogHaul.WAITS))).is_less(5.0)
 	assert_array(_seen).not_contains([&"bear_woke", &"bear_held"])
-
-
-func test_whistle_is_not_offered_when_the_log_is_away() -> void:
-	_start_again(HIVE)
-	_bear.leave()
-	_level.hive.drop()
-	# Kde už kláda není, tam píšťalka není potřeba.
-	_wolf._vanish()
-	_level.trunk.remove()
-	_game.tick(TICK)
-	_game.tick(TICK)
-	assert_array(_level.hints).is_empty()

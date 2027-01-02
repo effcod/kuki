@@ -1,10 +1,7 @@
 extends MainButtonSuite
 ## Jediné bílé pírko leží za lekníny (docs/specs/071-one-white-feather.md): vezme se chůzí, neztratí
-## se a nikdy nejsou dvě, ani ve hře z 0.3.0, kde druhé leželo na louce.
+## se a nikdy nejsou dvě.
 
-const OLD := "res://tests/saves/%s.json"
-const MEADOW_DEED := "white_feather_meadow"
-const LAKE_DEED := "white_feather_web_meadow"
 const ON_THE_SHORE := Vector2(19.6, 0.2)
 
 
@@ -21,23 +18,6 @@ func _go_to_the_lake() -> void:
 	_game.visit(&"web_meadow")
 	_main._show_map()
 	_step(1.0)
-
-
-## Uloží hru z 0.3.0, ve které má kuřátko tyhle skutky.
-func _save_0_3_0(deeds: Array) -> void:
-	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(OLD % "0.2.0/trained"))
-	var all: Array = saved["deeds"]
-	all.append_array(deeds)
-	saved["version"] = 12
-	var file := FileAccess.open(GameFixture.save_path(), FileAccess.WRITE)
-	file.store_string(JSON.stringify(saved))
-	file.close()
-
-
-func _feather_deeds(deeds: Array) -> Array:
-	return deeds.filter(
-		func(deed: Variant) -> bool: return str(deed).begins_with(WhiteFeather.DEED % "")
-	)
 
 
 ## Ťuknutím z břehu. Hned potom hra spadne a po načtení je všechno, jak bylo.
@@ -90,49 +70,11 @@ func test_feather_is_seen_from_the_last_pad() -> void:
 	assert_float(map.white_feather.x).is_less(map.gates[1].place.x)
 
 
-## Všechny možnosti, které uložená hra z 0.3.0 má.
-func test_game_from_0_3_0_has_at_most_one_feather(
-	deeds: Array,
-	feathers: int,
-	_test_parameters := [
-		[[], 0],
-		[[MEADOW_DEED], 1],
-		[[LAKE_DEED], 1],
-		[[MEADOW_DEED, "flapped", LAKE_DEED], 1],
-		[[LAKE_DEED, MEADOW_DEED], 1],
-	]
-) -> void:
-	_save_0_3_0(deeds)
-	# Podruhé se načte hra, kterou už uložila tahle verze.
-	for _i in 2:
-		_open(LOADED, &"rainbow")
-		assert_int(_feathers()).is_equal(feathers)
-		assert_float(_chick().leap.flight_skill).is_equal_approx(0.85, 0.001)
-		assert_bool(_chick().deeds.has(&"flapped")).is_equal(deeds.has("flapped"))
-		# Další pírko bude mít vlastní skutek, nikdo ho nesmí mít předem.
-		var left: Array = [LAKE_DEED] if feathers > 0 else []
-		assert_array(_feather_deeds(_chick().deeds).map(str)).is_equal(left)
-		_game._save()
-		var again: Dictionary = JSON.parse_string(
-			FileAccess.get_file_as_string(GameFixture.save_path())
-		)
-		var saved_deeds: Array = again["deeds"]
-		assert_array(_feather_deeds(saved_deeds)).is_equal(left)
-	_go_to_the_lake()
-	assert_bool(_lies_there()).is_equal(feathers == 0)
-	_put(_game.map.white_feather)
-	_step(1.0)
-	assert_int(_feathers()).is_equal(1)
-	assert_int(_seen.count(WhiteFeather.FOUND)).is_equal(1 - feathers)
-
-
 ## Kdo je v příběhu dál, nebo ho dohrál, se pro pírko vrátí a dostane ho.
 func test_player_further_in_the_story_can_come_back_for_it(
-	save: String,
-	chick: StringName,
-	_test_parameters := [["0.1.2/3_after_trap", &"red"], ["0.1.2/6_after_finale", &"rainbow"]]
+	is_finished: bool, chick: StringName, _test_parameters := [[false, &"red"], [true, &"rainbow"]]
 ) -> void:
-	DirAccess.copy_absolute(OLD % save, GameFixture.save_path())
+	StorySaves.put(StorySaves.after_the_finale() if is_finished else StorySaves.after_the_trap())
 	var bot := StoryBot.new()
 	bot.open(chick, DifficultyData.EASY, GameFixture.save_path())
 	bot.travel_to(&"wolf_forest")

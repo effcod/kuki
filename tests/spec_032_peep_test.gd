@@ -73,7 +73,7 @@ func test_peep_costs_nothing_and_stops_nothing() -> void:
 func test_whoever_is_near_answers_a_moment_later() -> void:
 	for chick in CHICKS:
 		_start(chick)
-		_game.chick.remember(Friend.JOINS_AFTER)
+		_game.chick.remember(Friend.FREE)
 		var level := _game.level as MeadowLevel
 		_game.chick.position = level.squirrel.position + Vector2(0, 3)
 		_game.friend.arrive()
@@ -189,8 +189,9 @@ func _expect_silence(when: String) -> void:
 	assert_int(_heard.count(&"peeped")).override_failure_message(when).is_equal(0)
 
 
-## Dvě stejné hry vedle sebe, v jedné kuřátko pořád pípá. Medvěd ani pavouk si toho nevšimnou.
-func test_peeping_wakes_neither_the_bear_nor_the_spider() -> void:
+## Dvě stejné hry vedle sebe, v jedné kuřátko pořád pípá. Pavouk ani medvěd, který je dál, si toho
+## nevšimnou. Medvěda zblízka zkouší spec_081_test.gd.
+func test_peeping_wakes_neither_the_far_bear_nor_the_spider() -> void:
 	for chick in CHICKS:
 		for map: StringName in [&"bear_forest", &"web_meadow"]:
 			var ends: Array[String] = []

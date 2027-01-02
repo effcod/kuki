@@ -34,7 +34,7 @@ func _enter(is_company_here: bool) -> void:
 	_game.clock.day_seconds = 100000.0
 	if is_company_here:
 		BearLevel.prepare(_game.chick)
-		for deed: StringName in [Friend.JOINS_AFTER, &"trap_open", FreeWolf.FREE]:
+		for deed: StringName in [Friend.FREE, &"trap_open", FreeWolf.FREE]:
 			_game.chick.deeds.append(deed)
 	_game.visit(&"web_meadow")
 	_level = _game.level as WebLevel

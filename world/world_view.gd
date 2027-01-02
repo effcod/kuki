@@ -149,8 +149,7 @@ func _show_world(delta: float, is_stopped: bool = false) -> void:
 	var lamp := darkness * HATCHING_LAMP if _is_story() else darkness
 	Picture.part_grass(_chick.global_position)
 	_meadow.refresh(game.level.grass_left(), lamp, game.level.is_soil_covered)
-	var gloom := game.map.gloom * (1.0 - _story.sunny())
-	_meadow.wildlife.refresh(moving, game.chick.position, maxf(darkness, gloom))
+	_meadow.wildlife.refresh(moving, game.chick.position, darkness)
 	_meadow.show_behind_tree(game.chick.position, moving)
 	_story.refresh(darkness, moving)
 	_meadow.holes = _story.holes()
@@ -208,7 +207,7 @@ func _show_darkness(darkness: float, delta: float) -> void:
 		wanted = Vector2(_story.night_darkness(), Tuning.NIGHT_CIRCLE_DARKNESS)
 	# Ve dne to není vidět, tam se smí změnit hned.
 	_night = _night.move_toward(wanted, delta * NIGHT_CHANGES_BY) if darkness > 0.0 else wanted
-	_daylight.refresh(_story.dusk(darkness), game.map.gloom, _story.sunny(), _night)
+	_daylight.refresh(_story.dusk(darkness), _story.sunny(), _night)
 
 
 ## Až když kamera stojí, kde má být. Světla v bodech obrazovky by jinak byla o snímek pozadu.

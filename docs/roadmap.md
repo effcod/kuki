@@ -37,6 +37,7 @@ Jsi kuřátko, které po volné louce hledá svou rodinu. Každý, koho najdeš,
 | 0.3.0 | Sytá louka a první mávnutí | vydrží děti běhat, jíst a létat bez úkolu? | **hotová ke hraní**, ověřuje se na dětech |
 | 0.3.1 | Hrabání všude a opravy po hraní | nají se dítě, kde se mu zachce? | 4 až 6 h |
 | 0.3.2 | Opravy po hraní | jde strkání, nošení vody a řezání svižněji? | 3 až 4 h |
+| 0.3.3 | Level 4 dává smysl a druhé kuřátko si hráč najde sám | najde dítě druhé kuřátko samo a pozná, proč se v medvědím lese co stalo? | 4 až 6 h |
 | 0.4.0 | Kam doletím, tam smím (předběžný návrh) | odstraní volnost zaseknutí a nudu? | určí plánování |
 | 0.5.0 | Sourozenci | chtějí najít dalšího? | 16 až 22 h |
 | 0.6.0 | Hry s rodinou | pustí si hru i po konci? | 12 až 18 h |
@@ -90,6 +91,20 @@ Obsah zadal zadavatel 1. 1. 2027 po hraní 0.3.1, rozhodnutí jsou v [decisions.
   - pavučina na dvě říznutí, veverka pije čelem k hráči za korýtkem
 - **Pryč:** dvě ze tří nádob vody, jedno ze tří říznutí a většina strčení do kamenů.
 
+## 0.3.3 Level 4 dává smysl a druhé kuřátko si hráč najde sám
+
+Obsah zadal zadavatel 2. 1. 2027 po hraní 0.3.2, rozhodnutí jsou v [decisions.md](decisions.md#verze-033-level-4-dává-smysl-a-druhé-kuřátko-si-hráč-najde-sám), zadání 079 až 082 ve [specs/](specs/).
+
+- **Cíl pro hráče:** mámino pírko pomáhá hledat rodinu, druhé kuřátko si hráč sám vysvobodí a v medvědím lese má každá věc viditelnou příčinu.
+- **Rozsah:**
+  - mámino pírko se najde na louce a poblíž chybějící rodiny se chvěje a svítí
+  - druhé kuřátko vězí v roští, vysvobodí ho tři odtažené větve a cestu k medvědovi ukáže ono
+  - úl jde shodit vždycky, hvizd medvěda vzbudí jen zblízka
+  - kládu odstrčí kuřátka samy, s vlkem naráz, a její praskání medvěda budí
+  - medvědí les je ve dne světlý
+- **Pryč:** pírko na trní, vlk, který sám odtáhne kládu, šero v medvědím lese a převádění her ze starších verzí, dokud je verze 0.x.
+- **Co sledovat:** Jdou za pípáním a za pírkem? Projdou kolem medvěda potichu, nebo strkají hned? Zkusí píšťalku? Poznají, proč se medvěd vzbudil?
+
 ## 0.4.0 Kam doletím, tam smím
 
 **Předběžný návrh, čeká na potvrzení zadavatele.** Nic na něm nestav. Zadavateli se 1. 1. 2027 líbil, potvrdí ho při plánování 0.4.0.
@@ -99,11 +114,10 @@ Plánovat se má, až děti 0.3.0 hrály aspoň dva dny.
 |---|---|---|
 | volné přechody mezi mapami | na další mapu se dostane pírky nebo pomalejší snadnou cestou, bez povinných úkolů | hlavní věc verze a největší (H606) |
 | konec návratu na začátek levelu | po zranění se pokračuje poblíž | rozhodnuto v H604 |
-| druhé bílé pírko, které hlídá medvěd | druhé mávnutí a výzvu | rozhodl zadavatel (H740) |
+| druhé bílé pírko, které hlídá medvěd | druhé mávnutí a výzvu | rozhodl zadavatel (H740), medvěd se kvůli tomu po závěru musí vrátit |
 | další 3 až 4 bílá pírka, dvě těžká | delší let a výzva pro starší dítě | jen když děti v 0.3.0 létaly |
 | houba, která vyhodí (N5) | skok do výšky bez pírek | malá věc |
 | lucerna od domečku v křídle (N88) | větší a teplejší světlý kruh v noci | jen když děti v noci zůstávaly vzhůru |
-| sestra pípá z roští (H412) | jde se za hlasem | zadání je hotové |
 | přeskakování scén | rychlejší nová hra | malá věc |
 | lumpárna nebo póza kuřátka (N70) | kuřátko něco provede: hodí kamínkem, něco shodí, zatváří se jako by nic | doplnil zadavatel 1. 1. 2027 |
 
@@ -197,7 +211,7 @@ Druhý hráč vede druhé kuřátko v hrách z 0.6.0, na tabletu nebo u klávesn
 - pošlapaná tráva a kytky (N37 až N41)
 - verze pro Windows a ostrost obrázků
 
-**Ze zadání odložených z 0.2.0** se použije záchrana sestry z roští, hudba pro každou mapu, schovávaná a kapela na leknínech. Ostatní čeká, nebo se nedělá podle seznamů výš.
+**Ze zadání odložených z 0.2.0** je záchrana druhého kuřátka od 0.3.3 ve hře. Použije se ještě hudba pro každou mapu, schovávaná a kapela na leknínech. Ostatní čeká, nebo se nedělá podle seznamů výš.
 
 ## Vyhodnocení po 0.7.0
 

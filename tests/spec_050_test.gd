@@ -27,6 +27,7 @@ const USED: Array[Array] = [
 	[&"wolf_forest", &"rod", &"water", &"fish"],
 	[&"wolf_forest", &"fish", &"trapped_wolf", &"throw"],
 	[&"wolf_forest", &"key", &"trapped_wolf", &"open"],
+	[&"wolf_forest", &"open_trap", &"thicket", &"take"],
 	[&"wolf_forest", &"dug", &"dug", &"dig"],
 	[&"bear_forest", &"dug", &"dug", &"dig"],
 	[&"bear_forest", &"", &"log", &"push"],
@@ -314,6 +315,11 @@ func test_big_thing_or_animal_is_never_between_the_chick_and_the_camera(
 	if what == &"mother":
 		_chick().remember(Finale.SEEN)
 		_run(1.0)
+	if map == &"bear_forest":
+		# Kláda má zůstat ležet a medvěd spát, i když do ní kuřátko strčí tolikrát.
+		var trunk := (_game.level as BearLevel).trunk
+		trunk.needs = 1000
+		trunk.cracks_from = 1000
 	var at := _thing(what, Vector2(12.8, -9.2)).seen_at()
 	var covers: Array[TapGoal] = [_thing(what, at)]
 	for goal in _game.tap_things:
@@ -461,6 +467,8 @@ func _prepare(ready: StringName) -> void:
 		&"fish":
 			chick.things = [&"rod", &"fish"]
 			chick.remember(&"branch_cut")
+		&"open_trap":
+			chick.remember(&"trap_open")
 		&"key":
 			chick.things = [&"key"]
 			chick.remember(&"wolf_fed")

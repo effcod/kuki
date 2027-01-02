@@ -33,11 +33,14 @@ func _step() -> void:
 	_main._show_ui()
 
 
-func test_dark_trees_disappear_from_the_passage_when_the_wolf_is_free() -> void:
+func test_dark_trees_disappear_from_the_passage_when_both_are_free() -> void:
 	_show(&"wolf_forest")
 	assert_bool(_main._meadow._uncut.visible).is_true()
 	assert_int(_main.game.map.gates[1].trees.size()).is_equal(21)
 	_main.game.chick.remember(&"wolf_free")
+	_step()
+	assert_bool(_main._meadow._uncut.visible).is_true()
+	_main.game.chick.remember(Friend.FREE)
 	_step()
 	assert_bool(_main._meadow._uncut.visible).is_false()
 	assert_bool(_main._meadow._mown.visible).is_true()
@@ -57,15 +60,11 @@ func test_bear_sleeps_and_snores_louder_from_near() -> void:
 	assert_float(story.loops()[&"snore"]).is_greater(quiet)
 
 
-func test_gloom_darkens_the_day_but_not_the_night() -> void:
-	var light := _main._daylight
-	light.refresh(0.0, 1.0)
-	assert_bool(light._shade.visible).is_true()
-	assert_float(light._shade.color.get_luminance()).is_between(0.5, 0.85)
-	light.refresh(1.0, 1.0)
-	assert_that(light._shade.color).is_equal(Daylight.tint(1.0))
-	light.refresh(0.0)
-	assert_bool(light._shade.visible).is_false()
+func test_forest_is_as_bright_as_the_other_maps() -> void:
+	_main.game.clock.time = 0.3
+	_open_bear_forest()
+	_main._process(0.1)
+	assert_bool(_main._daylight._shade.visible).is_false()
 
 
 func _open_bear_forest() -> BearStory:
@@ -111,20 +110,6 @@ func test_silence_exclamation_mark_and_eye_warn_before_the_bear_wakes() -> void:
 	assert_str(String(story.mood())).is_equal("calm")
 
 
-func test_feather_hangs_on_the_thorns_until_the_chick_takes_it() -> void:
-	var story := _open_bear_forest()
-	assert_bool(story._feather.visible).is_true()
-	_main.game._appear_at(_main.game.map.places[&"feather"] + Vector2(0, 1.5))
-	_run(0.2)
-	assert_object(story._feather).is_null()
-	assert_array(_main._hud.things).contains([&"feather"])
-	assert_bool(ResourceLoader.exists("res://assets/ui/feather.svg")).is_true()
-	# Kdo ho má, tomu tam podruhé neroste.
-	_show(&"wolf_forest")
-	_show(&"bear_forest")
-	assert_object((_main._story as BearStory)._feather).is_null()
-
-
 func test_paw_falls_in_the_picture_when_it_hurts() -> void:
 	var data := load(Bear.BEAR) as BearData
 	assert_float(data.swipes_after).is_equal_approx(BearBody.HITS_AT, 0.001)
@@ -142,8 +127,8 @@ func test_feathers_stay_on_the_ground_only_after_the_last_heart() -> void:
 
 func test_every_bear_event_has_its_sound() -> void:
 	for kind: StringName in [
-		BearLevel.FEATHER,
 		&"bear_stirred",
+		&"bear_startled",
 		&"bear_roared",
 		&"bear_stomped",
 		&"bear_swung",

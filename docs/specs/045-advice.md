@@ -27,8 +27,7 @@ Kdo jen stojí nebo bloudí, dostane do 35 vteřin radu, co a kde má dělat dá
 | žába zpívá | rada k leknínu počká, až dozpívá, a žába pak mlčí, dokud stopy vedou |
 | kuřátko při radě nebo po ní skočí na špatný leknín | rada hned skončí, žába zpívá znovu a svítí jen její lekníny |
 | myška z místa, kam rada vede, odběhne | rada skončí |
-| vlk není u kuřátka a medvěda je potřeba zahnat | rada vede ke kládě a má v bublině píšťalku; na úl potom ukáže vlk |
-| vlk přiběhne a drží medvěda, i když hráč zapískal až po zmizení stop | píšťalka už kvůli radě nepulzuje |
+| medvěda je potřeba zahnat a kuřátko už kládu zkusilo | rada vede k úlu, ať medvěd spí, nebo ho drží vlk ([081](081-bear-and-hive.md)) |
 | hráč při radě odejde na úvodní obrazovku a vrátí se | stopy, kruh i oříšek pokračují tam, kde přestaly |
 | hráč krok udělá, i jen jeho část (jedna voda, jedno strčení, jeden leknín) | stopy i oříšek zmizí a čeká se znovu od nuly |
 | hráč píská, skáče, chodí mezi dvěma mapami tam a zpátky nebo po špatném leknínu opakuje kus sloky | není to postup, čekání běží dál; poprvé na nové mapě postup je |
@@ -45,10 +44,9 @@ Kdo jen stojí nebo bloudí, dostane do 35 vteřin radu, co a kde má dělat dá
 | kuřátko někdo honí, medvěd teprve jde do pelíšku, nebo má otevřené oko a kuřátko je do 8 m od něj | rada počká, až je klid |
 | kuřátko spí | neradí se a ráno se čeká znovu od nuly |
 | kuřátko chytá ryby, líhne se, nebo ho vede hra | neradí se a čas čekání stojí |
-| hráč čeká na někoho jiného (veverka nese dřívko, vlk píšťalku, vlk táhne kládu) | neradí se a čas čekání stojí |
+| hráč čeká na někoho jiného (veverka nese dřívko, vlk píšťalku) | neradí se a čas čekání stojí |
 | veverka sama ukáže na konec louky (H47) tomu, kdo tam má jít, nebo vlk chytí medvěda a ukáže na úl | platí to jako rada a čeká se znovu |
 | veverka ukáže na konec louky po závěru hry | rada ke schránce přijde stejně do 35 vteřin |
-| pírko u trní hráč minul a kládu už zkusil | zpátky pro něj se neposílá, radí se zavolat vlka |
 | pírko ze schránky je vyzvednuté | příběh skončil, už se neradí, ani k jídlu |
 
 ## Kroky příběhu
@@ -60,7 +58,7 @@ Pořadí je v `core/next_step.gd` a nikde jinde.
 | louka | nabrat vodu, nalít ji, odvalit kámen, vzít dřívko, dát ho veverce, vrátit se k ní, srp z pařezu, posekat trávu, odejít; po závěru schránka |
 | level 2 | pavučina, za myškou, písnička na leknínech, přes jezero a odejít |
 | level 3 | prut, ryba, nakrmit vlka, odemknout past, odejít |
-| level 4 | pírko, kláda, zavolat vlka, úl, vlk ke kládě |
+| level 4 | kláda, úl a zase kláda |
 
 `tests/advice_story_test.gd` projde celou hru v obou náročnostech, u každého kroku 35 vteřin stojí a ověří, že rada přišla
 a kam. Kdo přidá krok, musí ho naučit `StoryBot`, a dokud k němu nepřidá radu, test neprojde.

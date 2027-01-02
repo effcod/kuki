@@ -12,7 +12,7 @@ Stav: **zadáno zadavatelem** (H548), podrobnosti navrhla AI a čekají na kontr
 | cesta vede nahoru, za kuřátko a jeho bublinu | zakryté stopy se vynechají a svítí až ty za nimi |
 | cíl je blíž než 4,6 metru a je přímo za kuřátkem | stopy ho obejdou metr vedle a kreslí se přes všechno, aspoň jedna je vždycky vidět |
 | cesta vede přes vodu | stopy leží jen na leknínech, na hladině mezi nimi ne |
-| je šero, noc nebo přítmí lesa | stopy svítí i přes ztmavení, na písku i na trávě |
+| je šero nebo noc | stopy svítí i přes ztmavení, na písku i na trávě |
 | hra poprvé staví mapu | stopy, kruh, světluška i oříšek se jednou nakreslí ve tmě, aby první rada nezasekla obraz |
 
 Obrázek stopy vyrábí `tools/make_footprint.py`, tvar má stejný jako stopy ve tmě při přechodu.

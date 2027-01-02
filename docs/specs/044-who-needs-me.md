@@ -23,7 +23,7 @@ Dítě vždycky vidí a slyší, kde je zvíře, které od něj něco chce. Vzd�
 | žába u jezera zve k písničce | šipka vede k ní, k myšce ne. Zve od 9,5 metru a pustí až za 11, na hranici se proto nestřídají |
 | volný vlk jde za kuřátkem pro píšťalku | šipka vede k němu |
 | volný vlk drží medvěda | šipka vede k úlu, ne k vlkovi |
-| medvěd je pryč a píšťalka leží nad kládou, nebo vlk u klády čeká na přivítání | šipka vede ke kládě |
+| medvěd je pryč a kláda ještě drží, ať u ní čeká vlk, nebo ne | šipka vede ke kládě |
 | ve schránce čeká dopis od mámy | šipka vede ke schránce |
 | po zemi vedou zářící stopy rady ([045](045-advice.md)), nejvýš 6,5 vteřiny | nikdo mimo obrazovku bublinu ani šipku nemá a veverka nevolá, potom se vrátí (H474) |
 | vede hra (líhnutí, přivítání, závěr, záběr na příběh), je tma při přechodu, kuřátko přišlo o všechna srdíčka (hned od začátku pláče), kuřátko spí nebo chytá rybu | nikdo mimo obrazovku bublinu ani šipku nemá |

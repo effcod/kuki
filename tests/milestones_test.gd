@@ -274,10 +274,6 @@ func test_game_closed_after_a_defeat_by_the_bear_goes_on_with_all_hearts() -> vo
 		BearLevel.prepare(_game.chick)
 		_game.visit(&"bear_forest")
 		_game.chick.hearts.value = 1
-		_game.chick.position = _game.map.places[&"feather"] + Vector2(0, 1.6)
-		GameFixture.run(_game, 0.2)
-		assert_array(_saved().things).contains([&"feather"])
-		assert_int(_saved().hearts).is_equal(1)
 		_game._hurt(_game.chick.position + Vector2(1, 0), 1.0)
 		GameFixture.run(_game, Game.DEFEAT_SECONDS + 0.2)
 		assert_bool(_game.is_defeated()).is_false()
@@ -286,12 +282,12 @@ func test_game_closed_after_a_defeat_by_the_bear_goes_on_with_all_hearts() -> vo
 		assert_object(_game.level).is_instanceof(BearLevel)
 		assert_int(_game.chick.hearts.value).is_equal(on.chick.hearts.most)
 		assert_vector(_game.chick.position).is_equal(_game.map.door)
-		assert_array(_game.chick.things).is_equal(on.chick.things).not_contains([&"feather"])
+		assert_array(_game.chick.things).is_equal(on.chick.things).contains([&"feather"])
 		assert_array(_game.chick.deeds).is_equal(on.chick.deeds)
 		assert_int(_game.clock.day).is_equal(on.clock.day)
 
 
-## Kdo medvěda vyhnal, nemusí to dělat znovu. Zbývá jen zavolat vlka na kládu.
+## Kdo medvěda vyhnal, nemusí to dělat znovu. Zbývá jen kláda.
 func test_bear_that_left_does_not_come_back() -> void:
 	for id in CHICKS:
 		_open(id)
@@ -311,12 +307,13 @@ func test_bear_that_left_does_not_come_back() -> void:
 		assert_bool(level.trunk.is_there()).is_true()
 		assert_bool(level.is_mother_free()).is_false()
 		_game.tick(GameFixture.TICK)
-		assert_array(level.hints).contains([&"whistle"])
-		_game.chick.position = _game.map.places[&"log"] + Vector2(0, 2.5)
+		_game.chick.position = _game.map.places[&"log"] + Vector2(0, 1.2)
 		_game.whistle()
 		for _i in 1800:
 			if level.is_leading:
 				break
+			if _game.context() == &"push":
+				_game.act()
 			_game.tick(GameFixture.TICK)
 		assert_bool(level.is_leading).is_true()
 
@@ -340,30 +337,10 @@ func test_game_closed_during_the_finale_can_be_finished() -> void:
 		assert_bool(_game.chick.deeds.has(Finale.SEEN)).is_true()
 
 
-## Pírko je milník: kdo hru hned po něm vypne, má ho a stojí na kraji medvědího lesa.
-func test_found_feather_is_saved_at_once() -> void:
-	for id: String in ["red", "rainbow"]:
-		GameFixture.forget_save()
-		var data: CharacterData = load("res://content/chicks/%s/chick.tres" % id)
-		var game := GameFixture.open(data)
-		BearLevel.prepare(game.chick)
-		game.visit(&"bear_forest")
-		game.chick.hearts.value = 2
-		game.chick.position = game.map.places[&"feather"] + Vector2(0, 1.6)
-		GameFixture.run(game, 0.2)
-		var again := GameFixture.open(data)
-		assert_object(again.level).is_instanceof(BearLevel)
-		assert_vector(again.chick.position).is_equal(again.map.door)
-		assert_array(again.chick.things).contains([&"feather"])
-		assert_int(again.chick.hearts.value).is_equal(2)
-		GameFixture.run(again, 0.5)
-		assert_int(again.chick.things.count(&"feather")).is_equal(1)
-
-
 ## Zkušená píšťalka po načtení nepulzuje, nic jiného se ale mimo domeček neuloží (H23).
 func test_first_whistle_is_remembered_and_nothing_else_is_saved() -> void:
 	var game := GameFixture.new_game()
-	game.chick.deeds = [&"mouse_free", &"branch_cut", &"trap_open", FreeWolf.FREE]
+	game.chick.deeds = [&"mouse_free", &"branch_cut", &"trap_open", Friend.FREE, FreeWolf.FREE]
 	game.chick.things = [&"whistle"]
 	game._save()
 	game.chick.remember(&"feather_found")

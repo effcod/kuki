@@ -43,7 +43,7 @@ func _have_a_habit(game: Game, number: int) -> void:
 		game.chick.leap.flight_skill = 1.0
 		game.chick.leap.jump_skill = 1.0
 	if number % 3 == 0:
-		game.chick.remember(Friend.JOINS_AFTER)
+		game.chick.remember(Friend.FREE)
 	if number % 4 == 0:
 		game.chick.energy.value = 0.2
 

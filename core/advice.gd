@@ -74,14 +74,12 @@ func perceive(event: WorldEvent) -> void:
 
 ## is_bedtime říká, že kuřátko v noci usne únavou a smí si jít lehnout, context, co mu nabízí
 ## místo, kde stojí, viz Game.nearby.
-func tick(
-	delta: float, level: Level, wolf: FreeWolf, is_bedtime: bool, context: Callable
-) -> Array[WorldEvent]:
+func tick(delta: float, level: Level, is_bedtime: bool, context: Callable) -> Array[WorldEvent]:
 	_mind_player(context)
 	_until_look -= delta
 	if _until_look <= 0.0:
 		_until_look = LOOKS_EVERY
-		_look(level, wolf)
+		_look(level)
 	age += delta
 	if step and step.kind == NextStep.BED and not is_bedtime:
 		# Mezitím se najedlo, nebo už svítá.
@@ -102,7 +100,7 @@ func tick(
 	_start_over()
 	# Mezi dvěma pohledy se mohlo ledacos pohnout, třeba myška.
 	var came_back := _comes_back
-	_look(level, wolf)
+	_look(level)
 	if _next == null or came_back != _comes_back:
 		return []
 	var offered: StringName = context.call()
@@ -110,7 +108,7 @@ func tick(
 	return [told]
 
 
-## Tlačítko, které hráč po radě potřebuje: action, dig, jump, whistle, nebo žádné. Hrabání v trávě
+## Tlačítko, které hráč po radě potřebuje: action, dig, jump, nebo žádné. Hrabání v trávě
 ## potřebuje hladové kuřátko i bez rady, kdykoli si říká o jídlo. offered viz Game.nearby.
 func button(offered: StringName) -> StringName:
 	var eats := _chick.hunger.is_calling()
@@ -122,13 +120,8 @@ func button(offered: StringName) -> StringName:
 		return &""
 	if not step.action.is_empty():
 		return &"action" if step.is_offered(_chick, offered) else &""
-	match step.kind:
-		&"song":
-			var is_near := _chick.position.distance_to(step.place) <= FrogSong.LONGEST_HOP
-			return &"jump" if is_near else &""
-		&"call", &"haul":
-			return &"whistle"
-	return &""
+	var is_near := _chick.position.distance_to(step.place) <= FrogSong.LONGEST_HOP
+	return &"jump" if step.kind == &"song" and is_near else &""
 
 
 ## Kam se kuřátko při ukazování dívá.
@@ -153,11 +146,11 @@ func _start_over() -> void:
 	_idle = 0.0
 
 
-func _look(level: Level, wolf: FreeWolf) -> void:
-	_next = NextStep.find(level, _chick, wolf)
+func _look(level: Level) -> void:
+	_next = NextStep.find(level, _chick)
 	var mark := ""
 	if _next:
-		mark = "%d %s %d" % [level.get_instance_id(), _next.counts_as(), _next.done]
+		mark = "%d %s %d" % [level.get_instance_id(), _next.kind, _next.done]
 	if mark != _mark:
 		_mark = mark
 		step = null

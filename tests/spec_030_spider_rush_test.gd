@@ -119,6 +119,7 @@ func _speed_of(id: StringName) -> float:
 func test_rushing_spider_goes_around_nobody() -> void:
 	_open(JULI)
 	_game.chick.remember(&"trap_open")
+	_game.chick.remember(Friend.FREE)
 	_put(DEN + Vector2(-4.0, 0))
 	_game.friend.arrive()
 	_game.chick.position = DEN + Vector2(-2.55, 0)

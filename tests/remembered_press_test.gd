@@ -68,7 +68,7 @@ func test_nothing_happens_when_the_family_meets_and_in_the_finale() -> void:
 	for id in CHICKS:
 		_open(id, BY_LOG)
 		_press_jump()
-		_level.perceive(WorldEvent.new(LogHaul.BEGINS, LOG))
+		_level.perceive(WorldEvent.new(FallenLog.RELEASED, LOG))
 		assert_bool(_level.is_leading).is_true()
 		_game.tick(TICK)
 		assert_str(String(_game._actions._pressed)).is_empty()
@@ -88,7 +88,7 @@ func test_chick_does_not_jump_in_the_moment_the_family_meets() -> void:
 	for id in CHICKS:
 		_open(id, BY_LOG)
 		_press_jump()
-		_level.reunion.start()
+		_level.reunion.start(true)
 		_game.chick.brain.stop()
 		_game._repeat_press(TICK)
 		assert_bool(_game.chick.leap.is_airborne()).is_false()

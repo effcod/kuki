@@ -6,8 +6,8 @@ V textu je druhé kuřátko Maja. Kdo hraje za Maju, potká Juli.
 
 | Když | Pak |
 |---|---|
-| kuřátko přijde do 4 m od houští a vlk je ještě v pasti | houští zašustí, Maja na chvíli vykoukne, má nad hlavou „!“ a zase se schová |
-| vlk je volný | Maja vyběhne z houští až ke kuřátku, obě se radují a mají nad hlavou usměvavou tvář |
+| kuřátko přijde do 4 m od houští a vlk je ještě v pasti | houští zašustí a Maja pípne; v lehčí hře jednou vykoukne ([080](080-rescue.md)) |
+| hráč Maju vysvobodí z roští ([080](080-rescue.md)) | vyskočí až ke kuřátku, obě se radují a mají nad hlavou usměvavou tvář |
 | kuřátko někam jde | Maja jde za ním, nejblíž 1 m a nejdál 3 m, nikde neuvázne a nepřekáží |
 | kuřátko se vzdálí víc než 8 m | Maja ho dožene, je vždycky do 2 vteřin u něj |
 | kuřátko skáče, letí nebo jde po leknínech | Maja se dostane za ním, nad vodou letí s ním ([051](051-friend-over-water.md)) |

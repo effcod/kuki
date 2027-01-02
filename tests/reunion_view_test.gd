@@ -19,7 +19,7 @@ func _is_seen(place: Vector2) -> bool:
 func test_mother_comes_out_of_the_dark_and_is_big_in_the_picture() -> void:
 	for id in CHICKS:
 		_open(id)
-		_run_to(&"drag")
+		_run_to(&"gather")
 		assert_object(_mother()).is_null()
 		var far := _on_screen(LOG, 0.0).distance_to(_on_screen(LOG + Vector2(1, 0), 0.0))
 		_run_to(&"hush", 1.0)
@@ -57,17 +57,18 @@ func test_whole_family_is_in_the_picture_and_not_under_the_bars() -> void:
 		assert_bool(_mother().tucks_left and _mother().tucks_right).is_true()
 
 
-## Vlk táhne kládu doopravdy: obrázek jede s ní a zůstane ležet vedle vchodu.
+## Kláda jede doopravdy: obrázek jede s ní a zůstane ležet vedle vchodu.
 func test_picture_of_the_log_slides_over_the_ground() -> void:
 	for id in CHICKS:
 		_open(id)
-		_run_to(&"drag")
+		_run(TICK)
+		_main.game.act()
 		var node := _story._tree._log
 		var before := node.position.x
-		while _reunion.step() == &"drag":
+		while not _reunion.is_on():
 			_run(TICK)
 			assert_bool(node.visible).is_true()
-			assert_float(node.position.x).is_between(before - 0.2, before)
+			assert_float(node.position.x).is_between(before - 0.25, before)
 			before = node.position.x
 		_run_to_end()
 		assert_vector(node.position).is_equal_approx(Vector3(-2.6, 0, 1.2), NEARLY)
@@ -140,7 +141,7 @@ func test_nothing_but_the_story_is_on_the_screen() -> void:
 	for id in CHICKS:
 		_open(id)
 		_main.game.chick.energy.value = 0.08
-		_run_to(&"strain", 1.0)
+		_run_to(&"drop", 0.5)
 		for _i in 900:
 			_run(TICK)
 			if _reunion.is_over():
@@ -197,6 +198,6 @@ func test_bubble_leads_to_the_wolf_that_waits() -> void:
 			func(bubble: Bubble) -> bool: return bubble.icon == &"wolf"
 		)
 		assert_int(bubbles.size()).is_equal(1)
-		_run_to(&"strain")
+		_run_to(&"gather")
 		_run(TICK)
 		assert_bool(_level.is_wolf_waiting).is_false()

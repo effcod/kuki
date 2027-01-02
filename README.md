@@ -6,7 +6,7 @@ Pro každé kuřátko si vybereš, jestli má být hra lehčí, nebo těžší. 
 ## Chci si zahrát
 
 Hra je ke stažení na stránce [Releases](https://github.com/effcod/kuki/releases), zatím jako zkušební verze.
-Tenhle popis platí pro verzi 0.3.2.
+Tenhle popis platí pro verzi 0.3.3.
 
 **Telefon nebo tablet s Androidem** (7 nebo novější):
 
@@ -14,7 +14,8 @@ Tenhle popis platí pro verzi 0.3.2.
 2. Otevři ho. Telefon se poprvé zeptá, jestli smí prohlížeč instalovat aplikace. Povol to a vrať se zpátky.
 3. Klepni na Instalovat. Když se ozve Play Protect, že aplikaci nezná, zvol, že ji chceš přesto nainstalovat.
 
-Máš už starší verzi? Novou nainstaluj přes ni, nic nemaž.
+Máš už starší verzi? Novou nainstaluj přes ni, nic nemaž. Rozehraná hra z verze 0.3.2 a starších ale nepokračuje,
+kuřátko se znovu vylíhne. Jména a vybraný jazyk zůstanou.
 
 Hra nechce žádná oprávnění a nepřipojuje se k internetu.
 
@@ -39,7 +40,15 @@ Kdo má rozehranou hru, má pod jménem tlačítko hrát. Vajíčko se šipkou v
 - **Velké tlačítko udělá, co je na něm nakreslené:** hrabe, strká, seká, chytá, spí. Kde není co dělat, kuřátko skočí. Ťukání nestačí
   jen u stromu s úlem ve čtvrtém levelu: tam je potřeba skákat.
 - **Skok a let se zlepšují tím, jak je kuřátko zkouší.** Kdo skočí v běhu, letí. Kdo najde bílé pírko, může za letu ještě jednou zmáčknout
-  skok: kuřátko mávne a doletí dál nebo výš. Pírko je zatím jedno, ve druhém levelu na břehu za lekníny.
+  skok: kuřátko mávne a doletí dál nebo výš. Bílé pírko je zatím jedno, ve druhém levelu na břehu za lekníny.
+- **Rezavohnědé pírko je po mamince.** Kuřátko ho najde v trávě na konci louky. Když je blízko někdo z rodiny, koho ještě nenašlo,
+  pírko se chvěje a svítí, čím blíž, tím víc.
+- **Druhé kuřátko** vězí ve třetím levelu v roští a pípá. Když je vlk venku z pasti, odtáhni tři větve a kuřátko vyskočí.
+  Samo pak ukáže cestu k medvědovi.
+- **Medvěda vyženou včely.** Třikrát vyskoč pod úlem, jde to, i když medvěd spí. Kolem spícího choď bez skákání a pípání, a když otevře oko, zastav se.
+  Píšťalka ho vzbudí jen zblízka, asi do 12 metrů.
+- **Kládu u máminy dutiny** odstrčí kuřátka samy, chce to šest strčení. Když je u ní přivolaný vlk, stačí jedno. Od třetího strčení
+  ale kláda praská a medvěda vzbudí, s vlkem hned. Dokud je medvěd v lese, úplně nepovolí.
 - **Jídlo** je kdekoli v trávě: kuřátko hrabe malým tlačítkem nebo klávesou E, napoprvé nenajde nic, potom žížalka vyleze zhruba na každé třetí
   hrábnutí. Žije i v pařezech a ve spadlých kmenech, tam je za minutu a půl nová. Po duhové žížalce se do rána neunaví. Ve dne běhá po cestě brouček, toho musí chytit.
   Vzácnější broučci líp uhýbají a dva nejvzácnější po delší honičce zalezou do trávy, potom vyběhne jiný.
@@ -64,7 +73,7 @@ Kdo má rozehranou hru, má pod jménem tlačítko hrát. Vajíčko se šipkou v
 | praskání vajíčka v úvodu, záběr při chytání ryby | ťukni kamkoli | mezerník, E nebo Enter |
 | přeskočení úvodu, přivítání s mámou a závěru | dvojitá šipka vpravo nahoře | N |
 | chůze | ťukni, kam má dojít, nebo táhni prstem kdekoli | šipky nebo WASD |
-| co se hodí k místu: hrabání u kmene, voda, kámen, dřívko, pařez, sekání, brouček, prut, ryba, past, kláda, spaní | ťukni přímo na tu věc, nebo velké tlačítko, ikona ukazuje, co udělá | mezerník, E nebo Enter |
+| co se hodí k místu: hrabání u kmene, voda, kámen, dřívko, pařez, sekání, brouček, prut, ryba, past, větve v roští, kláda, spaní | ťukni přímo na tu věc, nebo velké tlačítko, ikona ukazuje, co udělá | mezerník, E nebo Enter |
 | hrabání v trávě | malé tlačítko nad velkým; do hnědé půdy i ťuknutím na ni | E nebo Enter |
 | skok, v běhu let | velké tlačítko, když na něm je šipka nebo křídla, jinak malé nad ním | Shift, a kde není co dělat, i mezerník |
 | mávnutí za letu, když má kuřátko bílé pírko | ještě jednou totéž tlačítko | Shift nebo mezerník |

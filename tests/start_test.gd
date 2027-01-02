@@ -52,12 +52,14 @@ func test_without_a_known_place_the_chick_starts_at_the_door() -> void:
 ## Klíč od myšky dostane kuřátko u pasti jen při prohlížení, v medvědím lese už je vlk volný.
 func test_later_maps_start_with_what_the_story_gives_before() -> void:
 	var forest := _open_main(["--map=wolf_forest", "--at=wolf"]).game
-	assert_array(forest.chick.things).contains_exactly_in_any_order([&"sickle", &"key"])
+	assert_array(forest.chick.things).contains_exactly_in_any_order([&"sickle", &"feather", &"key"])
 	assert_bool(forest.wolf.is_shown()).is_false()
 	Main._paused.clear()
 	var bear := _open_main(["--map=bear_forest", "--at=log"]).game
-	assert_array(bear.chick.things).contains_exactly([&"whistle"])
-	assert_array(bear.chick.deeds).contains([&"trap_open", &"wolf_free", &"saw_forest"])
+	assert_array(bear.chick.things).contains_exactly([&"feather", &"whistle"])
+	assert_array(bear.chick.deeds).contains(
+		[&"trap_open", Friend.FREE, &"wolf_free", &"saw_forest"]
+	)
 	assert_float(bear.chick.position.distance_to(bear.map.places[&"log"])).is_less(4.0)
 	assert_bool(bear.friend.is_shown()).is_true()
 

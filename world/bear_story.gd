@@ -1,14 +1,8 @@
 class_name BearStory
 extends Story
-## Medvědí les: medvěd, trní s pírkem na kraji, dub s úlem a dutý strom, který zavalila kláda.
+## Medvědí les: medvěd, trní na kraji, dub s úlem a dutý strom, který zavalila kláda.
 
 const THORNS_WIDTH := 2.4
-## Mámino pírko na trní: posun, šířka, jak vysoko visí, barva a jak dlouho letí ke kuřátku.
-const FEATHER_AT := Vector2(-0.3, 0.63)
-const FEATHER_WIDTH := 0.85
-const FEATHER_UP := 1.3
-const FEATHER_COLOR := Color("ffd08c")
-const FEATHER_FLIES := 0.7
 const TREE := "scenery/mother_tree"
 const DARK := "scenery/mother_tree_dark"
 const TREE_WIDTH := 6.9
@@ -32,8 +26,6 @@ var _hive: HiveView
 var _reunion: ReunionView
 ## Jak dlouho už vlk medvěda drží.
 var _since_held: float = 0.0
-## Pírko na trní. Když ho kuřátko má, nic tu není.
-var _feather: Sprite3D
 
 
 func _init(level: BearLevel) -> void:
@@ -46,10 +38,6 @@ func _ready() -> void:
 	var thorns := places[&"feather"]
 	Picture.shadow(self, THORNS_WIDTH * 0.55, thorns + Vector2(0, 0.1))
 	Picture.stand(self, "plants/thorns", thorns + Vector2(0, 0.6), THORNS_WIDTH, 0.0)
-	if not _level.has_feather():
-		_feather = Picture.stand(self, "scenery/feather", thorns + FEATHER_AT, FEATHER_WIDTH, 0.0)
-		_feather.modulate = FEATHER_COLOR
-		Picture.lift(_feather, FEATHER_UP)
 	build_tree(self, places[&"tree"])
 	_tree = BlockedTreeView.new(_level.trunk, places)
 	add_child(_tree)
@@ -73,7 +61,9 @@ func refresh(darkness: float, delta: float) -> void:
 	_burrows.refresh(darkness, delta)
 	_tree.refresh()
 	_since_held = _since_held + delta if _level.bear.phase == &"held" else 0.0
-	_hive.leads_to_hive = _since_held >= SHOWS_WOLF_FOR
+	# Ukazuje na něj vlk: buď medvěda drží, nebo k spícímu přiběhl na hvizd zdálky.
+	var is_wolf_idle := _level.is_wolf_here and _level.bear.is_lying()
+	_hive.leads_to_hive = _since_held >= SHOWS_WOLF_FOR or is_wolf_idle
 	_hive.refresh(darkness, delta)
 	_reunion.refresh(delta)
 
@@ -83,8 +73,6 @@ func react(event: WorldEvent) -> void:
 	_tree.react(event)
 	_hive.react(event)
 	match event.kind:
-		BearLevel.FEATHER:
-			_give_feather()
 		&"bear_gave_up":
 			# Křoví si lístky shazuje samo, tohle je pro kraj lesa.
 			if _level.bear.is_chick_safe() and not _burrows.is_chick_near():
@@ -132,7 +120,6 @@ func friend_gift() -> Vector4:
 	return _reunion.friend_gift()
 
 
-## Bez medvěda už les není strašidelný.
 func sunny() -> float:
 	return _reunion.sunny()
 
@@ -151,16 +138,6 @@ func mood() -> StringName:
 	var bear := _level.bear
 	var is_dangerous := bear.is_hunting() or bear.is_fleeing() or bear.phase == &"held"
 	return &"danger" if is_dangerous else &"calm"
-
-
-## Pírko slétne z trní ke kuřátku.
-func _give_feather() -> void:
-	if _feather == null:
-		return
-	var to := chick.position + Vector3(0, 0.9, 0.4)
-	Picture.fly(_feather, _feather.position, to, 0.4, FEATHER_FLIES)
-	_feather.create_tween().tween_callback(_feather.queue_free).set_delay(FEATHER_FLIES)
-	_feather = null
 
 
 ## Kolem kuřátka spadne pár lístků, medvěd ho ztratil.

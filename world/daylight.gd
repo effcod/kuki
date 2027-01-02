@@ -8,12 +8,13 @@ const MOONLIGHT := Color(0.48, 0.55, 0.86)
 ## v dálce (x) i kolem kuřátka (y).
 const MOON_DARKNESS := 0.443
 const STORY_NIGHT := Vector2(MOON_DARKNESS, MOON_DARKNESS)
-## Přítmí hustého lesa. V noci se ztratí, aby nebyla tmavší než jinde.
-const GLOOM := Color(0.60, 0.70, 0.74)
-## Do čeho se přítmí rozjasní, když v lese přestane být nebezpečno.
-const SUNNY := Color(1.0, 0.95, 0.82)
+## Zlaté světlo, když máma vyběhne ze stromu.
+const GOLDEN := Color(1.0, 0.93, 0.68)
+## O kolik navíc všechno rozsvítí. Samotné obarvení by louku jen ztmavilo do hněda.
+const GLEAM := Color(0.17, 0.10, 0.0)
 
 var _shade := ColorRect.new()
+var _gleam := ColorRect.new()
 var _near := Color.WHITE
 var _plain := CanvasItemMaterial.new()
 ## Tatáž barva se světlejším kruhem kolem kuřátka a teplým kolem lucerny. Používá se, jen když
@@ -25,21 +26,25 @@ func _ready() -> void:
 	_plain.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
 	_with_lamp.shader = load("res://world/lamp_light.gdshader")
 	_shade.material = _plain
-	_shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_shade)
+	_gleam.material = CanvasItemMaterial.new()
+	(_gleam.material as CanvasItemMaterial).blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	for part: ColorRect in [_shade, _gleam]:
+		part.set_anchors_preset(Control.PRESET_FULL_RECT)
+		part.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(part)
 	refresh(0.0)
 
 
-## sunny je, jak moc se přítmí rozjasnilo, od 0.0 do 1.0. night je, jak tmavá je noc v dálce (x)
+## sunny je, jak silné je zlaté světlo, od 0.0 do 1.0. night je, jak tmavá je noc v dálce (x)
 ## a kolem kuřátka (y), na stejné stupnici jako v Tuning.
-func refresh(
-	darkness: float, gloom: float = 0.0, sunny: float = 0.0, night: Vector2 = STORY_NIGHT
-) -> void:
-	var forest := Color.WHITE.lerp(GLOOM.lerp(SUNNY, sunny), gloom * (1.0 - darkness))
-	_shade.color = tint(darkness, night.x) * forest
-	_near = tint(darkness, night.y) * forest
-	_shade.visible = darkness > 0.0 or gloom > 0.0
+func refresh(darkness: float, sunny: float = 0.0, night: Vector2 = STORY_NIGHT) -> void:
+	var shines := sunny * (1.0 - darkness)
+	var gold := Color.WHITE.lerp(GOLDEN, shines)
+	_shade.color = tint(darkness, night.x) * gold
+	_near = tint(darkness, night.y) * gold
+	_shade.visible = darkness > 0.0 or sunny > 0.0
+	_gleam.color = Color.BLACK.lerp(GLEAM, shines)
+	_gleam.visible = shines > 0.0
 
 
 ## O kolik je teď louka tmavší než ve dne, od 0.0 do 1.0.

@@ -198,7 +198,7 @@ func test_everything_from_the_advice_is_drawn_in_the_dark_first() -> void:
 		assert_bool(part.visible).is_false()
 
 
-## Za šera a v přítmí lesa svítí stopy nad vrstvou, která všechno ztmaví. Ve dne není potřeba.
+## Za šera svítí stopy nad vrstvou, která všechno ztmaví. Ve dne není potřeba.
 func test_footprints_glow_above_the_dusk() -> void:
 	for hour: float in [0.3, 0.76]:
 		_game.clock.time = hour
@@ -223,7 +223,7 @@ func test_glow_stays_on_the_footprint_while_the_camera_moves() -> void:
 	_play(0.5)
 	_game.clock.time = 0.72
 	_lead(_game.chick.position, Vector2(9.0, 0.0))
-	_game.advice.step = NextStep.find(_game.level, _game.chick, _game.wolf)
+	_game.advice.step = NextStep.find(_game.level, _game.chick)
 	_main._camera.position.x += 3.0
 	_play(TICK)
 	assert_bool(_view._glow.visible).is_true()
@@ -234,14 +234,3 @@ func test_glow_stays_on_the_footprint_while_the_camera_moves() -> void:
 		for corner in shine.polygon:
 			sum += corner / 4.0
 		assert_float(sum.distance_to(middle)).is_less(2.0)
-
-
-## Medvědí les je v přítmí i ve dne.
-func test_footprints_glow_in_the_gloomy_forest() -> void:
-	BearLevel.prepare(_game.chick)
-	_game.visit(&"bear_forest")
-	_main._show_map()
-	_run(0.1)
-	_lead(_game.chick.position, Vector2(5.0, 0.0))
-	_main._show_lights()
-	assert_bool(_view._glow.visible).is_true()

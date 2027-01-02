@@ -33,6 +33,8 @@ const ALL: Array[StringName] = [EASY, HARD]
 @export var wolf_range: float = 1.0
 ## Nakrmený vlk v pasti ukazuje kromě klíče i myšku, která ho dá.
 @export var wolf_shows_mouse: bool = true
+## Druhé kuřátko z roští jednou vykoukne, když je vlk v pasti. Jinak z něj jen pípá.
+@export var friend_peeks: bool = true
 ## Kolik vteřin je na klepnutí u ryby: ze začátku, po dvou zmeškaných záběrech a po čtyřech.
 @export var fish_windows: Array[float] = [0.9, 1.3, 1.8]
 ## Kolik vteřin je na zastavení, když medvěd otevře oko.

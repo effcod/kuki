@@ -242,6 +242,7 @@ func _stay_in_the_den() -> void:
 
 func _leave_the_friend_there() -> void:
 	_game.chick.remember(&"trap_open")
+	_game.chick.remember(Friend.FREE)
 	GameFixture.run(_game, 0.1)
 	for what: StringName in [&"web", &"den"]:
 		var place := _game.map.places[what]

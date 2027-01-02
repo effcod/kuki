@@ -48,6 +48,7 @@ func _find_friend() -> void:
 	_main.game.visit(&"wolf_forest")
 	_main._show_map()
 	_main.game.chick.remember(&"trap_open")
+	_main.game.chick.remember(Friend.FREE)
 	_main.game._appear_at(_main.game.map.door)
 
 

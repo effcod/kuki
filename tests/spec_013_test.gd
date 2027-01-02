@@ -33,14 +33,15 @@ func _open(chick: String, path: String = GameFixture.save_path()) -> void:
 	)
 
 
-## Past otevře až část 016, tady stačí její skutek.
-func _open_trap() -> void:
+## Past otevírá část 016 a větve odtahuje 080, tady stačí jejich skutky.
+func _free_friend() -> void:
 	_game.chick.remember(&"trap_open")
+	_game.chick.remember(Friend.FREE)
 
 
 ## Kuřátka jsou spolu na mapě, na které hráč stojí na zvoleném místě.
 func _go_together(map: StringName, at: Vector2) -> void:
-	_open_trap()
+	_free_friend()
 	_game.visit(map)
 	_put(at)
 
@@ -72,38 +73,43 @@ func _walk(seconds: float, wanted: Vector2) -> Vector2:
 	return limits
 
 
-func test_peeks_out_of_the_thicket_and_hides_again() -> void:
-	_game.visit(&"wolf_forest")
-	assert_bool(_game.friend.is_shown()).is_false()
-	_game.chick.position = THICKET + Vector2(0, 4.2)
-	GameFixture.run(_game, 1.0)
-	assert_array(_seen).not_contains([&"thicket_rustled"])
-	_game.chick.position = THICKET + Vector2(0, 3.9)
-	GameFixture.run(_game, 1.0)
-	assert_array(_seen).contains([&"thicket_rustled"])
-	assert_bool(_game.friend.is_shown()).is_true()
-	assert_str(String(_friend.action())).is_equal("peek")
-	assert_str(String(_friend.icon())).is_equal("alert")
-	GameFixture.run(_game, 2.0)
-	assert_bool(_game.friend.is_shown()).is_false()
-	assert_str(String(_friend.icon())).is_empty()
-	# Kdo tu zůstane, tomu už nevykukuje. Kdo se vrátí, tomu ano.
-	assert_int(_seen.count(&"thicket_rustled")).is_equal(1)
-	_game.chick.position = THICKET + Vector2(0, 6.0)
-	GameFixture.run(_game, 0.2)
-	_game.chick.position = THICKET + Vector2(0, 3.0)
-	GameFixture.run(_game, 0.2)
-	assert_int(_seen.count(&"thicket_rustled")).is_equal(2)
+## V lehčí hře vykoukne jednou a ukáže, koho se bojí. V těžší se neukáže (080).
+func test_peeks_out_of_the_thicket_once_and_only_in_the_easy_game() -> void:
+	for chick in CHICKS:
+		var may_peek := chick == "rainbow"
+		GameFixture.forget_save()
+		_open(chick)
+		_game.visit(&"wolf_forest")
+		assert_bool(_game.friend.is_shown()).is_false()
+		_game.chick.position = THICKET + Vector2(0, 4.2)
+		GameFixture.run(_game, 1.0)
+		assert_array(_seen).not_contains([&"thicket_rustled"])
+		_game.chick.position = THICKET + Vector2(0, 3.9)
+		GameFixture.run(_game, 1.0)
+		assert_array(_seen).contains([&"thicket_rustled", &"friend_peeped_near"])
+		assert_bool(_game.friend.is_shown()).is_equal(may_peek)
+		assert_str(String(_friend.icon())).is_equal("wolf" if may_peek else "")
+		GameFixture.run(_game, 2.0)
+		assert_bool(_game.friend.is_shown()).is_false()
+		assert_str(String(_friend.icon())).is_empty()
+		# Kdo tu zůstane, tomu už nepípne. Kdo se vrátí, tomu ano, ale vykouklo jen jednou.
+		assert_int(_seen.count(&"thicket_rustled")).is_equal(1)
+		_game.chick.position = THICKET + Vector2(0, 6.0)
+		GameFixture.run(_game, 0.2)
+		_game.chick.position = THICKET + Vector2(0, 3.0)
+		GameFixture.run(_game, 0.2)
+		assert_int(_seen.count(&"thicket_rustled")).is_equal(2)
+		assert_bool(_game.friend.is_shown()).is_false()
 
 
-func test_free_wolf_brings_the_friend_and_both_rejoice() -> void:
+func test_freed_friend_jumps_out_and_both_rejoice() -> void:
 	# Past jde otevřít jen u nakrmeného vlka.
 	_game.chick.remember(&"wolf_fed")
 	_game.visit(&"wolf_forest")
 	_game.chick.position = Vector2(3.2, 0.6)
 	GameFixture.run(_game, 0.5)
 	assert_bool(_game.friend.is_shown()).is_false()
-	_open_trap()
+	_free_friend()
 	GameFixture.run(_game, 0.2)
 	assert_bool(_game.friend.is_shown()).is_true()
 	for _i in 200:
@@ -369,7 +375,7 @@ func test_loaded_game_has_the_friend_right_there() -> void:
 	for chick in CHICKS:
 		GameFixture.forget_save()
 		_open(chick)
-		_open_trap()
+		_free_friend()
 		_game._save()
 		_open(chick)
 		assert_str(String(_friend.data.id)).is_equal("rainbow" if chick == "red" else "red")
@@ -389,7 +395,7 @@ func test_the_other_saved_game_stays_the_same() -> void:
 	_game._save()
 	var before := FileAccess.get_file_as_string(path)
 	_open("red")
-	_open_trap()
+	_free_friend()
 	GameFixture.run(_game, 1.0)
 	_game._save()
 	assert_str(FileAccess.get_file_as_string(path)).is_equal(before)

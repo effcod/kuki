@@ -1,6 +1,6 @@
 class_name Friend
 extends RefCounted
-## Druhé kuřátko, to nevybrané. Schovává se v houští, po otevření pasti vyběhne a chodí s námi.
+## Druhé kuřátko, to nevybrané. Vězí v roští, dokud ho hráč nevysvobodí, a potom chodí s námi.
 ## Kde hráče vidí, jde rovnou za ním, jinak po jeho stopě. Projde proto všude, kudy prošel on.
 ## Nad vodou letí s ním a dosedne až na suchu. Nejí, neunaví se, nejde mu ublížit a hráči nic
 ## nebere ani nedává (H116).
@@ -8,9 +8,11 @@ extends RefCounted
 
 const CHICKS: Array[StringName] = [&"red", &"rainbow"]
 const CHICK := "res://content/chicks/%s/chick.tres"
-## Skutek, po kterém se přidá, a místo na mapě, kde do té doby čeká.
-const JOINS_AFTER := &"trap_open"
+## Skutek, po kterém se přidá, a místo na mapě, kde do té doby čeká. Odkud se bere, ví FriendRescue.
+const FREE := &"friend_free"
 const HIDEOUT := &"hideout"
+## Skutek: v lehčí hře už z roští jednou vykouklo.
+const PEEKED := &"friend_peeked"
 const PEEK_SECONDS := 2.4
 const JOY_SECONDS := 2.6
 const JOY_HOLD := 1.2
@@ -89,7 +91,7 @@ func enter(level: Level) -> void:
 
 ## Hráč se objevil jinde: po přechodu, po návratu nebo po načtení hry. Kuřátko je hned u něj.
 func arrive() -> void:
-	if not _is_out and not _player.deeds.has(JOINS_AFTER):
+	if not _is_out and not _player.deeds.has(FREE):
 		return
 	if not _is_out:
 		_is_out = true
@@ -130,9 +132,11 @@ func peeking() -> float:
 ## Všímá si toho, co hráč. Bublinu u toho nemá, ta patří hráčovu kuřátku.
 func perceive(event: WorldEvent) -> void:
 	if not _is_out:
-		if event.kind == &"thicket_rustled":
+		if event.kind == &"thicket_rustled" and _may_peek():
+			_player.remember(PEEKED)
 			chick.facing = Vector2.DOWN
-			_start(&"peek", JOY_PRIORITY, PEEK_SECONDS, PEEK_SECONDS, &"alert")
+			# Ukazuje, koho se bojí.
+			_start(&"peek", JOY_PRIORITY, PEEK_SECONDS, PEEK_SECONDS, &"wolf")
 		return
 	if _leaps_to.is_finite() or not _is_steady:
 		return
@@ -148,7 +152,7 @@ func tick(delta: float) -> Array[WorldEvent]:
 	# Kde se plíží hráč, plíží se taky.
 	chick.pace = _player.pace
 	if not _is_out:
-		return _come_out() if _player.deeds.has(JOINS_AFTER) else []
+		return _come_out() if _player.deeds.has(FREE) else []
 	if chick.action() == &"curl" and chick.brain.is_holding():
 		# Je u mámy pod křídlem.
 		return []
@@ -170,6 +174,10 @@ func tick(delta: float) -> Array[WorldEvent]:
 			_accompany(delta)
 	_stay_dry(delta)
 	return _meet() if _can_meet() else []
+
+
+func _may_peek() -> bool:
+	return _player.rules.friend_peeks and not _player.deeds.has(PEEKED)
 
 
 ## Vyskočí z houští před něj. Na mapě bez houští je rovnou u hráče.

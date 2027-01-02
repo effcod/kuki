@@ -194,6 +194,9 @@ func _set_up(place: StringName) -> void:
 			_chick().remember(&"wolf_fed")
 			_game.visit(&"wolf_forest")
 			_put(map.places[&"wolf"] + Vector2(-1.6, 0.9))
+		&"thicket":
+			_chick().remember(&"trap_open")
+			_put(map.places[&"thicket"] + Vector2(0, 1.5))
 		&"log", &"tried_log":
 			_chick().things = [&"whistle"]
 			if place != &"log":
@@ -259,7 +262,7 @@ func _by_water(from: Vector2) -> Vector2:
 func _wait_until_done(icon: StringName, way: Vector2) -> String:
 	for _i in ceili(Game.REMEMBERS_PRESS / TICK):
 		var is_threatened := _game.level.is_alarmed or _game.is_defeated()
-		if _game._actions._doing == icon or _seen.has(&"whistled") or is_threatened:
+		if _game._actions._doing == icon or is_threatened:
 			return ""
 		_game.tick(TICK, way)
 	return "%s se po stisku neudělalo na %s" % [icon, _chick().position]

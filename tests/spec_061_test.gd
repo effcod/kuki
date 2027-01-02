@@ -244,27 +244,26 @@ func _saved() -> String:
 	return FileAccess.get_file_as_string(path) if FileAccess.file_exists(path) else ""
 
 
-# --- hra z verze 0.2.0
+# --- načtená hra
 
 
 ## Denní dobu hra neukládá. I kdo ji zavřel v noci a unavený, začíná ráno a hned neusne.
-func test_game_saved_at_night_in_the_last_version_starts_in_the_morning() -> void:
+func test_game_closed_at_night_starts_in_the_morning() -> void:
 	for id in CHICKS:
-		for file: String in ["1_start", "2_level_2", "3_after_trap", "4_before_finale"]:
+		for saved: SaveData in [
+			SaveData.new(),
+			StorySaves.at_the_lake(1),
+			StorySaves.after_the_trap(),
+			StorySaves.before_the_finale()
+		]:
 			GameFixture.forget_save()
-			var text := FileAccess.get_file_as_string("res://tests/saves/0.1.2/%s.json" % file)
-			var old: Dictionary = JSON.parse_string(text)
-			var day: float = old["day"]
-			old["version"] = 12
-			old["energy"] = 0.05
-			var saved := FileAccess.open(GameFixture.save_path(), FileAccess.WRITE)
-			saved.store_string(JSON.stringify(old))
-			saved.close()
+			saved.energy = 0.05
+			StorySaves.put(saved)
 			_load(id)
 			assert_bool(_game.is_new).is_false()
 			assert_float(_game.clock.time).is_equal(0.0)
 			assert_float(_game.clock.day_seconds).is_equal(DayClock.DAY_SECONDS)
-			assert_int(_game.clock.day).is_equal(roundi(day))
+			assert_int(_game.clock.day).is_equal(saved.day)
 			assert_float(_game.darkness()).is_equal(0.0)
 			_run(10.0)
 			assert_bool(_game.is_sleeping()).is_false()

@@ -19,5 +19,5 @@ Je to stejné jako v travnatém domečku v levelu 2 (H260, H262).
 | kuřátko ráno od úkrytu ještě neodešlo aspoň 2,3 m | na velkém tlačítku je skok, spánek se nenabízí |
 | hra se po spánku načte | je další ráno a kuřátko stojí na kraji lesa jako po každém načtení |
 | unavené kuřátko u křoví v noci usne samo | spí venku před křovím jako dřív a hra se neuloží |
-| u kuřátka je přivolaný vlk nebo vlk čeká u klády | spát jde; vlk kládu odtáhne až po probuzení |
+| u kuřátka je přivolaný vlk nebo vlk čeká u klády | spát jde, vlk počká |
 | medvěd honí a kuřátko je u křoví | schová se stejně jako dřív |

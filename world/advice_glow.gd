@@ -1,6 +1,6 @@
 class_name AdviceGlow
 extends CanvasLayer
-## Záře stop rady nad vrstvou Daylight. Ta za šera a v přítmí obarví všechno stejně, stopy by v ní
+## Záře stop rady nad vrstvou Daylight. Ta za šera obarví všechno stejně, stopy by v ní
 ## pohasly a na písku splynuly se zemí.
 
 ## Přes trávu a zvířata stopa jen prosvítá.

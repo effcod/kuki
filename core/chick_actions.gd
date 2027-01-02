@@ -184,6 +184,9 @@ func start_day() -> void:
 
 ## Kuřátko činnost dokončilo. Vrátí, co se tím stalo.
 func finish(what: StringName, level: Level) -> Array[WorldEvent]:
+	if what == &"gaze":
+		# Dlouhý pohled na pírko není dvojí ťuknutí, stejný stisk po něm je nový.
+		_doing = &""
 	return _finish_dig(level) if what == &"dig" else level.finish(what)
 
 

@@ -6,7 +6,13 @@ const TICK := 1.0 / 30.0
 const CHICKS: Array[StringName] = [&"red", &"rainbow"]
 ## Skutky, se kterými máma podle 023 skončí doma.
 const BEFORE: Array[StringName] = [
-	&"mouse_free", &"branch_cut", &"saw_forest", &"wolf_fed", &"trap_open", &"wolf_free"
+	&"mouse_free",
+	&"branch_cut",
+	&"saw_forest",
+	&"wolf_fed",
+	&"trap_open",
+	&"friend_free",
+	&"wolf_free"
 ]
 const BED := Vector2(-10.2, 0.3)
 

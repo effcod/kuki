@@ -20,7 +20,6 @@ const NEEDED: Array[StringName] = [
 	&"bite",
 	&"fish",
 	&"key",
-	&"whistle",
 	&"mailbox"
 ]
 ## Všechno, co jde v příběhu získat.
@@ -28,7 +27,7 @@ const THINGS: Array[StringName] = [
 	&"stick", &"sickle", &"key", &"rod", &"fish", &"whistle", &"feather", &"feather_green"
 ]
 ## Místo věcí, které přijdou v dalších verzích, ať je jich na obrazovce naráz devět.
-const KEEPSAKES: Array[StringName] = [&"leaf", &"hive", &"joy", &"bear", &"mouse", &"wolf"]
+const KEEPSAKES: Array[StringName] = [&"leaf", &"hive", &"joy", &"bear", &"mouse"]
 
 var _bot: SceneBot
 var _size: Vector2i

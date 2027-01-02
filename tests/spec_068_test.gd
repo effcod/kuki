@@ -116,7 +116,8 @@ func test_digging_is_not_offered_elsewhere() -> void:
 		_step()
 		assert_bool(_controls().offers_dig).is_equal(faces == Vector2.LEFT)
 	_in_grass(&"bear_forest")
-	(_game.level as BearLevel).bear.hear_whistle()
+	var bear := (_game.level as BearLevel).bear
+	bear._wake(bear._news)
 	_step()
 	assert_bool(_game.level.is_hunted).is_true()
 	assert_str(String(_game.nearby)).is_empty()

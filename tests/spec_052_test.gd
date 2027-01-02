@@ -24,7 +24,7 @@ func _open(has_friend: bool = true) -> void:
 	_game.clock.day_seconds = 100000.0
 	BearLevel.prepare(_game.chick)
 	if not has_friend:
-		_game.chick.deeds.erase(Friend.JOINS_AFTER)
+		_game.chick.deeds.erase(Friend.FREE)
 	_game.visit(&"bear_forest")
 	_level = _game.level as BearLevel
 
@@ -148,7 +148,7 @@ func test_a_rock_next_to_the_shelter_comes_first() -> void:
 	assert_str(String(_game.context())).is_equal("push")
 
 
-## Přivolaný vlk spánku nevadí a kládu po vyhnání medvěda odtáhne až ráno.
+## Přivolaný vlk spánku nevadí a u klády počká až do rána.
 func test_wolf_waits_with_the_log_until_the_morning() -> void:
 	_open()
 	_stand_by(1)
@@ -174,10 +174,13 @@ func test_wolf_waits_with_the_log_until_the_morning() -> void:
 	while _game.is_sleeping():
 		_game.tick(TICK)
 		assert_bool(_level.is_leading).is_false()
+	_game._appear_at(_game.map.places[&"log"] + Vector2(0, 1.2))
 	for _i in roundi(30.0 / TICK):
 		_game.tick(TICK)
 		if _level.is_leading:
 			break
+		if _game.context() == &"push":
+			_game.act()
 	assert_bool(_level.is_leading).is_true()
 	assert_str(String(_game.context())).is_empty()
 	for _i in roundi(60.0 / TICK):

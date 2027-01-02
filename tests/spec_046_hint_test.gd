@@ -2,7 +2,6 @@ extends GdUnitTestSuite
 ## Prst po líhnutí ze zadání docs/specs/046-long-day-and-finger.md. Dotyky a klávesy jdou celou
 ## hrou jako od hráče.
 
-const OLD_SAVES := "res://tests/saves/0.1.2/"
 const PLACE := Rect2(190, 430, 280, 260)
 const DRAG := Vector2(90, 0)
 
@@ -160,17 +159,6 @@ func test_hint_is_gone_after_loading_once_the_chick_has_walked() -> void:
 	_step(1.5)
 	assert_int(_main.game.clock.day).is_equal(1)
 	assert_bool(_hint().visible).is_false()
-
-
-func test_older_games_never_show_the_hint() -> void:
-	for file in DirAccess.get_files_at(OLD_SAVES):
-		GameFixture.forget_everything()
-		DirAccess.copy_absolute(OLD_SAVES + file, GameFixture.save_path())
-		_open()
-		assert_bool(_main.game.is_new).is_false()
-		for _i in 20:
-			_step(0.1)
-			assert_bool(_hint().visible).override_failure_message(file).is_false()
 
 
 ## Na počítači šipky, na telefonu prst. Kdo se dotkne obrazovky nebo klávesy, změní to.

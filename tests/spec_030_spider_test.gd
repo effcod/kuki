@@ -103,6 +103,7 @@ func test_following_the_spider_with_company_breaks_nothing() -> void:
 func test_spider_waits_for_the_other_chick() -> void:
 	_open(MAJA)
 	_game.chick.remember(&"trap_open")
+	_game.chick.remember(Friend.FREE)
 	_put(DEN + Vector2(-2.0, 0.0))
 	GameFixture.run(_game, 3.0)
 	assert_str(String(_level.den.phase)).is_equal("waiting")
@@ -184,6 +185,7 @@ func test_the_other_chick_does_not_wake_the_spider() -> void:
 	for id in CHICKS:
 		_open(id)
 		_game.chick.remember(&"trap_open")
+		_game.chick.remember(Friend.FREE)
 		_put(DEN + Vector2(-4.0, 0))
 		_game.friend.arrive()
 		for _i in 90:

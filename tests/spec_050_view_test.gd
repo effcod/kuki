@@ -316,7 +316,9 @@ func test_big_thing_never_hides_the_chick() -> void:
 				_put(start)
 				_main._on_tapped(at)
 				_arrive()
-				var away := _chick().position - goal.stands
+				# Kláda se po ťuknutí pohne a kuřátko stojí jinak i vůči ní.
+				var now := _thing(goal.what)
+				var away := _chick().position - (now if now else goal).stands
 				var is_hidden := (
 					absf(away.x) < goal.wide * 0.9 and away.y < -0.3 and away.y > -goal.top()
 				)

@@ -7,7 +7,7 @@ extends ReunionViewSuite
 func test_menu_in_the_middle_changes_nothing() -> void:
 	for id in CHICKS:
 		for step: StringName in [
-			&"drag", &"hush", &"peek", &"run", &"hug", &"friend_heart", &"heart"
+			&"gather", &"hush", &"peek", &"run", &"hug", &"friend_heart", &"heart"
 		]:
 			_open(id)
 			_run_to(step, 0.2)
@@ -18,7 +18,7 @@ func test_menu_in_the_middle_changes_nothing() -> void:
 			assert_object(_main.game).is_same(game)
 			assert_bool(_level.is_leading).is_true()
 			_run(TICK)
-			var is_hidden := step in [&"drag", &"hush"]
+			var is_hidden := step in [&"gather", &"hush"]
 			assert_bool(_mother() == null).is_equal(is_hidden)
 			_run_to_end()
 			assert_int(_main.game.chick.hearts.value).is_equal(4)

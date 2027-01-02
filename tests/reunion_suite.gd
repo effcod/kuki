@@ -30,7 +30,7 @@ func _open(id: StringName, at: Vector2, has_wolf: bool = true) -> void:
 	_game = GameFixture.open(_data(id))
 	_game.clock.day_seconds = 100000.0
 	BearLevel.prepare(_game.chick)
-	_game.chick.remember(BearLevel.FEATHER)
+	_game.chick.remember(FamilyFeather.FOUND)
 	_come()
 	_level.hive.drop()
 	_level.bear.leave()
@@ -68,13 +68,29 @@ func _wait_until(happens: Callable, limit: float = LONGEST, press: Callable = Ca
 	return INF
 
 
+## Kuřátko se opře do klády a strká, dokud nepovolí. Kdo je jinde, objeví se u ní.
+func _push_the_log() -> void:
+	if _reunion.is_on() or _reunion.is_over():
+		return
+	if not _level.trunk.is_by(_game.chick):
+		_game._appear_at(BY_LOG)
+	var push := func(_i: int) -> void:
+		if _game.context() == &"push":
+			_game.act()
+	_game.tick(TICK)
+	var begins := func() -> bool: return _reunion.is_on()
+	assert_float(_wait_until(begins, 20.0, push)).is_less(20.0)
+
+
 func _wait_for(step: StringName, limit: float = LONGEST) -> void:
+	_push_the_log()
 	var waited := _wait_until(func() -> bool: return _reunion.has_reached(step), limit)
 	assert_float(waited).is_less(limit)
 
 
 ## Přivítání doběhne samo a skončí, jak má.
 func _finish(press: Callable = Callable()) -> void:
+	_push_the_log()
 	var over := func() -> bool: return _reunion.is_over()
 	assert_float(_wait_until(over, LONGEST, press)).is_less(LONGEST)
 	assert_bool(_game.chick.deeds.has(&"mother_free")).is_true()

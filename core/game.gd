@@ -253,10 +253,7 @@ func act(only: StringName = &"") -> void:
 		return
 	if help() or is_defeated():
 		return
-	if context() == ChickActions.WHISTLE:
-		whistle()
-	else:
-		_actions.act(level)
+	_actions.act(level)
 
 
 ## Z místa vyskočí, z rozběhu kousek popoletí. Na leknín doskočí přesně.
@@ -481,7 +478,7 @@ func _tick_advice(delta: float) -> void:
 		return
 	var is_bedtime := is_sleepy and not _night.is_still_home
 	var offered := func() -> StringName: return nearby
-	for event in advice.tick(delta, level, wolf, is_bedtime, offered):
+	for event in advice.tick(delta, level, is_bedtime, offered):
 		_announce(event)
 
 
@@ -658,7 +655,7 @@ func _announce(event: WorldEvent) -> void:
 	friend.perceive(event)
 	wolf.perceive(event)
 	advice.perceive(event)
-	if event.kind == LogHaul.BEGINS:
+	if event.kind == FallenLog.RELEASED:
 		_until_skip = Tuning.SKIPS_AFTER
 	if not _is_silent:
 		happened.emit(event)

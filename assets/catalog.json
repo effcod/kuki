@@ -577,6 +577,17 @@
       192
     ]
   },
+  "ui/question.svg": {
+    "description": "ikona: otazník, kuřátko přemýšlí, kdo to pípl",
+    "origin": "vyrobeno pro hru",
+    "tool": "Claude Code, ručně psané SVG",
+    "license": "vlastní",
+    "date": "2027-01-02",
+    "size": [
+      192,
+      192
+    ]
+  },
   "ui/bubble.svg": {
     "description": "ikona: bublina nad hlavou",
     "origin": "vyrobeno pro hru",
@@ -1807,7 +1818,7 @@
     ]
   },
   "ui/feather.svg": {
-    "description": "ikona: béžové pírko od mámy",
+    "description": "ikona: rezavohnědé pírko po mamince",
     "origin": "vyrobeno pro hru",
     "tool": "tools/make_icons.py",
     "license": "vlastní",
@@ -2988,6 +2999,17 @@
     "size": [
       320,
       320
+    ]
+  },
+  "scenery/family_feather.png": {
+    "description": "rezavohnědé pírko po mamince",
+    "origin": "nakresleno kódem",
+    "tool": "tools/make_family_feather.py",
+    "license": "vlastní",
+    "date": "2026-12-30",
+    "size": [
+      85,
+      238
     ]
   }
 }

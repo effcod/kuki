@@ -63,26 +63,26 @@ func test_every_heart_has_the_color_of_the_chick() -> void:
 		assert_str(String(_main._finale._screen.heart)).is_equal(HEARTS[id])
 
 
-## Medvěd je pryč a máma venku: přítmí se plynule změní v teplé světlo a už se nevrátí.
-func test_forest_brightens_when_the_mother_runs_out() -> void:
+## Když máma vyběhne, les do vteřiny zezlátne, chvíli tak zůstane a plynule zase zesvětlá (H766).
+func test_forest_turns_golden_when_the_mother_runs_out() -> void:
 	for id in CHICKS:
-		_open(id)
-		_run_until(func() -> bool: return _reunion().has_reached(&"spot"), 30.0)
-		var before := _shade_color().get_luminance()
-		assert_float(before).is_less(0.7)
-		while _reunion().is_on():
-			_step()
-			var now := _shade_color().get_luminance()
-			assert_float(now).is_between(before - 0.0001, before + 0.02)
-			before = now
-		_check_sunny()
-		_run_to_finale()
-		_skip_finale()
-		_check_sunny_visit()
-		assert_bool((_main.game.level as BearLevel).is_bear_gone()).is_true()
-		_main.game._save()
-		_turn_on(id)
-		_check_sunny_visit()
+		for day_time: float in [0.3, 0.9]:
+			_open(id, day_time)
+			_run_until(func() -> bool: return _reunion().has_reached(&"spot"), 30.0)
+			assert_float(_warmth()).is_less(0.01)
+			_run_until(func() -> bool: return _reunion().has_reached(&"run"), 10.0)
+			_run_seconds(1.0)
+			assert_float(_warmth()).is_greater(0.3)
+			_run_seconds(3.0)
+			assert_float(_warmth()).is_greater(0.3)
+			_run_seconds(4.5)
+			assert_float(_warmth()).is_less(0.01)
+			_run_to_finale()
+			_skip_finale()
+			_check_plain_visit()
+			_main.game._save()
+			_turn_on(id)
+			_check_plain_visit()
 
 
 ## I kdo dojde za mámou až večer, vidí objetí v teplém světle. Potom je v lese zase obyčejná noc.
@@ -92,7 +92,7 @@ func test_hug_at_dusk_is_warm() -> void:
 		_run_until(func() -> bool: return _reunion().has_reached(&"spot"), 30.0)
 		var before := _shade_color()
 		assert_float(before.b).is_greater(before.r)
-		_run_until(func() -> bool: return _reunion().has_reached(&"heart"), 30.0)
+		_run_until(func() -> bool: return _reunion().has_reached(&"hug"), 30.0)
 		var after := _shade_color()
 		assert_float(after.r - after.b).is_greater(0.3)
 		assert_float(after.get_luminance()).is_greater(before.get_luminance() + 0.1)
@@ -104,15 +104,18 @@ func test_hug_at_dusk_is_warm() -> void:
 		assert_float(_shade_color().b).is_greater(_shade_color().r)
 
 
-func _check_sunny_visit() -> void:
+func _run_seconds(seconds: float) -> void:
+	for _i in roundi(seconds / TICK):
+		_step()
+
+
+## Teplé světlo má víc červené než modré, noční naopak.
+func _warmth() -> float:
+	return _shade_color().r - _shade_color().b if _main._daylight._shade.visible else 0.0
+
+
+func _check_plain_visit() -> void:
 	_visit_forest()
 	_main.game.clock.time = 0.3
 	_step()
-	_check_sunny()
-
-
-func _check_sunny() -> void:
-	var color := _shade_color()
-	assert_float(color.get_luminance()).is_greater(0.9)
-	# Teplé světlo má víc červené než modré, přítmí naopak.
-	assert_float(color.r - color.b).is_greater(0.1)
+	assert_bool(_main._daylight._shade.visible).is_false()

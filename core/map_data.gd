@@ -59,8 +59,6 @@ const PAD_RADIUS := 0.8
 @export var strays: Array[StringName] = [&"daisy", &"daisy", &"buttercup", &"leaves"]
 ## Trsy nízkých rostlin a spadaného listí na přesných místech, kde by jinak bylo prázdno.
 @export var undergrowth: Dictionary[Vector2, StringName] = {}
-## Přítmí pod stromy i ve dne: 0.0 nic, 1.0 nejtmavší. Na denní dobu a pravidla nemá vliv.
-@export var gloom: float = 0.0
 ## Věci jen na podívání.
 @export var scenery: Array[SceneryData] = []
 ## Místo, kde kuřátko začíná. Na louce je před domečkem.

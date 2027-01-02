@@ -139,6 +139,7 @@ static func is_due(chick: Character) -> bool:
 ## Pro prohlížení závěru: kuřátko má za sebou všechno, co se do té doby stalo.
 static func prepare(chick: Character) -> void:
 	BearLevel.prepare(chick)
+	Reunion.give_feather(chick)
 	chick.remember(&"saw_forest")
 	chick.remember(AFTER)
 

@@ -147,7 +147,7 @@ func test_frog_raises_the_leaves_for_a_chick_on_the_far_shore() -> void:
 	assert_array(_seen).contains([&"song_done"])
 
 
-func test_finished_verses_are_saved_and_older_saves_start_from_the_beginning() -> void:
+func test_finished_verses_are_saved() -> void:
 	_game.chick.position = SHORE
 	_sing_through(2)
 	var level := _game.level as WebLevel
@@ -159,10 +159,6 @@ func test_finished_verses_are_saved_and_older_saves_start_from_the_beginning() -
 	GameFixture.run(_game, Game.SLEEP_SECONDS + 0.3)
 	_load("red")
 	assert_int(_song.verses).is_equal(2)
-	var older := SaveData.new().to_dictionary()
-	older.erase("frog_verses")
-	older["version"] = 7
-	assert_int(SaveData.from_dictionary(older).frog_verses).is_equal(0)
 
 
 ## Další tón musí být vždycky na dosah skoku z toho předchozího, i když se zatáčí jen klávesami.

@@ -8,15 +8,17 @@ až po závěrečnou animaci. Mapu, zadání částí a čísla navrhla AI. Podl
 | Zadání | Stav |
 |---|---|
 | [019](specs/019-bear-forest.md) přechod a mapa | postavené, čeká na vyzkoušení zadavatelem |
-| [020](specs/020-feather-and-bear.md) pírko a medvěd | postavené, čeká na vyzkoušení zadavatelem |
+| [020](specs/020-feather-and-bear.md) spící medvěd | postavené, čeká na vyzkoušení zadavatelem |
 | [021](specs/021-blocked-tree.md) zavalený strom a píšťalka | postavené, čeká na vyzkoušení zadavatelem |
 | [022](specs/022-bee-hive.md) včelí úl | postavené, čeká na vyzkoušení zadavatelem |
+| [081](specs/081-bear-and-hive.md) medvěd a úl v 0.3.3 | postavené, čeká na vyzkoušení zadavatelem |
+| [082](specs/082-log.md) kláda v 0.3.3 | postavené, čeká na vyzkoušení zadavatelem |
 | [023](specs/023-mother.md) máma | postavené, čeká na vyzkoušení zadavatelem |
 | [024](specs/024-finale.md) závěrečná animace | postavená, začne sama po přivítání s mámou, čeká na vyzkoušení zadavatelem |
 
 ## O čem je
 
-Finále verze 1.0. Kuřátka jdou po medvědích stopách do tmavého lesa a najdou tam mámu. Schovává se v dutém stromě
+Finále verze 1.0. Kuřátka jdou po medvědích stopách za tmavé smrky do medvědího lesa a najdou tam mámu. Schovává se v dutém stromě
 a ven nemůže, protože vchod zavalila kláda a kolem chodí medvěd. Hra začala tím, že kuřátko usínalo samo a plakalo.
 Končí tím, že usne u mámy pod křídlem.
 
@@ -24,12 +26,12 @@ Končí tím, že usne u mámy pod křídlem.
 
 | # | Úkol | Co se stane |
 |---|---|---|
-| 1 | Pírko | Hned na kraji lesa visí na trní béžové pírko. Kuřátku se nad hlavou ukáže fotografie a na ní máma. |
-| 2 | Spící medvěd | Medvěd spí u cesty. Kuřátka se plíží kolem. Když otevře oko, musí hráč zastavit, jinak medvěd vyrazí. |
-| 3 | Zavalený strom | Z dutého stromu se ozve tiché kvoknutí. Kláda je na dvě kuřátka moc těžká, nad hlavou se objeví píšťalka. |
-| 4 | Píšťalka | Vlk přiběhne, jenže pískot probudí medvěda. |
-| 5 | Včelí úl | Vlk medvěda asi 20 vteřin drží (H83). Kuřátka mezitím doběhnou ke stromu s úlem a třemi výskoky ho shodí. Včely medvěda zaženou. |
-| 6 | Máma | Vlk odtáhne kládu, máma vyběhne a přivítají se. Kuřátko jí dá její béžové pírko (H285). |
+| 1 | Příchod | Mámino pírko už kuřátko má s sebou z louky ([079](specs/079-family-feather.md)), na kraji lesa je jen trní (H776). Blízko dutého stromu se vznáší vedle kuřátka, chvěje se a svítí. |
+| 2 | Spící medvěd | Medvěd spí u cesty. Kuřátka se plíží kolem a nepípají. Když otevře oko, musí hráč zastavit, jinak medvěd vyrazí. |
+| 3 | Zavalený strom | Z dutého stromu se ozve tiché kvoknutí. Kláda se po každém strčení kousek pohne, ale od třetího praská a budí medvěda ([082](specs/082-log.md)). |
+| 4 | Píšťalka | Pomůže, ale potřeba není. Vlk přiběhne a ukáže na úl. Kdo píská do 12 m od medvěda, toho medvěda probudí ([081](specs/081-bear-and-hive.md)). |
+| 5 | Včelí úl | Tři výskoky úl shodí vždycky a včely medvěda zaženou, i spícího (H773). Když je medvěd vzhůru, přivolaný vlk ho asi 20 vteřin drží (H83). |
+| 6 | Máma | Když je medvěd pryč, kuřátka kládu odstrčí, samy šesti strčeními, s vlkem jedním. Máma vyběhne a přivítají se. Kuřátko jí dá její rezavohnědé pírko (H285). |
 | 7 | Závěr | Animace s fotkou, viz níže. |
 
 ## Závěrečná animace
@@ -55,9 +57,10 @@ Nová fotka zůstane v domečku viset i po načtení uložené hry.
 
 | Když | Pak |
 |---|---|
-| vlk ještě není volný | tmavý les je zavřený, píšťalku tak má každý, kdo do něj vejde |
+| vlk nebo druhé kuřátko ještě nejsou volní | tmavé smrky cestu nepustí, píšťalku i kamaráda tak má každý, kdo jimi projde ([080](specs/080-rescue.md)) |
 | medvěd kuřátko chytí | ubude srdíčko a kuřátko odskočí |
-| dojdou všechna srdíčka | setmí se, zůstane pár pírek, bez krve; začíná se znovu na kraji lesa: medvěd spí a pírko je zase na trní; kdo už medvěda vyhnal, jen se vrátí na kraj |
+| dojdou všechna srdíčka | setmí se, zůstane pár pírek, bez krve; začíná se znovu na kraji lesa a medvěd spí, mámino pírko kuřátku zůstane; kdo už medvěda vyhnal, jen se vrátí na kraj |
+| medvěd je v lese a kuřátka strkají do klády | kláda praská, ale nepovolí, máma počká |
 | vlk odběhne dřív, než spadne úl | přivolat ho jde hned znovu |
 | máma je volná | každému kuřátku pošle jeho srdíčko, hrané tak má čtvrté, a hra se uloží |
 | kuřátko odvalí kámen | jsou tu tři, v každé hře jinde a nikdy v cestě na útěku před medvědem ([031](specs/031-rainbow-worm.md)) |

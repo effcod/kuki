@@ -1,7 +1,7 @@
 class_name ForestLevel
 extends Level
 ## Les s vlkem v pasti. Z keře je dřívko na prut, v tůni ryba pro vlka.
-## V houští se schovává druhé kuřátko, dokud je vlk v pasti.
+## V houští je druhé kuřátko, dokud ho hráč nevysvobodí, viz FriendRescue.
 
 const PEEKS_AT := 4.0
 ## Kuřátko musí nejdřív odejít takhle daleko, aby houští zašustilo znovu.
@@ -38,6 +38,7 @@ const IN_FRONT := 0.8
 const ASIDE := 1.3
 
 var fishing: Fishing
+var rescue: FriendRescue
 ## Vlk, dokud je v pasti. Po jejím otevření tu není.
 var wolf: TrappedWolf
 var _casts: Array[Vector2] = _ways_to_cast()
@@ -53,8 +54,10 @@ func _init(map_data: MapData, chick: Character) -> void:
 	super(map_data, chick)
 	fishing = Fishing.new(_random, chick.rules.fish_windows)
 	wolf = TrappedWolf.new(chick, map.places[&"wolf"])
+	rescue = FriendRescue.new(chick, map)
 	hits = {&"bitten": BITE_THROWS * chick.rules.wolf_range}
 	milestones.append_array([&"rod_made", &"fish_caught", &"fish_thrown", &"trap_opened"])
+	milestones.append(&"friend_came_out")
 	for gate in map.gates:
 		for tree in gate.trees:
 			_gate_trees.append(ObstacleData.create(&"dark_spruce", tree, GateData.CLOSED_RADIUS))
@@ -69,7 +72,11 @@ func tick(delta: float, _day_time: float) -> Array[WorldEvent]:
 		_fish(delta, events)
 	if not is_trap_open():
 		events.append_array(wolf.tick(delta))
-	return events
+	return events + rescue.tick(delta, companions[0])
+
+
+func perceive(event: WorldEvent) -> void:
+	rescue.perceive(event)
 
 
 func tick_animals(delta: float) -> void:
@@ -89,10 +96,9 @@ func offer() -> StringName:
 	var is_by_branch := _chick.position.distance_to(map.places[&"branch"]) <= BRANCH_REACH
 	if is_branch_lying() and (is_by_branch or _is_by_bush()):
 		return &"stick"
-	if _can_feed():
-		return &"fish"
-	if _can_open_trap():
-		return &"key"
+	var helps := _offer_help()
+	if not helps.is_empty():
+		return helps
 	return &"rod" if _can_fish() and _cast_spot().is_finite() else super()
 
 
@@ -116,8 +122,7 @@ func begin(what: StringName) -> Intent:
 			_chick.look_at(map.places[&"bush"])
 			return Intent.new(&"cut", ACT_PRIORITY, CUT_SECONDS)
 		&"stick":
-			_chick.look_at(map.places[&"branch"])
-			return Intent.new(&"take", ACT_PRIORITY, TAKE_SECONDS)
+			return rescue.begin() if rescue.can_pull() else _take_branch()
 		&"rod":
 			return _cast()
 		&"fish":
@@ -133,6 +138,8 @@ func begin(what: StringName) -> Intent:
 func finish(what: StringName) -> Array[WorldEvent]:
 	var events: Array[WorldEvent] = []
 	match what:
+		FriendRescue.PULLING when rescue.can_pull():
+			return rescue.pull()
 		&"cut":
 			_chick.remember(&"branch_cut")
 			var bush := map.places[&"bush"]
@@ -154,18 +161,18 @@ func obstacles() -> Array[ObstacleData]:
 	var others := super()
 	if not is_trap_open():
 		others.append_array(wolf.obstacles)
-	if not is_wolf_free():
+	if not rescue.is_way_open():
 		others.append_array(_gate_trees)
 	return others
 
 
 func is_gate_open(gate: GateData) -> bool:
-	return super(gate) and (gate.trees.is_empty() or is_wolf_free())
+	return super(gate) and (gate.trees.is_empty() or rescue.is_way_open())
 
 
 ## Smrky se rozestoupí najednou.
 func grass_left() -> float:
-	return 1.0 - float(is_wolf_free())
+	return 1.0 - float(rescue.is_way_open())
 
 
 ## Keř je zase celý a vlk hladový. Kdo ho už pustil z pasti, má level za sebou.
@@ -184,7 +191,7 @@ func is_trap_open() -> bool:
 	return _chick.deeds.has(&"trap_open")
 
 
-## Vlk je venku z pasti a dal kuřátku píšťalku, viz FreeWolf. Teprve pak se jde za medvědem.
+## Vlk je venku z pasti a dal kuřátku píšťalku, viz FreeWolf.
 func is_wolf_free() -> bool:
 	return _chick.deeds.has(FreeWolf.FREE)
 
@@ -202,7 +209,7 @@ func is_bush_cut() -> bool:
 
 
 ## Dřívko leží u keře, když už je uříznuté, prut z něj ale kuřátko nemá a ještě ho potřebuje.
-## Stane se to jen ve starší uložené hře, kde se po ztrátě srdíček keř nevracel.
+## Pojistka: dnes se po ztrátě srdíček vrací i keř, běžnou hrou to tak nedopadne.
 func is_branch_lying() -> bool:
 	return is_bush_cut() and not _chick.things.has(&"rod") and not is_wolf_fed()
 
@@ -212,7 +219,7 @@ func is_fishing() -> bool:
 	return _chick.brain.current != null and _chick.brain.current.kind == &"fish"
 
 
-## Když kuřátko přijde blízko, houští zašustí a schované kuřátko z něj vykoukne, viz Friend.
+## Když kuřátko přijde blízko, houští zašustí a kuřátko v něm pípne. Jestli i vykoukne, ví Friend.
 func _rustle(events: Array[WorldEvent]) -> void:
 	var thicket := map.places[&"thicket"]
 	var distance := _chick.position.distance_to(thicket)
@@ -220,6 +227,7 @@ func _rustle(events: Array[WorldEvent]) -> void:
 	_is_by_thicket = distance <= (LEAVES_AT if was_near else PEEKS_AT)
 	if _is_by_thicket and not was_near and not is_trap_open():
 		events.append(WorldEvent.new(&"thicket_rustled", thicket, HEARD_TO))
+		events.append(rescue.peep())
 
 
 ## Dokud je v keři prut, který kuřátko může uříznout, upozorní na sebe. Bublinu nad ním nemá.
@@ -237,6 +245,11 @@ func _is_by_bush() -> bool:
 	return _chick.position.distance_to(map.places[&"bush"]) <= limit
 
 
+func _take_branch() -> Intent:
+	_chick.look_at(map.places[&"branch"])
+	return Intent.new(&"take", ACT_PRIORITY, TAKE_SECONDS)
+
+
 func _make_rod() -> WorldEvent:
 	_chick.things.append(&"rod")
 	_rejoice(&"rod", ROD_SECONDS)
@@ -250,6 +263,15 @@ func _rejoice(thing: StringName, seconds: float) -> void:
 	_chick.facing = Vector2.DOWN
 	_chick.brain.stop()
 	_chick.brain.start(joy)
+
+
+## Čím teď kuřátko pomůže vlkovi v pasti nebo druhému kuřátku v roští.
+func _offer_help() -> StringName:
+	if _can_feed():
+		return &"fish"
+	if _can_open_trap():
+		return &"key"
+	return FriendRescue.OFFER if rescue.can_pull() else &""
 
 
 func _can_feed() -> bool:
@@ -270,7 +292,7 @@ func _can_open_trap() -> bool:
 	return is_ready and _chick.things.has(&"key") and wolf.distance() <= KEY_REACH
 
 
-## Vlk je volný, dál ho řídí FreeWolf. Z houští vyběhne druhé kuřátko, viz Friend.
+## Vlk je volný, dál ho řídí FreeWolf. Druhé kuřátko začne z roští volat, viz FriendRescue.
 func _open_trap() -> WorldEvent:
 	_chick.things.erase(&"key")
 	_chick.remember(&"trap_open")

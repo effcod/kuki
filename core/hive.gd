@@ -1,8 +1,7 @@
 class_name Hive
 extends RefCounted
-## Včelí úl na dubu. Shodit jde jen po medvědovi, který nespí, a až třetím výskokem.
+## Včelí úl na dubu. Shodit jde, kdykoli je medvěd v lese. Kolika výskoky, říká Tuning.HIVE_JUMPS.
 
-const NEEDED := 3
 ## Odkud pod něj kuřátko vyskočí. Doskočí přesně pod něj, viz Level.hop_to.
 const REACH := 1.5
 const HEARD_TO := 14.0
@@ -23,11 +22,11 @@ func _init(at: Vector2) -> void:
 
 
 func is_there() -> bool:
-	return hits < NEEDED
+	return hits < Tuning.HIVE_JUMPS
 
 
 func drop() -> void:
-	hits = NEEDED
+	hits = Tuning.HIVE_JUMPS
 
 
 func is_under(chick: Character) -> bool:
@@ -47,14 +46,12 @@ func forget_jump() -> void:
 	_until_hit = INF
 
 
-## Vrátí, co se úlu stalo. Za spícím medvědem by včely neletěly, proto se jen zahoupe.
-func tick(delta: float, is_bear_up: bool) -> Array[WorldEvent]:
+## Vrátí, co se úlu stalo.
+func tick(delta: float) -> Array[WorldEvent]:
 	_until_hit -= delta
 	if _until_hit > 0.0:
 		return []
 	forget_jump()
-	if not is_bear_up:
-		return [WorldEvent.new(&"hive_swayed", place, HEARD_TO)]
 	hits += 1
 	if is_there():
 		return [WorldEvent.new(&"hive_shaken", place, HEARD_TO)]

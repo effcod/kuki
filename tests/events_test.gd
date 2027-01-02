@@ -5,6 +5,7 @@ extends GdUnitTestSuite
 const MAIN := preload("res://world/main.tscn")
 ## Události, které záměrně nemají nic z toho, a proč.
 const SILENT: Dictionary[StringName, String] = {
+	FallenLog.BUDGED: "strčení už ukázala a přehrála událost log_slid",
 	&"web_mended": "celou pavučinu kreslí world/web_story.gd podle stavu opravy",
 	&"comforted": "kuřátko se raduje samo, viz Hatching.pet()",
 	Level.LEFT: "vzkaz jen pro mapu, ze které kuřátko odešlo, viz Level.perceive()",
@@ -193,10 +194,14 @@ func _composed() -> Dictionary[String, Array]:
 		for pad in (load(file) as MapData).pads:
 			tones.append(StringName("tone_%d" % int(pad.z)))
 	return {
+		"meadow_level.gd: FamilyFeather.FOUND": [FamilyFeather.FOUND],
+		"meadow_level.gd: FamilyFeather.SUNG": [FamilyFeather.SUNG],
 		"forest_level.gd: what": fishing,
 		'frog_song.gd: StringName("tone_%d" % int(_map.pads[pad].z))': tones,
 		"hatching.gd: kind": _first_evening(),
 		"game.gd: Level.LEFT": [Level.LEFT],
+		"bear_level.gd: how":
+		[FallenLog.BUDGED, FallenLog.CREAKED, FallenLog.CRACKED, FallenLog.RELEASED],
 		"reunion.gd: kind":
 		Reunion.MOMENTS.map(func(moment: Array) -> StringName: return moment[2]),
 		"finale.gd: kind": _last_evening(),

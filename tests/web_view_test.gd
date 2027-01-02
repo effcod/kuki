@@ -72,6 +72,10 @@ func test_web_is_drawn_after_all_plants() -> void:
 	var meadow := _open(11)
 	var level := WebLevel.new(_map, Character.new(GameFixture.chick(), Vector2.ZERO))
 	var story: WebStory = auto_free(WebStory.new(level))
+	# Ve hře ho má od začátku.
+	story.chick = auto_free(ChickBody.new())
+	add_child(story.chick)
+	story.chick.build(&"red")
 	add_child(story)
 	var last := -INF
 	for child in meadow.get_children():

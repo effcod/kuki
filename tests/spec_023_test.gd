@@ -3,25 +3,26 @@ extends "res://tests/reunion_suite.gd"
 ## Neobvyklé chvíle zkouší reunion_test.gd, obraz a zvuk reunion_view_test.gd.
 
 
-func test_wolf_drags_the_log_away_by_himself_when_the_bear_is_gone() -> void:
+func test_log_slides_away_with_the_wolf_and_frees_the_door() -> void:
 	for id in CHICKS:
 		_open(id, HIVE)
 		var wolf := _game.wolf.character
-		assert_bool(_level.trunk.is_there()).is_true()
 		var by_log := func() -> bool: return wolf.position.distance_to(LOG) < 3.6
 		assert_float(_wait_until(by_log, 5.0)).is_less(5.0)
-		_wait_for(&"drag")
-		assert_bool(_level.trunk.is_there()).is_true()
-		# Kláda jede po zemi, nezmizí najednou, a vlk ji celou cestu táhne.
+		_game._appear_at(BY_LOG)
+		_game.tick(TICK)
+		_game.act()
+		# Kláda jede po zemi, nezmizí najednou, a vlk ji přitom táhne.
 		var before := _level.trunk.obstacles[1].position
 		assert_vector(before).is_equal(LOG)
 		var way := 0.0
-		while _reunion.step() == &"drag":
+		while not _reunion.is_on():
 			_game.tick(TICK)
 			var now := _level.trunk.obstacles[1].position
 			assert_float(now.distance_to(before)).is_less(0.12)
-			assert_float(wolf.position.distance_to(now)).is_between(3.0, 3.7)
-			assert_str(String(wolf.action())).is_equal("pull")
+			if now != before:
+				assert_float(wolf.position.distance_to(now)).is_between(2.9, 3.7)
+				assert_str(String(wolf.action())).is_equal("pull")
 			way += now.distance_to(before)
 			before = now
 		assert_float(way).is_greater(2.5)
@@ -45,7 +46,6 @@ func test_whistle_brings_the_wolf_straight_to_the_log() -> void:
 		_open(id, BY_LOG, false)
 		GameFixture.run(_game, 1.0)
 		assert_bool(_game.wolf.is_shown()).is_false()
-		assert_array(_level.hints).contains([&"whistle"])
 		assert_bool(_reunion.is_on()).is_false()
 		_game.whistle()
 		assert_bool(_game.wolf.is_shown()).is_true()
@@ -53,7 +53,7 @@ func test_whistle_brings_the_wolf_straight_to_the_log() -> void:
 		var begins := func() -> bool:
 			if not phases.has(_game.wolf.phase):
 				phases.append(_game.wolf.phase)
-			return _reunion.is_on()
+			return _level.is_wolf_waiting
 		assert_float(_wait_until(begins, 5.0)).is_less(5.0)
 		assert_array(phases).not_contains([&"staying"])
 		_finish()
@@ -63,7 +63,8 @@ func test_mother_peeks_out_runs_to_the_chicks_and_covers_both() -> void:
 	for id in CHICKS:
 		_open(id, BY_LOG)
 		var mother := _reunion.mother
-		_wait_for(&"drag")
+		_wait_for(&"gather")
+		_game.tick(TICK)
 		assert_vector(mother.position).is_equal(Vector2(13.2, -5.85))
 		assert_str(String(mother.action())).is_equal("hide")
 		# Vykoukne, až když je kláda pryč a chvilku je ticho.
@@ -91,10 +92,10 @@ func test_mother_peeks_out_runs_to_the_chicks_and_covers_both() -> void:
 		assert_float(flanks[0]).is_equal_approx(-1.1, 0.01)
 		assert_float(flanks[1]).is_equal_approx(1.1, 0.01)
 		var kinds: Array[StringName] = [
-			&"log_dragged", &"log_moved", &"mother_peeked", &"mother_seen", &"mother_ran"
+			&"log_slid", &"log_moved", &"mother_peeked", &"mother_seen", &"mother_ran"
 		]
 		var heard := _seen.filter(func(kind: StringName) -> bool: return kinds.has(kind))
-		assert_array(heard).is_equal([&"log_dragged"] + kinds)
+		assert_array(heard).is_equal(kinds)
 
 
 func test_fourth_heart_fills_all_and_the_game_is_saved() -> void:
@@ -161,7 +162,7 @@ func test_reunion_plays_the_same_whatever_the_player_does() -> void:
 		var lengths: Array[float] = []
 		for way: Vector2 in [Vector2.ZERO, Vector2.LEFT, Vector2.DOWN, Vector2.UP]:
 			_open(id, BY_LOG)
-			_wait_for(&"strain")
+			_wait_for(&"gather")
 			var seconds := 0.0
 			while _reunion.is_on() and seconds < LONGEST:
 				_game.tick(TICK, way)

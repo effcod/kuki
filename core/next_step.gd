@@ -20,11 +20,9 @@ const KINDS: Array[StringName] = [
 	&"rod",
 	&"feed",
 	&"trap",
-	&"feather",
+	&"friend",
 	&"log",
-	&"call",
 	&"hive",
-	&"haul",
 	&"mailbox",
 	GO,
 ]
@@ -79,11 +77,6 @@ func _init(
 	done = so_far
 
 
-## Vlk k úlu přijde a zase odejde sám. Hráč tím nikam nepostoupil, krok je to pořád stejný.
-func counts_as() -> StringName:
-	return &"hive" if kind == &"call" else kind
-
-
 ## Stojí tu kuřátko a nabízí se mu právě tenhle krok?
 func is_offered(chick: Character, offered: StringName) -> bool:
 	var is_near := chick.position.distance_to(place) <= reach
@@ -91,7 +84,7 @@ func is_offered(chick: Character, offered: StringName) -> bool:
 
 
 ## Vrátí null, když není co radit: příběh skončil, nebo se na chvíli čeká na někoho jiného.
-static func find(level: Level, chick: Character, wolf: FreeWolf) -> NextStep:
+static func find(level: Level, chick: Character) -> NextStep:
 	if chick.deeds.has(Finale.SEEN):
 		return _after_finale(level, chick)
 	if level is MeadowLevel:
@@ -101,7 +94,7 @@ static func find(level: Level, chick: Character, wolf: FreeWolf) -> NextStep:
 	if level is ForestLevel:
 		return _in_the_wolf_forest(level as ForestLevel, chick)
 	if level is BearLevel:
-		return _in_the_bear_forest(level as BearLevel, chick, wolf)
+		return _in_the_bear_forest(level as BearLevel)
 	return null
 
 
@@ -296,11 +289,14 @@ static func _behind_the_grass(level: WebLevel, chick: Character) -> NextStep:
 
 
 static func _in_the_wolf_forest(level: ForestLevel, chick: Character) -> NextStep:
-	if level.is_wolf_free():
-		return _go(level, chick, MAPS[3], &"photo")
+	var rescue := level.rescue
+	if rescue.is_needed():
+		var thicket := level.map.places[&"thicket"]
+		var offer := FriendRescue.OFFER
+		return NextStep.new(&"friend", thicket, offer, offer, rescue.pulled)
 	if level.is_trap_open():
-		# Vlk píšťalku přinese sám.
-		return null
+		# Vlk píšťalku přinese sám a druhé kuřátko pak cestu ukáže.
+		return _go(level, chick, MAPS[3], &"photo") if rescue.is_way_open() else null
 	if not level.is_wolf_fed():
 		return _fish(level, chick)
 	if not chick.things.has(&"key"):
@@ -320,20 +316,14 @@ static func _fish(level: ForestLevel, chick: Character) -> NextStep:
 	return NextStep.new(&"bush", places[&"bush"], &"cut", &"cut")
 
 
-static func _in_the_bear_forest(level: BearLevel, chick: Character, wolf: FreeWolf) -> NextStep:
+static func _in_the_bear_forest(level: BearLevel) -> NextStep:
 	var places := level.map.places
-	if level.bear.is_gone() or level.bear.is_fleeing():
-		# Přivolaný vlk běží ke kládě a zbytek už se stane sám.
-		var is_waiting := level.bear.is_gone() and level.trunk.is_there() and not wolf.is_shown()
-		return NextStep.new(&"haul", places[&"log"], &"whistle") if is_waiting else null
-	# Koho pírko u vchodu minulo, toho už od klády zpátky přes medvěda nic neposílá.
-	if not chick.deeds.has(FallenLog.TRIED) and not level.has_feather():
-		return NextStep.new(&"feather", places[&"feather"], &"feather")
-	if not level.needs_wolf():
-		return NextStep.new(&"log", places[&"log"], &"push", &"push")
-	if level.bear.is_lying() or not wolf.is_shown():
-		# Píská se u klády, tam píšťalku nabízí i velké tlačítko. Na úl potom ukáže vlk.
-		return NextStep.new(&"call", places[&"log"], &"whistle", &"", level.hive.hits)
+	var is_log_next := level.trunk.is_there() if level.bear.is_gone() else not level.knows_log()
+	if level.bear.is_fleeing() or (level.bear.is_gone() and not is_log_next):
+		return null
+	if is_log_next:
+		var front := level.trunk.center() + FallenLog.SHOWN_AT
+		return NextStep.new(&"log", front, &"push", &"push", level.trunk.pushes)
 	return NextStep.new(&"hive", places[&"hive"], &"hive", &"", level.hive.hits)
 
 

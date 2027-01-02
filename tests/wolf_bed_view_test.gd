@@ -33,7 +33,7 @@ func _step(seconds: float = GameFixture.TICK, way: Vector2 = Vector2.ZERO) -> vo
 
 func _be_friends(map: StringName = &"meadow") -> void:
 	_main.game.clock.day_seconds = 100000.0
-	_main.game.chick.deeds = [&"mouse_free", &"branch_cut", &"trap_open", &"wolf_free"]
+	_main.game.chick.deeds = [&"mouse_free", &"branch_cut", &"trap_open", Friend.FREE, &"wolf_free"]
 	_main.game.chick.things = [&"whistle"]
 	_go_to(map)
 

@@ -4,8 +4,8 @@ Stav: **postavené, čeká na vyzkoušení zadavatelem** (2026-12-30). Zadání 
 
 | Když | Pak |
 |---|---|
-| vlk ještě není volný | tmavý les na konci levelu 3 je zavřený jako dosud |
-| vlk je volný | mezi tmavými smrky se otevře průchod po medvědích stopách |
+| vlk nebo druhé kuřátko ještě nejsou volní | tmavý les na konci levelu 3 je zavřený jako dosud |
+| oba jsou volní | mezi tmavými smrky se otevře průchod po medvědích stopách a druhé kuřátko ho ukáže ([080](080-rescue.md)) |
 | kuřátko jím projde | je na kraji medvědího lesa, Maja je s ním |
 | kuřátko se vrátí na začátek mapy | je zase na konci levelu 3 a odtud dojde až domů |
 | jde po mapě | dojde k trní, kolem medvěda, k úlu i k dutému stromu |

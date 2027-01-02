@@ -304,6 +304,7 @@ func test_starting_over_erases_only_that_chick_and_keeps_its_name() -> void:
 func test_starting_over_forgets_the_paused_day_and_saves_the_name_first() -> void:
 	var data := SaveData.new()
 	data.chick_name = "Eva"
+	data.difficulty = DifficultyData.HARD
 	SaveFile.new(Main.saved_at(&"red")).write(data)
 	var main := _open_main(&"red")
 	main.leave_to_menu()

@@ -31,11 +31,18 @@ const FLASH := 0.9
 const FLASH_RAYS := 8
 const SLIDES_AFTER := 0.4
 const SLIDES := 9.0
+const FEATHER := &"feather"
+## Záře mámina pírka, které cítí rodinu, a kolikrát víc než ve světě se na ikoně vychýlí.
+const FEATHER_GLOW := Color("ff8f2e")
+const FEATHER_SWAYS := 1.3
 
 ## Která je v ruce, na které je prst a na kterou má hráč klepnout.
 var held: StringName = &""
 var touched: StringName = &""
 var hinted: StringName = &""
+## Jak silně mámino pírko cítí rodinu a o kolik je vychýlené, viz FamilyFeatherView.
+var feather_pull: float = 0.0
+var feather_sway: float = 0.0
 ## Odkud nové věci přilétají.
 var from: Vector2
 
@@ -185,11 +192,20 @@ func _draw_badge(canvas: CanvasItem, thing: StringName) -> void:
 		grows += GROWS * sin(PI * (_flown[thing] - FLIES) / LANDS)
 	if thing == touched:
 		grows *= PRESSED
+	var is_feather := thing == FEATHER and feather_pull > 0.0
+	if is_feather:
+		var glow := Color(FEATHER_GLOW, lerpf(0.25, 0.8, feather_pull))
+		canvas.draw_circle(at, lerpf(RADIUS, HALO, feather_pull), glow, true, -1.0, true)
 	var is_bright := thing in [held, touched, hinted]
 	Icons.draw(canvas, &"button", at, RADIUS * grows, BRIGHT if is_bright else Color.WHITE)
 	if thing == held:
 		var radius := REACH - RING_WIDTH / 2.0
 		canvas.draw_arc(at, radius, 0.0, TAU, 48, RING, RING_WIDTH, true)
+	if is_feather:
+		canvas.draw_set_transform(at, feather_sway * FEATHER_SWAYS)
+		Icons.draw(canvas, thing, Vector2.ZERO, ICON * grows)
+		canvas.draw_set_transform(Vector2.ZERO)
+		return
 	Icons.draw(canvas, thing, at, ICON * grows)
 
 

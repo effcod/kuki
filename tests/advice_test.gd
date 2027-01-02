@@ -123,13 +123,13 @@ func test_chick_looks_along_the_way_in_other_levels() -> void:
 	_visit(&"bear_forest")
 	assert_float(_wait()).is_less_equal(LONGEST_WAIT)
 	assert_str(String(_advice()[0].kind)).is_equal("way_shown")
-	var to_feather := _game.chick.position.direction_to(_game.map.places[&"feather"])
-	assert_float(_game.chick.facing.dot(to_feather)).is_greater(0.7)
+	var to_log := _game.chick.position.direction_to(_game.map.places[&"log"])
+	assert_float(_game.chick.facing.dot(to_log)).is_greater(0.7)
 
 
 ## Jen hodně hladové kuřátko vede rada k jídlu. Bublina a stopy ukazují vždycky totéž.
 func test_only_a_hungry_chick_is_led_to_food() -> void:
-	var shown: Dictionary[float, String] = {0.2: "feather", 0.05: "worm"}
+	var shown: Dictionary[float, String] = {0.2: "push", 0.05: "worm"}
 	for energy in shown:
 		_open()
 		_visit(&"bear_forest")
@@ -142,7 +142,7 @@ func test_only_a_hungry_chick_is_led_to_food() -> void:
 		assert_bool(_game.chick.is_showing()).is_true()
 		assert_str(String(_game.chick.icon())).is_equal(shown[energy])
 		assert_str(String(_game.advice.step.icon)).is_equal(shown[energy])
-		var place := _game.map.places[&"feather"]
+		var place := _game.map.places[&"log"] + FallenLog.SHOWN_AT
 		if energy < 0.1:
 			place = NextStep.food(_game.level, _game.chick).place
 			assert_str(String(_game.advice.step.action)).is_equal("dig_grass")
@@ -279,7 +279,7 @@ func test_advice_comes_in_time_around_the_sleeping_bear() -> void:
 			_bear()._random.seed = dice
 			if dice % 2 == 1:
 				_game.chick.position = _bear().character.position + Vector2(-5, 1)
-				_game.chick.remember(BearLevel.FEATHER)
+				_game.chick.remember(FamilyFeather.FOUND)
 			GameFixture.run(_game, dice * 0.3)
 			_game.advice.forget()
 			var waited := _wait()

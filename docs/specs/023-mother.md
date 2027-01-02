@@ -1,14 +1,14 @@
 # 023 Máma
 
-Stav: **postavené, čeká na vyzkoušení zadavatelem** (2026-12-30). Zadání navrhla AI. Pátá část [levelu 4](../level-4.md), podle H107.
+Stav: **postavené, čeká na vyzkoušení zadavatelem** (2026-12-30). Zadání navrhla AI. Pátá část [levelu 4](../level-4.md), podle H107. Od 0.3.3 kládu odstrčí kuřátka, s vlkem i bez něj ([082](082-log.md)).
 
 | Když | Pak |
 |---|---|
-| medvěd je pryč a vlk je v lese | vlk sám doběhne ke kládě a odtáhne ji |
-| medvěd je pryč a vlk tu není | stačí zapískat, vlk rovnou přiběhne ke kládě |
+| medvěd je pryč a vlk je v lese | vlk doběhne ke kládě a zabere, až se do ní opře kuřátko |
+| medvěd je pryč a vlk tu není | kuřátka kládu odstrčí samy; kdo zapíská, tomu vlk rovnou přiběhne ke kládě |
 | kláda je pryč | máma vykoukne ze stromu, vyběhne ke kuřátkům a obejme je křídly |
-| máma vyběhne ze stromu | les se rozjasní a světlý už zůstane, i při dalších návštěvách |
-| máma kuřátko obejme | dá jí její béžové pírko; v řadě věcí zmizí s malým zábleskem a na trní už znovu není |
+| máma vyběhne ze stromu | les do vteřiny zezlátne, pár vteřin tak zůstane a světlo odezní (H766) |
+| máma kuřátko obejme | dá jí její pírko ([079](079-family-feather.md)); v řadě věcí zmizí s malým zábleskem |
 | všichni se objímají | máma se podívá na druhé kuřátko a pošle mu jeho srdíčko, kuřátko se zaraduje; potom se podívá na hrané |
 | přivítání skončí | hrané kuřátko dostane čtvrté srdíčko, všechna jsou plná a hra se uloží |
 | kuřátko má čtyři srdíčka | platí to napořád, i po načtení a po ztrátě všech |

@@ -45,6 +45,9 @@ func test_three_cuts_open_the_way_to_the_second_map() -> void:
 	_cut()
 	_cut()
 	assert_array(_seen).not_contains([&"grass_opened"])
+	# Po druhém seknutí se kuřátko raduje z mámina pírka.
+	while _game.chick.brain.is_holding():
+		_game.tick(GameFixture.TICK)
 	_cut()
 	assert_array(_seen).contains([&"grass_opened"])
 	GameFixture.run(_game, 1.0, Vector2.RIGHT)

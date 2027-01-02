@@ -5,7 +5,6 @@ extends GdUnitTestSuite
 
 const TICK := GameFixture.TICK
 const BY_THE_BEAR := Vector2(-6.0, 3.0)
-const FINALE := "res://tests/saves/0.1.2/5_finale.json"
 
 var _game: Game
 var _seen: Array[StringName] = []
@@ -132,7 +131,7 @@ func test_the_wolf_makes_room_soon() -> void:
 func test_the_friend_forgets_where_it_was_going() -> void:
 	_open(&"wolf_forest")
 	var friend := _game.friend
-	_game.chick.remember(Friend.JOINS_AFTER)
+	_game.chick.remember(Friend.FREE)
 	_wait_for(func() -> bool: return friend.is_out())
 	assert_array(_seen).contains([&"friend_came_out"])
 	friend.chick.leap.land()
@@ -150,7 +149,7 @@ func test_the_friend_forgets_the_trail() -> void:
 	# Louka, kde kromě přidaného kamene nic nestojí.
 	var from := Vector2(-5.0, -2.0)
 	_game.chick.position = from
-	_game.chick.remember(Friend.JOINS_AFTER)
+	_game.chick.remember(Friend.FREE)
 	_game.tick(TICK)
 	var rock := ObstacleData.create(&"rock", from + Vector2(2.5, 0.0), 1.0)
 	_game.map.obstacles.append(rock)
@@ -179,7 +178,7 @@ func test_the_friend_goes_before_the_wolf() -> void:
 		_game.wolf.phase = &"staying"
 		_game.wolf.stays_left = 20.0
 		_game.wolf.perceive(WorldEvent.new(&"whistled", _game.chick.position))
-		_game.chick.remember(Friend.JOINS_AFTER)
+		_game.chick.remember(Friend.FREE)
 		_seen.clear()
 		_game.tick(TICK)
 		assert_bool(_game.is_defeated()).is_equal(is_defeated)
@@ -237,7 +236,7 @@ func test_there_are_worms_after_a_defeat_by_the_bear() -> void:
 	var bear := _open_bear_forest()
 	_game.chick.hearts.value = 1
 	_game.chick.position = bear.character.position + BY_THE_BEAR
-	bear.hear_whistle()
+	bear.hear(&"whistled")
 	_wait_for(_game.is_defeated)
 	_wait_for(func() -> bool: return not _game.is_defeated())
 	assert_int(_game.clock.day).is_equal(1)
@@ -246,22 +245,12 @@ func test_there_are_worms_after_a_defeat_by_the_bear() -> void:
 
 ## Noc po závěru spí všichni doma, i když předtím kuřátko spalo venku.
 func test_nights_outside_are_forgotten_after_the_finale() -> void:
-	DirAccess.copy_absolute(FINALE, GameFixture.save_path())
+	StorySaves.put(StorySaves.at_the_finale())
 	_game = GameFixture.load_game()
 	assert_int(_game.nights_outside).is_equal(1)
 	_wait_for(func() -> bool: return _game.finale == null, 200.0)
 	assert_int(_game.nights_outside).is_equal(0)
 	assert_int(SaveFile.new(GameFixture.save_path()).read().nights_outside).is_equal(0)
-
-
-## Ve starší hře mělo kuřátko pírko i potom, co mámu osvobodilo. Po načtení ho má máma.
-func test_the_feather_from_an_older_game_goes_to_the_mother() -> void:
-	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FINALE))
-	saved["things"] = ["whistle", "feather"]
-	var file := FileAccess.open(GameFixture.save_path(), FileAccess.WRITE)
-	file.store_string(JSON.stringify(saved))
-	file.close()
-	assert_array(GameFixture.load_game().chick.things).is_equal([&"whistle"])
 
 
 ## Jde spát za bílého dne, a než se probudí, je půlnoc.

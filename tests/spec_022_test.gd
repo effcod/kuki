@@ -25,7 +25,7 @@ func _enter_bear_forest(id: StringName, at: Vector2, deeds: Array[StringName] = 
 	_game = GameFixture.open(data)
 	_game.clock.day_seconds = 100000.0
 	BearLevel.prepare(_game.chick)
-	for deed: StringName in deeds + [BearLevel.FEATHER]:
+	for deed: StringName in deeds:
 		_game.chick.remember(deed)
 	_come(at)
 
@@ -59,6 +59,7 @@ func _jump() -> void:
 
 
 func _hold_the_bear() -> void:
+	_bear._wake(_bear._news)
 	_game.whistle()
 	var waited := _wait_until(func() -> bool: return _bear.phase == &"held", 12.0)
 	assert_float(waited).is_less(12.0)
@@ -104,18 +105,6 @@ func test_jumps_count_when_the_wolf_runs_off_between_them() -> void:
 		_jump()
 		assert_array(_seen).contains([&"hive_fell"])
 		assert_int(_seen.count(&"hive_shaken")).is_equal(2)
-
-
-func test_hive_only_sways_when_the_bear_sleeps() -> void:
-	for id in CHICKS:
-		_enter_bear_forest(id, HIVE)
-		for jumps in 5:
-			_jump()
-			assert_int(_seen.count(&"hive_swayed")).is_equal(jumps + 1)
-		assert_int(_level.hive.hits).is_equal(0)
-		assert_bool(_level.hive.is_there()).is_true()
-		assert_bool(_bear.is_lying()).is_true()
-		assert_array(_seen).not_contains([&"hive_shaken", &"hive_fell", &"bear_woke"])
 
 
 func test_bees_chase_the_bear_out_and_it_never_comes_back() -> void:

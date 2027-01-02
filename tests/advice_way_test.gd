@@ -20,7 +20,7 @@ func after() -> void:
 
 func _find(from: Vector2) -> PackedVector2Array:
 	_game.chick.position = from
-	var step := NextStep.find(_game.level, _game.chick, _game.wolf)
+	var step := NextStep.find(_game.level, _game.chick)
 	return _ways.find(_game.chick, step.place, _game.level)
 
 
@@ -119,7 +119,7 @@ func test_way_to_a_far_pad_goes_over_the_finished_ones() -> void:
 func test_way_goes_around_the_sleeping_bear() -> void:
 	BearLevel.prepare(_game.chick)
 	_game.visit(&"bear_forest")
-	_game.chick.remember(BearLevel.FEATHER)
+	_game.chick.remember(FamilyFeather.FOUND)
 	var bear := (_game.level as BearLevel).bear.character.position
 	var way := _find(bear + Vector2(-7, 0))
 	assert_float(_nearest(way, bear)).is_greater(2.5)
@@ -138,7 +138,7 @@ func test_way_goes_around_the_hungry_wolf() -> void:
 		_game.visit(&"wolf_forest")
 		var wolf := _game.map.places[&"wolf"]
 		var growls := TrappedWolf.GROWLS_AT * _game.chick.rules.wolf_range
-		var pond := NextStep.find(_game.level, _game.chick, _game.wolf).place
+		var pond := NextStep.find(_game.level, _game.chick).place
 		var from := wolf + pond.direction_to(wolf) * (growls + 1.0)
 		assert_bool(_can_stand(from)).is_true()
 		assert_float(_nearest(PackedVector2Array([from, pond]), wolf)).is_less(1.0)

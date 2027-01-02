@@ -118,6 +118,7 @@ func test_every_body_in_the_game_gets_the_tempo_once() -> void:
 	main.set_process(false)
 	var game := main.game
 	game.chick.remember(&"trap_open")
+	game.chick.remember(Friend.FREE)
 	game.chick.remember(Finale.SEEN)
 	var seen: Array[String] = []
 	for map: StringName in [&"meadow", &"web_meadow", &"wolf_forest", &"bear_forest"]:

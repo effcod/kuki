@@ -2,8 +2,6 @@ extends MainButtonSuite
 ## Řádka bílých pírek a tlačítko, které učí mávnout (docs/specs/065-white-feathers.md). Kde pírko
 ## leží a že se neztratí, hlídá spec_071_test.gd.
 
-const OLD_SAVE := "res://tests/saves/0.2.0/trained.json"
-
 
 func _feathers() -> int:
 	return _chick().leap.feathers
@@ -64,14 +62,3 @@ func test_button_teaches_the_first_flap_and_dims_when_none_is_left() -> void:
 		assert_bool(button._pressed_glow[&"main"] > 0.9).is_equal(feathers == 0)
 		assert_bool(_wait_until(func() -> bool: return not _chick().leap.is_airborne())).is_true()
 		assert_bool(button.is_flap_spent).is_false()
-
-
-## Hru z 0.2.0 vyrobila verze 0.2.0 sama.
-func test_game_from_0_2_0_has_no_feathers_but_keeps_its_training() -> void:
-	DirAccess.copy_absolute(OLD_SAVE, GameFixture.save_path())
-	_open(LOADED, &"rainbow")
-	assert_int(_feathers()).is_equal(0)
-	assert_float(_chick().leap.jump_skill).is_equal_approx(0.6, 0.001)
-	assert_float(_chick().leap.flight_skill).is_equal_approx(0.85, 0.001)
-	_game.visit(&"web_meadow")
-	assert_bool(_game.level.offers_white_feather).is_true()

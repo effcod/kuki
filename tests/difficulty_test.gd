@@ -72,24 +72,9 @@ func test_difficulty_stays_with_the_saved_game() -> void:
 				again._save()
 
 
-## Do verze 10 náročnost určovalo kuřátko. Rozehraná hra zůstane těžká jako dřív.
-func test_older_save_keeps_the_difficulty_it_was_played_with() -> void:
-	var old := SaveData.new().to_dictionary()
-	old["version"] = 10
-	old["day"] = 7
-	old.erase("difficulty")
-	for id in CHICKS:
-		var file := FileAccess.open(GameFixture.save_path(), FileAccess.WRITE)
-		file.store_string(JSON.stringify(old))
-		file.close()
-		var game := _open(id, DifficultyData.EASY)
-		assert_int(game.clock.day).is_equal(7)
-		assert_str(String(game.chick.rules.id)).is_equal("hard" if id == &"red" else "easy")
-
-
 func test_nonsense_difficulty_does_not_break_the_save() -> void:
 	for nonsense: Variant in ["nesmysl", "", 7, null, [], {}]:
 		var source := SaveData.new().to_dictionary()
 		source["difficulty"] = nonsense
 		var content: Dictionary = JSON.parse_string(JSON.stringify(source))
-		assert_str(String(SaveData.from_dictionary(content).difficulty)).is_empty()
+		assert_str(String(SaveData.from_dictionary(content).difficulty)).is_equal("easy")

@@ -32,7 +32,7 @@ func _load(id: StringName) -> void:
 ## Vlk je volný, kuřátko má píšťalku a stojí na začátku mapy.
 func _be_friends(id: StringName, map: StringName = &"meadow") -> void:
 	_start(id)
-	_game.chick.deeds = [&"mouse_free", &"branch_cut", &"trap_open", &"wolf_free"]
+	_game.chick.deeds = [&"mouse_free", &"branch_cut", &"trap_open", Friend.FREE, &"wolf_free"]
 	_game.chick.things = [&"whistle"]
 	_game.visit(map)
 

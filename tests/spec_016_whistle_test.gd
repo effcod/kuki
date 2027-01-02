@@ -40,7 +40,7 @@ func _load(id: StringName) -> void:
 ## Kuřátko má píšťalku a vlk je doma.
 func _have_whistle(id: StringName, map: StringName = &"meadow") -> void:
 	_start(id)
-	_game.chick.deeds = [&"mouse_free", &"branch_cut", &"trap_open"]
+	_game.chick.deeds = [&"mouse_free", &"branch_cut", &"trap_open", Friend.FREE]
 	_game.visit(map)
 
 

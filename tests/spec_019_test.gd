@@ -68,22 +68,21 @@ func _walk(to: Vector2, avoids: Array[ObstacleData] = []) -> float:
 	return nearest if _game.chick.position.distance_to(to) < 0.4 else INF
 
 
-func test_map_is_about_44_by_26_meters_and_darker_than_the_others() -> void:
+func test_map_is_about_44_by_26_meters() -> void:
 	var forest: MapData = load("res://content/maps/bear_forest/map.tres")
 	assert_vector(forest.half_size * 2.0).is_equal(Vector2(44, 26))
-	assert_float(forest.gloom).is_equal(1.0)
-	for id: String in ["meadow", "web_meadow", "wolf_forest"]:
-		var other: MapData = load("res://content/maps/%s/map.tres" % id)
-		assert_float(other.gloom).is_equal(0.0)
 
 
-func test_dark_forest_is_closed_until_the_wolf_is_free() -> void:
+## Nestačí otevřená past, ani jen píšťalka, ani jen vysvobozené kuřátko (080).
+func test_dark_forest_is_closed_until_the_wolf_and_the_friend_are_free() -> void:
+	var stories: Array[Array] = [
+		[], [&"trap_open"], [&"trap_open", FreeWolf.FREE], [&"trap_open", Friend.FREE]
+	]
 	for id in CHICKS:
-		for is_trap_open: bool in [false, true]:
+		for deeds: Array in stories:
 			_stand_before_dark_forest(id, [])
-			if is_trap_open:
-				# Vlk je venku, ale píšťalku kuřátku ještě nedal.
-				_game.chick.remember(&"trap_open")
+			for deed: StringName in deeds:
+				_game.chick.remember(deed)
 			var level := _game.level as ForestLevel
 			assert_bool(level.is_gate_open(_game.map.gates[0])).is_true()
 			assert_bool(level.is_gate_open(_game.map.gates[1])).is_false()
@@ -104,6 +103,7 @@ func test_passage_opens_when_the_wolf_gives_the_whistle() -> void:
 		_game.act()
 		GameFixture.run(_game, 1.2)
 		assert_array(_seen).contains([&"trap_opened"])
+		_game.chick.remember(Friend.FREE)
 		var gate := _game.map.gates[1]
 		for _i in 900:
 			if _seen.has(&"whistle_given"):
@@ -111,8 +111,10 @@ func test_passage_opens_when_the_wolf_gives_the_whistle() -> void:
 			assert_bool(_game.level.is_gate_open(gate)).is_false()
 			_game.tick(GameFixture.TICK)
 		assert_array(_seen).contains([&"whistle_given"])
+		# Druhé kuřátko průchod nejdřív ukáže.
+		GameFixture.run(_game, 8.0)
+		assert_array(_seen).contains([&"bear_way_opened"])
 		assert_bool(_game.level.is_gate_open(gate)).is_true()
-		GameFixture.run(_game, 3.0)
 		# Po medvědích stopách rovnou do průchodu.
 		_walk(gate.place + Vector2.LEFT)
 		GameFixture.run(_game, 1.0, Vector2.RIGHT)
@@ -289,7 +291,7 @@ func test_preview_gives_the_whistle_and_the_friend() -> void:
 		_game = GameFixture.open(data, SaveFile.NOWHERE)
 		BearLevel.prepare(_game.chick)
 		_game.visit(&"bear_forest")
-		assert_array(_game.chick.things).is_equal([&"whistle"])
+		assert_array(_game.chick.things).is_equal([&"feather", &"whistle"])
 		assert_str(_game.wolf.phase).is_equal("away")
 		assert_bool(_game.friend.is_out()).is_true()
 		assert_bool(_game.chick.deeds.has(&"saw_forest")).is_true()

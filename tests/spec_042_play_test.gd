@@ -6,4 +6,4 @@ extends MainButtonPlaySuite
 
 func test_whole_game_with_space_and_arrows_only() -> void:
 	await _play(SceneBot.Plays.KEYS, &"red", DifficultyData.HARD)
-	assert_int(_bot.most_things).is_equal(3)
+	assert_int(_bot.most_things).is_equal(4)

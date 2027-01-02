@@ -110,17 +110,11 @@ func test_straight_row_stays_only_in_the_easier_game() -> void:
 			assert_array(_solid()).contains_exactly_in_any_order(row)
 
 
-## Hra z verze 0.1.2 před písničkou, uprostřed a po ní.
-func test_games_from_older_versions_get_the_easier_pads_too() -> void:
+## Hra načtená před písničkou, uprostřed a po ní.
+func test_loaded_games_have_the_easier_pads_too() -> void:
 	for verses in 4:
 		GameFixture.forget_save()
-		var saved: Dictionary = JSON.parse_string(
-			FileAccess.get_file_as_string("res://tests/saves/0.1.2/2_level_2.json")
-		)
-		saved["frog_verses"] = verses
-		var file := FileAccess.open(GameFixture.save_path(), FileAccess.WRITE)
-		file.store_string(JSON.stringify(saved))
-		file.close()
+		StorySaves.put(StorySaves.at_the_lake(verses))
 		var data: CharacterData = load("res://content/chicks/rainbow/chick.tres")
 		_game = Game.new(data, SaveFile.new(GameFixture.save_path()), DifficultyData.HARD)
 		assert_int(_game.level.song.verses).is_equal(verses)

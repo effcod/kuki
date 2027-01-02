@@ -44,6 +44,8 @@ var stone := ObstacleData.new()
 ## Veverka na zemi. Projít skrz ni nejde.
 var _squirrel_place := ObstacleData.new()
 var _stone_walkable: Walkable
+## Kuřátko se dívá na obrázek maminky a hned potom si zazpívá.
+var _admires_feather: bool = false
 
 
 func _init(map_data: MapData, chick: Character) -> void:
@@ -61,7 +63,7 @@ func _init(map_data: MapData, chick: Character) -> void:
 	letter = Letter.new(map, chick)
 	photo = OldPhoto.new(map, chick)
 	milestones.append_array([&"thirst_gone", &"stone_rolled", &"board_placed", &"sickle_found"])
-	milestones.append_array([Letter.FOUND, Letter.ENDED])
+	milestones.append_array([Letter.FOUND, Letter.ENDED, FamilyFeather.FOUND])
 	stone.kind = &"stone"
 	stone.radius = map.stone_radius
 	stone.position = map.stone
@@ -147,6 +149,11 @@ func finish(what: StringName) -> Array[WorldEvent]:
 			event = WorldEvent.new(&"stick_given", map.gift, SquirrelErrands.HEARD_TO)
 		&"knock":
 			event = WorldEvent.new(&"stump_knocked", _chick.position, 0.0, map.stump)
+		&"cut":
+			return super(what) + _find_feather()
+		&"gaze" when _admires_feather:
+			_admires_feather = false
+			event = WorldEvent.new(FamilyFeather.SUNG, _chick.position)
 		_:
 			return super(what)
 	return [event]
@@ -248,6 +255,18 @@ func _finish_pour() -> WorldEvent:
 	errands.thank()
 	var event := &"thirst_gone" if water.is_full() else &"water_poured"
 	return WorldEvent.new(event, map.bowl, SquirrelErrands.HEARD_TO)
+
+
+## Z trávy na konci louky vyletí mámino pírko. Kdo ji posekal celou, ten ho má určitě.
+func _find_feather() -> Array[WorldEvent]:
+	var is_early := cuts < mini(Tuning.FAMILY_FEATHER_AT_CUT, CUTS_NEEDED)
+	if is_early or _chick.deeds.has(FamilyFeather.FOUND):
+		return []
+	FamilyFeather.give(_chick)
+	_admires_feather = true
+	# Otočí se k hráči, aby mu bylo vidět do obličeje.
+	var ahead := _chick.position + Vector2.DOWN
+	return [WorldEvent.new(FamilyFeather.FOUND, _chick.position, 0.0, ahead)]
 
 
 ## Žalud za vodu je jen pro radost. Jádro řekne, kam letí, ale že tam leží, si nepamatuje.

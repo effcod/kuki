@@ -177,10 +177,10 @@ Jeho obraz stejně tak dědí ze `Story`.
 
 | Mapa | Logika | Obraz | Co v ní je |
 |---|---|---|---|
-| `meadow` | `meadow_level.gd` | `meadow_story.gd` | domeček, veverka, voda, oříšky, kámen s dřívkem, pařez se srpem, čtyři kameny s duhovými žížalkami |
+| `meadow` | `meadow_level.gd` | `meadow_story.gd` | domeček, veverka, voda, oříšky, kámen s dřívkem, pařez se srpem, mámino pírko v trávě na konci, čtyři kameny s duhovými žížalkami |
 | `web_meadow` | `web_level.gd` | `web_story.gd` | myška v pavučině, hnízdo, pavouk, listí v kmeni, žába a lekníny |
 | `wolf_forest` | `forest_level.gd` | `forest_story.gd` | vlk v pasti, keř, prut a ryba, houští s druhým kuřátkem |
-| `bear_forest` | `bear_level.gd` | `bear_story.gd` | medvěd, trní s pírkem, křoví na schování a na spaní (`burrow_view.gd`), dub s úlem (`hive_view.gd`), zavalený dutý strom (`blocked_tree_view.gd`) a přivítání s mámou (`reunion_view.gd`) |
+| `bear_forest` | `bear_level.gd` | `bear_story.gd` | medvěd, trní, křoví na schování a na spaní (`burrow_view.gd`), dub s úlem (`hive_view.gd`), zavalený dutý strom (`blocked_tree_view.gd`) a přivítání s mámou (`reunion_view.gd`) |
 
 Co u domečku přibude po závěru hry (máma, nová fotka, pírko ve schránce), ukazuje `world/family_home.gd`.
 Obrazovka „Pokračování příště“ po vyzvednutí pírka je `ui/end_screen.gd`. Dokud ji hráč nezavře, hra stojí.
@@ -311,7 +311,7 @@ Text pozná `check_project.py` podle háčku nebo čárky, velkého písmene na 
 
 ### Čísla na ladění
 
-Kolikrát co udělat a po kolika dnech, energie, den a noc, mávnutí, jídlo a broučci mají čísla pohromadě v `core/tuning.gd`, pro obě náročnosti stejná.
+Kolikrát co udělat a po kolika dnech, energie, den a noc, mávnutí, jídlo, broučci, mámino pírko, druhé kuřátko v roští, medvěd a kláda mají čísla pohromadě v `core/tuning.gd`, pro obě náročnosti stejná.
 Co se v těžší hře liší, je v datech náročnosti (níž). Číslo, které se bude ladit podle dětí, patří do jednoho z těch dvou míst, ne ke kódu.
 
 ### Náročnost
@@ -337,12 +337,11 @@ chick.energy.spend(chick.rules.push_energy)
   na `Level.start_place()`: u vchodu, v levelu 2 po nalezení hnízda v něm.
 - Hnědá půda, kmeny ani brouček se neukládají. Kolik má kuřátko bílých pírek, spočítá `Progress` při načtení ze skutků `white_feather_<mapa>`
   (`WhiteFeather.count()`), jiný skutek tak proto začínat nesmí.
-  Pírko z louky, které bylo jen ve verzi 0.3.0, změní `SaveData` při načtení v to za lekníny (`WhiteFeather.merge_old()`).
 - Co se stihlo mezi uloženími, zůstane jen v paměti (`Main._paused`), dokud se aplikace nezavře.
 - Každé kuřátko má svůj soubor (`Main.SAVES`). Obsah popisuje `core/save_data.gd`, z hry ho sbírá a do ní vrací
   `core/progress.gd`, na disk píše `core/save_file.gd`. Kdy se ukládá, rozhoduje `Game`.
 - Jména od hráče jsou v `names.json` (`core/names_file.gd`), zapisují se hned a vymazání postupu přežijí. Hra si jméno
-  uloží taky, do verze 10 bylo jen tam.
+  uloží taky.
 - Vybraný jazyk je v `language.txt` (`world/language.gd`) a vymazání postupu přežije taky. Dokud si hráč nevybral, soubor není a rozhoduje zařízení.
 - Zapisuje se do `.new`, přečte se to zpátky a teprve celé to naráz nahradí starší soubor. Ta předchozí hra zůstává jako `.old`
   a použije se, když poslední nejde přečíst.
@@ -352,13 +351,13 @@ chick.energy.spend(chick.rules.push_energy)
   přejmenovat `save.json.erased` na `save.json`, u Maji `save_rainbow.json.erased` na `save_rainbow.json`.
 - Spuštění na zkoušku (`Main.TRIALS`: `--map`, `--at`, `--finale`, `--difficulty`, `--new-game`, `--smoke-test`) na disk nesahá vůbec.
   Kdo hru při práci spouští bez nich, ať jí dá vlastní `XDG_DATA_HOME`.
-- Soubor má číslo verze. Při změně obsahu zvyš `SaveData.VERSION`, nauč `from_dictionary()` číst i starší a přidej starší soubor do testů.
+- Soubor má číslo verze. Když by nová hra starší soubor nepřečetla správně, zvyš `SaveData.VERSION`. Starší hru i její `.old` pak
+  `SaveFile.read()` beze slova smaže a hráč začne od začátku. Do 1.0.0 se nic nepřevádí a na staré hry nejsou testy (H781).
+  Nové pole, které může začít výchozí hodnotou, verzi zvedat nemusí.
 - Co je hotové (první voda, odvalený kámen s dřívkem, volná myška), má v uložené hře vlastní pole nebo skutek a na počtu nezávisí (T127).
   Počet z `core/tuning.gd` jde proto změnit bez zvednutí verze: hotové zůstane hotové a rozdělanému aspoň jedno chybí (`SaveData._so_far()`).
   U vody se k tomu ukládá den, kdy se korýtko naplnilo, a den, kdy bude zase prázdné.
-- Hry ze starších verzí jsou v `tests/saves/<verze>/` a sady `old_saves_*test.gd` každou načtou a dohrají, společné mají
-  `old_saves_suite.gd`. Vyrobila je sama stará hra, `tools/make_old_saves.sh VERZE` je umí vyrobit znovu. Po každém vydání,
-  na kterém děti hrají, přidej hry i z něj.
+- Rozehranou hru z kteréhokoli místa příběhu dá testům `tests/story_saves.gd`. Kdo do příběhu přidá skutek, doplní ho i tam.
 - Testy píšou do vlastní složky (`Main.folder`), po sobě uklízejí přes `GameFixture.forget_everything()`.
 
 ## Katalog
@@ -390,12 +389,11 @@ nebo ho zmenšuje, vezme si `duplicate()`, jinak ho pokazí dalším sadám.
 Příkaz se ukončí, až když 4 minuty nic nevypíše. Na hodně vytíženém počítači i zdravé testy mlčí přes 2 minuty, tam dej
 `SUITES_LIMIT=900`.
 
-**Celou hru** (docs/specs/040-safety-net.md) hlídají tři druhy sad, každá sada trvá asi 15 až 22 vteřin:
+**Celou hru** (docs/specs/040-safety-net.md) hlídají dva druhy sad, každá sada trvá asi 15 až 22 vteřin:
 
 | Sada | Co dělá |
 |---|---|
-| `playthrough_test.gd` | projde příběh od vajíčka do konce za obě kuřátka a obě náročnosti |
-| `old_saves_test.gd`, `old_saves_0_2_0_*_test.gd`, `old_saves_0_3_0_*_test.gd`, `old_saves_0_3_1_*_test.gd` | načtou a dohrají uložené hry z 0.1.2, z 0.2.0, z 0.3.0 a z 0.3.1 |
+| `playthrough_test.gd` | projde příběh od vajíčka do konce za obě kuřátka a obě náročnosti, jednou i hladový a bez spaní |
 | `recording_test.gd` | porovná každý krok hry se záznamem v `tests/records/` |
 
 - Hraje je `tests/story_bot.gd` (co v příběhu dělat) nad `tests/bot_player.gd` (chůze a tlačítka). Stav hry jen čte. Kdo přidá do příběhu
@@ -429,6 +427,8 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
   Proto jde bez okna ověřit, že kuřátko nikde neprojde a nezasekne se. Cestu kolem nich hledá `core/pathfinder.gd`.
 - **Skok a let** počítá `core/leap.gd` i s tréninkem. Překážky platí i ve vzduchu. Událost skok ani let nepřeruší.
   Mávnutí za letu ([064](specs/064-wing-flap.md)) je `Leap.flap()`, pírka se kuřátku přidají v `chick.leap.feathers`.
+- **Mámino pírko** ([079](specs/079-family-feather.md)) dává kuřátku `core/family_feather.gd` a ví i to, jak silně cítí rodinu (`pull()`). Vedle kuřátka ho ukazuje
+  `world/family_feather_view.gd`, kývání a záři ikony vlevo bere z něj `ui/thing_column.gd`.
 - **Bílé pírko** ([071](specs/071-one-white-feather.md)) je zatím jen v levelu 2: kde na mapě leží, ví `MapData.white_feather`, sebere ho `core/white_feather.gd` a zapíše jako skutek.
   Obraz je `world/white_feather_view.gd`, přidává ho každému levelu `Story`, otáčí se a leskne
   v `white_feather.gdshader`. Řádka nahoře je `ui/feather_row.gd`, kreslí ji `Hud`. Dokud kuřátko poprvé nemávne, napovídá tlačítko
@@ -497,7 +497,7 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
 - **Vlk v pasti** je `core/trapped_wolf.gd`, ukazuje ho `world/trapped_wolf_view.gd`. Po otevření pasti ho nahradí
   volný vlk `core/free_wolf.gd` (obraz `world/free_wolf_view.gd`): dá kuřátku píšťalku a na zapískání přiběhne na kterékoli mapě.
   Co zrovna dělá, rozhoduje `free_wolf.gd`. Každá jeho role má svůj soubor: jak chodí za kuřátkem a z cesty `core/wolf_walk.gd`,
-  pelíšek na louce `core/wolf_bed.gd`, držení medvěda `core/bear_hold.gd`, běh ke kládě `core/log_haul.gd`. Nová role přijde vedle nich
+  pelíšek na louce `core/wolf_bed.gd`, držení medvěda `core/bear_hold.gd`, čekání a pomoc u klády `core/log_haul.gd`. Nová role přijde vedle nich
   a ve `FreeWolf` dostane jen svou fázi.
 - **Medvěd** je `core/bear.gd`, jeho čísla jsou v `content/animals/bear/animal.tres` (`core/bear_data.gd`), čas na zastavení a rychlost
   honičky určuje náročnost.
@@ -507,8 +507,8 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
   ([072](specs/072-smarter-beetles.md)). Trsy, které se za zalezlým zavlní, jsou `world/stirred_grass.gd`. Obraz je `world/beetle_view.gd`, tělo `world/beetle_body.gd`, čísla druhů `core/tuning.gd`.
   V noci, při scénách a při honičce zmizí (`Level.allows_beetles`). [Nový druh](#druh-broučka) je jen model a čísla.
 - **Vlk proti medvědovi:** přetahovanou řídí `core/bear_hold.gd`. Úl a včely, které medvěda vyženou, jsou `core/hive.gd`.
-- **Kláda a máma:** kláda je `core/fallen_log.gd`. Když je medvěd pryč, vlk k ní doběhne (`core/log_haul.gd`) a přivítání
-  (`core/reunion.gd`) odehraje zbytek krok po kroku. Krok nesmí čekat na hráče ani na obraz, přeskočení by se zaseklo.
+- **Kláda a máma:** kláda je `core/fallen_log.gd`, ta počítá strčení a řekne, jak dopadlo. Vlk k ní doběhne a pomáhá
+  (`core/log_haul.gd`). Když povolí, přivítání (`core/reunion.gd`) odehraje zbytek krok po kroku, s vlkem i bez něj. Krok nesmí čekat na hráče ani na obraz, přeskočení by se zaseklo.
   Obraz a záběry má `world/reunion_view.gd`, tělo mámy `world/mother_body.gd`.
 - **Závěr** je seznam kroků v `core/finale.gd`, ukazuje ho `world/finale_view.gd`. Začne po skutku `mother_free`, skončí ráno u domečku.
   Mámu u domečku potom řídí `core/mother_home.gd`, pírko ve schránce a konec příběhu po něm `core/letter.gd`.
@@ -517,12 +517,12 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
 - **Kde se dá spát**, říká `Level.nest`, INF znamená, že teď nikde. `Night` podle něj nabídne spánek a `Level.is_at_bed` pozná,
   že kuřátko ráno ještě neodešlo. `Level.is_story_by_bed` ve dne spánek zdrží, dokud myška nedá klíč. `Level.can_sleep()` je něco jiného: kde se spí jako doma, i když kuřátko usne samo.
   Rada do postele vede jen kuřátko, které je `Game.is_sleepy`. `Level.nest` nečte, `NextStep.bed()` zná jen domeček a hnízdo v levelu 2. Do úkrytu u medvěda proto nevede.
-- **Průchod do medvědího lesa** zavírají stromy z `GateData.trees`, zmizí po skutku `wolf_free`.
+- **Průchod do medvědího lesa** zavírají stromy z `GateData.trees`, zmizí po skutcích `wolf_free` a `friend_free`. Kdy přesně, říká `FriendRescue.is_way_open()`, po ukázání cesty.
 - **Píp** je `core/peeping.gd`: kdo smí odpovědět, říká `Level.replies`, kde se pípat nedá, `Level.allows_peep`. Mozky postav nemění.
 - **Zábava stojícího kuřátka** (`world/pastime.gd`), **lucerna** (`world/lantern.gd`) a **motýl** (`world/meadow_butterfly.gd`) jsou jen obraz.
   Kdy se kuřátko smí bavit, říká `Game.is_carefree()`.
 - **Chytání ryby** řídí `core/fishing.gd`, splávek a vlasec kreslí `world/fishing_view.gd`. Při něm platí klepnutí kamkoli (`Intent.is_tapped`).
-- **Druhé kuřátko** vykukuje z houští. Přidá se po skutku `trap_open` a pak chodí po stopě hráče (`core/friend.gd`, obraz `world/company.gd`).
+- **Druhé kuřátko** vězí v houští, pípání, větve a ukázání cesty řídí `core/friend_rescue.gd` ([080](specs/080-rescue.md)). Přidá se po skutku `friend_free` a pak chodí po stopě hráče (`core/friend.gd`, obraz `world/company.gd`).
   Co zrovna dělá, rozhoduje `friend.gd`. Kde smí stát a kde hráči překáží, ví `core/friend_place.gd`, stopu a cestu k hráči
   má `core/friend_trail.gd`. Nad vodou smí zůstat, jen dokud je v ní hráč (`FriendPlace.is_player_in_water`, [051](specs/051-friend-over-water.md)).
   Když ho vede příběh, patří to do souboru příběhu (jako `core/reunion.gd`), nakonec se zavolá `Friend.resume()`.
@@ -538,7 +538,7 @@ Podpisový klíč dostane jen proměnnými prostředí, do repa ani do `export_p
 - **Výhled skrz pavučinu:** kde by za ní byly vidět květy, sází `MeadowPlants` nízkou trávu (`WebStory.is_seen_through()`).
 - **Mapu** kreslí `world/meadow.gd` podle jejích dat, všechny čtyři: zem, věci, domeček a co se na nich mění.
   Rostliny a měkké stíny sází `world/meadow_plants.gd`, kde smí něco růst, ví `world/free_grass.gd`.
-  Průchody mezi mapami jsou posekané i za okrajem, zarostlé až po posekání. Přítmí lesa určuje `MapData.gloom`, po záchraně mámy se rozjasní (`Story.sunny()`).
+  Průchody mezi mapami jsou posekané i za okrajem, zarostlé až po posekání. Zlaté světlo při přivítání určuje `Story.sunny()` a kreslí `Daylight`.
 - **Stavba po krocích:** `Meadow.build_steps()` vrátí stavbu mapy jako řadu krátkých kroků, `build()` je projde najednou.
   Všechny berou z jedné náhody, volají se proto popořadě. Nová výsadba patří až za ty dnešní, těsně před
   `_make_room_for_things()`: změní pak jen trávu kolem rozházených kamenů, jinak všechno, co se sází po ní (T67).

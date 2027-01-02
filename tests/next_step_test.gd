@@ -18,7 +18,7 @@ func after() -> void:
 
 
 func _next() -> NextStep:
-	return NextStep.find(_game.level, _game.chick, _game.wolf)
+	return NextStep.find(_game.level, _game.chick)
 
 
 func _check(kind: StringName, place: Vector2, icon: StringName) -> void:
@@ -87,43 +87,34 @@ func test_squirrel_with_a_stick_waits_for_the_chick() -> void:
 	assert_object(_next()).is_null()
 
 
-func test_wolf_who_left_the_log_has_to_be_called() -> void:
+## Když je medvěd pryč, jde se zase ke kládě, ať tu vlk je, nebo není (082).
+func test_log_comes_again_when_the_bear_is_gone() -> void:
 	_visit(&"bear_forest")
 	var level := _game.level as BearLevel
-	_remember([BearLevel.FEATHER, FallenLog.TRIED])
+	_remember([FallenLog.TRIED])
 	level.hive.drop()
 	level.bear.flee(0.1)
 	assert_object(_next()).is_null()
 	level.bear.leave()
-	_check(&"haul", _game.map.places[&"log"], &"whistle")
+	for phase: StringName in [&"away", &"hauling"]:
+		_game.wolf.phase = phase
+		_check(&"log", _game.map.places[&"log"] + FallenLog.SHOWN_AT, &"push")
+	_game.wolf.phase = &"away"
 	_game.chick.position = _game.map.places[&"hive"]
 	assert_vector(_advise()[-1]).is_equal_approx(_game.map.places[&"log"], Vector2(2, 2))
-	assert_str(String(_game.advice.step.kind)).is_equal("haul")
-	assert_str(String(_game.advice.button(&""))).is_equal("whistle")
+	assert_str(String(_game.advice.step.kind)).is_equal("log")
+	level.trunk.remove()
+	assert_object(_next()).is_null()
 
 
-## Kdo zkusil kládu a pírko minul, toho nic neposílá zpátky přes medvěda.
-func test_missed_feather_is_not_needed_after_the_log() -> void:
+## Nejdřív ke kládě, potom k úlu, ať medvěd spí, nebo ho drží vlk.
+func test_who_tried_the_log_goes_to_the_hive() -> void:
 	_visit(&"bear_forest")
-	_check(&"feather", _game.map.places[&"feather"], &"feather")
+	_check(&"log", _game.map.places[&"log"] + FallenLog.SHOWN_AT, &"push")
 	_remember([FallenLog.TRIED])
-	_check(&"call", _game.map.places[&"log"], &"whistle")
-
-
-## Kdo vlka na medvěda přivolal dřív, než zkusil kládu, tomu rada u ní ukáže totéž co tlačítko.
-func test_log_advice_agrees_with_the_button_after_the_wolf_held_the_bear() -> void:
-	_visit(&"bear_forest")
-	var level := _game.level as BearLevel
-	var log_place := _game.map.places[&"log"]
-	_check(&"feather", _game.map.places[&"feather"], &"feather")
-	_remember([BearLevel.FEATHER])
-	_check(&"log", log_place, &"push")
-	level.perceive(WorldEvent.new(&"bear_held", Vector2.ZERO))
-	assert_bool(_game.chick.deeds.has(FallenLog.TRIED)).is_false()
-	_check(&"call", log_place, &"whistle")
-	_game.chick.position = log_place + Vector2(0, FallenLog.RADIUS + 0.5)
-	_game.tick(TICK)
-	assert_str(String(_game.context())).is_equal("whistle")
+	_check(&"hive", _game.map.places[&"hive"], &"hive")
+	(_game.level as BearLevel).bear.hold()
+	_check(&"hive", _game.map.places[&"hive"], &"hive")
 
 
 # --- na jiné mapě
@@ -137,6 +128,20 @@ func test_chick_without_the_key_goes_back_for_it() -> void:
 	_check(&"go", _gate(&"web_meadow"), &"mouse")
 	_game.chick.things.append(&"key")
 	_check(&"trap", _game.map.places[&"wolf"], &"key")
+
+
+## Nejdřív druhé kuřátko, k medvědovi teprve, když se smrky rozestoupí (080). Kdo mezitím odešel
+## na louku, toho rada vede zpátky.
+func test_open_trap_leads_to_the_thicket_and_then_to_the_bear() -> void:
+	_remember([&"mouse_free", &"branch_cut", &"wolf_fed", &"trap_open"])
+	_game.visit(&"wolf_forest")
+	_check(&"friend", _game.map.places[&"thicket"], FriendRescue.OFFER)
+	_remember([FreeWolf.FREE])
+	_check(&"friend", _game.map.places[&"thicket"], FriendRescue.OFFER)
+	_remember([Friend.FREE])
+	_check(&"go", _gate(&"bear_forest"), &"photo")
+	_game.chick.deeds.erase(FreeWolf.FREE)
+	assert_object(_next()).is_null()
 
 
 func test_letter_after_the_finale_leads_home_from_every_map() -> void:

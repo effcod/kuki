@@ -17,6 +17,7 @@ are_pads_forgiving = false
 is_crossing_straight = false
 wolf_range = 1.4
 wolf_shows_mouse = false
+friend_peeks = false
 fish_windows = Array[float]([0.7, 1.0, 1.4])
 bear_stop_seconds = 0.3
 bear_run_share = 0.9

@@ -14,7 +14,7 @@ func before_test() -> void:
 	_game = GameFixture.open(juli)
 	_game.clock.day_seconds = 1000000.0
 	BearLevel.prepare(_game.chick)
-	_game.chick.remember(BearLevel.FEATHER)
+	_game.chick.remember(FamilyFeather.FOUND)
 	_game.visit(&"bear_forest")
 	_bear = (_game.level as BearLevel).bear
 

@@ -24,13 +24,14 @@ func write(data: SaveData) -> bool:
 func read() -> SaveData:
 	if _path == NOWHERE:
 		return null
+	_drop_outdated()
 	var last := _read(_path)
 	return last if last else _read(_older())
 
 
-## Něco tu uložené je, ale přečíst to nejde.
+## Něco tu uložené je, ale přečíst to nejde. Hra ze starší verze tu po čtení už není.
 func is_unreadable() -> bool:
-	return FileAccess.file_exists(_path) and read() == null
+	return read() == null and FileAccess.file_exists(_path)
 
 
 ## Hra zmizí i s tou předchozí. Poslední čitelnou odloží vedle (.erased), aby ji dospělý mohl
@@ -75,13 +76,22 @@ func _erased() -> String:
 
 
 func _read(path: String) -> SaveData:
-	if not FileAccess.file_exists(path):
-		return null
+	return SaveData.from_dictionary(_content(path))
+
+
+## Prázdné znamená, že soubor není, nebo je poškozený.
+func _content(path: String) -> Dictionary:
 	var json := JSON.new()
-	if json.parse(FileAccess.get_file_as_string(path)) != OK or not json.data is Dictionary:
-		return null
-	var content: Dictionary = json.data
-	return SaveData.from_dictionary(content)
+	if not FileAccess.file_exists(path) or json.parse(FileAccess.get_file_as_string(path)) != OK:
+		return {}
+	return json.data if json.data is Dictionary else {}
+
+
+## Hra ze starší verze se nepřevádí, zmizí i s tou předchozí (H781). Poškozená a novější zůstanou.
+func _drop_outdated() -> void:
+	for path: String in [_path, _older()]:
+		if SaveData.is_outdated(_content(path)):
+			DirAccess.remove_absolute(path)
 
 
 ## Než poslední hru nahradí nová, zkopíruje ji vedle. Tu, kterou nejde přečíst (poškozenou nebo

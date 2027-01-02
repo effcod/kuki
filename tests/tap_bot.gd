@@ -163,7 +163,9 @@ func _tap_towards(to: Vector2) -> bool:
 			var place := from.lerp(point, i / 8.0)
 			var finger := _on_screen(place)
 			var is_far := _from_chick(finger).length() > Main.PET_TAP_DISTANCE + SPARE
-			if is_far and _can_tap(finger) and _thing_at(finger) == null:
+			# Bublina u okraje by kuřátko zavedla jinam.
+			var is_ground := _thing_at(finger) == null and main._asking_at(finger) == null
+			if is_far and _can_tap(finger) and is_ground:
 				best = finger
 		from = point
 	if best.is_finite():
@@ -211,6 +213,22 @@ func _take_the_white_feather() -> void:
 	_passes_by = false
 
 
+## Jakmile je úl vidět, ťukne přímo na něj. Do té doby jde k němu po zemi.
+func _go_under_the_hive() -> void:
+	for goal in game.tap_things:
+		if goal.what == &"hive" and _tap_thing(goal):
+			_let_it_go()
+			return
+	# Od klády je z něj vidět jen horní kus, jeho střed je pod okrajem obrazovky.
+	var finger := _on_screen(place(&"hive") + Vector2(0, -3))
+	var top := _thing_at(finger) if _can_tap(finger) else null
+	if top and top.what == &"hive":
+		_tap_at(finger, top.what)
+	elif not _tap_towards(place(&"hive") + Vector2(0, -3)):
+		super()
+	_let_it_go()
+
+
 ## Ťukne na myšku, kuřátko za ní jde samo.
 func _follow_the_mouse(mouse: Vector2) -> void:
 	_passes_by = true
@@ -219,7 +237,12 @@ func _follow_the_mouse(mouse: Vector2) -> void:
 
 
 func _in_the_bear_forest() -> void:
-	_passes_by = _goal != "kláda"
+	var is_by_oak := at().distance_to(place(&"hive")) < 3.0
+	if (game.level as BearLevel).is_bear_gone() and is_by_oak:
+		# Cestu ke kládě zakrývá dub, ťuknutí by patřilo jemu. Nejdřív jde stranou.
+		_tap_towards(at() + Vector2(-4, -1))
+		_let_it_go()
+	_passes_by = not _goal.begins_with("kláda")
 	super()
 	_passes_by = false
 
@@ -297,9 +320,6 @@ func press(button: StringName) -> void:
 			if where() != &"bear_forest" or at().distance_to(place(&"hive")) > 1.5:
 				give_up("Tady je potřeba skok")
 			super(&"jump")
-		&"whistle":
-			_heads_to = place(&"log")
-			act(&"whistle")
 		_:
 			super(button)
 

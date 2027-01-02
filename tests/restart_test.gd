@@ -213,12 +213,10 @@ func test_dark_forest_stays_done_when_the_hive_has_just_fallen() -> void:
 		BearLevel.prepare(_game.chick)
 		_game.visit(DARK)
 		var level := _game.level as BearLevel
-		_game.chick.remember(BearLevel.FEATHER)
-		_game.chick.things.append(&"feather")
 		_game._appear_at(level.hive.place)
 		level.bear.character.position = level.hive.place + Vector2(-3, 0)
 		level.bear.release()
-		level.hive.hits = Hive.NEEDED - 1
+		level.hive.hits = Tuning.HIVE_JUMPS - 1
 		level.hive._until_hit = 0.0
 		_game.tick(TICK)
 		assert_bool(level.bear.is_fleeing()).is_true()
@@ -231,20 +229,13 @@ func test_dark_forest_stays_done_when_the_hive_has_just_fallen() -> void:
 		assert_bool(level.hive.is_there()).is_false()
 
 
-## Level 4 od začátku: pírko zase leží na trní a jde vzít. Den běží dál.
+## Level 4 od začátku: mámino pírko kuřátku zůstane. Den běží dál.
 func test_dark_forest_starts_again_the_same_day() -> void:
 	for id in CHICKS:
 		_start(id)
 		BearLevel.prepare(_game.chick)
 		_game.visit(DARK)
-		var feather := _game.map.places[&"feather"] + Vector2(0, 1.5)
-		_game._appear_at(feather)
-		GameFixture.run(_game, 3.0)
-		assert_array(_game.chick.things).contains([&"feather"])
 		_lose_all_hearts()
 		_check_at_the_entrance(DARK)
 		assert_int(_game.clock.day).is_equal(1)
-		assert_array(_game.chick.things).not_contains([&"feather"])
-		_game._appear_at(feather)
-		GameFixture.run(_game, 3.0)
 		assert_int(_game.chick.things.count(&"feather")).is_equal(1)

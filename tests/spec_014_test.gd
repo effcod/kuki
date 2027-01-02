@@ -247,9 +247,7 @@ func test_path_around_the_wolf_is_safe() -> void:
 ## Druhé kuřátko si vlk nevšímá, ani když jde blíž k němu.
 func test_path_is_safe_with_the_friend_too() -> void:
 	_come_to_forest()
-	_game.chick.remember(&"trap_open")
-	_game.friend.arrive()
-	_game.chick.deeds.erase(&"trap_open")
+	_game.chick.remember(Friend.FREE)
 	_game.chick.position = START
 	_game.friend.arrive()
 	_walk_the_path(_game.map.path, 0.0)
@@ -418,14 +416,9 @@ func test_new_rod_can_always_be_made() -> void:
 		assert_array(_things()).contains([&"fish"])
 
 
-func test_hearts_are_saved_and_an_older_game_has_three() -> void:
+func test_hearts_are_saved() -> void:
 	_come_to_forest()
 	_get_bitten()
 	GameFixture.run(_game, 1.2)
 	_game._save()
 	assert_int(GameFixture.load_game().chick.hearts.value).is_equal(2)
-	var older := SaveData.new().to_dictionary()
-	older.erase("hearts")
-	older.erase("most_hearts")
-	older["version"] = 8
-	assert_int(SaveData.from_dictionary(older).hearts).is_equal(3)

@@ -125,7 +125,7 @@ func test_even_who_has_no_energy_is_sent_to_far_food() -> void:
 	for id: String in ["red", "rainbow"]:
 		_open(id, &"bear_forest")
 		_game.chick.things.append(&"whistle")
-		_game.chick.remember(BearLevel.FEATHER)
+		_game.chick.remember(FamilyFeather.FOUND)
 		_game.chick.remember(FallenLog.TRIED)
 		FoodFixture.no_food(_game)
 		_game.level.food.spots[0].grow()
@@ -141,7 +141,7 @@ func test_who_is_sent_to_food_gets_there_by_the_arrows() -> void:
 	for id: String in ["red", "rainbow"]:
 		for map: StringName in [&"meadow", &"wolf_forest", &"bear_forest"]:
 			_open(id, map)
-			_game.chick.remember(BearLevel.FEATHER)
+			_game.chick.remember(FamilyFeather.FOUND)
 			_game.chick.remember(FallenLog.TRIED)
 			var walkable := Walkable.new(_game.map)
 			var half := _game.map.half_size

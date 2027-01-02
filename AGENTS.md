@@ -19,6 +19,7 @@ Než začneš pracovat, přečti si:
 - Otázky dávej po malých sadách a ke každé navrhni odpověď.
 - S větvemi a commity pracuj podle potřeby, ale ne přímo v `master`. Do `master` se slučuje jen přes squash merge a dělá to vždy jen orchestrátor (hlavní relace), nikdy subagent.
 - Po dokončení změny spusť kontroly a potom hru, aby ji zadavatel mohl vyzkoušet.
+- Dokud je verze 0.x, staré uložené hry se nepřevádějí a nezkoušejí. Když je nová verze neumí přečíst správně, zvyš `SaveData.VERSION` a stará hra se smaže. Od 1.0.0 se zachovávají (H781).
 - Pokusy patří do `temp/`. Do hry se z něj nic nekopíruje, zjištěná fakta zapiš do rozhodnutí.
 - Než do hry přidáš cizí soubor nebo nástroj, ověř licenci. Musí dovolit vydání na Google Play.
 - Tajné údaje jsou v `.env`. Nikdy je nevypisuj, neposílej do chatu ani nedávej do příkazů, logů a gitu.

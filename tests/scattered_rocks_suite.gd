@@ -39,6 +39,9 @@ func _load(id: StringName, map: StringName) -> WormRocks:
 		web.nest_shown = true
 		web.key_given = true
 		web.life.lose()
+		# Pavouk by se spustil za náhodných 20 až 60 vteřin. Kuřátko se za ním otočí a druhé si pak
+		# po právu stoupne jinam.
+		web.repair.settle()
 	_rocks().luck = func() -> float: return 0.0
 	return _rocks()
 

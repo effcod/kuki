@@ -80,7 +80,7 @@ var _since_tap: float = INF
 @onready var _ui: CanvasLayer = $Ui
 
 
-## Jméno od hráče, prázdné znamená původní. Do verze 10 bylo jen v uložené hře kuřátka.
+## Jméno od hráče, prázdné znamená původní. Kde soubor se jmény není, řekne ho uložená hra.
 static func nickname(chick: StringName) -> String:
 	if not _nicknames.has(chick):
 		var saved := SaveFile.new(saved_at(chick)).read()
@@ -104,7 +104,7 @@ static func difficulty_of(chick: StringName) -> StringName:
 	if _paused.has(chick):
 		return _paused[chick].chick.rules.id
 	var saved := SaveFile.new(saved_at(chick)).read()
-	return (load(CHICK % chick) as ChickData).difficulty_in(saved) if saved else &""
+	return saved.difficulty if saved else &""
 
 
 ## Kuřátko má uloženou hru, kterou nejde přečíst. Nová ji nepřepíše, jen odloží vedle.
@@ -176,6 +176,8 @@ func _ready() -> void:
 			if arguments.has(FINALE_ARGUMENT):
 				Finale.prepare(game.chick)
 			game.visit(StringName(preview), StringName(place))
+			if game.level is WebLevel or game.level is ForestLevel:
+				FamilyFeather.give(game.chick)
 			if game.level is ForestLevel:
 				game.chick.things.append(&"key")
 		elif game.is_new and opens_with_hatching:
@@ -460,8 +462,10 @@ func _show_event(event: WorldEvent) -> void:
 			_meadow.scatter_dirt(event.target, Color("7fae3e"))
 		&"sickle_broke":
 			_meadow.drop_sickle(event.position)
-		&"stone_rolled", &"log_dragged", &"log_slid", &"rock_rolled", &"rock_empty":
+		&"stone_rolled", &"log_slid", &"rock_rolled", &"rock_empty":
 			_meadow.scatter_dirt(event.target, EARTH)
+		FallenLog.CRACKED:
+			_meadow.scatter_dirt(event.target + Meadow.BEFORE_LOG, BARK)
 		&"bark_peeled":
 			_meadow.scatter_dirt(event.target + Meadow.BEFORE_LOG, BARK)
 		&"rainbow_worm_found", Beetle.EATEN:
@@ -492,6 +496,10 @@ func _show_event(event: WorldEvent) -> void:
 		&"peeped":
 			_chick.reply()
 			_chick.sing()
+		FamilyFeather.SUNG:
+			_chick.reply()
+			_chick.sing()
+			_sounds.sing()
 		&"friend_answered":
 			_company.friend_body().reply()
 			_company.friend_body().sing()

@@ -190,6 +190,49 @@ const BEETLE_WEIGHTS: Dictionary[StringName, int] = {
 	&"stag": 1,
 }
 
+# Rodina a medvěd
+
+## Po kolikátém seknutí do trávy na konci louky se najde mámino pírko. 1 až 3, třetí trávu otevírá.
+const FAMILY_FEATHER_AT_CUT := 2
+## Z jaké dálky se pírko začne chvět a svítit, když je poblíž někdo z rodiny. 5 až 20.
+const FAMILY_FEATHER_FROM := 12.0
+## Kolik větví drží druhé kuřátko v roští. 1 až 6.
+const FRIEND_BRANCHES := 3
+## Po kolika vteřinách druhé kuřátko v roští znovu pípne, když je past otevřená. 3 až 20.
+const FRIEND_PEEPS_EVERY := 6.0
+## Odkud je jeho pípání slyšet. 5 až 30.
+const FRIEND_PEEPS_HEARD_TO := 14.0
+## Odkud už je slyšet hlasitěji, aby hráč poznal, že je blízko. Méně než číslo nad tím.
+const FRIEND_PEEPS_LOUDER_FROM := 5.0
+## Kolik vteřin má hlavní kuřátko po prvním pípnutí nad hlavou otazník. 1 až 5.
+const FRIEND_PUZZLES_FOR := 2.5
+## Kolik vteřin vlk s píšťalkou nejvýš čeká, až se kuřátka přivítají. 3 až 15.
+const WOLF_WAITS_FOR_CHICKS := 8.0
+## Kolik vteřin se kamera dívá na smrky, které se rozestupují k medvědovi. 1 až 4.
+const BEAR_WAY_SHOWN_FOR := 2.6
+## Z jaké dálky vzbudí spícího medvěda hvizd. 0 až 60, 60 je celá mapa.
+## K přední straně a pravému konci klády je od medvěda 12.2 až 15.5 a k úlu 14.2, odtud spí dál.
+## Levý konec klády je jen 11.4 daleko, tam ho hvizd vzbudí.
+const BEAR_HEARS_WHISTLE_FROM := 12.0
+## Z jaké dálky spící medvěd po pípnutí otevře oko. 0 až 15, 0 znamená nikdy.
+const BEAR_HEARS_PEEP_FROM := 7.0
+## Kolik výskoků shodí úl. 1 až 10.
+const HIVE_JUMPS := 3
+## Kolikrát musí kuřátka sama strčit do klády, než povolí. 1 až 10.
+const LOG_PUSHES := 6
+## Kolikrát, když jim pomáhá vlk. 1 až 10, nejvýš tolik co bez něj.
+const LOG_PUSHES_WITH_WOLF := 1
+## Při kolikátém strčení kláda zavrže a medvěd se zavrtí. Méně než číslo pod tím, 0 znamená nikdy.
+const LOG_CREAKS_AT := 2
+## Od kolikátého strčení kláda praská a budí medvěda. S vlkem praskne hned. 1 až 10.
+const LOG_CRACKS_FROM := 3
+## Za kolik vteřin les zezlátne, když vyběhne máma. 0.3 až 1.
+const GOLDEN_LIGHT_RISES := 0.8
+## Kolik vteřin zlaté světlo drží. 1 až 10.
+const GOLDEN_LIGHT_HOLDS := 4.0
+## Kolik vteřin potom odeznívá. 1 až 10.
+const GOLDEN_LIGHT_FADES := 3.0
+
 # Přeskočení přivítání a závěru
 
 ## Kolik vteřin od začátku přivítání a od začátku závěru po něm tlačítko přeskočení ještě

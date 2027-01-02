@@ -356,7 +356,7 @@ func test_cut_bush_and_new_branch_are_shown() -> void:
 	var story := _main._story as ForestStory
 	assert_array([story._bush.visible, story._cut_bush.visible]).is_equal([false, true])
 	assert_bool(story._branch.visible).is_false()
-	# Tak vypadá starší uložená hra, prut se v ní ztratil a keř zůstal uříznutý.
+	# Prut se ztratil a keř zůstal uříznutý.
 	_game.chick.things.erase(&"rod")
 	_step()
 	assert_bool(story._branch.visible).is_true()

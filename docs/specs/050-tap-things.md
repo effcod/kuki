@@ -6,11 +6,10 @@ Navazuje na [049](049-tap-to-walk.md). Co se s věcí dá dělat, říká dál j
 | Když hráč ťukne na | Pak |
 |---|---|
 | dřívko, větev, keř, pařez, listí, vysokou trávu, pavučinu, vlka v pasti, misku, strom s veverkou, schránku | kuřátko k ní dojde a udělá to, co se tam nabízí |
-| houští nebo jinou věc, u které se nic nenabízí | dojde k ní a zůstane stát |
+| houští, dokud je vlk v pasti, nebo jinou věc, u které se nic nenabízí | dojde k ní a zůstane stát |
 | kypré místo | dojde na jeho kraj a zahrabe pod prstem |
 | vodu | dojde na břeh, který je nejblíž kuřátku, a napije se nebo nahodí prut; když se nic nenabízí, jen tam zůstane stát. Jezero s proudem je jako zem |
 | kámen nebo kládu | každé ťuknutí jednou strčí; ťuknutí během strkání znamená ještě jedno |
-| kládu, kterou už kuřátko samo neodvalí | zapíská na vlka |
 | zvíře | dojde k němu na 0,4 m a udělá, co se nabízí; za tím, kdo mezitím odchází, jde dál |
 | hladového vlka v pasti a nemá pro něj rybu | zastaví o 0,4 m dál, než kam vlk dosáhne |
 | leknín, na který se odtud doskočí | skočí na něj; ze břehu si k němu nejdřív dojde na 1 až 2,4 m |

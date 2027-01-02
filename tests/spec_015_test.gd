@@ -154,29 +154,6 @@ func test_half_cut_web_keeps_the_sickle_through_the_bush_and_a_save() -> void:
 	assert_array(_things()).contains_exactly([&"rod"])
 
 
-func _load_with(things: Array[StringName], deeds: Array[StringName], version: int) -> SaveData:
-	var saved := SaveData.new()
-	saved.sickle_taken = true
-	saved.things = things
-	saved.deeds = deeds
-	saved.web_cuts = SaveData.OLD_WEB_CUTS if deeds.has(&"mouse_free") else 0
-	var source := saved.to_dictionary()
-	source["version"] = version
-	return SaveData.from_dictionary(source)
-
-
-func test_older_save_without_the_sickle_gets_it_back_until_the_branch_is_cut() -> void:
-	for version: int in [7, 8, 9, 10]:
-		var data := _load_with([&"key"], [&"mouse_free"], version)
-		assert_array(data.things).contains_exactly([&"sickle", &"key"])
-	assert_array(_load_with([], [], 9).things).contains_exactly([&"sickle"])
-	assert_array(_load_with([&"rod"], [&"branch_cut"], 9).things).contains([&"sickle"])
-	var both: Array[StringName] = [&"mouse_free", &"branch_cut"]
-	assert_array(_load_with([&"rod"], both, 9).things).contains_exactly([&"rod"])
-	# Kdo srp ještě nenašel, ten ho nedostane.
-	assert_array(SaveData.from_dictionary(SaveData.new().to_dictionary()).things).is_empty()
-
-
 func test_broken_sickle_stays_broken_after_loading() -> void:
 	_free_mouse()
 	_make_rod()
@@ -354,6 +331,7 @@ func test_tired_chick_fishes_even_at_night_and_sleeps_after_it() -> void:
 func test_friend_does_not_hide_the_float() -> void:
 	_make_rod()
 	_game.chick.remember(&"trap_open")
+	_game.chick.remember(Friend.FREE)
 	for place: Vector2 in [BY_POND, Vector2(-4.4, 10.35), Vector2(-0.9, 7.6), Vector2(-8.2, 7.9)]:
 		for side: Vector2 in [Vector2(1.4, 0.2), Vector2(-1.4, 0.2)]:
 			_game.chick.brain.stop()

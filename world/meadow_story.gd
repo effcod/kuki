@@ -6,6 +6,8 @@ const HOLLOW_HEIGHT := 1.9
 const STONE_WIDTH := 1.65
 ## Jak rychle se mění hladina v korýtku, plné se vyprázdní za vteřinu.
 const WATER_SPEED := 1.0
+## O kus dál v trávě, než kde kuřátko při sekání stojí.
+const FEATHER_LIES := Vector2(1.5, 0)
 
 var props := StoryProps.new()
 var squirrel := SquirrelBody.new()
@@ -91,6 +93,8 @@ func react(event: WorldEvent) -> void:
 		&"stone_shaken":
 			if event.position == _level.stone.position:
 				RockView.swing(_stone, Vector2i(StoneQuest.NEEDED, _level.stone_quest.tries))
+		FamilyFeather.FOUND:
+			_family_feather.fly_from(_map.exit + FEATHER_LIES)
 		&"acorn_stored":
 			props.catch_acorn()
 		&"board_placed":

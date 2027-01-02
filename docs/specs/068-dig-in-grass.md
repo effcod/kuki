@@ -38,7 +38,7 @@ Jídlo se nehledá na vyznačených místech. Kuřátko hrabe, kde v trávě zro
 | hrábne znovu | odlétne další hlína, půda je o kousek větší, hlubší a hrudky leží jinak a i kolem ní |
 | najde žížalku | žížalka před ním vykoukne z půdy, kuřátko ji celou vytáhne a zmizí mu v zobáčku |
 | půda zarůstá | tráva ji od kraje plynule zavře a kytky na ní zase vyrostou |
-| je večer, noc nebo přítmí lesa | půda ztmavne stejně jako tráva kolem |
+| je večer nebo noc | půda ztmavne stejně jako tráva kolem |
 
 V půdě nejsou kamínky. Barevně odlišná tráva s jídlem na mapách není, na místech trsů roste obyčejná.
 

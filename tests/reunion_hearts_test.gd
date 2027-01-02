@@ -21,7 +21,7 @@ func _lose_all_hearts() -> void:
 func _check_kept() -> void:
 	var is_met := _game.chick.deeds.has(BearLevel.MOTHER)
 	assert_int(_game.chick.things.count(&"feather")).is_equal(0 if is_met else 1)
-	assert_bool(_level.has_feather()).is_true()
+	assert_bool(_game.chick.deeds.has(FamilyFeather.FOUND)).is_true()
 	assert_bool(_game.chick.deeds.has(FallenLog.TRIED)).is_true()
 	assert_bool(_level.is_bear_gone()).is_true()
 	assert_bool(_level.hive.is_there()).is_false()
@@ -29,7 +29,6 @@ func _check_kept() -> void:
 
 func _open_with_things(id: StringName, at: Vector2, has_wolf: bool = true) -> void:
 	_open(id, at, has_wolf)
-	_game.chick.things.append(&"feather")
 	_game.chick.remember(FallenLog.TRIED)
 
 
@@ -60,11 +59,14 @@ func test_wolf_keeps_waiting_by_the_log() -> void:
 		_check_kept()
 
 
-## Vlk se zakousne do klády zrovna ve chvíli, kdy se stmívá. Děj počká a potom proběhne celý.
-func test_reunion_that_begins_in_the_dark_is_not_lost() -> void:
+## Kuřátko přijde o srdíčka zrovna ve chvíli, kdy strká s vlkem. Začne znovu a děj proběhne celý.
+func test_reunion_after_a_defeat_while_pushing_is_not_lost() -> void:
 	for id in CHICKS:
 		_open_with_things(id, BY_LOG)
-		_wait_until(func() -> bool: return _game.wolf.phase == &"hauling", 3.0)
+		_game.tick(TICK)
+		_game.act()
+		GameFixture.run(_game, 1.0)
+		assert_str(String(_game.wolf.character.action())).is_equal("pull")
 		_lose_all_hearts()
 		_finish()
 		assert_int(_seen.count(&"heart_gained")).is_equal(1)

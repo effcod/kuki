@@ -124,10 +124,10 @@ func test_asking_again_changes_nothing_in_the_advice() -> void:
 	_finish_squirrel_story()
 	_bring_water()
 	var meadow := _game.meadow
-	var before := NextStep.find(meadow, _game.chick, _game.wolf)
+	var before := NextStep.find(meadow, _game.chick)
 	while not _is_asking():
 		_next_morning()
-	var after := NextStep.find(meadow, _game.chick, _game.wolf)
+	var after := NextStep.find(meadow, _game.chick)
 	assert_str(String(after.kind)).is_equal(String(before.kind)).is_equal("grass")
 	assert_vector(after.place).is_equal(before.place)
 

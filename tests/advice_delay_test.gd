@@ -147,7 +147,7 @@ func test_wolf_shows_the_hive_and_the_advice_waits_for_him() -> void:
 	BearLevel.prepare(_game.chick)
 	_game.visit(&"bear_forest")
 	var bear := (_game.level as BearLevel).bear
-	_game.chick.deeds.append_array([BearLevel.FEATHER, FallenLog.TRIED] as Array[StringName])
+	_game.chick.deeds.append_array([FamilyFeather.FOUND, FallenLog.TRIED] as Array[StringName])
 	_game.chick.position = _game.map.places[&"hive"] + Vector2(3, 0)
 	_game.tick(TICK)
 	bear._enter(&"chasing")
@@ -157,7 +157,7 @@ func test_wolf_shows_the_hive_and_the_advice_waits_for_him() -> void:
 		if bear.phase == &"held":
 			break
 	assert_str(String(bear.phase)).is_equal("held")
-	var step := NextStep.find(_game.level, _game.chick, _game.wolf)
+	var step := NextStep.find(_game.level, _game.chick)
 	assert_str(String(step.kind)).is_equal("hive")
 	assert_vector(step.place).is_equal(_game.map.places[&"hive"])
 	var held := _heard.filter(func(event: WorldEvent) -> bool: return event.kind == &"bear_held")

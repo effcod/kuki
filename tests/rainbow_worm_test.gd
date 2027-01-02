@@ -233,16 +233,6 @@ func _check_empty() -> void:
 	assert_bool(_game.chick.energy.is_rainbow).is_false()
 
 
-## Hra uložená dřív, než žížalka začala chybět, má pod odvaleným kamenem dál tu svou.
-func test_rock_rolled_in_an_older_game_keeps_its_worm() -> void:
-	_open(JULI)
-	_luck = 1.0
-	_game.chick.remember(StringName(WormRocks.ROLLED % [0, 0]))
-	_game._save()
-	_load(JULI)
-	assert_bool(_rocks().is_worm_out(0)).is_true()
-
-
 ## Závěr hry končí ránem, a to duha mizí jako po každém spánku.
 func test_the_morning_after_the_finale_is_without_the_rainbow() -> void:
 	_open(MAJA)

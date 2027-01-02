@@ -5,7 +5,6 @@ extends Node3D
 ## Záběry od daného kroku: místo uprostřed a díl běžné vzdálenosti kamery.
 const SHOTS: Dictionary[StringName, Vector4] = {
 	&"gather": Vector4(11.9, 0.6, -2.9, 0.9),
-	&"strain": Vector4(11.6, 0.7, -3.0, 0.8),
 	&"hush": Vector4(13.3, 1.0, -4.2, 0.68),
 	&"peek": Vector4(13.2, 1.2, -4.9, 0.5),
 	&"spot": Vector4(13.4, 1.0, -3.7, 0.66),
@@ -28,20 +27,19 @@ const GIFT_AT := Vector3(0, 2.3, 0.4)
 const FRIEND_GIFT_AT := Vector3(0, 1.0, 0.3)
 ## Máma v lese zůstane, než se po přivítání zatmí. Tmu dělá krok leave ve Finale.
 const LEAVES_AFTER := 1.3
-## Za jak dlouho se les rozjasní, když máma vyběhne.
-const SUN_COMES_IN := 3.0
 ## Objetí za šera nebo v noci má barvu teplého západu slunce, viz Daylight.SUNSET.
 const WARM_DUSK := 0.35
 
 var _reunion: Reunion
 var _mother: MotherBody
 var _since_over: float = 0.0
-var _sunny: float = 0.0
+## Kolik vteřin už je máma ze stromu venku. Podle toho přijde a zase odezní zlaté světlo.
+var _since_run: float = 0.0
 
 
 func _init(reunion: Reunion, is_mother_free: bool) -> void:
 	_reunion = reunion
-	_sunny = 1.0 if is_mother_free or reunion.has_reached(&"hug") else 0.0
+	_since_run = INF if is_mother_free or reunion.has_reached(&"hug") else 0.0
 	# Kdo na mapu přijde po přivítání, mámu tu podruhé nenajde.
 	_since_over = LEAVES_AFTER if reunion.is_over() else 0.0
 
@@ -53,7 +51,7 @@ func is_on() -> bool:
 
 func refresh(delta: float) -> void:
 	if _reunion.has_reached(&"run"):
-		_sunny = move_toward(_sunny, 1.0, delta / SUN_COMES_IN)
+		_since_run += delta
 	if _reunion.is_over():
 		_since_over += delta
 	if not is_on() or not _is_mother_out():
@@ -109,12 +107,15 @@ func friend_gift() -> Vector4:
 	return Vector4(to.x, to.y, to.z, _reunion.friend_gift())
 
 
+## Zlaté světlo nastoupí, chvíli drží a odezní.
 func sunny() -> float:
-	return smoothstep(0.0, 1.0, _sunny)
+	var fades_at := Tuning.GOLDEN_LIGHT_RISES + Tuning.GOLDEN_LIGHT_HOLDS
+	var rises := smoothstep(0.0, Tuning.GOLDEN_LIGHT_RISES, _since_run)
+	return rises - smoothstep(fades_at, fades_at + Tuning.GOLDEN_LIGHT_FADES, _since_run)
 
 
 func dusk(darkness: float) -> float:
-	return lerpf(darkness, minf(darkness, WARM_DUSK), sunny()) if is_on() else darkness
+	return lerpf(darkness, minf(darkness, WARM_DUSK), sunny())
 
 
 ## Než máma vykoukne, je ticho. Hudba začne, až když vyběhne.

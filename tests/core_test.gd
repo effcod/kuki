@@ -116,164 +116,16 @@ func test_squirrel_and_both_chicks_notice_what_they_should() -> void:
 			)
 
 
-func test_save_version_1_can_be_read() -> void:
-	var text := '{"version":1,"day":4,"quest_solved":true,"place_found":false}'
-	var content: Dictionary = JSON.parse_string(text)
-	var data := SaveData.from_dictionary(content)
-	assert_int(data.day).is_equal(4)
-	assert_bool(data.quest_solved).is_true()
-	assert_bool(data.stick_given).is_true()
-	assert_bool(data.sickle_taken).is_false()
-	assert_bool(data.water_done).is_true()
-	assert_float(data.flight_skill).is_equal(0.0)
-
-
-func test_save_version_2_keeps_water_and_training() -> void:
-	var source := _old_saves()[1]
-	assert_int(int(str(source["version"]))).is_equal(2)
-	var data := SaveData.from_dictionary(source)
-	assert_bool(data.water_done).is_true()
-	assert_float(data.jump_skill).is_equal(0.5)
-	assert_float(data.flight_skill).is_equal(0.25)
-
-
-func test_older_save_without_stone_and_energy_can_be_read() -> void:
-	var text := '{"version":2,"day":2,"quest_solved":false,"place_found":false,"water_cups":3}'
-	var content: Dictionary = JSON.parse_string(text)
-	var data := SaveData.from_dictionary(content)
-	assert_float(data.energy).is_equal(1.0)
-	assert_int(data.stone_tries).is_equal(0)
-
-
-func test_sickle_from_under_the_stone_stays_in_older_save() -> void:
-	var text := '{"version":3,"day":2,"quest_solved":false,"place_found":false,"stone_tries":8}'
-	var content: Dictionary = JSON.parse_string(text)
-	var data := SaveData.from_dictionary(content)
-	assert_bool(data.sickle_taken).is_true()
-	assert_bool(data.stump_open).is_true()
-	assert_bool(data.stick_given).is_false()
-	assert_bool(data.stick.is_finite()).is_false()
-
-
 func test_damaged_or_newer_save_is_refused() -> void:
 	assert_object(SaveData.from_dictionary({})).is_null()
-	assert_object(SaveData.from_dictionary({"version": 1, "day": "x"})).is_null()
+	assert_object(SaveData.from_dictionary({"version": SaveData.VERSION, "day": "x"})).is_null()
 	var newer := SaveData.new().to_dictionary()
-	newer["version"] = 99
+	newer["version"] = SaveData.VERSION + 1
 	assert_object(SaveData.from_dictionary(newer)).is_null()
-
-
-## Co ukládala která verze. Verze 1 až 3 jsou ze starších testů, 6, 8 a 9 z historie hry.
-## Verze 4, 5 a 7 se v historii nedochovaly, jsou složené podle toho, co jim SaveData doplňuje.
-func _old_saves() -> Array[Dictionary]:
-	var texts: Array[String] = [
-		'{"version":1,"day":4,"quest_solved":true,"place_found":false}',
-		(
-			'{"version":2,"day":2,"quest_solved":false,"place_found":false,"water_cups":3,'
-			+ '"jump_skill":0.5,"flight_skill":0.25}'
-		),
-		(
-			'{"version":3,"day":2,"quest_solved":false,"place_found":false,"water_cups":3,'
-			+ '"jump_skill":0.5,"flight_skill":0.25,"energy":0.5,"stone_tries":8}'
-		),
-	]
-	var fourth := (
-		'"day":3,"quest_solved":true,"water_cups":3,"jump_skill":0.5,"flight_skill":0.25,'
-		+ '"energy":0.5,"stone_tries":8,"has_stick":false,"stick_given":true,"stick_x":null,'
-		+ '"stick_y":null,"stump_open":true,"sickle_taken":true'
-	)
-	var sixth := fourth + ',"meadow_cuts":3,"map":"web_meadow","things":["iron"],"web_cuts":3'
-	var seventh := (
-		fourth
-		+ ',"meadow_cuts":3,"map":"web_meadow","things":["sickle","key"],"web_cuts":3'
-		+ ',"nest_shown":true,"key_given":true,"spider_home":true'
-	)
-	texts.append('{"version":4,%s}' % fourth)
-	texts.append('{"version":5,%s,"meadow_cuts":3}' % fourth)
-	texts.append('{"version":6,%s,"nest_shown":true,"iron_given":true,"spider_home":false}' % sixth)
-	texts.append('{"version":7,%s}' % seventh)
-	texts.append('{"version":8,%s,"frog_verses":2}' % seventh)
-	texts.append(
-		(
-			'{"version":9,%s,"frog_verses":2,"deeds":["mouse_free"],"hearts":3,"most_hearts":3}'
-			% seventh
-		)
-	)
-	(
-		texts
-		. append(
-			(
-				(
-					'{"version":10,%s,"frog_verses":2,"deeds":["mouse_free"],"hearts":3,"most_hearts":3,'
-					+ '"chick_name":"Eva"}'
-				)
-				% seventh
-			)
-		)
-	)
-	(
-		texts
-		. append(
-			(
-				(
-					'{"version":11,%s,"frog_verses":2,"deeds":["mouse_free"],"hearts":3,"most_hearts":3,'
-					+ '"chick_name":"Eva","difficulty":"easy"}'
-				)
-				% seventh
-			)
-		)
-	)
-	(
-		texts
-		. append(
-			(
-				(
-					'{"version":12,%s,"frog_verses":2,"deeds":["mouse_free"],"hearts":3,"most_hearts":3,'
-					+ '"chick_name":"Eva","difficulty":"easy","rocks_seed":7}'
-				)
-				% seventh
-			)
-		)
-	)
-	var saves: Array[Dictionary] = []
-	for text in texts:
-		var content: Dictionary = JSON.parse_string(text)
-		saves.append(content)
-	return saves
-
-
-func test_every_older_save_opens_with_three_hearts_and_knows_about_the_mouse() -> void:
-	var saves := _old_saves()
-	assert_int(saves.size()).is_equal(SaveData.VERSION - 1)
-	for i in saves.size():
-		var version := i + 1
-		assert_int(int(str(saves[i]["version"]))).is_equal(version)
-		var data := SaveData.from_dictionary(saves[i])
-		var deeds: Array[StringName] = []
-		if version >= 6:
-			deeds.append(&"mouse_free")
-		assert_array(data.deeds).override_failure_message("verze %d" % version).is_equal(deeds)
-		assert_int(data.hearts).is_equal(3)
-		assert_str(data.chick_name).is_equal("" if version < 10 else "Eva")
-		assert_str(String(data.difficulty)).is_equal("" if version < 11 else "easy")
-		assert_int(data.most_hearts).is_equal(3)
-		SaveFile.new(GameFixture.save_path()).write(data)
-		var game := GameFixture.load_game()
-		assert_int(game.chick.hearts.value).is_equal(3)
-		assert_array(game.chick.deeds).is_equal(deeds)
-		assert_bool(game.chick.things.has(&"sickle")).is_equal(version >= 3)
-	GameFixture.forget_save()
-
-
-func test_a_mouse_that_is_still_caught_is_not_free_in_an_older_save() -> void:
-	var source := _old_saves()[7]
-	source["web_cuts"] = 2
-	assert_array(SaveData.from_dictionary(source).deeds).is_empty()
 
 
 func test_deeds_and_hearts_survive_saving() -> void:
 	var saved := SaveData.new()
-	assert_int(int(str(saved.to_dictionary()["version"]))).is_equal(13)
 	saved.deeds = [&"mouse_free", &"wolf_fed"]
 	saved.hearts = 2
 	saved.most_hearts = 4

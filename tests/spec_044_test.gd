@@ -331,6 +331,7 @@ func test_nobody_who_wants_nothing_gets_an_arrow() -> void:
 	_open(&"bear_forest")
 	var level := _main.game.level as BearLevel
 	level.is_wolf_waiting = false
+	level.trunk.remove()
 	level.bear.phase = &"sleeping"
 	_main.game.wolf.phase = &"away"
 	level.hints.clear()
@@ -457,7 +458,7 @@ func test_nothing_points_while_the_family_meets() -> void:
 	_open(&"bear_forest")
 	_look_from(Vector2(-15, 1))
 	assert_array(_kinds()).is_equal([&"wolf"])
-	(_main.game.level as BearLevel).reunion.start()
+	(_main.game.level as BearLevel).reunion.start(false)
 	assert_bool(_main.game.level.is_leading).is_true()
 	_check_quiet()
 

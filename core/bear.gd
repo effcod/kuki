@@ -57,7 +57,7 @@ var _has_swiped: bool = false
 var _has_hurt: bool = false
 ## Jak dlouho honička trvá, i s napřahováním a stáním.
 var _chased_for: float = 0.0
-## Vzbudila ho píšťalka. Honičku nevzdá, dokud k němu nedoběhne vlk.
+## Vzbudila ho píšťalka nebo kláda. Honičku kvůli dálce nevzdá, dokud k němu nedoběhne vlk.
 var _is_called: bool = false
 var _news: Array[WorldEvent] = []
 
@@ -97,8 +97,26 @@ func calm_down() -> void:
 		_enter(&"returning")
 
 
-## Kuřátko zapískalo. Ať dělá cokoli, slyší to na celé mapě a jde po něm.
-func hear_whistle() -> void:
+## Slyší kuřátko nebo kládu. Ta, když praskne, ho vzbudí odkudkoli, a když jen zavrže, zavrtí se.
+func hear(what: StringName) -> void:
+	match what:
+		&"whistled":
+			# Kdo po kuřátku nejde, toho hvizd vzbudí jen zblízka. Kdo ho honí, slyší ho všude.
+			if is_hunting() or distance() <= Tuning.BEAR_HEARS_WHISTLE_FROM:
+				_answer()
+		&"peeped":
+			# Zblízka kvůli tomu spící otevře oko, stejně jako po skoku.
+			var is_asleep := phase in [&"sleeping", &"stirring"]
+			if is_asleep and distance() <= Tuning.BEAR_HEARS_PEEP_FROM:
+				_open_eye(_chick.leap.is_airborne())
+		FallenLog.CREAKED:
+			if phase == &"sleeping":
+				_until_change = 0.0
+		FallenLog.CRACKED:
+			_answer()
+
+
+func _answer() -> void:
 	if phase == &"held" or is_fleeing() or is_gone():
 		return
 	_is_called = true
@@ -120,10 +138,14 @@ func release() -> void:
 	_enter(&"roaring")
 
 
-## Letí na něj včely. Než doletí, kouká na úl, potom uteče z lesa.
+## Letí na něj včely. Než doletí, kouká na úl, potom uteče z lesa. Spícího pád úlu vyleká.
 func flee(bees_in: float) -> void:
+	var is_startled := is_lying()
 	_enter(&"stung")
 	_until_change = bees_in
+	if is_startled:
+		_start(&"wake", INF, &"alert")
+		_news.append(WorldEvent.new(&"bear_startled", character.position, ROARS_TO))
 
 
 ## Není v lese a už se nevrátí.

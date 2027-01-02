@@ -8,7 +8,6 @@ const FOLDER := "res://tests/records/"
 const NAMES: Array[StringName] = [
 	&"story_red_hard", &"story_rainbow_easy", &"spider", &"bear", &"friend", &"lake"
 ]
-const SAVES := "res://tests/saves/0.1.2/"
 ## Po kolika krocích hry se píše, kdo kde je. Události se píšou ve svém kroku.
 const EVERY := 5
 
@@ -39,6 +38,8 @@ func play(name: StringName) -> PackedStringArray:
 			bot.loses_on = &"wolf_forest"
 			bot.sleeps_on = &"web_meadow"
 			bot.restarts_after = &"feather_found"
+			# Medvědím lesem projde potichu a bez vlka, červené kuřátko s ním.
+			bot.goes_quietly = true
 			_play_story(&"rainbow", DifficultyData.EASY)
 		&"spider":
 			_play_spider()
@@ -96,11 +97,6 @@ func _open(chick: StringName, difficulty: StringName, map: StringName) -> void:
 	bot.game.hatching.skip()
 	bot.step()
 	bot.visit(map)
-
-
-func _continue(save: String, chick: StringName, difficulty: StringName) -> void:
-	DirAccess.copy_absolute(SAVES + save, _path)
-	bot.open(chick, difficulty, _path)
 
 
 ## Juli ho vzbudí, uteče mu a v noci se k němu unavená vrátí. V lehčí hře jí jen uhýbá, u pelíšku
@@ -168,7 +164,10 @@ func _play_bear() -> void:
 ## S druhým kuřátkem a vlkem domů: chůze, skoky a lety, píšťalka, píp a kámen. Cestou vezme bílé
 ## pírko, doma s ním mávne ve dne i v noci, probdí svítání, další noc prospí a hru načte.
 func _play_friend() -> void:
-	_continue("3_after_trap.json", &"red", DifficultyData.EASY)
+	var saved := StorySaves.after_the_trap()
+	saved.deeds.append(Friend.FREE)
+	StorySaves.put(saved, _path)
+	bot.open(&"red", DifficultyData.EASY, _path)
 	var random := RandomNumberGenerator.new()
 	random.seed = SameDice.SEED
 	bot.wait(8.0)

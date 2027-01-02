@@ -21,7 +21,7 @@ func before_test() -> void:
 	_main.set_process(false)
 	BearLevel.prepare(_main.game.chick)
 	_main.game.chick.remember(FreeWolf.CALLED)
-	_main.game.chick.remember(BearLevel.FEATHER)
+	_main.game.chick.remember(FamilyFeather.FOUND)
 	_main.game.visit(&"bear_forest")
 	_main._show_map()
 	_level = _main.game.level as BearLevel
@@ -47,6 +47,7 @@ func _run(seconds: float, wanted: Vector2 = Vector2.ZERO) -> void:
 
 
 func _hold() -> void:
+	_level.bear._wake(_level.bear._news)
 	_main.game.whistle()
 	for _i in 360:
 		if _level.bear.phase == &"held":
@@ -110,6 +111,7 @@ func test_log_wobbles_and_stays_where_it_was() -> void:
 	_run(1.0)
 	var picture := _story._tree._picture
 	var home := picture.position
+	var log_home := _story._tree._log.position
 	_main.game.act()
 	_run(0.1)
 	var farthest := 0.0
@@ -120,8 +122,9 @@ func test_log_wobbles_and_stays_where_it_was() -> void:
 	await get_tree().create_timer(0.8).timeout
 	assert_vector(picture.position).is_equal_approx(home, Vector3.ONE * 0.001)
 	assert_float(picture.rotation.z).is_equal_approx(0.0, 0.001)
-	_run(TICK)
-	var log_home := _story._tree._log.position
+	# Strčení doběhne a kláda je o kousek dál.
+	_run(2.0)
+	assert_float(_story._tree._log.position.distance_to(log_home)).is_between(0.1, 1.0)
 	_level.trunk.remove()
 	_run(TICK)
 	# Odtažená zůstane ležet vedle vchodu.
@@ -131,15 +134,14 @@ func test_log_wobbles_and_stays_where_it_was() -> void:
 	)
 
 
-func test_whistle_button_pulses_and_whistle_shows_over_the_chick() -> void:
+func test_whistle_button_pulses_by_the_log_that_cracked() -> void:
 	_go(BY_LOG)
 	_run(1.0)
 	assert_bool(_main._controls.hints_whistle).is_false()
-	_main.game.act()
-	_run(2.0)
+	_level.trunk.has_cracked = true
+	_run(TICK)
 	assert_bool(_main._controls.hints_whistle).is_true()
-	assert_str(String(_main._chick_icon._kind)).is_equal("whistle")
-	assert_bool(_main._chick_icon.visible).is_true()
+	assert_str(String(_main._controls.action_icon)).is_equal("push")
 	_main.game.whistle()
 	_run(0.2)
 	assert_bool(_main._controls.hints_whistle).is_false()
@@ -238,25 +240,22 @@ func test_swarm_follows_the_bear_out_and_the_music_calms_down() -> void:
 	assert_int(_story._hive._bees.size()).is_equal(0)
 
 
-## 021: medvěd je zahnaný a vlk tu není, píšťalka je nad kládou.
-func test_whistle_shows_over_the_log_when_the_bear_is_gone() -> void:
+## 082: medvěd je zahnaný, bublina ke kládě vede i bez vlka a píšťalka nepulzuje.
+func test_push_shows_over_the_log_when_the_bear_is_gone() -> void:
 	_level.hive.drop()
 	_level.bear.leave()
 	_go(BY_LOG)
 	_run(TICK)
-	assert_str(String(_bubble().icon)).is_equal("whistle")
+	assert_str(String(_bubble().icon)).is_equal("push")
 	assert_float(_bubble().place.x).is_equal_approx(13.2, 0.01)
 	assert_float(_bubble().place.z).is_equal_approx(-4.2, 0.6)
-	assert_bool(_main._controls.hints_whistle).is_true()
+	assert_bool(_main._controls.hints_whistle).is_false()
 	# Z dálky vede bublina ke kládě.
 	_go(HIVE + Vector2(-9.0, 0.0))
 	_run(1.0)
-	var at := _on_screen_now(&"whistle")
+	var at := _on_screen_now(&"push")
 	assert_float(at.x).is_between(0.6, 0.98)
 	assert_float(at.y).is_between(0.02, 0.5)
-	_main.game.whistle()
-	_run(0.2)
-	assert_str(String(_bubble().icon)).is_empty()
 
 
 func test_hive_swings_when_touched() -> void:
@@ -276,9 +275,13 @@ func test_every_event_has_its_sound() -> void:
 		&"mother_heard",
 		&"mother_called",
 		&"log_heaved",
+		&"log_slid",
+		&"log_creaked",
+		&"log_cracked",
+		&"log_released",
+		&"log_moved",
 		&"bear_held",
 		&"wolf_defended",
-		&"hive_swayed",
 		&"hive_shaken",
 		&"hive_fell",
 		&"bear_stung",

@@ -1,22 +1,20 @@
 class_name BearLevel
 extends Level
-## Medvědí les, kde se schovává máma. Na kraji je na trní její pírko, u cesty spí medvěd
-## a dutý strom zavaluje kláda.
+## Medvědí les, kde se schovává máma. U cesty spí medvěd a dutý strom zavaluje kláda.
 
-## Skutek a událost: kuřátko má mámino pírko.
-const FEATHER := &"feather_found"
 ## Skutek: medvěda vyhnaly včely, i když máma ještě venku není. Zapisuje se jen do uložené hry.
 const BEAR_GONE := &"bear_gone"
-const FEATHER_REACH := 1.8
 ## Jak rychle kuřátko uhne medvědovi, který si jde lehnout na jeho místo.
 const PUSH_SPEED := 4.0
+## Jak rychle kuřátko doběhne na místo, odkud se do klády tlačí.
+const LOG_RUN := 6.0
 ## Takhle blízko i u spícího medvěda má kuřátko jiné starosti než se protahovat.
 const BEAR_WORRIES_AT := 8.0
 ## Takhle daleko od úkrytu musí medvěd ležet, aby se v něm dalo spát (H536).
 const SLEEPS_FROM_BEAR := 8.0
 ## Co se v příběhu stalo, než se les otevřel.
 const DONE_BEFORE: Array[StringName] = [
-	&"mouse_free", &"branch_cut", &"wolf_fed", &"trap_open", FreeWolf.FREE
+	&"mouse_free", &"branch_cut", &"wolf_fed", &"trap_open", FreeWolf.FREE, Friend.FREE
 ]
 
 ## Skutek: máma je venku ze stromu. Kdo hru načte potom, najde les bez medvěda a bez klády.
@@ -33,6 +31,8 @@ var hive: Hive
 var reunion: Reunion
 ## Medvěd je pryč a vlk čeká u klády, až kuřátko přijde za ním.
 var is_wolf_waiting: bool = false
+## Když se teď kuřátko opře do klády, vlk zabere s ním. Řekne FreeWolf.
+var has_wolf_to_help: bool = false
 ## Kuřátko si lehlo do úkrytu, protože to hráč chtěl. Kdo usne sám, spí venku (H538).
 var sleeps_in_shelter: bool = false
 ## Úkryty v křoví, místa před dírou.
@@ -55,7 +55,7 @@ func _init(map_data: MapData, chick: Character) -> void:
 		if place.begins_with(Bear.BURROW):
 			_shelters.append(map.places[place])
 	reunion = Reunion.new(chick, trunk, map)
-	milestones.append_array([FEATHER, &"bear_left", Reunion.DONE])
+	milestones.append_array([&"bear_left", Reunion.DONE])
 
 
 ## Pro prohlížení mapy: kuřátko má za sebou všechno, bez čeho by se sem nedostalo.
@@ -63,6 +63,7 @@ func _init(map_data: MapData, chick: Character) -> void:
 static func prepare(chick: Character) -> void:
 	for deed in DONE_BEFORE:
 		chick.remember(deed)
+	FamilyFeather.give(chick)
 
 
 func start_day(has_slept: bool = true) -> void:
@@ -82,10 +83,11 @@ func tick(delta: float, _day_time: float) -> Array[WorldEvent]:
 			# Vzdálenost se počítá od medvěda, kuřátko má odletět od místa, kde stojí.
 			hits[event.kind] = bear.distance() + bear.data.throws
 	_chick.pace = bear.pace()
+	_lean_on_log(delta, events)
 	_shake_hive(delta, events)
 	_cluck(delta, events)
 	_give_hints()
-	return events + _find_feather()
+	return events
 
 
 ## Medvěd si jde lehnout i v noci. Když to nestihne, nejtmavší chvíle ho na místo přenese.
@@ -125,6 +127,7 @@ func before_sleep(at_home: bool) -> void:
 	sleeps_in_shelter = at_home
 	bear.calm_down()
 	hive.forget_jump()
+	trunk.let_go()
 	hints.clear()
 
 
@@ -132,7 +135,7 @@ func _is_leading() -> bool:
 	return reunion.is_on()
 
 
-## Spícího medvěda pípání nevzbudí, při honičce na něj není čas.
+## U spícího medvěda se pípat smí, jen z toho může být zle. Při honičce na to není čas.
 func _allows_peep() -> bool:
 	return not is_leading and not bear.is_hunting() and bear.phase != &"searching"
 
@@ -175,32 +178,30 @@ func help() -> bool:
 
 
 func offer() -> StringName:
-	if not trunk.is_by(_chick):
-		return super()
-	# Kdo už kládu zkusil, má zavolat vlka, další strčení nepomůže. Jinde hlavní tlačítko skáče.
-	var wants_wolf := hints.has(&"whistle") and _chick.things.has(&"whistle")
-	return ChickActions.WHISTLE if wants_wolf else &"push"
+	return &"push" if trunk.is_by(_chick) and not _is_bear_up() else super()
 
 
 func begin(what: StringName) -> Intent:
 	if what != &"push" or not trunk.is_by(_chick):
 		return super(what)
 	_news.append(WorldEvent.new(&"log_heaved", _chick.position))
-	return trunk.push(_chick, ACT_PRIORITY)
+	return trunk.push(has_wolf_to_help, not bear.is_gone(), ACT_PRIORITY)
 
 
-## Kláda se jen zakývala.
+## Strčení je u konce. Kláda o něm dá vědět a medvěd ji slyší.
 func finish(what: StringName) -> Array[WorldEvent]:
-	if what != &"push" or not trunk.is_by(_chick):
+	if what != &"push" or not trunk.is_pushed():
 		return super(what)
 	_chick.remember(FallenLog.TRIED)
-	return [WorldEvent.new(&"log_stuck", _chick.position, Friend.LOST, map.places[&"log"])]
+	var how := trunk.finish()
+	bear.hear(how)
+	return [WorldEvent.new(how, _chick.position, Bear.ROARS_TO, trunk.center())]
 
 
 func perceive(event: WorldEvent) -> void:
 	match event.kind:
-		&"whistled":
-			bear.hear_whistle()
+		&"whistled", &"peeped":
+			bear.hear(event.kind)
 		&"bear_held":
 			_was_held = true
 		&"jumped":
@@ -208,29 +209,32 @@ func perceive(event: WorldEvent) -> void:
 				hive.jump_at(_chick)
 		LogHaul.WAITS:
 			is_wolf_waiting = true
-		LogHaul.BEGINS:
+		FallenLog.RELEASED:
 			is_wolf_waiting = false
 			hints.clear()
-			reunion.start()
+			reunion.start(is_wolf_here)
 		LEFT:
 			is_wolf_waiting = false
+			has_wolf_to_help = false
+			trunk.let_go()
 			# Než se kuřátko vrátí, medvěd zase spí.
 			bear.settle()
 			_chick.wish = _chick.carrying
 			_chick.pace = 1.0
 
 
-## Pírko je zase na trní a medvěd spí. Kdo už shodil úl, má to za sebou, i když medvěd teprve utíká.
+## Medvěd zase spí, mámino pírko kuřátku zůstane. Kdo už shodil úl, má to za sebou, i když
+## medvěd teprve utíká. Kláda je ale zase na začátku.
 func forget() -> bool:
+	if trunk.is_there():
+		trunk.put_back()
 	if is_bear_gone() or bear.is_fleeing():
 		return false
-	_chick.things.erase(Reunion.FEATHER)
-	for deed: StringName in [FEATHER, FallenLog.TRIED]:
-		_chick.deeds.erase(deed)
+	_chick.deeds.erase(FallenLog.TRIED)
 	return true
 
 
-## Včely ho vyhnaly z lesa. Máma je volná, jakmile se odtáhne kláda, viz FallenLog.remove().
+## Včely ho vyhnaly z lesa. Máma je volná, jakmile se odtáhne kláda, viz FallenLog.
 func is_bear_gone() -> bool:
 	return bear.is_gone()
 
@@ -252,10 +256,6 @@ func read(data: SaveData) -> void:
 
 func is_mother_free() -> bool:
 	return _chick.deeds.has(MOTHER)
-
-
-func has_feather() -> bool:
-	return _chick.deeds.has(FEATHER)
 
 
 func obstacles() -> Array[ObstacleData]:
@@ -284,16 +284,42 @@ func _cluck(delta: float, events: Array[WorldEvent]) -> void:
 	events.append(WorldEvent.new(kind, tree, CLUCK_HEARD_TO))
 
 
-## Po třetím výskoku vyletí včely na medvěda. Nikoho jiného si nevšimnou.
+## Po posledním výskoku vyletí včely na medvěda, i na spícího. Nikoho jiného si nevšimnou.
 func _shake_hive(delta: float, events: Array[WorldEvent]) -> void:
-	for event in hive.tick(delta, not bear.is_lying()):
+	for event in hive.tick(delta):
 		if event.kind == &"hive_fell":
 			event.target = bear.character.position
 			bear.flee(hive.bees_need(event.target))
 		events.append(event)
 
 
-## Pod úlem stačí vyskočit, kuřátko odtud nikam neodletí. Jinde bez vlka nic nezmůže.
+## Kuřátko doběhne k pravému konci klády, opře se a jede s ní. Druhé má místo vedle něj.
+func _lean_on_log(delta: float, events: Array[WorldEvent]) -> void:
+	if not trunk.is_pushed():
+		return
+	var doing := _chick.brain.current
+	if doing == null or doing.kind != &"push":
+		trunk.let_go()
+		return
+	if trunk.slide(doing.seconds_left):
+		events.append(WorldEvent.new(&"log_slid", _chick.position, 0.0, trunk.center()))
+	doing.target = trunk.center() + FallenLog.HELPS_FROM
+	var way := trunk.way_to_push(_chick.position) - _chick.position
+	_chick.facing = FallenLog.AWAY.normalized()
+	if way.length() > 0.1:
+		_chick.facing = way.normalized()
+	_chick.position = _walkable.move(
+		_chick.position, way.limit_length(LOG_RUN * delta), _chick.data.radius, obstacles()
+	)
+
+
+## Honí, řve nebo hledá. Do klády se při tom nestrká.
+func _is_bear_up() -> bool:
+	return bear.is_hunting() or bear.phase == &"searching"
+
+
+## Pod úlem stačí vyskočit, kuřátko odtud nikam neodletí. Píšťalka pomůže tomu, po kom jde medvěd,
+## a tomu, kdo strká do klády. Jinde vede rada k úlu a pulzující píšťalka by mátla.
 func _give_hints() -> void:
 	hints.clear()
 	_chick.wish = _chick.carrying
@@ -301,34 +327,20 @@ func _give_hints() -> void:
 	if hive.is_under(_chick):
 		hop_to = hive.place
 		_chick.leap.running = 0.0
-		if not bear.is_lying():
-			hints.append(&"jump")
-			return
-	if is_wolf_here or not needs_wolf():
+		hints.append(&"jump")
 		return
-	hints.append(&"whistle")
-	if not bear.is_gone():
-		_chick.wish = &"whistle"
+	var is_by_log := trunk.is_by(_chick)
+	if is_by_log and _is_bear_up():
+		_chick.wish = &"alert"
+	if is_wolf_here or not (trunk.has_cracked or _was_held):
+		return
+	if is_by_log or bear.is_hunting():
+		hints.append(&"whistle")
 
 
-## Kuřátko samo neodvalí kládu ani nezažene medvěda. Platí pro tlačítko i pro radu, hráč to ví,
-## když kládu zkusil nebo když mu už vlk medvěda jednou podržel.
-func needs_wolf() -> bool:
-	if bear.is_gone():
-		return trunk.is_there()
+## Hráč kládu zkusil nebo mu vlk medvěda jednou podržel. Dokud je medvěd v lese, čeká ho úl.
+func knows_log() -> bool:
 	return _was_held or _chick.deeds.has(FallenLog.TRIED)
-
-
-func _find_feather() -> Array[WorldEvent]:
-	var is_busy := _chick.brain.is_holding() or _chick.leap.is_airborne()
-	var is_near := _chick.position.distance_to(map.places[&"feather"]) <= FEATHER_REACH
-	if is_busy or not is_near or has_feather():
-		return []
-	_chick.remember(FEATHER)
-	_chick.things.append(Reunion.FEATHER)
-	# Otočí se k hráči, aby mu bylo vidět do obličeje.
-	var ahead := _chick.position + Vector2.DOWN
-	return [WorldEvent.new(FEATHER, _chick.position, Friend.LOST, ahead)]
 
 
 ## Kdo stojí medvědovi v cestě, toho medvěd odstrčí.

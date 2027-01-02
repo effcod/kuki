@@ -102,6 +102,10 @@ const EVENTS: Dictionary[StringName, Array] = {
 	&"heart_lost": ["music/heart_lost.wav", -10.0],
 	&"thicket_rustled": ["forest/leaves_rustle.wav", -8.0],
 	&"bush_rustled": ["forest/leaves_rustle.wav", -12.0],
+	&"friend_peeped": ["chick/first_peep.wav", -11.0],
+	&"friend_peeped_near": ["chick/first_peep.wav", -6.0],
+	&"branch_pulled": ["forest/twig_snap.wav", -5.0],
+	&"bear_way_opened": ["forest/leaves_rustle.wav", -3.0],
 	&"friend_came_out": ["forest/leaves_rustle.wav", -4.0],
 	&"friend_met": ["chick/call.wav", -10.0],
 	&"branch_cut": ["forest/leaves_rustle.wav", -6.0],
@@ -132,6 +136,7 @@ const EVENTS: Dictionary[StringName, Array] = {
 	&"whistle_given": ["music/acorn_stored.ogg", -8.0],
 	&"feather_found": ["home/photo.wav", -8.0],
 	&"bear_stirred": ["bear/grumble.wav", -5.0],
+	&"bear_startled": ["bear/grumble.wav", -2.0],
 	&"bear_roared": ["bear/roar.wav", -3.0],
 	&"bear_stomped": ["bear/stomp.wav", -12.0],
 	&"bear_swung": ["forest/rod_cast.wav", -6.0],
@@ -142,7 +147,6 @@ const EVENTS: Dictionary[StringName, Array] = {
 	&"log_heaved": ["meadow/step_pushed.ogg", -3.0],
 	&"bear_held": ["wolf/growl.wav", -3.0],
 	&"wolf_defended": ["wolf/growl.wav", -9.0],
-	&"hive_swayed": ["forest/leaves_rustle.wav", -8.0],
 	&"hive_shaken": ["meadow/knock.wav", -6.0],
 	&"hive_fell": ["forest/hive_fall.wav", -2.0],
 	&"bear_stung": ["bear/grumble.wav", -2.0],
@@ -151,9 +155,11 @@ const EVENTS: Dictionary[StringName, Array] = {
 	&"spider_rushed": ["forest/leaves_rustle.wav", -4.0],
 	&"spider_bit": ["wolf/bite.wav", -6.0],
 	&"wolf_waits": ["wolf/bark_happy.wav", -7.0],
-	&"log_gripped": ["wolf/bark_happy.wav", -7.0],
-	&"log_dragged": ["forest/log_drag.wav", -3.0],
-	&"log_moved": ["wolf/bark_happy.wav", -9.0],
+	&"log_slid": ["forest/log_drag.wav", -6.0],
+	&"log_creaked": ["home/crack_1.wav", -3.0],
+	&"log_cracked": ["forest/twig_snap.wav", 2.0],
+	&"log_released": ["meadow/step_pushed.ogg", -2.0],
+	&"log_moved": ["chick/happy.wav", -10.0],
 	&"mother_peeked": ["hen/cluck_soft.wav", -6.0],
 	&"mother_seen": ["chick/call.wav", -8.0],
 	&"mother_ran": ["hen/cluck_happy.wav", -5.0],
@@ -195,6 +201,8 @@ const CALLS: Array[StringName] = [
 	&"mother_called",
 	&"mother_answered",
 	&"mother_greeted",
+	&"friend_peeped",
+	&"friend_peeped_near",
 	&"friend_met",
 	&"friend_answered",
 ]
@@ -221,6 +229,14 @@ const TONES: Dictionary[StringName, float] = {
 	&"tone_8": 1.8,
 	&"tone_9": 2.0,
 }
+## Písnička kuřátka, když najde mámino pírko: kdy se který tón ozve a jak je vysoký.
+const SONG: Array[Vector2] = [
+	Vector2(0.35, 1.0),
+	Vector2(0.65, 1.2),
+	Vector2(0.95, 1.35),
+	Vector2(1.35, 1.2),
+	Vector2(1.65, 1.5)
+]
 ## Co kuřátko začalo dělat a co u toho pípne.
 const VOICES: Dictionary[StringName, Array] = {
 	&"point": ["chick/alert.wav", -12.0],
@@ -293,6 +309,13 @@ func react(event: WorldEvent, listener: Vector2) -> void:
 		_play_entry(EVENTS[event.kind])
 	elif is_heard and TONES.has(event.kind):
 		_play("animals/frog.wav", -5.0, TONES[event.kind])
+
+
+## Kuřátko si zazpívá, všechny tóny z jednoho pípnutí.
+func sing() -> void:
+	for tone in SONG:
+		var peep := _play.bind("chick/first_peep.wav", -11.0, tone.y)
+		create_tween().tween_callback(peep).set_delay(tone.x)
 
 
 ## Jak moc je hlas ze strany, od -1.0 vlevo do 1.0 vpravo. gap je, kde zvíře od kuřátka je.

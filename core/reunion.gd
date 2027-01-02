@@ -1,26 +1,22 @@
 class_name Reunion
 extends RefCounted
-## Přivítání s mámou: vlk odtáhne kládu, máma z tmy vykoukne, vyběhne a přikryje kuřátka křídly.
-## Dokud běží, vede všechny postavy samo, čas stojí a hráč se jen dívá. Začíná ho LogHaul.
+## Přivítání s mámou: kláda povolila, máma z tmy vykoukne, vyběhne a přikryje kuřátka křídly.
+## Dokud běží, vede všechny postavy samo, čas stojí a hráč se jen dívá. Začíná ho
+## FallenLog.RELEASED. Vlk v něm je, jen když zrovna byl v lese.
 ## Drží děj, kdo kde stojí a co dělá. Obraz podle něj ukazuje world/reunion_view.gd.
 
 const MOTHER := "res://content/animals/mother/animal.tres"
 ## Přivítání skončilo, hra se v té chvíli uloží.
 const DONE := &"family_met"
 const GAINED := &"heart_gained"
-## Pírko z trní. Kuřátko ho mámě vrátí, když ho obejme, dál už ho nepotřebuje (H285).
+## Mámino pírko. Kuřátko ho mámě vrátí, když ho obejme, dál už ho nepotřebuje (H285).
 const FEATHER := &"feather"
 ## Srdíčko pro druhé kuřátko k němu doletělo.
 const FRIEND_GAINED := &"friend_loved"
 const PRIORITY := 90
-## Vlk trhne vždycky jednou za tuhle dobu, stejně jako v póze pull ve WolfBody.
-const TUG := 0.668
-const TUGS := 5
 ## Kroky děje po řadě a jejich trvání ve vteřinách. Krok bez trvání skončí, až všichni dojdou.
 const STEPS: Array[Array] = [
 	[&"gather", 0.0],
-	[&"strain", TUG * 2],
-	[&"drag", TUG * TUGS],
 	[&"drop", 1.3],
 	[&"hush", 2.6],
 	[&"peek", 2.9],
@@ -34,12 +30,6 @@ const STEPS: Array[Array] = [
 ]
 ## Co se kdy ozve: krok, vteřina v něm a událost.
 const MOMENTS: Array[Array] = [
-	[&"strain", 0.0, &"log_heaved"],
-	[&"drag", 0.0, &"log_dragged"],
-	[&"drag", TUG, &"log_slid"],
-	[&"drag", TUG * 2, &"log_slid"],
-	[&"drag", TUG * 3, &"log_dragged"],
-	[&"drag", TUG * 4, &"log_slid"],
 	[&"drop", 0.1, &"log_moved"],
 	[&"peek", 0.5, &"mother_peeked"],
 	[&"spot", 0.1, &"mother_seen"],
@@ -53,8 +43,7 @@ const MOMENTS: Array[Array] = [
 ]
 ## Co od daného kroku dělají kuřátka, máma a vlk, když zrovna nikam nejdou.
 const ACTS: Dictionary[StringName, Array] = {
-	&"gather": [&"gaze", &"hide", &""],
-	&"strain": [&"gaze", &"hide", &"pull"],
+	&"gather": [&"gaze", &"hide", &"calm"],
 	&"drop": [&"enjoy", &"hide", &"cheer"],
 	&"hush": [&"gaze", &"hide", &"calm"],
 	&"peek": [&"gaze", &"peek", &"calm"],
@@ -96,7 +85,9 @@ var _told: int = 0
 ## Kuřátka podle toho, na které straně obrazovky stojí: vlevo a vpravo.
 var _pair: Array[Character] = []
 var _ways: Array[PathWalk] = []
+## Null, když přivítání začalo bez vlka.
 var _wolf: Character
+var _has_wolf: bool = false
 var _chick_speed: float
 ## Kdo se ještě jak dlouho raduje.
 var _glad: Dictionary[Character, float] = {}
@@ -110,9 +101,11 @@ func _init(chick: Character, trunk: FallenLog, map: MapData) -> void:
 	mother = Character.new(load(MOTHER) as CharacterData, map.places[&"tree"] + INSIDE)
 
 
-func start() -> void:
+func start(has_wolf: bool) -> void:
 	if _at < 0:
 		_at = 0
+		_has_wolf = has_wolf
+		_trunk.remove()
 
 
 func is_on() -> bool:
@@ -161,14 +154,12 @@ func loved() -> Character:
 func tick(delta: float, others: Array[Character], walls: Array[ObstacleData]) -> Array[WorldEvent]:
 	var events: Array[WorldEvent] = []
 	if _pair.is_empty():
-		_meet(others[0], others[1], walls)
+		_meet(others[0], others[1] if _has_wolf else null, walls)
 	passed += delta
 	for chick in _glad:
 		_glad[chick] -= delta
-	if step() == &"drag":
-		_trunk.drag(_dragged())
 	var is_there := true
-	for who: Character in _pair + ([mother, _wolf] as Array[Character]):
+	for who in _everyone():
 		who.brain.tick(delta)
 		is_there = _move(who, delta) and is_there
 	_tell_moments(events)
@@ -192,10 +183,8 @@ func _next(events: Array[WorldEvent]) -> void:
 		passed -= seconds
 	else:
 		passed = 0.0
-		for who: Character in _pair + ([mother, _wolf] as Array[Character]):
+		for who in _everyone():
 			who.position = _place_of(who)
-	if step() == &"drag":
-		_trunk.remove()
 	_at += 1
 	if step() == &"heart":
 		_chick.hearts.most = Hearts.MOST
@@ -208,8 +197,9 @@ func _end(events: Array[WorldEvent]) -> void:
 	for chick in _pair:
 		chick.brain.stop()
 		chick.brain.start(Intent.new(&"curl", PRIORITY, STAYS))
-	_wolf.brain.stop()
-	_wolf.brain.start(Intent.new(&"calm", PRIORITY, STAYS))
+	if _wolf:
+		_wolf.brain.stop()
+		_wolf.brain.start(Intent.new(&"calm", PRIORITY, STAYS))
 	_chick.remember(BearLevel.MOTHER)
 	events.append(WorldEvent.new(DONE, _chick.position))
 
@@ -233,19 +223,24 @@ func _meet(friend: Character, wolf: Character, walls: Array[ObstacleData]) -> vo
 		longest = maxf(longest, way.left())
 		_ways.append(way)
 	_chick_speed = clampf(longest / GATHERS_IN, CHICK_SPEED.x, CHICK_SPEED.y)
-	wolf.brain.stop()
-	wolf.wish = &""
+	if wolf:
+		wolf.brain.stop()
+		wolf.wish = &""
+
+
+func _everyone() -> Array[Character]:
+	var all := _pair.duplicate()
+	all.append(mother)
+	if _wolf:
+		all.append(_wolf)
+	return all
 
 
 ## Pohne postavou k jejímu místu. Kdo tam je, dělá, co k tomuhle kroku patří. Vrátí, jestli tam je.
 func _move(who: Character, delta: float) -> bool:
 	var place := _place_of(who)
 	who.walking = false
-	if who == _wolf and step() == &"drag":
-		# Vlk je zakousnutý do klády, jde tedy přesně s ní.
-		who.walking = who.position != place
-		who.position = place
-	elif who.position.distance_to(place) > 0.02:
+	if who.position.distance_to(place) > 0.02:
 		_act(who, &"" if _pair.has(who) else &"run")
 		var way := _ways[_pair.find(who)] if _pair.has(who) and step() == &"gather" else null
 		if way and way.is_going():
@@ -290,8 +285,7 @@ func _look_of(who: Character) -> Vector2:
 	if has_reached(&"open"):
 		# Pod křídlem kouká k hráči a trochu k mámě.
 		return Vector2(-0.5 * FLANKS[_pair.find(who)], 1).normalized()
-	var at := mother.position if has_reached(&"drop") else _wolf.position
-	return who.position.direction_to(at)
+	return who.position.direction_to(mother.position)
 
 
 func _act_of(who: Character) -> StringName:
@@ -312,12 +306,6 @@ func _act(who: Character, action: StringName) -> void:
 		who.brain.start(Intent.new(action, PRIORITY, INF))
 
 
-## Kolik cesty má kláda za sebou. Trhne s ní vždycky ve chvíli, kdy vlk zabere.
-func _dragged() -> float:
-	var tugs := passed / TUG
-	return minf(1.0, (tugs - sin(TAU * tugs) / TAU) / TUGS)
-
-
 func _tell_moments(events: Array[WorldEvent]) -> void:
 	while _told < MOMENTS.size():
 		var moment := MOMENTS[_told]
@@ -334,9 +322,11 @@ func _tell_moments(events: Array[WorldEvent]) -> void:
 		if kind == &"mother_cooed":
 			give_feather(_chick)
 		events.append(WorldEvent.new(kind, _log + _trunk.offset(), HEARD_TO))
+		if kind == &"log_moved" and _wolf:
+			events.append(WorldEvent.new(&"wolf_cheered", _wolf.position, HEARD_TO))
 
 
-## Skutek o nalezení zůstává, na trní proto pírko podruhé není.
+## Skutek o nalezení zůstává, podruhé se proto pírko nenajde.
 static func give_feather(chick: Character) -> void:
 	chick.things.erase(FEATHER)
 

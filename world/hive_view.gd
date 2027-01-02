@@ -24,7 +24,7 @@ const ON_BEAR := Vector3(0, 1.7, 0.4)
 const HIVE_BUBBLE := Vector3(0, 2.7, -1.6)
 const LOG_BUBBLE := Vector3(0, 1.5, 0)
 
-## Vlk medvěda drží a je čas běžet k úlu. První chvíli ho ukazuje samo kuřátko.
+## Vlk ukazuje na úl. Když medvěda drží, první chvíli ho ukazuje samo kuřátko.
 var leads_to_hive: bool = false
 var _level: BearLevel
 var _pivot := Node3D.new()
@@ -71,8 +71,6 @@ func refresh(_darkness: float, delta: float) -> void:
 
 func react(event: WorldEvent) -> void:
 	match event.kind:
-		&"hive_swayed":
-			_swing = 0.6
 		&"hive_shaken":
 			_swing = 1.0
 			_shed(2)
@@ -80,16 +78,15 @@ func react(event: WorldEvent) -> void:
 			_fall()
 
 
-## Co má hráč udělat: běžet k úlu, vyskočit pod ním, nebo si ke kládě zavolat vlka.
+## Co má hráč udělat: běžet k úlu, vyskočit pod ním, nebo jít ke kládě, třeba za vlkem.
 func bubble() -> Bubble:
 	var hive := _level.hive.place
 	if _level.hints.has(&"jump"):
 		return Bubble.new(&"jump", Vector3(hive.x, 0, hive.y) + HIVE_BUBBLE)
-	if _level.is_bear_gone() and _level.hints.has(&"whistle"):
-		return _guide(&"whistle", _level.map.places[&"log"], LOG_BUBBLE)
-	if _level.is_wolf_waiting:
-		return _guide(&"wolf", _level.map.places[&"log"], LOG_BUBBLE)
-	if leads_to_hive and _level.bear.phase == &"held" and _level.hive.is_there():
+	if _level.is_bear_gone() and _level.trunk.is_there() and not _level.trunk.is_pushed():
+		var icon := &"wolf" if _level.is_wolf_waiting else &"push"
+		return _guide(icon, _level.trunk.center(), LOG_BUBBLE)
+	if leads_to_hive and _level.hive.is_there():
 		return _guide(&"hive", hive, HIVE_BUBBLE)
 	return Bubble.new(&"", position)
 

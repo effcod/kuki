@@ -2,7 +2,7 @@
 
 ## The game
 
-Kuki, version 0.3.2
+Kuki, version 0.3.3
 Copyright (C) 2026 effcod
 
 This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 The full text of the license is in the file `LICENSE`. The notice above covers the whole game, including
 its graphics, sounds and story. The third-party parts listed below have their own licenses.
 
-Source code of this version: https://github.com/effcod/kuki (tag `v0.3.2`).
+Source code of this version: https://github.com/effcod/kuki (tag `v0.3.3`).
 
 The pictures and 3D models were made to the author's brief with artificial intelligence tools
 (Nano Banana by Google, FLUX.2 klein 4B, TripoSG, Real-ESRGAN) and custom scripts.

@@ -16,9 +16,12 @@ var _rocks: RockView
 var _white_feather: WhiteFeatherView
 var _dug: DugView
 var _logs: LogView
+var _family_feather: FamilyFeatherView
+var _any_level: Level
 
 
 func _init(level: Level) -> void:
+	_any_level = level
 	_rocks = RockView.new(level)
 	add_child(_rocks)
 	_white_feather = WhiteFeatherView.new(level)
@@ -27,6 +30,8 @@ func _init(level: Level) -> void:
 	add_child(_dug)
 	_logs = LogView.new(level)
 	add_child(_logs)
+	_family_feather = FamilyFeatherView.new()
+	add_child(_family_feather)
 
 
 static func open(level: Level) -> Story:
@@ -46,6 +51,15 @@ func refresh(_darkness: float, delta: float) -> void:
 	_white_feather.refresh(delta)
 	_dug.refresh(delta)
 	_logs.refresh(delta)
+	if chick.who:
+		var pull := 0.0 if _any_level.is_leading else FamilyFeather.pull(_any_level, chick.who)
+		_family_feather.is_tucked = chick.hiding != null
+		_family_feather.refresh(pull, chick.position, _clear_of(), delta)
+
+
+## Čemu se mámino pírko vyhne, když to má hned vedle sebe.
+func _clear_of() -> Vector3:
+	return friend.position if friend.visible else Vector3.INF
 
 
 ## Lístek přeletí obloukem z místa na místo a zmizí.
@@ -105,6 +119,11 @@ func show_white_feather(is_shown: bool) -> void:
 	_white_feather.is_shown = is_shown
 
 
+## Mámino pírko, které právě letí nebo se vznáší u kuřátka.
+func family_feather() -> FamilyFeatherView:
+	return _family_feather
+
+
 ## Kde ve 3D je nebo bylo bílé pírko.
 func white_feather_at() -> Vector3:
 	return _white_feather.middle()
@@ -141,7 +160,7 @@ func friend_gift() -> Vector4:
 	return Vector4.ZERO
 
 
-## Jak moc se přítmí mapy rozjasnilo, viz Daylight.
+## Jak silné je zlaté světlo na mapě, viz Daylight.
 func sunny() -> float:
 	return 0.0
 

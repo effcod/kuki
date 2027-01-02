@@ -240,7 +240,7 @@ func before_sleep(_at_home: bool) -> void:
 	beds.clear()
 	if can_sleep():
 		var aside := Vector2(BESIDE, 0)
-		beds.append(_bed - aside if _chick.deeds.has(Friend.JOINS_AFTER) else _bed)
+		beds.append(_bed - aside if _chick.deeds.has(Friend.FREE) else _bed)
 		beds.append(_bed + aside)
 
 

@@ -7,14 +7,13 @@ const REACTS := Tuning.SKIPS_AFTER + TICK
 
 
 ## Kuřátko je u úlu, má pírko, chybí mu srdíčka a v křídle drží píšťalku. Náhoda je vždy stejná.
-func _begin(id: StringName) -> void:
-	_open(id, HIVE)
+func _begin(id: StringName, has_wolf: bool = true) -> void:
+	_open(id, BY_LOG, has_wolf)
 	SameDice.new(_game)
-	_game.chick.things.append(Reunion.FEATHER)
 	_game.chick.hearts.value = 1
 	_game.chick.energy.value = 0.3
 	_game.hold(&"whistle")
-	_wait_until(func() -> bool: return _reunion.is_on())
+	_push_the_log()
 
 
 func _saved() -> String:
@@ -53,8 +52,8 @@ func _check_evening(expected: String, when: String) -> void:
 
 ## Okamžiky, ve kterých se přeskakuje: začátek, prostředek a poslední snímek každého kroku.
 ## První vteřina chybí, tehdy tlačítko nereaguje.
-func _moments(id: StringName) -> Array[int]:
-	_begin(id)
+func _moments(id: StringName, has_wolf: bool) -> Array[int]:
+	_begin(id, has_wolf)
 	var starts: Array[int] = [0]
 	var step := _reunion.step()
 	var ticks := 0
@@ -75,31 +74,37 @@ func _moments(id: StringName) -> Array[int]:
 
 func test_skipping_any_moment_ends_exactly_like_watching() -> void:
 	for id in CHICKS:
-		_begin(id)
-		_watch_all()
-		var watched := _state()
-		assert_bool(_game.chick.deeds.has(BearLevel.MOTHER)).is_true()
-		assert_int(_game.chick.hearts.value).is_equal(4)
-		assert_array(_game.chick.things).not_contains([Reunion.FEATHER])
-		var skipped: Array[StringName] = []
-		for at in _moments(id):
-			_begin(id)
-			for _i in at:
-				_game.tick(TICK)
-			var step := _reunion.step()
-			if not skipped.has(step):
-				skipped.append(step)
-			_game.skip()
-			_check_evening(watched, "%s, krok %s, snímek %d" % [id, step, at])
-		# Každý krok se opravdu zkusil.
-		assert_int(skipped.size()).is_equal(Reunion.STEPS.size())
+		for has_wolf: bool in [true, false]:
+			_check_skips(id, has_wolf)
+
+
+func _check_skips(id: StringName, has_wolf: bool) -> void:
+	_begin(id, has_wolf)
+	_watch_all()
+	var watched := _state()
+	assert_bool(_game.chick.deeds.has(BearLevel.MOTHER)).is_true()
+	assert_int(_game.chick.hearts.value).is_equal(4)
+	assert_array(_game.chick.things).not_contains([Reunion.FEATHER])
+	var skipped: Array[StringName] = []
+	for at in _moments(id, has_wolf):
+		_begin(id, has_wolf)
+		for _i in at:
+			_game.tick(TICK)
+		var step := _reunion.step()
+		if not skipped.has(step):
+			skipped.append(step)
+		_game.skip()
+		_check_evening(watched, "%s, vlk %s, krok %s, snímek %d" % [id, has_wolf, step, at])
+	# Každý krok se opravdu zkusil. První skončí dřív, než tlačítko začne reagovat.
+	assert_int(skipped.size()).is_equal(Reunion.STEPS.size() - 1)
+	assert_array(skipped).not_contains([&"gather"])
 
 
 ## Co se při přeskočení odehrálo, není slyšet ani vidět. Jen závěr už začal.
 func test_nothing_is_heard_from_the_skipped_part() -> void:
 	for id in CHICKS:
 		_begin(id)
-		_wait_for(&"drag")
+		_wait_for(&"hush")
 		_seen.clear()
 		_game.skip()
 		assert_array(_seen).is_equal([&"mother_happy"])
